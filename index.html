@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>직접 써보는 포트폴리오 | 예약 · 고객 관리 · 생산과 재고</title>
+<meta name="description" content="테니스장 예약, 인테리어 상담, 원두 생산과 출고. 가상의 데이터로 직접 써보는 세 가지 웹앱입니다.">
+<style>
+@font-face{font-family:P;src:url('assets/type.woff2') format('woff2');font-weight:100 950;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#f8f9f6;color:#13221d;font:500 16px/1.5 P,'Malgun Gothic',sans-serif;letter-spacing:-.025em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1580px;margin:auto;padding:0 clamp(22px,5.4vw,94px)}
+header,.meta,.bottom,footer,.note{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:78px;border-bottom:1px solid #d9ded9;font-size:14px;letter-spacing:0;font-weight:650}
+.logo{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:810;letter-spacing:-.04em}
+.logo i{display:inline-block;width:27px;height:21px;background:repeating-linear-gradient(90deg,#15271f 0 7px,transparent 7px 10px);transform:skew(-17deg);margin-left:3px}
+.note{gap:8px;color:#475d54;font-size:14px}.dot{width:8px;height:8px;border-radius:100%;background:#159964}
+.intro{padding:clamp(46px,5vw,85px) 0 clamp(34px,3vw,58px)}
+h1,h2,p{margin:0}h1{font-size:clamp(43px,4.55vw,78px);font-weight:780;letter-spacing:-.069em;line-height:1.17}h1 em{font-style:normal;color:#168360}
+.intro p{font-size:clamp(16px,1.4vw,22px);color:#4e6158;letter-spacing:-.035em;margin-top:16px}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.15vw,40px)}
+a{display:flex;flex-direction:column;text-decoration:none;color:inherit}a:focus-visible{outline:3px solid #02724e;outline-offset:6px;border-radius:14px}
+.art{aspect-ratio:4/3;overflow:hidden;border-radius:18px;background:#e9ede7}.art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 350ms ease}a:hover img{transform:scale(1.035)}
+.meta{padding:23px 0 12px;color:var(--accent);font-size:14px;font-weight:750;letter-spacing:.015em}
+.meta small{font-size:12px;letter-spacing:.04em;color:#68736f;font-weight:540}
+h2{font-size:clamp(23px,1.98vw,34px);line-height:1.28;font-weight:740;letter-spacing:-.05em}
+a p{font-size:clamp(16px,1.18vw,20px);line-height:1.6;color:#4b5753;margin:10px 0 24px}
+.bottom{border-top:1px solid #d4dbd6;padding:16px 0 0;margin-top:auto;font-size:17px;font-weight:720}
+.bottom span{background:#15251e;color:white;border-radius:50%;width:38px;height:38px;text-align:center;display:grid;place-items:center;transition:background .2s,transform .25s}a:hover .bottom span{background:var(--accent);transform:translate(2px,-2px)}
+footer{border-top:1px solid #d9ded9;margin-top:clamp(50px,5.4vw,90px);padding:24px 0 38px;font-size:14px;line-height:1.65;color:#536159;align-items:start;flex-wrap:wrap}
+footer b{font-weight:700;color:#263b31}footer summary{cursor:pointer}footer pre{white-space:pre-wrap;font-size:13px}
+@media(max-width:960px){.wrap{padding:0 3.5vw}.apps{gap:18px}h2{font-size:22px}a p{font-size:15px}.meta{font-size:13px}.meta small{font-size:11px}}
+@media(max-width:800px){.wrap{max-width:560px;padding:0 22px}.intro{padding:38px 0 30px}header{height:65px}h1{font-size:clamp(33px,7.95vw,46px)}.intro p{font-size:16px;margin-top:12px}.apps{grid-template-columns:1fr;gap:45px}.logo{font-size:14px}.note{font-size:12px}.meta{padding:17px 0 9px;font-size:14px}h2{font-size:25px}a p{font-size:16px;margin-bottom:16px}.art{border-radius:14px}.bottom{padding-top:12px}footer{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<!--
+Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
+with Reserved Font Name Pretendard.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+--></head>
+<body><div class="wrap">
+<header><span class="logo"><i></i>프로젝트 체험실</span><span class="note"><span class="dot"></span>로그인 없이 체험</span></header>
+<main>
+<div class="intro"><h1>직접 써보는 포트폴리오<em>.</em></h1><p>예약이 들어오고, 상담이 끝나고, 상품이 출고될 때 운영 화면이 어떻게 달라지는지 확인해 보세요.</p></div>
+<section class="apps" aria-label="자체 제작 웹앱 세 가지">
+<a href="./RALLY/index.html" style="--accent:#076744">
+<div class="art"><img src="assets/rally.webp" alt="코트 선택, 이용 시간과 예약 확인을 보여주는 모바일 화면" width="960" height="720"></div>
+<div class="meta">RALLY <small>01 / 예약 플랫폼</small></div>
+<h2>코트 예약부터 운영자 시간표까지</h2>
+<p>원하는 코트를 예약하고 운영 화면으로 넘어가 보세요. 방금 고른 시간과 예상 매출을 확인할 수 있습니다.</p>
+<div class="bottom">코트 예약해 보기 <span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 16 16 4M5 4h11v11"/></svg></span></div></a>
+<a href="./CRM/index.html" style="--accent:#ac501b">
+<div class="art"><img src="assets/crm.webp" alt="인테리어 프로젝트를 상담 단계별로 나눈 보드" width="960" height="720"></div>
+<div class="meta">온결 &nbsp;ONGYEOL <small>02 / 고객 관리</small></div>
+<h2>첫 문의부터 계약까지</h2>
+<p>상담 카드에 메모를 남기고 다음 일정을 잡아 보세요. 단계를 바꾸면 담당자별 업무와 계약 현황도 바뀝니다.</p>
+<div class="bottom">상담 진행해 보기 <span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 16 16 4M5 4h11v11"/></svg></span></div></a>
+<a href="./ERP/index.html" style="--accent:#1e43c6">
+<div class="art"><img src="assets/erp.webp" alt="원두별 재고와 주문, 생산량을 함께 보는 운영 현황" width="960" height="720"></div>
+<div class="meta">LOT FLOW <small>03 / 생산·재고</small></div>
+<h2>원두 주문부터 생산과 출고까지</h2>
+<p>부족한 원두 6kg을 생산 입고하고 주문을 출고해 보세요. 남은 재고와 오늘 출고액이 함께 바뀝니다.</p>
+<div class="bottom">주문 처리해 보기 <span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 16 16 4M5 4h11v11"/></svg></span></div></a>
+</section>
+</main>
+<footer><div><b>자체 제작 데모 · 가상 데이터</b><br>실제 개인정보는 입력하지 마세요. 예약, 계약, 결제, 출고는 모두 화면 안에서만 처리됩니다.<br>온결의 변경 내역은 이 브라우저에 남습니다. 시연 후 ‘데모 초기화’를 눌러 주세요.</div><div>이미지 제작에 AI를 사용했습니다.<br>테니스 화면의 인물은 가상인물입니다.</div></footer>
+</div></body></html>
