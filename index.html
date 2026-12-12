@@ -9,6 +9,19 @@
 <title>직접 써보는 포트폴리오 | 예약 · 상담과 견적 · 생산과 재고</title>
 <meta name="description" content="테니스장 예약, 인테리어 상담, 원두 생산과 출고. 가상의 데이터로 직접 써보는 세 가지 웹앱입니다.">
 <style>
+body h1,body h2{letter-spacing:-.04em;text-wrap:balance}
+body .intro{padding-block:clamp(32px,3.6vw,60px) clamp(27px,2.6vw,45px)}
+.intro h1{font-size:clamp(42px,4.15vw,68px)}
+body .intro p{font-size:clamp(16px,1.3vw,21px);line-height:1.6;margin-top:12px}
+.direct{display:flex;align-items:center;flex-wrap:wrap;gap:8px 26px;margin-top:21px}
+.direct a{flex-direction:row;align-items:center;gap:6px;font-size:16px;font-weight:680;min-height:44px}
+.direct .more20{margin:0 8px 0 0;padding:13px 19px;border-radius:11px}
+.direct .more20:hover{background:#076748}
+.direct a:not(.more20){text-decoration:underline;text-decoration-color:#92b1a3;text-underline-offset:5px;text-decoration-thickness:1px}
+.direct a:not(.more20):hover{color:#075d40;text-decoration-thickness:2px}
+.direct svg{width:18px;height:18px}
+@media(max-width:800px){.intro h1{font-size:clamp(29px,7vw,40px)}.direct{gap:5px 14px;justify-content:space-between;margin-top:17px}.direct .more20{margin:0;width:100%;justify-content:center}.direct a{font-size:14px}body .intro{padding:29px 0 20px}body .intro p{font-size:15px}body .apps{gap:38px}}
+@media(max-width:364px){.direct{gap:3px 7px}.direct a{font-size:13px}.intro h1{font-size:27px}}
 @font-face{font-family:P;src:url('assets/type.woff2') format('woff2');font-weight:100 950;font-display:swap}
 *{box-sizing:border-box}body{margin:0;background:#f8f9f6;color:#13221d;font:500 16px/1.5 P,'Malgun Gothic',sans-serif;letter-spacing:-.025em;word-break:keep-all;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1580px;margin:auto;padding:0 clamp(22px,5.4vw,94px)}
@@ -134,7 +147,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <body><div class="wrap">
 <header><span class="logo"><i></i>프로젝트 체험실</span><span class="note"><span class="dot"></span>로그인 없이 체험</span></header>
 <main>
-<div class="intro"><h1>직접 써보는 포트폴리오<em>.</em></h1><p>코트를 예약하고, 마감재를 바꿔 견적을 비교하고, 주문받은 원두를 출고해 보세요.</p><a class="more20" href="./volume2/index.html">업종별 체험 20개 더 보기　↗</a></div>
+<div class="intro">
+ <h1>직접 써보는 웹앱 23종<em>.</em></h1>
+ <p>내 업무와 비슷한 화면을 골라 직접 눌러 보세요. 필요한 기능을 설명할 때 쓸 문의 예시도 준비했습니다.</p>
+ <nav class="direct" aria-label="업종별 데모와 업무 자동화 바로가기">
+  <a class="more20" href="./volume2/index.html">업종별 데모 20개 더 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+  <a href="./volume2/OCR/index.html">영수증 검수</a>
+  <a href="./volume2/PRICE/index.html">가격 비교</a>
+  <a href="./volume2/INBOX/index.html">상담 자동화</a>
+ </nav>
+</div>
 <section class="apps" aria-label="자체 제작 웹앱 세 가지">
 <a href="./RALLY/index.html" style="--accent:#076744">
 <div class="art"><img src="assets/rally.webp" alt="코트 선택, 이용 시간과 예약 확인을 보여주는 모바일 화면" width="960" height="720"></div>
