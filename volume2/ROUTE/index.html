@@ -1,0 +1,219 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' data: file:; img-src data:; connect-src 'none'; form-action 'none'"><title>라우트 · 배송 배차 관제 | 자체 제작 데모</title><style>@font-face{font-family:Pretendard;src:url('../type.woff2') format('woff2');font-weight:100 950;font-display:swap}
+*{box-sizing:border-box}html{font:500 15px/1.45 Pretendard,"Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);letter-spacing:-.026em;font-variant-numeric:tabular-nums}
+:root{--ink:#142d38;--muted:#637980;--edge:#e0e8ea;--bg:#f3f6f7;--card:white;--accent:#007457;--on:white;--soft:#dcf6ed;--pad:clamp(20px,2.5vw,48px);--radius:18px;--gap:20px;--warn:#b6570a;--warm:#ffebd7}
+body,h1,h2,h3,p{margin:0}body{word-break:keep-all}h1,h2,h3,strong,b{letter-spacing:-.038em}h1{font-size:30px;line-height:1.25}h2{font-size:21px}h3{font-size:17px}p{line-height:1.65;color:var(--muted);margin:12px 0}small{font-size:13px;font-weight:500;color:var(--muted)}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+button,a{border:0;background:none;padding:0;text-decoration:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:650;text-align:left;transition:background .16s,transform .16s,color .16s,border .16s}
+button:active,a:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #549cff;outline-offset:2px}
+svg,img{display:block;flex-shrink:0}svg.focusable,.focusable{cursor:pointer;outline:none}.focusable:hover,.focusable:focus-visible{filter:brightness(1.12) drop-shadow(0 0 5px #459cff99)}
+header,.mark,.tabs,.tools,.between,.row,.foot,.heading,.flex{display:flex;align-items:center;gap:12px}
+header{background:var(--card);gap:40px;padding:0 var(--pad);height:72px;border-bottom:1px solid var(--edge)}
+.mark{gap:9px;white-space:nowrap}.mark strong{font-size:25px;font-weight:880;letter-spacing:-.055em}
+.tabs{gap:5px}.tabs button{font-size:14px;color:var(--muted);padding:10px 17px;border-radius:10px;white-space:nowrap}.tabs button:hover,.icon:hover,.tools a:hover{background:var(--bg);color:var(--ink)}.tabs button.is-on{background:var(--soft);color:var(--accent);font-weight:740}
+.tools{margin-left:auto;gap:7px}.tools small{font-size:12px;margin-right:10px}.tools a,.icon{width:38px;height:38px;border-radius:11px;flex-shrink:0}
+.between,.heading,.row{justify-content:space-between}.heading{margin-bottom:23px}.heading p{font-size:14px;margin:6px 0 0}
+main{max-width:1770px;margin:auto;padding:30px var(--pad)}
+.card{border:1px solid var(--edge);background:var(--card);border-radius:var(--radius);min-width:0;overflow:hidden}
+.badge{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;font-size:12px;line-height:1.25;font-weight:700;border-radius:7px;padding:6px 9px;background:var(--soft);color:var(--accent)}.badge.warm{background:var(--warm);color:var(--warn)}.badge.gray{background:var(--bg);color:var(--muted)}
+.cta,.outline{padding:0 17px;min-height:45px;border-radius:11px;font-size:15px;white-space:nowrap;font-weight:680}
+.cta{background:var(--accent);color:var(--on)}.cta:hover:not(:disabled){filter:brightness(1.12)}
+.outline{background:var(--card);border:1px solid var(--edge)}.outline:hover{background:var(--soft);color:var(--accent);border-color:transparent}
+.pair{display:flex;flex-direction:column;gap:3px;text-align:left}.pair b{font-weight:700}.pair small{font-size:13px}
+.bar{height:7px;border-radius:6px;overflow:hidden;background:var(--bg)}.bar i{display:block;height:100%;border-radius:6px}
+.row{border-bottom:1px solid var(--edge);min-height:47px;font-size:14px}.row>span{color:var(--muted)}.row:last-child{border-bottom:none}
+.logs>div{display:flex;gap:17px;align-items:flex-start;padding:15px 0;font-size:14px;border-bottom:1px solid var(--edge)}.logs>div:last-child{border:0}.logs>div>span{color:var(--muted);font-size:12px;font-weight:650;margin-top:2px}
+dialog{padding:0;background:var(--card);border:0;color:var(--ink);border-radius:23px;margin:auto;width:min(475px,94vw);max-width:98vw;max-height:92dvh;box-shadow:0 24px 100px #04102d44;overscroll-behavior:contain}
+dialog::backdrop{background:#0e21355c;backdrop-filter:blur(4px)}dialog[open]{animation:show .19s ease-out}body:has(dialog[open]){overflow:hidden}
+.inner{padding:24px}.sheetbody{margin:19px 0 5px}.foot{margin-top:22px}.foot .cta{flex:1}.inner h2{font-size:22px}.inner .cta{min-height:48px}
+#pop{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);padding:13px 19px;background:#142530;color:white;border-radius:13px;font-size:14px;width:max-content;max-width:92vw;pointer-events:none;z-index:9;box-shadow:0 6px 20px #04162722}
+@keyframes show{from{opacity:0;transform:translateY(9px)}}@keyframes enter{from{opacity:0;transform:translateY(5px)}}
+@media(max-width:1080px){:root{--gap:14px;--pad:19px}header{gap:22px}.tools small{display:none}.tabs button{padding:9px 11px}}
+@media(max-width:740px){:root{--pad:15px;--radius:15px;--gap:13px}header{height:auto;min-height:95px;flex-wrap:wrap;gap:2px 8px;padding:7px var(--pad) 9px}.mark strong{font-size:22px}.tools{gap:2px}.tools .icon,.tools a{height:35px;width:33px}header>.tabs{order:3;width:100%}header>.tabs button{flex:1;font-size:14px;padding:9px 8px}
+main{padding-top:18px}.heading{margin-bottom:16px}.heading p{font-size:13px}h1{font-size:23px}h2{font-size:18px}.cta,.outline{padding:0 12px;font-size:14px;gap:6px}.inner{padding:18px}.inner h2{font-size:19px}.row{font-size:13px}.pair small{font-size:12px}}
+@media(max-width:360px){:root{--pad:11px}.tabs button{font-size:13px;padding-inline:6px}.mark strong{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+@media(max-width:1080px){.mark:after{content:'자체 제작 데모 · 가상 데이터';color:var(--muted);margin-left:5px;font-size:10px;letter-spacing:-.04em}}@media(max-width:425px){.mark:after{font-size:9px;max-width:55px;white-space:normal;text-align:center;line-height:1.25;margin:0}}
+.mark svg{width:32px;height:32px}.console{display:grid;grid-template-columns:clamp(290px,24vw,362px) 1fr;height:calc(100dvh - 72px);min-height:670px}aside{padding:23px 20px;background:white;overflow:auto;border-right:1px solid var(--edge)}.list{display:grid;gap:12px;margin-top:20px}.trip{display:block;border:1px solid var(--edge);border-radius:15px;padding:15px 16px;width:100%}.trip.chosen{border-color:#008364;box-shadow:inset 0 0 0 1px #008364;background:#f1fbf7}.trip:hover{border-color:#00785f}.trip h3{font-size:18px;margin:7px 0 4px}.trip .bar{margin-top:12px;height:5px}.trip small[style]{font-weight:750}
+section{display:flex;flex-direction:column;background:#e9efe9;min-width:0;position:relative}.status{display:flex;align-items:center;gap:22px;z-index:1;padding:14px 23px;background:#102f30;color:white;font-size:14px}.status span{display:flex;align-items:center;gap:6px}.status b{color:#c9ff98}.status small{margin-left:auto;color:#bbd2cb}
+.map{position:relative;overflow:hidden;flex:1;display:grid;place-items:center;background:#edf1ec}.route-map{position:absolute;width:100%;height:100%;overflow:visible}.controls,.layer{position:absolute;top:17px;box-shadow:0 3px 15px #2947351a;border:1px solid #dce4df;border-radius:12px;background:white}.controls{right:18px;display:grid}.layer{left:17px;font-size:13px;padding:9px 14px}.dock{padding:19px 26px 22px;background:white;border-top:1px solid var(--edge)}.delivery,.stops{display:flex;align-items:center;justify-content:space-between;gap:14px}.delivery{margin-top:15px}.delivery .cta{min-height:51px;padding-inline:25px}.stops{flex:1;max-width:75%}.stops button{flex:1;justify-content:flex-start;padding:6px;border-radius:11px}.stops button:hover{background:#ecf7f3}.stops button>span:first-child{display:grid;place-items:center;flex-shrink:0;border-radius:50%;width:28px;height:28px;background:#e1f5ed;color:#00785f}.stops button.passed>span:first-child{background:#00785f;color:#fff}.option{width:100%;border-radius:11px;border:1px solid var(--edge);justify-content:flex-start;padding:10px 13px;margin-top:9px;gap:16px}.option .badge{margin-left:auto}.option.pick{border-color:var(--accent);background:#f0faf5}.journal{padding:12px 24px}
+@media(max-width:1080px){.console{grid-template-columns:243px 1fr}aside{padding:18px 12px}.delivery{align-items:stretch}.stops{gap:4px}.stops .pair{font-size:13px}.delivery .cta{padding-inline:13px}.dock{padding-inline:13px}}
+@media(max-width:870px){.console{height:auto;display:block;min-height:0}aside{padding:12px 14px;border:0}aside>.between{display:none}.list{margin:0;display:flex;overflow-x:auto;scrollbar-width:none;gap:8px}.trip{flex:0 0 172px;padding:9px 11px}.trip h3{margin:3px 0 0;font-size:15px}.trip .bar{height:3px;margin-top:5px}.trip .badge{padding:3px 6px;font-size:10px}.trip small{font-size:11px}.status{padding:10px 14px;gap:15px;font-size:13px}.status small{font-size:11px}.map{flex:none;height:clamp(255px,68vw,460px)}.controls{right:7px;top:8px}.controls .icon{width:30px;height:32px}.layer{top:8px;left:8px;padding:6px 8px;font-size:11px}.dock{padding:14px}.delivery{flex-direction:column;gap:10px;margin-top:10px}.stops{max-width:none}.stops .pair{font-size:12px}.stops button{padding:4px 0;gap:5px}.stops button>span:first-child{width:21px;height:21px;font-size:12px}.stops .pair small{font-size:11px}.delivery .cta{min-height:45px}}.eta{display:flex;align-items:center;gap:13px}.eta small{font-weight:650}@media(max-width:520px){.eta{flex-direction:column-reverse;gap:6px;align-items:flex-end}.route-map text{font-size:18px}}</style></head><body><div id="app"></div><dialog id="modal" aria-label="작업 상세"></dialog><div role="status" id="pop" hidden></div><script>'use strict'
+const $=id=>document.getElementById(id),root=$('app'),modal=$('modal'),pop=$('pop')
+const n=v=>v.toLocaleString('ko-KR'),money=v=>n(v)+'원',two=i=>String(i).padStart(2,'0')
+const range=(a,fn)=>Array.from({length:a},(_,i)=>fn(i)).join('')
+const totals=(list,k)=>list.reduce((t,o)=>t+(typeof k==='function'?k(o):o[k]),0)
+const rect=(x,y,w,h,r,c,stroke='none')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" stroke="${stroke}"/>`
+const line=(d,c='none',w=1,b='none',attrs='')=>`<path d="${d}" stroke="${c}" stroke-linejoin="round" stroke-linecap="round" stroke-width="${w}" fill="${b}" ${attrs}/>`
+const circle=(x,y,r,c,d='none',w=1)=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="${d}" fill="${c}" stroke-width="${w}"/>`
+const group=(x,y,a,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${a}</g>`
+const label=(x,y,t,size=15,c='#172d3b',w=650,align='middle',space=-.025*size)=>`<text x="${x}" y="${y}" font-family="Pretendard" font-size="${size}" fill="${c}" font-weight="${w}" text-anchor="${align}" letter-spacing="${space}">${t}</text>`
+const graphic=(w,h,body,cls='',fit='xMidYMid meet')=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="${fit}" class="${cls}">${body}</svg>`
+const linear=(id,c,b,horiz=false)=>`<linearGradient id="${id}" x1="0" x2="${horiz?1:0}" y1="0" y2="${horiz?0:1}"><stop stop-color="${c}"/><stop offset="1" stop-color="${b}"/></linearGradient>`
+const focus=(action,t,body)=>`<g role="button" data-do="${action}" tabindex="0" aria-label="${t}" class="focusable">${body}</g>`
+const ic={
+ arrow:'M4 12h16M14 6l6 6-6 6',back:'M14 5l-7 7 7 7',next:'M9 5l7 7-7 7',
+ reset:'M21 12a9 9 0 1 1-2-6l2 2M21 2v6h-6',close:'M5 5l14 14M19 5L5 19',
+ check:'M4 12l5 5L20 6',plus:'M5 12h14M12 5v14',minus:'M5 12h14',
+ truck:'M2 5h13v12H8M4 17H2V5M15 9h4l3 4v4h-2M15 17h1M8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0M20 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ box:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4.5l9 5',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2',
+ route:'M5 11a4 4 0 1 1 4-4c0 2-4 7-4 7s-4-5-4-7M5 6v1M16 18a4 4 0 1 1 4-4c0 2-4 7-4 7s-4-5-4-7M16 13v1M2 19h7',
+ pin:'M12 22S4 14 4 9a8 8 0 0 1 16 0c0 5-8 13-8 13M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+ calendar:'M3 5h18v16H3zM3 10h18M7 3v4M17 3v4',
+ info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v1M12 12v5',
+ target:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 2v4M12 18v4M2 12h4M18 12h4M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ bars:'M3 21h18M6 16v-5M12 16V4M18 16V8',
+ scanner:'M2 9V3h6M16 3h6v6M2 15v6h6M16 21h6v-6M7 8v8M10 8v8M14 8v8M17 8v8',
+ warning:'M12 3L2 21h20zM12 9v5M12 17h.1',download:'M4 16v5h16v-5M12 3v12M7 10l5 5 5-5',
+ bolt:'M14 2L4 14h7l-1 8 10-12h-7z',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M20 4l-2 2M6 18l-2 2',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'
+}
+const icon=(name,size=18)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24">${line(ic[name],'currentColor',1.85)}</svg>`
+const button=(act,t,c='',title='',disabled=false)=>`<button type="button" data-do="${act}" class="${c}" ${title?'title="'+title+'" aria-label="'+title+'"':''} ${disabled?'disabled':''}>${t}</button>`
+const ico=(a,id,t)=>button(a,icon(id),'icon',t)
+const cta=(a,t,id='arrow',disabled=false)=>button(a,t+(id?icon(id):''),'cta','',disabled)
+const badge=(t,c='')=>`<span class="badge ${c}">${t}</span>`
+const pair=(a,b)=>`<span class="pair"><b>${a}</b><small>${b}</small></span>`
+const row=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`
+const bar=(v,c='var(--accent)')=>`<div class="bar"><i style="width:${Math.max(0,Math.min(v,100))}%;background:${c}"></i></div>`
+const tabs=(names,index,key='tab')=>`<div class="tabs">${names.map((t,i)=>button(key+':'+i,t,i===index?'is-on':'')).join('')}</div>`
+function mast(){
+ return `<header><div class="mark">${app.logo}<strong>${app.name}</strong></div>${tabs(app.tabs,state.tab)}<div class="tools"><small>자체 제작 데모 · 가상 데이터</small>${ico('help','info','사용 안내')}${ico('reset','reset','초기화')}<a href="../index.html" aria-label="전체 데모" title="전체 데모">${icon('grid')}</a></div></header>`
+}
+let timer=0
+function say(t){
+ clearTimeout(timer)
+ if(modal.open)modal.appendChild(pop);else document.body.appendChild(pop)
+ pop.textContent=t;pop.hidden=false;timer=setTimeout(()=>{pop.hidden=true},2350)
+}
+function sheet(title,body,actions=''){
+ modal.innerHTML=`<div class="inner"><div class="between"><h2>${title}</h2>${ico('close','close','닫기')}</div><div class="sheetbody">${body}</div>${actions?'<div class="foot">'+actions+'</div>':''}</div>`
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+}
+const dismiss=()=>{modal.close();pop.hidden=true}
+function historyList(log){return `<div class="logs">${log.map((t,i)=>`<div><span>${two(log.length-i)}</span>${t}</div>`).join('')}</div>`}
+function render(t='',top=false){
+ dismiss()
+ root.innerHTML=mast()+main()
+ if(top)window.scrollTo(0,0)
+ if(t)say(t)
+}
+function act(name){
+ const [a,v,w]=name.split(':'),i=Number(v)
+ if(a==='reset')return sheet('처음 상태로 돌아갈까요?','<p>체험 중 변경한 내역이 모두 사라집니다.</p>',button('close','취소','outline')+cta('restart','초기화','reset'))
+ if(a==='restart'){state=seed();return render('초기화했습니다.',true)}
+ if(a==='help')return sheet(app.name+' 사용 안내','<p>'+app.help+'</p><p>가상 데이터로 만든 자체 제작 데모입니다. 새로고침하면 초기 상태로 돌아갑니다. 입력 내용은 외부로 전송하지 않습니다.</p>',cta('close','확인','check'))
+ if(a==='close')return dismiss()
+ if(a==='tab'){state.tab=i;return render('',true)}
+ run(a,i,w)
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-do]')
+ if(b&&!b.disabled)act(b.dataset.do)
+ else if(e.target===modal)dismiss()
+})
+document.addEventListener('keydown',e=>{
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches('g[data-do]')){
+ e.preventDefault();act(e.target.dataset.do)
+ }
+})
+function exportRows(filename,rows){
+ const csv=rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8;'}));a.download=filename+'.csv';a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),1200)
+}
+const app={name:'ROUTE',logo:graphic(32,32,rect(0,0,32,32,10,'#00785f')+line('M8 22 L14 11 L19 21 L25 10','#beff82',3)+circle(8,22,3,'white')+circle(25,10,3,'white')),tabs:['배차 관제','운행 일지'],help:'배차 대기 노선을 선택한 뒤 적재 가능한 차량을 배정하세요. 정류장을 눌러 주문을 확인하고 방문 순서대로 배송을 완료할 수 있습니다. 지도는 가상으로 구성했습니다.'}
+const vans=[['EV 08',60,'전기 밴'],['냉장 14',110,'냉장 탑차'],['EV 02',35,'소형 밴'],['EV 06',80,'전기 밴'],['EV 12',80,'전기 밴']]
+function seed(){return {tab:0,index:0,zoom:1,all:true,van:0,reverse:false,filter:0,log:['R-17 · 성동선 1차 배송 완료','R-25 · 서부선 운행 종료','R-17 · EV 06 배차 확정'],trips:[
+ {name:'한강 남부선',id:'R-21',color:'#007b62',vehicle:-1,done:0,path:[[340,202],[488,213],[524,329],[620,353],[603,454],[493,491]],stops:[[1,'오브제 성수',14],[3,'코너 청담',22],[5,'오후의 정원',12]]},
+ {name:'성동 순환선',id:'R-17',color:'#7961de',vehicle:3,done:1,path:[[340,202],[305,118],[555,93],[640,138],[777,132]],stops:[[1,'포개 서울숲',12],[2,'어반 커피',24],[4,'든든 마켓',14]]},
+ {name:'강남 동부선',id:'R-29',color:'#ea802f',vehicle:-1,done:0,path:[[340,202],[408,201],[431,130],[693,151],[726,312],[774,472]],stops:[[2,'피크 테이블',9],[4,'스튜디오 온',16],[5,'나무 상점',5]]},
+ {name:'서부 순환선',id:'R-25',color:'#4276c4',vehicle:4,done:3,path:[[340,202],[222,215],[174,108],[110,154],[145,300],[179,459],[292,429]],stops:[[2,'아침 식탁',10],[4,'오후 도서관',12],[6,'모노점',17]]}]}}
+const current=()=>state.trips[state.index],finished=t=>t.done===t.stops.length,weight=t=>totals(t.stops,o=>o[2])
+const tripState=t=>finished(t)?'운행 완료':t.vehicle===-1?'배차 대기':'배송 중'
+function estimate(t,stop=t.stops.length-1){
+ const idx=t.stops[stop][0]
+ const km=t.path.slice(1,idx+1).reduce((d,[x,y],i)=>d+Math.hypot(x-t.path[i][0],y-t.path[i][1])*.031,0)
+ return km.toFixed(1)+' km · 약 '+Math.ceil(km/27*60+5*stop)+'분'
+}
+function baseMap(){
+ let b=`<defs><pattern id="streets" width="94" height="72" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><rect width="94" height="72" fill="#eef1eb"/><path d="M0 0H94V72H0ZM46 0V72M0 24H94M0 51H46" stroke="#fff" stroke-width="4" fill="none"/><path d="M8 10H36M54 13H82M6 35H20M28 35H37M54 36H84M63 54H79M8 60H37" stroke="#dfe5de" stroke-width="7"/></pattern></defs>`+rect(-200,-200,1320,1100,0,'url(#streets)')
+ const park=(x,y,d)=>group(x,y,line('M-40 12Q-27 -41 33 -32L61 7Q26 44 -6 36L-40 12Z','none',0,'#ceebcb')+range(12,i=>circle(32*Math.sin(i*2.9)+8,20*Math.cos(i*4.1),4+i%5,'#b8dfb8')),d)
+ b+=park(76,56,2.6)+park(380,234,.89)+park(723,65,1.9)+park(248,510,2.1)+park(855,461,1.7)+park(416,115,.7)
+ const river='M-90 382 C122 406 182 362 296 313 S495 258 660 286 S776 230 976 202'
+ b+=line(river,'#b6debf',94)+line(river,'#a5d5ee',70)+line(river,'#b6def4',58)
+ const roads=['M-30 226L228 208L354 204L512 211L692 187L942 151','M50 184L309 107L549 94L831 140','M153 0L221 219L255 283L293 426L344 620','M373 -20L331 192L426 606','M633 -80L585 94L527 239L599 524L653 600','M807 -10L697 149L755 432L823 605','M-10 550L312 432L588 363L933 302','M220 611L461 503L795 441L925 386','M42 250L136 280L194 502L154 600','M250 -50L290 109L340 203L480 170L602 12']
+ for(const d of roads)b+=line(d,'#d6dcd2',11)+line(d,'#fffefa',8)+line(d,'#f3ead0',2)
+ for(const [x,y,t] of [[119,180,'한남동'],[428,61,'행당동'],[656,222,'성수동'],[395,405,'압구정동'],[684,410,'청담동'],[793,79,'자양동'],[236,529,'신사동'],[310,329,'한  강']])b+=label(x,y,t,16,t==='한  강'?'#5d9cbb':'#94a39d',600)
+ return b
+}
+function drawMap(poster=false){
+ let b=baseMap(),all=state.all
+ const route=(t,i)=>{
+ const selected=state.index===i,path=t.path.map(p=>p.join(',')).join(' L'),c=selected?t.color:'#7d93a0'
+ let d=line('M'+path,'#fff',selected?12:7)+line('M'+path,t.color,selected?7:4,'none',selected?'':'stroke-dasharray="7 6"')
+ t.stops.forEach(([k,name],j)=>{
+ const [x,y]=t.path[k],done=j<t.done
+ let pin=circle(0,0,selected?21:14,'#fff')+circle(0,0,selected?17:10,t.color)
+ if(selected){
+ pin+=label(0,6,done?'✓':j+1,17,'white',800)
+ pin+=rect(-61,-63,122,34,10,'#fff','#d5dfdb')+label(0,-41,name,15,'#173831',700)
+ }
+ d+=focus(selected?'stop:'+j:'select:'+i,name,group(x,y,pin))
+ })
+ return '<g opacity="'+(selected?1:.68)+'">'+d+'</g>'
+ }
+ state.trips.forEach((t,i)=>{if(all&&i!==state.index)b+=route(t,i)})
+ b+=route(current(),state.index)
+ b+=group(340,202,circle(0,0,33,'#132f3633')+rect(-23,-23,46,46,14,'#102e33')+line('M-13 10V-5L0 -12L13 -5V10ZM-7 10V0H7V10M-6 5H6','#fff',2.4)+rect(-53,32,106,30,10,'#163635')+label(0,52,'성수 허브',15,'#fff'))
+ if(current().vehicle>=0&&!finished(current())){
+ const t=current(),[x,y]=t.path[t.stops[t.done][0]]
+ b+=group(x-36,y+28,circle(0,0,17,'#162f35')+group(-10,-10,line(ic.truck,'#c6ff91',2),.86))
+ }
+ if(poster)return b
+ return graphic(880,570,group(440*(1-state.zoom),285*(1-state.zoom),b,state.zoom),'route-map')
+}
+function cover(){
+ return graphic(960,720,rect(0,0,960,720,0,'#eff3ec')+group(-49,18,drawMap(true),1.22)+rect(40,40,244,72,21,'#102f30')+group(56,56,line(ic.truck,'#ccff93',2),1.7)+label(118,89,'ROUTE',37,'#fff',820,'start')+rect(39,559,440,123,22,'#fff','#d3ded8')+label(66,609,'한강 남부선',31,'#12352e',780,'start')+label(67,653,'3개 배송지   ·   48 kg',24,'#59706e',600,'start')+rect(338,586,110,64,17,'#00785f')+group(376,603,line(ic.arrow,'white',2),1.4))
+}
+function main(){
+ const t=current(),trips=state.trips,delivered=totals(trips,'done')
+ if(state.tab===1)return `<main><div class="heading"><h1>운행 일지</h1>${button('tab:0','관제로 돌아가기','outline')}</div><div class="card journal">${historyList(state.log)}</div></main>`
+ const list=trips.map((v,i)=>button('select:'+i,`<div class="between"><small style="color:${v.color}">● &nbsp;${v.id}</small>${badge(tripState(v),v.vehicle<0?'warm':finished(v)?'gray':'')}</div><h3>${v.name}</h3><div class="between"><small>${v.vehicle<0?'미배차':vans[v.vehicle][0]} · ${weight(v)} kg</small><small>${v.done} / ${v.stops.length}곳</small></div>${bar(100*v.done/v.stops.length,v.color)}`,'trip '+(i===state.index?'chosen':''))).join('')
+ const points=t.stops.map(([k,title,q],i)=>button('stop:'+i,'<span>'+ (i<t.done?'✓':i+1)+'</span>'+pair(title,q+' kg'),i<t.done?'passed':'')).join('')
+ return `<div class="console"><aside><div class="between"><h2>배송 노선</h2>${badge('대기 '+trips.filter(v=>v.vehicle<0).length,'warm')}</div><div class="list">${list}</div></aside>
+ <section><div class="status"><span>${icon('pin')}성수 허브</span><b>배송 완료 ${delivered} / 12곳</b><small>가상 지도 · 12.12</small></div>
+ <div class="map">${drawMap()}<div class="controls">${ico('zoom:1','plus','지도 확대')}${ico('zoom:0','minus','지도 축소')}${ico('center','target','지도 원위치')}</div>${button('layer',icon('layers',16)+(state.all?'전체 노선':'선택 노선'),'layer')}</div>
+ <div class="dock"><div class="between"><div><small>${t.id} &nbsp; / &nbsp; ${t.vehicle<0?'미배차':vans[t.vehicle][0]}</small><h2>${t.name}</h2></div><div class="eta"><small>${estimate(t)}</small>${badge(tripState(t),t.vehicle<0?'warm':'')}</div></div><div class="delivery"><div class="stops">${points}</div>${finished(t)?cta('tab:1','운행 일지'):t.vehicle<0?cta('assign','차량 배정','truck'):cta('arrive',(t.done+1)+'차 배송 처리')}</div></div></section></div>`
+}
+function choose(){
+ const t=current()
+ const choices=vans.map(([name,cap,type],i)=>{
+ const busy=state.trips.some(j=>j.vehicle===i&&!finished(j)),locked=busy||cap<weight(t)
+ return button('vehicle:'+i,icon('truck',23)+pair(name,type+' · '+cap+' kg')+badge(busy?'배송 중':locked?'적재 초과':state.van===i?'선택됨':'가능',locked?'gray':''),'option '+(i===state.van?'pick':''),'',locked)
+ }).join('')
+ sheet('차량 배정',row(t.name,weight(t)+' kg · 3곳')+row('예상 거리·시간',estimate(t))+choices,cta('confirm','배차 확정','check',state.van<0))
+}
+function run(a,i){
+ const t=current()
+ if(a==='select'){state.index=i;state.zoom=1;render();document.querySelector('.chosen').scrollIntoView?.({block:'nearest',inline:'nearest'});return}
+ if(a==='zoom'){state.zoom=Math.max(.8,Math.min(1.6,state.zoom+(i?.2:-.2)));document.querySelector('.route-map').outerHTML=drawMap();return}
+ if(a==='center')state.zoom=1
+ if(a==='layer')state.all=!state.all
+ if(a==='assign'){state.van=vans.findIndex((v,k)=>v[1]>=weight(t)&&!state.trips.some(r=>r.vehicle===k&&!finished(r)));return choose()}
+ if(a==='vehicle'){state.van=i;return choose()}
+ if(a==='confirm'&&state.van>=0&&t.vehicle<0){t.vehicle=state.van;state.log.unshift(t.id+' · '+t.name+' · '+vans[t.vehicle][0]+' 배차 확정');return render('차량을 배정했습니다.')}
+ if(a==='stop'||a==='arrive'){
+ const ix=a==='arrive'?t.done:i,stop=t.stops[ix]
+ return sheet((ix+1)+'차 배송 · '+stop[1],row('노선',t.name)+row('차량',t.vehicle<0?'미배차':vans[t.vehicle][0])+row('출고 중량',stop[2]+' kg')+row('허브 출발 기준 예상',estimate(t,ix))+row('상태',ix<t.done?'완료':ix===t.done?'다음 배송지':'선행 배송 대기'),t.vehicle<0?cta('assign','차량 배정'):ix===t.done?cta('done:'+ix,'배송 완료','check'):cta('close','확인','check'))
+ }
+ if(a==='done'&&i===t.done&&t.vehicle>=0&&!finished(t)){
+ t.done++;state.log.unshift(t.id+' · '+t.stops[i][1]+' · '+t.stops[i][2]+' kg 배송 완료')
+ if(finished(t))state.log.unshift(t.id+' · '+t.name+' 운행 종료')
+ return render(finished(t)?'모든 배송을 완료했습니다.':t.done+'차 배송 완료')
+ }
+ render()
+}
+let state=seed();render()</script></body></html>

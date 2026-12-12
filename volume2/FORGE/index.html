@@ -1,0 +1,212 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' data: file:; img-src data:; connect-src 'none'; form-action 'none'"><title>포지 · 생산 설비 관리 | 자체 제작 데모</title><style>@font-face{font-family:Pretendard;src:url('../type.woff2') format('woff2');font-weight:100 950;font-display:swap}
+*{box-sizing:border-box}html{font:500 15px/1.45 Pretendard,"Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);letter-spacing:-.026em;font-variant-numeric:tabular-nums}
+:root{--ink:#142d38;--muted:#637980;--edge:#e0e8ea;--bg:#f3f6f7;--card:white;--accent:#007457;--on:white;--soft:#dcf6ed;--pad:clamp(20px,2.5vw,48px);--radius:18px;--gap:20px;--warn:#b6570a;--warm:#ffebd7}
+body,h1,h2,h3,p{margin:0}body{word-break:keep-all}h1,h2,h3,strong,b{letter-spacing:-.038em}h1{font-size:30px;line-height:1.25}h2{font-size:21px}h3{font-size:17px}p{line-height:1.65;color:var(--muted);margin:12px 0}small{font-size:13px;font-weight:500;color:var(--muted)}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+button,a{border:0;background:none;padding:0;text-decoration:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:650;text-align:left;transition:background .16s,transform .16s,color .16s,border .16s}
+button:active,a:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #549cff;outline-offset:2px}
+svg,img{display:block;flex-shrink:0}svg.focusable,.focusable{cursor:pointer;outline:none}.focusable:hover,.focusable:focus-visible{filter:brightness(1.12) drop-shadow(0 0 5px #459cff99)}
+header,.mark,.tabs,.tools,.between,.row,.foot,.heading,.flex{display:flex;align-items:center;gap:12px}
+header{background:var(--card);gap:40px;padding:0 var(--pad);height:72px;border-bottom:1px solid var(--edge)}
+.mark{gap:9px;white-space:nowrap}.mark strong{font-size:25px;font-weight:880;letter-spacing:-.055em}
+.tabs{gap:5px}.tabs button{font-size:14px;color:var(--muted);padding:10px 17px;border-radius:10px;white-space:nowrap}.tabs button:hover,.icon:hover,.tools a:hover{background:var(--bg);color:var(--ink)}.tabs button.is-on{background:var(--soft);color:var(--accent);font-weight:740}
+.tools{margin-left:auto;gap:7px}.tools small{font-size:12px;margin-right:10px}.tools a,.icon{width:38px;height:38px;border-radius:11px;flex-shrink:0}
+.between,.heading,.row{justify-content:space-between}.heading{margin-bottom:23px}.heading p{font-size:14px;margin:6px 0 0}
+main{max-width:1770px;margin:auto;padding:30px var(--pad)}
+.card{border:1px solid var(--edge);background:var(--card);border-radius:var(--radius);min-width:0;overflow:hidden}
+.badge{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;font-size:12px;line-height:1.25;font-weight:700;border-radius:7px;padding:6px 9px;background:var(--soft);color:var(--accent)}.badge.warm{background:var(--warm);color:var(--warn)}.badge.gray{background:var(--bg);color:var(--muted)}
+.cta,.outline{padding:0 17px;min-height:45px;border-radius:11px;font-size:15px;white-space:nowrap;font-weight:680}
+.cta{background:var(--accent);color:var(--on)}.cta:hover:not(:disabled){filter:brightness(1.12)}
+.outline{background:var(--card);border:1px solid var(--edge)}.outline:hover{background:var(--soft);color:var(--accent);border-color:transparent}
+.pair{display:flex;flex-direction:column;gap:3px;text-align:left}.pair b{font-weight:700}.pair small{font-size:13px}
+.bar{height:7px;border-radius:6px;overflow:hidden;background:var(--bg)}.bar i{display:block;height:100%;border-radius:6px}
+.row{border-bottom:1px solid var(--edge);min-height:47px;font-size:14px}.row>span{color:var(--muted)}.row:last-child{border-bottom:none}
+.logs>div{display:flex;gap:17px;align-items:flex-start;padding:15px 0;font-size:14px;border-bottom:1px solid var(--edge)}.logs>div:last-child{border:0}.logs>div>span{color:var(--muted);font-size:12px;font-weight:650;margin-top:2px}
+dialog{padding:0;background:var(--card);border:0;color:var(--ink);border-radius:23px;margin:auto;width:min(475px,94vw);max-width:98vw;max-height:92dvh;box-shadow:0 24px 100px #04102d44;overscroll-behavior:contain}
+dialog::backdrop{background:#0e21355c;backdrop-filter:blur(4px)}dialog[open]{animation:show .19s ease-out}body:has(dialog[open]){overflow:hidden}
+.inner{padding:24px}.sheetbody{margin:19px 0 5px}.foot{margin-top:22px}.foot .cta{flex:1}.inner h2{font-size:22px}.inner .cta{min-height:48px}
+#pop{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);padding:13px 19px;background:#142530;color:white;border-radius:13px;font-size:14px;width:max-content;max-width:92vw;pointer-events:none;z-index:9;box-shadow:0 6px 20px #04162722}
+@keyframes show{from{opacity:0;transform:translateY(9px)}}@keyframes enter{from{opacity:0;transform:translateY(5px)}}
+@media(max-width:1080px){:root{--gap:14px;--pad:19px}header{gap:22px}.tools small{display:none}.tabs button{padding:9px 11px}}
+@media(max-width:740px){:root{--pad:15px;--radius:15px;--gap:13px}header{height:auto;min-height:95px;flex-wrap:wrap;gap:2px 8px;padding:7px var(--pad) 9px}.mark strong{font-size:22px}.tools{gap:2px}.tools .icon,.tools a{height:35px;width:33px}header>.tabs{order:3;width:100%}header>.tabs button{flex:1;font-size:14px;padding:9px 8px}
+main{padding-top:18px}.heading{margin-bottom:16px}.heading p{font-size:13px}h1{font-size:23px}h2{font-size:18px}.cta,.outline{padding:0 12px;font-size:14px;gap:6px}.inner{padding:18px}.inner h2{font-size:19px}.row{font-size:13px}.pair small{font-size:12px}}
+@media(max-width:360px){:root{--pad:11px}.tabs button{font-size:13px;padding-inline:6px}.mark strong{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+@media(max-width:1080px){.mark:after{content:'자체 제작 데모 · 가상 데이터';color:var(--muted);margin-left:5px;font-size:10px;letter-spacing:-.04em}}@media(max-width:425px){.mark:after{font-size:9px;max-width:55px;white-space:normal;text-align:center;line-height:1.25;margin:0}}
+:root{--ink:#eff6fc;--muted:#94a9bd;--edge:#304457;--bg:#0c1622;--card:#152435;--accent:#88efc3;--soft:#23493f;--on:#0c302a;--warm:#472e26;--warn:#ffae72}.mark svg{width:32px}.mark strong{letter-spacing:.03em}header{background:#111f2e}.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--edge);padding:16px 0;margin-bottom:22px}.stats .pair{flex-direction:column-reverse;gap:4px;padding-inline:22px;border-left:1px solid var(--edge)}.stats .pair:first-child{border:0;padding-left:0}.stats b{font-size:27px;line-height:1.2}.stats .pair:last-child b{color:var(--warn)}.workarea{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,28%);gap:var(--gap)}.plan{display:flex;flex-direction:column}.plan>.between{padding:18px 22px 9px}.plan small{color:var(--accent)}.plan small b{color:var(--warn)}.floor{width:100%;height:auto;flex:1;max-height:58vh;min-height:330px}.pickers{display:grid;grid-template-columns:repeat(4,1fr);background:#111e2d;gap:8px;padding:11px}.pickers button{color:var(--muted);padding:11px 0;border-radius:9px;font-size:14px}.pickers i{width:8px;height:8px;border-radius:50%}.pickers .seen,.pickers button:hover{background:#26384e;color:white}.inspector,.block{padding:23px}.inspector{display:flex;flex-direction:column}.inspector h2{margin:22px 0 10px;font-size:25px}.inspector button{margin-top:auto}.inspector .row:last-of-type{margin-bottom:24px;border:0}.readout{display:flex;align-items:baseline;font-size:14px;color:var(--muted);gap:7px;padding-bottom:15px}.readout strong{font-size:48px;color:var(--ink)}.readout svg{width:47%;margin-left:auto;align-self:center}.timeline{padding:18px 23px;margin-top:var(--gap)}.timeline .between{margin-bottom:15px}.timeline button{display:flex;gap:20px;width:100%;font-size:12px;padding:4px 0;white-space:nowrap}.timeline button:hover{color:var(--accent)}.timeline button span{flex:1;display:flex;gap:3px}.timeline i{flex:1;height:14px;border-radius:3px}.timeline>small{margin-top:12px;display:block;font-size:11px}label{display:block;margin-top:16px;color:var(--muted);font-size:14px}select{display:block;padding:12px;width:100%;color:var(--ink);background:#17293c;border:1px solid #45576a;border-radius:10px;margin-top:6px}
+@media(max-width:960px){.workarea{grid-template-columns:1fr 288px}.inspector{padding:16px}.floor{min-height:260px}.stats b{font-size:23px}}
+@media(max-width:740px){.workarea{grid-template-columns:1fr}.heading{margin-bottom:13px}.stats{padding:12px 0;margin-bottom:13px}.stats .pair{padding-inline:9px}.stats .pair:last-child{padding-right:0}.stats b{font-size:18px}.stats small{font-size:11px}.floor{min-height:0;max-height:none;flex:none}.pickers{padding:6px;gap:3px}.pickers button{font-size:11px;gap:5px}.pickers i{width:6px;height:6px}.plan>.between{padding:12px 15px 8px}.plan small{font-size:11px}.inspector h2{font-size:21px;margin:10px 0 0}.readout strong{font-size:35px}.readout{padding-bottom:0}.inspector .row{min-height:35px}.inspector .row:last-of-type{margin-bottom:12px}.timeline{padding:14px}.timeline button span{gap:1px}.timeline .between small{font-size:11px}}</style></head><body><div id="app"></div><dialog id="modal" aria-label="작업 상세"></dialog><div role="status" id="pop" hidden></div><script>'use strict'
+const $=id=>document.getElementById(id),root=$('app'),modal=$('modal'),pop=$('pop')
+const n=v=>v.toLocaleString('ko-KR'),money=v=>n(v)+'원',two=i=>String(i).padStart(2,'0')
+const range=(a,fn)=>Array.from({length:a},(_,i)=>fn(i)).join('')
+const totals=(list,k)=>list.reduce((t,o)=>t+(typeof k==='function'?k(o):o[k]),0)
+const rect=(x,y,w,h,r,c,stroke='none')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" stroke="${stroke}"/>`
+const line=(d,c='none',w=1,b='none',attrs='')=>`<path d="${d}" stroke="${c}" stroke-linejoin="round" stroke-linecap="round" stroke-width="${w}" fill="${b}" ${attrs}/>`
+const circle=(x,y,r,c,d='none',w=1)=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="${d}" fill="${c}" stroke-width="${w}"/>`
+const group=(x,y,a,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${a}</g>`
+const label=(x,y,t,size=15,c='#172d3b',w=650,align='middle',space=-.025*size)=>`<text x="${x}" y="${y}" font-family="Pretendard" font-size="${size}" fill="${c}" font-weight="${w}" text-anchor="${align}" letter-spacing="${space}">${t}</text>`
+const graphic=(w,h,body,cls='',fit='xMidYMid meet')=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="${fit}" class="${cls}">${body}</svg>`
+const linear=(id,c,b,horiz=false)=>`<linearGradient id="${id}" x1="0" x2="${horiz?1:0}" y1="0" y2="${horiz?0:1}"><stop stop-color="${c}"/><stop offset="1" stop-color="${b}"/></linearGradient>`
+const focus=(action,t,body)=>`<g role="button" data-do="${action}" tabindex="0" aria-label="${t}" class="focusable">${body}</g>`
+const ic={
+ arrow:'M4 12h16M14 6l6 6-6 6',back:'M14 5l-7 7 7 7',next:'M9 5l7 7-7 7',
+ reset:'M21 12a9 9 0 1 1-2-6l2 2M21 2v6h-6',close:'M5 5l14 14M19 5L5 19',
+ check:'M4 12l5 5L20 6',plus:'M5 12h14M12 5v14',minus:'M5 12h14',
+ truck:'M2 5h13v12H8M4 17H2V5M15 9h4l3 4v4h-2M15 17h1M8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0M20 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ box:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4.5l9 5',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2',
+ route:'M5 11a4 4 0 1 1 4-4c0 2-4 7-4 7s-4-5-4-7M5 6v1M16 18a4 4 0 1 1 4-4c0 2-4 7-4 7s-4-5-4-7M16 13v1M2 19h7',
+ pin:'M12 22S4 14 4 9a8 8 0 0 1 16 0c0 5-8 13-8 13M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+ calendar:'M3 5h18v16H3zM3 10h18M7 3v4M17 3v4',
+ info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v1M12 12v5',
+ target:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 2v4M12 18v4M2 12h4M18 12h4M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ bars:'M3 21h18M6 16v-5M12 16V4M18 16V8',
+ scanner:'M2 9V3h6M16 3h6v6M2 15v6h6M16 21h6v-6M7 8v8M10 8v8M14 8v8M17 8v8',
+ warning:'M12 3L2 21h20zM12 9v5M12 17h.1',download:'M4 16v5h16v-5M12 3v12M7 10l5 5 5-5',
+ bolt:'M14 2L4 14h7l-1 8 10-12h-7z',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M20 4l-2 2M6 18l-2 2',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'
+}
+const icon=(name,size=18)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24">${line(ic[name],'currentColor',1.85)}</svg>`
+const button=(act,t,c='',title='',disabled=false)=>`<button type="button" data-do="${act}" class="${c}" ${title?'title="'+title+'" aria-label="'+title+'"':''} ${disabled?'disabled':''}>${t}</button>`
+const ico=(a,id,t)=>button(a,icon(id),'icon',t)
+const cta=(a,t,id='arrow',disabled=false)=>button(a,t+(id?icon(id):''),'cta','',disabled)
+const badge=(t,c='')=>`<span class="badge ${c}">${t}</span>`
+const pair=(a,b)=>`<span class="pair"><b>${a}</b><small>${b}</small></span>`
+const row=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`
+const bar=(v,c='var(--accent)')=>`<div class="bar"><i style="width:${Math.max(0,Math.min(v,100))}%;background:${c}"></i></div>`
+const tabs=(names,index,key='tab')=>`<div class="tabs">${names.map((t,i)=>button(key+':'+i,t,i===index?'is-on':'')).join('')}</div>`
+function mast(){
+ return `<header><div class="mark">${app.logo}<strong>${app.name}</strong></div>${tabs(app.tabs,state.tab)}<div class="tools"><small>자체 제작 데모 · 가상 데이터</small>${ico('help','info','사용 안내')}${ico('reset','reset','초기화')}<a href="../index.html" aria-label="전체 데모" title="전체 데모">${icon('grid')}</a></div></header>`
+}
+let timer=0
+function say(t){
+ clearTimeout(timer)
+ if(modal.open)modal.appendChild(pop);else document.body.appendChild(pop)
+ pop.textContent=t;pop.hidden=false;timer=setTimeout(()=>{pop.hidden=true},2350)
+}
+function sheet(title,body,actions=''){
+ modal.innerHTML=`<div class="inner"><div class="between"><h2>${title}</h2>${ico('close','close','닫기')}</div><div class="sheetbody">${body}</div>${actions?'<div class="foot">'+actions+'</div>':''}</div>`
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+}
+const dismiss=()=>{modal.close();pop.hidden=true}
+function historyList(log){return `<div class="logs">${log.map((t,i)=>`<div><span>${two(log.length-i)}</span>${t}</div>`).join('')}</div>`}
+function render(t='',top=false){
+ dismiss()
+ root.innerHTML=mast()+main()
+ if(top)window.scrollTo(0,0)
+ if(t)say(t)
+}
+function act(name){
+ const [a,v,w]=name.split(':'),i=Number(v)
+ if(a==='reset')return sheet('처음 상태로 돌아갈까요?','<p>체험 중 변경한 내역이 모두 사라집니다.</p>',button('close','취소','outline')+cta('restart','초기화','reset'))
+ if(a==='restart'){state=seed();return render('초기화했습니다.',true)}
+ if(a==='help')return sheet(app.name+' 사용 안내','<p>'+app.help+'</p><p>가상 데이터로 만든 자체 제작 데모입니다. 새로고침하면 초기 상태로 돌아갑니다. 입력 내용은 외부로 전송하지 않습니다.</p>',cta('close','확인','check'))
+ if(a==='close')return dismiss()
+ if(a==='tab'){state.tab=i;return render('',true)}
+ run(a,i,w)
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-do]')
+ if(b&&!b.disabled)act(b.dataset.do)
+ else if(e.target===modal)dismiss()
+})
+document.addEventListener('keydown',e=>{
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches('g[data-do]')){
+ e.preventDefault();act(e.target.dataset.do)
+ }
+})
+function exportRows(filename,rows){
+ const csv=rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8;'}));a.download=filename+'.csv';a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),1200)
+}
+const app={name:'FORGE',tabs:['라인 관제','정비 이력'],logo:graphic(34,35,line('M2 5H34L28 13H2ZM2 16H25L19 24H2ZM2 27H16L11 34H2Z','none',0,'#95f4c9')),help:'포장 03 설비를 선택하고 비가동 사유와 담당 반을 지정하세요. 정비 시작, 점검 결과 등록, 생산 재개를 차례로 진행하면 현재 가동 대수와 이력이 갱신됩니다.'}
+const machines=[['충전','FL-01',60,88],['밀봉','SL-02',57,93],['포장','PK-03',54,84],['적재','PL-04',59,97]]
+const stages=['비가동','접수 완료','점검 중','재개 대기','가동 중']
+const teams=['정비 A반','정비 B반','생산기술팀'],reasons=['포장재 공급 지연','검사 대기','계획 정비']
+function seed(){return {tab:0,sel:2,step:[4,4,0,4],team:0,reason:0,mins:18,extra:0,log:['13:42  ·  PK-03 비가동 시작','12:20  ·  SL-02 정기 점검 완료','08:00  ·  포장 A라인 가동 시작']}}
+const active=i=>state.step[i]===4
+const tone=i=>active(i)?'#78efbb':state.step[i]===0?'#ff9354':'#ffce62'
+const loc=[[425,127],[646,242],[425,358],[204,242]]
+function cube(x,y,w,d,h,top,left,right){
+ const a=w*21,b=d*21,u=w*10,v=d*10
+ return group(x,y,line(`M0 0L${-b} ${-v}V${-v-h}L0 ${-h}Z`,'#122537',.8,left)+line(`M0 0L${a} ${-u}V${-u-h}L0 ${-h}Z`,'#122537',.8,right)+line(`M0 ${-h}L${a} ${-u-h}L${a-b} ${-v-u-h}L${-b} ${-v-h}Z`,'#122537',.8,top))
+}
+const steel=(x,y,w,d,h)=>cube(x,y,w,d,h,'#bee2ef','#6b8b9f','#46647e')
+const dark=(x,y,w,d,h)=>cube(x,y,w,d,h,'#52768f','#253b51','#1a2e45')
+function machine(i,poster){
+ const [x,y]=loc[i],c=tone(i),sel=state.sel===i
+ let b=line('M0 59L119 0L0 -59L-119 0Z',sel?c:'#527486',sel?2:1,sel?'#ea883424':'#3d748a24','stroke-dasharray="5 5"')
+ b+=dark(0,48,4.5,4.5,16)+steel(0,32,4.3,4.3,7)
+ if(i===0){
+ b+=dark(0,18,3.3,3.3,38)+steel(0,-17,3.5,3.5,9)
+ for(const a of [-31,0,31]){
+ b+=rect(a-13,-103,26,43,9,'url(#metal)','#b9dbe8')+rect(a-12,-98,24,6,2,'#598da6')+rect(a-12,-73,24,5,2,'#598da6')
+ }
+ }else if(i===1){
+ b+=steel(-13,18,3.5,2.5,48)+dark(-14,-26,3.6,2.6,9)
+ for(let j=0;j<6;j++)b+=line(`M${6+j*7} ${-3-j*3.3}v-28`,'#21364a',3)
+ b+=steel(37,28,1.2,.8,26)+line('M40 16l17 -8v-16L40 0Z','#77bcd9',1,'#19334c')
+ }else if(i===2){
+ b+=steel(-5,21,3.7,3.1,19)+dark(0,2,3.3,3,40)+line('M4 -2L63 -30V-56L4 -28Z','#4f7f99',1,'#28455b')+line('M8 -5L53 -27V-46L8 -24Z','#5e92aa',1,'#162e40')+line('M19 -12L42 -23V-38L19 -27Z','none',0,'#cf9758')
+ b+=steel(-1,-36,3.6,3.2,12)+range(5,j=>line('M-45 '+(-45+j*5)+'l23 11','#9fbbca',2))
+ b+=dark(-58,6,1.1,1.2,38)+line('M-55 -6l16 -8v-18l-16 8Z','#9cb9c5',1,'#112537')+line('M-52 -14l10 -5',c,4)
+ }else{
+ b+=steel(-18,2,1.8,1.8,24)+dark(-18,-20,1.6,1.6,12)
+ b+=line('M-15 -49L-54 -91L2 -123L41 -98','#244459',24)+line('M-15 -49L-54 -91L2 -123L41 -98','#9fc6db',16)+line('M42 -98v18','#78a2bc',10)+line('M30 -71v-10h23v10','#aacde3',5)
+ for(const [cx,cy] of [[-15,-49],[-54,-91],[2,-123],[41,-98]])b+=circle(cx,cy,11,'#182e43','#c1ddeb',4)+circle(cx,cy,5,'#5991ae')
+ for(const [a,v] of [[28,7],[52,-5],[28,-16]])b+=cube(a,v,1,1,22,'#edcc90','#cc9964','#ac7245')
+ }
+ b+=line('M-77 -20V-84','#a3becd',3)+rect(-82,-88,10,17,3,c)+circle(-77,-79,16,c+'24')
+ const a=i===3?-44:i===1?44:0
+ b+=group(a,74,rect(-84,-18,168,37,9,sel?'#243448':'#142838',sel?c:'#435668')+circle(-64,1,5,c)+label(-51,6,machines[i][0]+' '+two(i+1),15,'#eff8ff',680,'start')+label(73,6,stages[state.step[i]],14,c,680,'end'))
+ return focus('machine:'+i,machines[i][0],group(x,y,b))
+}
+function scene(poster=false){
+ let b='<defs>'+linear('metal','#ebf6ff','#7198b0',true)+linear('factory','#152435','#101d2a')+'</defs>'+rect(0,0,850,482,13,'url(#factory)')
+ for(let i=-15;i<=20;i++)b+=line('M'+(i*60)+' 0l970 482 M'+(i*60)+' 0l-970 482','#263b4b',.9)
+ b+=line('M12 241L425 38L838 241L425 446Z','#4e6b7c',1,'#1b3547')+line('M25 241L425 46L825 241L425 439Z','#9cb8c6',1,'none','stroke-dasharray="10 6"')
+ for(let i=0;i<4;i++){
+ const [x,y]=loc[i],[x2,y2]=loc[(i+1)%4]
+ const belt='M'+x+' '+y+'L'+x2+' '+y2
+ b+=line(belt,'#0c1d2d',42)+line(belt,'#7697a7',34)+line(belt,'#213749',28)+line(belt,'#4e7189',25,'none','stroke-dasharray="3 7"')
+ for(let j=0;j<2;j++)b+=cube(x+(x2-x)*(.43+j*.16),y+(y2-y)*(.43+j*.16)+6,.76,.76,16,'#f7d69e','#cf9863','#b67b52')
+ }
+ b+=machine(0,poster)+machine(3,poster)+machine(1,poster)+machine(2,poster)
+ return b
+}
+function cover(){return graphic(960,720,rect(0,0,960,720,0,'#101d2a')+group(0,116,scene(true),1.13)+group(48,52,line('M0 0H60L50 13H0ZM0 18H44L32 31H0ZM0 36H26L14 49H0Z','none',0,'#86f1bd'))+label(123,95,'FORGE',52,'#f1f7ff',800,'start')+label(908,88,'LINE  A',29,'#87f7c2',700,'end',2)+rect(50,615,299,62,11,'#293449')+circle(84,646,8,'#ffa563')+label(105,656,'PK-03    비가동 18분',25,'#ffb47c',700,'start'))}
+function main(){
+ if(state.tab)return `<main><div class="heading"><h1>정비 이력</h1>${button('tab:0','라인 관제','outline')}</div><div class="card block">${historyList(state.log)}</div></main>`
+ const i=state.sel,m=machines[i],count=state.step.filter((_,i)=>active(i)).length,step=state.step[i]
+ const metrics=[['가동 설비',count+' / 4'],['라인 가동률',Math.round(34200/(342+state.mins))+'%'],['누적 생산량','8,462 팩'],['비가동 누계',state.mins+'분']]
+ const stage=active(i)?button('record','점검 이력 보기','outline'):cta('work',['정비 접수','점검 시작','점검 결과 등록','생산 재개'][step])
+ return `<main><div class="heading"><div><h1>포장 A라인</h1><p>제1공장 &nbsp; / &nbsp; 주간조 &nbsp; / &nbsp; 12월 12일</p></div>${badge(count===4?'정상 가동':'점검 필요 1',count===4?'':'warm')}</div>
+ <div class="stats">${metrics.map(([t,v])=>pair(v,t)).join('')}</div>
+ <div class="workarea"><article class="card plan"><div class="between"><h2>공정 모니터</h2><small>● 가동 &nbsp; <b>● 비가동</b></small></div>${graphic(850,482,scene(),'floor')}<div class="pickers">${machines.map((m,k)=>button('machine:'+k,'<i style="background:'+tone(k)+'"></i>'+m[1],i===k?'seen':'')).join('')}</div></article>
+ <article class="card inspector"><div class="between"><small>ASSET &nbsp;/&nbsp; ${m[1]}</small>${badge(stages[step],active(i)?'':'warm')}</div>
+ <h2>${m[0]} 설비 ${two(i+1)}</h2>
+ <div class="readout"><strong>${active(i)?m[2]:0}</strong> 팩/분 ${graphic(168,50,line('M2 30L13 20L26 29L44 10L55 21L68 16L83 19L97 9L112 21L121 14'+(active(i)?'L141 24L166 10':'L134 45H166'),tone(i),2.6))}</div>
+ ${row('금일 가동률',(i===2?Math.round(34200/(342+state.mins)):m[3])+'%')}${row('상태',active(i)?'정상 가동':stages[step]+' · '+state.mins+'분')}
+ ${!active(i)?row('분류',step?reasons[state.reason]:'원인 미분류')+row('담당',step?teams[state.team]:'배정 대기'):row('소속 라인','포장 A라인')}
+ ${stage}</article></div>
+ <div class="card timeline"><div class="between"><h3>설비 가동 타임라인</h3><small>08:00 — ${Math.floor((822+state.mins)/60)}:${two((822+state.mins)%60)}</small></div>
+ ${machines.map((m,k)=>button('machine:'+k,m[1]+'<span>'+range(36,j=>'<i style="background:'+(k===2&&j>=36-Math.ceil(state.mins/10)?'#ff965e':k!==2&&(j+k*3)%17===0?'#425668':'#6ec5aa')+'"></i>')+'</span>')).join('')}<small>민트 가동 &nbsp; · &nbsp; 회색 대기 &nbsp; · &nbsp; 주황 비가동</small></div></main>`
+}
+function run(a,i){
+ if(a==='machine'){state.sel=i;render();if(window.innerWidth<740)document.querySelector('.inspector').scrollIntoView?.({block:'nearest'});return}
+ if(a==='record'){return sheet(machines[state.sel][1]+' 점검 이력',historyList(state.log.filter(t=>t.includes(machines[state.sel][1])).concat(['07:50 · 교대 전 확인 완료'])),cta('close','확인','check'))}
+ const step=state.step[2]
+ if(a==='work'){
+ if(step===0)return sheet('정비 접수',row('설비','PK-03 · 포장')+`<label>비가동 사유<select id="why">${reasons.map((r,k)=>'<option value="'+k+'">'+r+'</option>').join('')}</select></label><label>담당 반<select id="team">${teams.map((r,k)=>'<option value="'+k+'">'+r+'</option>').join('')}</select></label>`,cta('assign','접수 확정'))
+ if(step===1)return run('advance',2)
+ if(step===2)return sheet('점검 결과 등록',row('담당 반',teams[state.team])+row('분류',reasons[state.reason])+'<p>모의 점검 결과를 선택하세요. 추가 점검이 필요하면 시작 단계로 돌아갑니다.</p>',button('retry','추가 점검','outline')+cta('advance:3','점검 완료','check'))
+ if(step===3)return sheet('생산을 재개할까요?',row('대상','PK-03')+row('판정','점검 완료')+row('누적 비가동',state.mins+'분'),cta('advance:4','재개 확정','check'))
+ }
+ if(a==='assign'){state.reason=+$('why').value;state.team=+$('team').value;return run('advance',1)}
+ if(a==='retry'){state.step[2]=1;state.mins+=5;state.log.unshift('PK-03 · 추가 점검 요청');return render('추가 점검 요청 완료')}
+ if(a==='advance'&&step+1===i){state.step[2]=i;if(i===3)state.mins+=7;state.log.unshift('PK-03 · '+teams[state.team]+' · '+['','정비 접수','점검 시작','점검 완료','생산 재개'][i]+' · '+reasons[state.reason]);render(i===4?'포장 A라인 4대 가동 중':stages[i])}
+}
+let state=seed();render()</script></body></html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; font-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>문턱 · 제주 독채 스테이</title><style>
+@font-face{font-family:Pr;src:url(../type.woff2) format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+:root{--ink:#22221e;--bg:#fff;--dim:#72726d;--line:#deded8;--button:var(--ink);--button-ink:var(--bg);--radius:7px;--pad:clamp(20px,5vw,105px);--serif:Georgia,'Times New Roman',Batang,serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.5 Pr,'Malgun Gothic',sans-serif;letter-spacing:-.29px;word-break:keep-all;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit;min-width:0}
+button{cursor:pointer;background:none;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .18s,color .18s,opacity .18s,transform .18s,border-color .18s}
+button:hover{opacity:.78}button:active:not(:disabled){transform:scale(.98)}
+button:disabled{cursor:default;opacity:.39}
+a{color:inherit;text-decoration:none}
+a:hover{opacity:.7}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #b57247;outline-offset:3px}
+svg,img{display:block}svg{flex-shrink:0}
+img{max-width:100%;object-fit:cover}
+h1,h2,h3,h4,p,figure,fieldset{margin:0}
+h1,h2,h3{line-height:1.25;letter-spacing:-.04em}
+h2{font-size:24px}
+small,.muted{color:var(--dim);font-weight:450;font-size:13px}
+.icon{width:37px;height:37px;border:1px solid var(--line);border-radius:50%;flex-shrink:0}
+.row,.split,.pair,.cols,.mhead,footer,footer a,.step{display:flex;align-items:center}
+.split,.pair,.mhead,footer{justify-content:space-between;gap:12px}
+.row,footer a{gap:8px}
+.cols{gap:11px}.cols>*{flex:1}
+.pair{font-size:14px;padding:8px 0}.pair span{color:var(--dim)}.pair b{text-align:right;font-weight:600}
+.pair.total{padding:18px 0;margin-top:12px;border-top:1px solid var(--line);font-size:16px}
+.pair.total span{color:inherit}.pair.total b{font-size:22px;letter-spacing:-.75px}
+.cta,.alt{min-height:52px;border-radius:var(--radius);font-weight:650;width:100%;padding:11px 15px;font-size:15px}
+.cta{color:var(--button-ink);background:var(--button)}
+.alt{color:var(--ink);border:1px solid var(--line)}
+.cta:not(:disabled):hover{opacity:.9}
+.cta:not(:disabled):hover svg{transform:translateX(3px)}.cta svg{transition:transform .16s}
+.step{gap:6px}.step button{height:33px;width:33px;border:1px solid var(--line);border-radius:50%}.step b{font-size:15px;width:28px;text-align:center}
+dialog{color:var(--ink);background:var(--bg);border:0;border-radius:calc(var(--radius) + 5px);width:min(490px,94vw);max-width:100%;max-height:min(90dvh,960px);padding:0;box-shadow:0 30px 105px #100d0742;overscroll-behavior:contain;scrollbar-width:thin}
+dialog[open]{animation:appear .22s ease-out}
+@keyframes appear{from{opacity:.4;transform:translateY(12px)}}
+body:has(dialog[open]){overflow:hidden}
+dialog::backdrop{background:#17150f75;backdrop-filter:blur(4px)}
+.mhead{padding:20px 25px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:4}
+.mhead h2,#ask h2{font-size:21px}
+.inside,#ask{padding:24px 26px 26px}
+#ask{width:min(390px,93vw)}
+#ask p{color:var(--dim);margin:12px 0 22px;font-size:14px}
+#ask .cta,#ask .alt{padding-inline:9px}
+#toast{display:none;position:fixed;z-index:9;bottom:30px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:14px;padding:12px 21px;border-radius:10px;max-width:94%;width:max-content;box-shadow:0 7px 28px #1c17151a}
+#toast.visible{display:block}
+.note{font-size:13px;color:var(--dim);margin:16px 0;line-height:1.65}
+.empty{text-align:center;padding:25px 6px;color:var(--dim)}
+.empty p{margin:14px 0}
+.eyebrow{font-size:11px;letter-spacing:2.1px;font-weight:650}
+footer{padding:21px var(--pad);font-weight:500;font-size:13px;color:var(--dim);border-top:1px solid var(--line)}
+footer button,footer a{min-height:30px}
+[hidden]{display:none!important}
+@media(max-width:640px){
+body{font-size:14px}.cta,.alt{min-height:49px;font-size:14px}
+#sheet{width:100vw;max-height:94dvh;margin:auto auto 0;border-radius:18px 18px 0 0}
+.inside{padding:20px 20px max(24px,env(safe-area-inset-bottom))}
+.mhead{padding:15px 20px}.mhead h2,#ask h2{font-size:19px}
+footer{gap:7px;font-size:11px;padding-inline:15px}footer a,footer button{gap:4px}
+}
+@media(max-width:350px){footer svg{display:none}footer{font-size:10.5px}.inside{padding-inline:16px}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+:root{--bg:#faf9f5;--ink:#282e27;--line:#dedbd3;--radius:3px;--button:#344437;--button-ink:#fffdf2;--pad:5.5vw}
+.hero{height:clamp(516px,70vh,870px);position:relative;isolation:isolate;color:white;overflow:hidden}
+.backdrop,.hero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.backdrop{animation:pan .85s ease-out}
+@keyframes pan{from{transform:scale(1.025)}}
+.hero:after{content:'';z-index:-1;background:linear-gradient(180deg,#1417146e,transparent 31%,#17191220 54%,#11160ea6),linear-gradient(90deg,#10160e59,transparent 58%)}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff44;padding:24px var(--pad)}
+.word{font:34px var(--serif);letter-spacing:-1.9px;display:flex;align-items:center;gap:18px}
+.word span{font:600 13px Pr,sans-serif;letter-spacing:2px;border-left:1px solid #fffa;line-height:1;padding-left:17px}
+header .row{gap:36px;font-size:14px}
+.my{border:1px solid #fff9;border-radius:30px;padding:10px 19px}
+.caption{position:absolute;left:var(--pad);bottom:clamp(105px,15vh,188px)}
+.caption small{color:#fffaed;font-size:12px;letter-spacing:3.5px}
+.caption h1{font:400 clamp(46px,5.3vw,105px)/1.25 Batang,'AppleMyungjo','Noto Serif CJK KR',Pr,serif;letter-spacing:-.075em;margin:20px 0 0;text-shadow:0 1px 12px #1a190e32}
+.slider{position:absolute;bottom:110px;right:var(--pad);display:flex;align-items:center;gap:19px}
+.slider span{font-size:12px;display:flex;align-items:center;gap:13px;letter-spacing:1px}
+.slider em{width:64px;height:1px;background:#fff9}
+.slider button{width:40px;height:44px}
+.booking{width:min(89%,1240px);padding:18px 21px;background:white;margin:-54px auto 0;position:relative;display:grid;grid-template-columns:1fr 1.42fr 1fr minmax(165px,.86fr);box-shadow:0 10px 39px #48331415;border-radius:5px}
+.booking button:not(.cta){padding:7px clamp(20px,2.3vw,40px);display:grid;text-align:left;justify-content:stretch;grid-template-columns:1fr auto;row-gap:3px}
+.booking button:nth-child(2){border-inline:1px solid #e9e6de}
+.booking b{font-size:18px;grid-column:1;font-weight:600;letter-spacing:-.5px}
+.booking i{font-size:13px;font-style:normal;color:#7b756c;padding-left:5px;font-weight:500}
+.booking small{font-size:12px}
+.booking button:not(.cta) svg{grid-row:1/3;grid-column:2;color:#6b7067}
+.booking .cta{gap:20px;font-size:16px}
+.guide{width:min(89%,1240px);margin:16px auto;display:flex;justify-content:end;gap:22px;color:#857e71;font-size:12px}
+.guide button{text-decoration:underline}
+#rooms{width:min(89%,1240px);margin:76px auto 100px}
+.intro{display:flex;align-items:end;justify-content:space-between;margin:0 0 34px}
+.intro h2{font:normal 39px Batang,Pr,serif;letter-spacing:-2px;margin-top:8px}
+.intro p,.rc p{color:#776f65;line-height:1.8;font-size:15px}
+.rooms{display:grid;grid-template-columns:repeat(2,1fr);gap:4vw}
+.rc{text-align:left;display:block;width:100%}
+.rc img{width:100%;aspect-ratio:1.68;border-radius:4px;margin-bottom:22px}
+.rc small{font:italic 17px var(--serif)}
+.rc h3{font-size:24px;margin:6px 0 13px}
+.rc span{font-size:13px;font-weight:500;letter-spacing:0;color:var(--dim);margin-left:8px}
+.rc strong{display:block;font-size:17px;margin-top:12px}
+.roomlist .rc+.rc{margin-top:22px;border-top:1px solid var(--line);padding-top:22px}
+.roomlist .rc img{height:142px;margin-bottom:8px}
+.roomlist .rc p{display:none}
+.roomlist h3{margin:0;font-size:19px}
+.roomlist strong{font-size:15px;margin-top:4px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:4px 0}
+.week small{padding:16px 0 8px}
+.week button{min-height:41px;font-weight:550}
+.week .weekend{color:#994f2d}
+.week button:disabled{text-decoration:line-through;opacity:.29}
+.week .range{background:#e4ebdd}
+.week .picked{background:#344437;color:#fff;border-radius:4px}
+.sel{margin:20px 0 15px}.sel button{font-size:13px;text-decoration:underline}
+.stayhead{display:flex;gap:17px;align-items:center;margin:6px 0 17px}
+.stayhead img{width:100px;height:80px;border-radius:5px}
+.stayhead h3{font-size:19px}
+.stayhead p{font-size:14px;margin:5px 0}
+.entry+.entry{border-top:1px solid var(--line);margin-top:20px;padding-top:10px}
+.entry .cols{margin-top:8px}
+.checkrow{display:flex;width:100%;font-size:14px;margin:8px 0 20px}
+.checkrow b{margin-left:auto}
+.checkrow span{border:1px solid #b8bdb1;width:20px;height:20px;color:transparent;display:grid;place-items:center;border-radius:4px}
+.checkrow.on span{background:var(--button);color:white}
+@media(max-width:900px){.booking{width:92%;padding:13px;grid-template-columns:1fr 1.34fr 1fr 1fr}.booking button:not(.cta){padding:6px 12px}.booking b{font-size:16px}.booking i{display:none}.booking .cta{gap:10px}.booking{margin-top:-46px}}
+@media(max-width:710px){.hero{height:clamp(410px,62svh,625px)}header{padding-block:17px}.word{font-size:26px;gap:8px}.word span{font-size:10px;letter-spacing:0;padding-left:9px}header .row{gap:10px;font-size:12px}header .row>button:first-child{display:none}.my{padding:8px 13px}.caption{bottom:119px}.caption h1{font-size:clamp(38px,10.6vw,60px);margin-top:12px;letter-spacing:-2.5px}.caption small{font-size:10px}.slider{bottom:65px;gap:5px}.slider em{width:31px}.booking{width:90%;margin-top:-55px;padding:14px 17px 17px;grid-template-columns:1fr 1fr;gap:12px 0}.booking button:nth-child(2){grid-row:1;grid-column:1/3;border:0;border-bottom:1px solid #e6e3db;padding-bottom:13px}.booking button:not(.cta){padding-inline:4px}.booking button:nth-child(3){padding-left:16px;border-left:1px solid #e6e3db}.booking button:first-child{padding-right:16px}.booking .cta{grid-column:1/3;min-height:47px}.booking b{font-size:16px}.booking i{display:inline}.guide{font-size:11px;justify-content:center;margin-top:14px;flex-wrap:wrap;gap:8px}.intro{display:block}.intro h2{font-size:29px}.intro p,.rc p{font-size:14px;margin-top:10px}.rooms{grid-template-columns:1fr;gap:38px}#rooms{margin:54px auto 65px}.rc h3{font-size:21px}.rc img{margin-bottom:13px}.stayhead img{width:70px;height:70px}.stayhead p,.stayhead small,.checkrow{font-size:12px}.backdrop.i0{object-position:44% center}}
+</style></head><body><main id="app"></main><dialog id="sheet" aria-labelledby="mh"></dialog><dialog id="ask" aria-labelledby="asktitle"></dialog><div role="status" id="toast"></div><script>
+const APP='STAY'
+const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)],root=$('#app'),mod=$('#sheet'),asker=$('#ask')
+const pad=n=>String(n).padStart(2,'0'),money=n=>n.toLocaleString('ko-KR')+'원',num=n=>n.toLocaleString('ko-KR'),copy=v=>JSON.parse(JSON.stringify(v))
+const date=(d=0)=>{let t=new Date();t.setHours(12,0,0,0);t.setDate(t.getDate()+d);return t},fmt=(d,ko=false)=>{let t=date(d);return ko?(t.getMonth()+1)+'월 '+t.getDate()+'일 ('+'일월화수목금토'[t.getDay()]+')':pad(t.getMonth()+1)+'.'+pad(t.getDate())},mark=d=>date(d).getFullYear()+'.'+fmt(d)
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const paths={back:'M19 12H4m7-7-7 7 7 7',arrow:'M4 12h16m-7-7 7 7-7 7',diag:'M5 19 19 5M6 5h13v13',down:'m5 9 7 7 7-7',prev:'m15 5-7 7 7 7',next:'m9 5 7 7-7 7',cal:'M4 5h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1M3 10h18M7 3v4M17 3v4',reset:'M3 11a9 9 0 1 1 1 6M3 4v7h7',plus:'M4 12h16M12 4v16',minus:'M4 12h16',x:'m5 5 14 14M5 19 19 5',check:'m4 13 5 5 11-12',clock:'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3 2',bag:'M5 7h14l2 14H3zM9 9V5a3 3 0 1 1 6 0v4',user:'M3 21a9 9 0 0 1 18 0M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8',pin:'M12 22S4 15 4 9a8 8 0 1 1 16 0c0 6-8 13-8 13M12 6a3 3 0 1 1 0 6 3 3 0 1 1 0-6',heart:'M12 21 3.6 12C-1 5 7 0 12 6c5-6 13-1 8.4 6Z',pause:'M8 5v14M16 5v14',play:'M6 4l13 8-13 8z',stop:'M5 5h14v14H5z',history:'M3 11a9 9 0 1 1 2 7M3 4v7h7M12 7v5l4 2',gift:'M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C2 10 5-2 12 9c10 1 7-11 0 0',sun:'M12 7a5 5 0 1 1 0 10a5 5 0 1 1 0-10M12 2v2M2 12h2M12 20v2M20 12h2M5 5l1 1M19 5l-1 1M5 19l1-1M19 19l-1-1'}
+const ic=(name,s=19)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="'+paths[name]+'"/></svg>'
+const b=(action,html,i='',c='',attrs='')=>'<button type="button" data-action="'+action+'" data-i="'+i+'" class="'+c+'" '+attrs+'>'+html+'</button>',off=v=>v?'disabled':'',label=s=>'aria-label="'+s+'"',ar=(n,name='',k='',cls='icon')=>b(n,ic(name||n),k,cls,label(({prev:'이전',next:'다음',x:'닫기',plus:'늘리기',minus:'줄이기',reset:'데모 초기화',heart:'관심 상품'})[name||n]||n))
+const pair=(a,h,c='')=>'<div class="pair '+c+'"><span>'+a+'</span><b>'+h+'</b></div>',pic=(i,alt='',c='')=>'<img class="'+c+'" src="'+i+'.webp" alt="'+alt+'">',join=(a,fn)=>a.map(fn).join('')
+const footer=()=>'<footer><a href="../index.html">'+ic('back',14)+' 포트폴리오</a><span>자체 제작 데모 · 가상 데이터</span>'+b('reset',ic('reset',14)+' 초기화')+'</footer>'
+const key='gallery-v2-'+APP
+function read(f){try{return JSON.parse(localStorage.getItem(key))||copy(f)}catch{return copy(f)}}
+function persist(){try{localStorage.setItem(key,JSON.stringify(db))}catch{}}
+let timer,yes
+function flash(t){const v=$('#toast');v.textContent=t;v.className='visible';clearTimeout(timer);timer=setTimeout(()=>v.className='',2450)}
+function modal(title,html,cls='',retain=false){
+ const y=mod.scrollTop;mod.className=cls;mod.innerHTML='<div class="mhead"><h2 id="mh">'+title+'</h2>'+ar('x')+'</div><div class="inside">'+html+'</div>'
+ if(!mod.open)mod.showModal()
+ mod.scrollTop=retain?y:0
+}
+function close(){if(mod.open)mod.close()}
+function ask(t,sub,confirm,fn){yes=fn;asker.innerHTML='<h2 id="asktitle">'+t+'</h2><p>'+sub+'</p><div class="cols">'+b('no','돌아가기','','alt')+b('yes',confirm,'','cta')+'</div>';asker.showModal()}
+const rowButtons=(a,h)=>'<div class="cols">'+a+h+'</div>',primary=(a,t,i='',extra='')=>b(a,t+' '+ic('arrow'),i,'cta',extra)
+function quantity(key,n,min,max){return '<div class="step">'+b(key,ic('minus',16),-1,'',label('수량 줄이기')+off(n<=min))+'<b>'+n+'</b>'+b(key,ic('plus',16),1,'',label('수량 늘리기')+off(n>=max))+'</div>'}
+function boot(){
+ document.addEventListener('click',e=>{
+ const t=e.target.closest('button[data-action]')
+ if(!t){if([mod,asker].includes(e.target)){let r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}return}
+ const op=t.dataset.action,z=t.dataset.i
+ if(op==='x'){close();return}
+ if(op==='reset'){ask('처음 상태로 되돌릴까요?','이 데모에서 바꾼 내용과 체험 기록을 지웁니다.','초기화',()=>{close();try{localStorage.removeItem(key)}catch{}reset();flash('처음 상태로 돌아왔습니다.')});return}
+ if(op==='no')return asker.close()
+ if(op==='yes'){asker.close();yes();return}
+ action(op,Number(z),z,t)
+ })
+ render()
+}
+
+const rooms=[
+ {name:'담채',en:'The Ocean Suite',desc:'바닥까지 내려오는 창과 낮은 침대. 고개를 들면 돌담 너머로 푸른 수평선이 이어집니다.',info:'바다 전망 · 킹 베드 1 · 전용 정원',size:'56㎡',rate:280000,max:2},
+ {name:'온채',en:'The Garden House',desc:'햇빛이 스미는 안뜰에 편백 욕조를 두었습니다. 나무 사이로 바람이 지나가는 소리를 들으며 쉬어 가세요.',info:'정원 전망 · 퀸 베드 2 · 전용 노천탕',size:'92㎡',rate:390000,max:4}]
+const names=['돌담과 중정','담채 침실','온채 정원탕'],init=()=>({room:0,start:2,end:4,people:2,breakfast:false}),empty={stamp:mark(0),orders:[]}
+let db=read(empty),draft=init(),slide=0,editing=null,tmp={},month=0
+if(db.stamp!==mark(0))db.orders.forEach(v=>{let d=Math.round((date()-new Date(db.stamp.replaceAll('.','-')+'T12:00:00'))/86400000);v.start-=d;v.end-=d})
+db.stamp=mark(0)
+const nights=v=>v.end-v.start,weekend=i=>[5,6].includes(date(i).getDay()),stayPrice=v=>Array.from({length:nights(v)},(_,k)=>rooms[v.room].rate+(weekend(v.start+k)?60000:0)).reduce((a,n)=>a+n,0),extras=v=>nights(v)*(Math.max(v.people-2,0)*30000+(v.breakfast?v.people*18000:0))
+function busy(i,r=draft.room,except=editing){return i<1||i>90||[7+r,13+r,19+r,32+r,48+r].includes(i)||db.orders.some(v=>!v.cancel&&v.room===r&&v.id!==except&&v.start<=i&&v.end>i)}
+const valid=(x,y)=>Number.isInteger(x)&&y>x&&y-x<=5&&Array.from({length:y-x},(_,k)=>x+k).every(i=>!busy(i))
+function locate(){
+ let n=2;while(n<91&&!valid(n,n+2))n++
+ if(n<=89){draft.start=n;draft.end=n+2}else{n=1;while(n<91&&busy(n))n++;draft.start=n;draft.end=n+1}
+}
+function reset(){db=copy(empty);draft=init();slide=0;editing=null;render();window.scrollTo(0,0)}
+function render(){
+ const r=rooms[draft.room],number=db.orders.filter(v=>!v.cancel).length
+ root.innerHTML='<div class="hero">'+pic(slide,names[slide],'backdrop i'+slide)+'<header><div class="word">Munteok<span>문 턱</span></div><div class="row">'+b('spaces','공간 안내')+b('history',ic('cal',17)+' 내 예약'+(number?' '+number:''),'','my')+'</div></header><section class="caption"><small>JEJU &nbsp;&nbsp; / &nbsp;&nbsp; PRIVATE STAY</small><h1>돌담 안에 머문<br>제주의 하루</h1></section><div class="slider">'+b('slide',ic('back',22),-1,'',label('이전 사진'))+'<span>0'+(slide+1)+' <em></em> 03</span>'+b('slide',ic('arrow',22),1,'',label('다음 사진'))+'</div></div><div class="booking">'+b('room','<small>객실</small><b>'+r.name+' · '+(draft.room?'가든':'오션')+'</b>'+ic('down',16))+b('calendar','<small>체크인 — 체크아웃</small><b>'+fmt(draft.start)+' – '+fmt(draft.end)+' <i>'+nights(draft)+'박</i></b>'+ic('cal'))+b('people','<small>인원</small><b>성인 '+draft.people+'명</b>'+ic('down',16))+primary('review',editing?'변경 확인':'예약하기')+'</div><div class="guide">'+(editing?b('stopEdit','예약 변경 취소'):'')+'<span>자체 제작 데모 · 실제 예약이나 결제가 발생하지 않습니다.</span></div><section id="rooms"><div class="intro"><div><small class="eyebrow">THE ROOMS</small><h2>두 채의 집</h2></div><p>제주 동쪽, 오래된 돌담 안쪽에 자리한 두 독채.<br>바다를 향한 침실과 아늑한 정원탕 중에서 골라 보세요.</p></div><div class="rooms">'+roomCards()+'</div></section>'+footer()
+}
+function roomCards(){return join(rooms,(r,i)=>b('choose',pic(i+1,r.name)+'<div class="split"><div><small>'+r.en+'</small><h3>'+r.name+' <span>'+r.size+' · 최대 '+r.max+'인</span></h3></div>'+ic('diag',25)+'</div><p>'+r.desc+'</p><strong>'+money(r.rate)+' <span>/ 1박부터</span></strong>',i,'rc'))}
+function choose(i){
+ draft.room=i;slide=i+1;draft.people=Math.min(rooms[i].max,draft.people)
+ if(!valid(draft.start,draft.end))locate()
+ close();render();window.scrollTo({top:0,behavior:'smooth'})
+}
+function monthOf(d){let t=date(d),now=date();return (t.getFullYear()-now.getFullYear())*12+t.getMonth()-now.getMonth()}
+function calendar(){
+ let head=new Date(date().getFullYear(),date().getMonth()+month,1,12),days=new Date(head.getFullYear(),head.getMonth()+1,0).getDate(),offset=Math.round((head-date())/86400000),grid='<i></i>'.repeat(head.getDay())
+ for(let j=0;j<days;j++){
+  let d=offset+j,picking=tmp.a!==null&&tmp.b===null,canEnd=picking&&valid(tmp.a,d),disable=!canEnd&&busy(d),cls=(d===tmp.a||d===tmp.b?'picked ':tmp.a!==null&&d>tmp.a&&d<tmp.b?'range ':'')+(weekend(d)?'weekend':'')
+  grid+=b('date',String(j+1),d,cls,off(disable)+' '+label(fmt(d,true)+(disable?' 예약 불가':'')))
+ }
+ modal('숙박 날짜','<div class="calhead split">'+b('month',ic('prev'),-1,'icon',off(month===0)+' '+label('이전 달'))+'<b>'+head.getFullYear()+'년 '+(head.getMonth()+1)+'월</b>'+b('month',ic('next'),1,'icon',off(month>=monthOf(91))+' '+label('다음 달'))+'</div><div class="week">'+join([...'일월화수목금토'],s=>'<small>'+s+'</small>')+grid+'</div><p class="note">최대 5박 · 금·토 숙박 시 1박에 60,000원 추가<br>취소선이 있는 날짜에는 입실할 수 없습니다.</p><div class="split sel"><b>'+(tmp.a===null?'체크인 날짜를 선택하세요':tmp.b===null?fmt(tmp.a)+' 입실 · 퇴실일 선택':fmt(tmp.a)+' – '+fmt(tmp.b)+' / '+(tmp.b-tmp.a)+'박')+'</b>'+b('clearDates','다시 선택')+'</div>'+primary('apply','날짜 적용','',off(!tmp.b)))
+}
+function people(){modal('투숙 인원','<div class="split"><div>성인<p class="muted">'+rooms[draft.room].name+' · 최대 '+rooms[draft.room].max+'인</p></div>'+quantity('count',tmp.p,1,rooms[draft.room].max)+'</div><p class="note">기준 2인 · 추가 1인당 1박에 30,000원</p>'+primary('persons','인원 적용'))}
+const summary=v=>'<div class="stayhead">'+pic(v.room+1,rooms[v.room].name)+'<div><h3>'+rooms[v.room].name+' · '+v.people+'인</h3><p>'+fmt(v.start,true)+' – '+fmt(v.end,true)+'</p><small>입실 16:00 &nbsp; / &nbsp; 퇴실 11:00</small></div></div>'
+function review(){
+ if(!valid(draft.start,draft.end)){action('calendar');return}
+ const v=draft
+ modal(editing?'예약 변경 확인':'머무실 일정',summary(v)+pair('객실 요금 · '+nights(v)+'박',money(stayPrice(v)))+(v.people>2?pair('추가 인원 '+(v.people-2)+'인',money((v.people-2)*30000*nights(v))):'')+b('breakfast','<span>'+ic('check',14)+'</span> 조식 바구니 · 매일 '+v.people+'인 <b>+'+money(v.people*18000*nights(v))+'</b>','','checkrow '+(v.breakfast?'on':''),'aria-pressed="'+v.breakfast+'"')+pair('합계',money(stayPrice(v)+extras(v)),'total')+rowButtons(b('calendar','날짜 변경','','alt'),primary('save',editing?'변경 완료':'예약 확정'))+'<p class="note">가상 예약입니다. 실제 결제나 알림 발송은 없습니다.</p>')
+}
+function history(done=false){
+ const list=join(db.orders,v=>'<div class="entry">'+pair('MT–'+pad(v.id),v.cancel?'취소됨':v.end<=0?'이용 종료':'예약 확정')+summary(v)+pair(v.breakfast?'조식 포함':'객실 요금',money(v.sum))+(!v.cancel&&v.start>0?rowButtons(b('cancel','예약 취소',v.id,'alt'),b('edit','일정 변경',v.id,'cta')):'')+'</div>')
+ modal(done?'예약을 저장했습니다':'내 예약',list||'<div class="empty">아직 예약한 숙소가 없습니다.</div>'+primary('x','둘러보기'))
+}
+function action(k,i){
+ switch(k){
+ case 'spaces':$('#rooms').scrollIntoView({behavior:'smooth'});break
+ case 'slide':slide=(slide+i+3)%3;render();break
+ case 'room':modal('객실 선택','<div class="roomlist">'+roomCards()+'</div>');break
+ case 'choose':choose(i);break
+ case 'calendar':tmp={a:draft.start,b:draft.end};month=monthOf(draft.start);calendar();break
+ case 'month':month+=i;calendar();break
+ case 'clearDates':tmp={a:null,b:null};calendar();break
+ case 'date':if(tmp.a!==null&&tmp.b===null&&valid(tmp.a,i))tmp.b=i;else{tmp.a=i;tmp.b=null}calendar();break
+ case 'apply':if(valid(tmp.a,tmp.b)){draft.start=tmp.a;draft.end=tmp.b;close();render()}break
+ case 'people':tmp={p:draft.people};people();break
+ case 'count':tmp.p+=i;people();break
+ case 'persons':draft.people=tmp.p;close();render();break
+ case 'review':review();break
+ case 'breakfast':draft.breakfast=!draft.breakfast;review();break
+ case 'save':if(!valid(draft.start,draft.end)){action('calendar');break}
+ db.orders=db.orders.filter(v=>v.id!==editing);db.orders.unshift({...draft,sum:stayPrice(draft)+extras(draft),id:editing||db.orders.length+1});editing=null;locate();persist();render();history(true);break
+ case 'history':history();break
+ case 'edit':editing=i;draft=copy(db.orders.find(v=>v.id===i));slide=draft.room+1;render();action('calendar');break
+ case 'cancel':ask('예약을 취소할까요?','해당 일정이 다시 열립니다.','예약 취소',()=>{db.orders.find(v=>v.id===i).cancel=true;editing=null;persist();render();history()});break
+ case 'stopEdit':editing=null;draft=init();locate();render();break
+ }
+}
+locate()
+
+boot()</script></body></html>

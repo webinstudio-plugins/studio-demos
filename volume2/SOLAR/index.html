@@ -1,0 +1,229 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' data: file:; img-src data:; connect-src 'none'; form-action 'none'"><title>솔라 · 태양광 발전 관제 | 자체 제작 데모</title><style>@font-face{font-family:Pretendard;src:url('../type.woff2') format('woff2');font-weight:100 950;font-display:swap}
+*{box-sizing:border-box}html{font:500 15px/1.45 Pretendard,"Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);letter-spacing:-.026em;font-variant-numeric:tabular-nums}
+:root{--ink:#142d38;--muted:#637980;--edge:#e0e8ea;--bg:#f3f6f7;--card:white;--accent:#007457;--on:white;--soft:#dcf6ed;--pad:clamp(20px,2.5vw,48px);--radius:18px;--gap:20px;--warn:#b6570a;--warm:#ffebd7}
+body,h1,h2,h3,p{margin:0}body{word-break:keep-all}h1,h2,h3,strong,b{letter-spacing:-.038em}h1{font-size:30px;line-height:1.25}h2{font-size:21px}h3{font-size:17px}p{line-height:1.65;color:var(--muted);margin:12px 0}small{font-size:13px;font-weight:500;color:var(--muted)}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+button,a{border:0;background:none;padding:0;text-decoration:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:650;text-align:left;transition:background .16s,transform .16s,color .16s,border .16s}
+button:active,a:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #549cff;outline-offset:2px}
+svg,img{display:block;flex-shrink:0}svg.focusable,.focusable{cursor:pointer;outline:none}.focusable:hover,.focusable:focus-visible{filter:brightness(1.12) drop-shadow(0 0 5px #459cff99)}
+header,.mark,.tabs,.tools,.between,.row,.foot,.heading,.flex{display:flex;align-items:center;gap:12px}
+header{background:var(--card);gap:40px;padding:0 var(--pad);height:72px;border-bottom:1px solid var(--edge)}
+.mark{gap:9px;white-space:nowrap}.mark strong{font-size:25px;font-weight:880;letter-spacing:-.055em}
+.tabs{gap:5px}.tabs button{font-size:14px;color:var(--muted);padding:10px 17px;border-radius:10px;white-space:nowrap}.tabs button:hover,.icon:hover,.tools a:hover{background:var(--bg);color:var(--ink)}.tabs button.is-on{background:var(--soft);color:var(--accent);font-weight:740}
+.tools{margin-left:auto;gap:7px}.tools small{font-size:12px;margin-right:10px}.tools a,.icon{width:38px;height:38px;border-radius:11px;flex-shrink:0}
+.between,.heading,.row{justify-content:space-between}.heading{margin-bottom:23px}.heading p{font-size:14px;margin:6px 0 0}
+main{max-width:1770px;margin:auto;padding:30px var(--pad)}
+.card{border:1px solid var(--edge);background:var(--card);border-radius:var(--radius);min-width:0;overflow:hidden}
+.badge{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;font-size:12px;line-height:1.25;font-weight:700;border-radius:7px;padding:6px 9px;background:var(--soft);color:var(--accent)}.badge.warm{background:var(--warm);color:var(--warn)}.badge.gray{background:var(--bg);color:var(--muted)}
+.cta,.outline{padding:0 17px;min-height:45px;border-radius:11px;font-size:15px;white-space:nowrap;font-weight:680}
+.cta{background:var(--accent);color:var(--on)}.cta:hover:not(:disabled){filter:brightness(1.12)}
+.outline{background:var(--card);border:1px solid var(--edge)}.outline:hover{background:var(--soft);color:var(--accent);border-color:transparent}
+.pair{display:flex;flex-direction:column;gap:3px;text-align:left}.pair b{font-weight:700}.pair small{font-size:13px}
+.bar{height:7px;border-radius:6px;overflow:hidden;background:var(--bg)}.bar i{display:block;height:100%;border-radius:6px}
+.row{border-bottom:1px solid var(--edge);min-height:47px;font-size:14px}.row>span{color:var(--muted)}.row:last-child{border-bottom:none}
+.logs>div{display:flex;gap:17px;align-items:flex-start;padding:15px 0;font-size:14px;border-bottom:1px solid var(--edge)}.logs>div:last-child{border:0}.logs>div>span{color:var(--muted);font-size:12px;font-weight:650;margin-top:2px}
+dialog{padding:0;background:var(--card);border:0;color:var(--ink);border-radius:23px;margin:auto;width:min(475px,94vw);max-width:98vw;max-height:92dvh;box-shadow:0 24px 100px #04102d44;overscroll-behavior:contain}
+dialog::backdrop{background:#0e21355c;backdrop-filter:blur(4px)}dialog[open]{animation:show .19s ease-out}body:has(dialog[open]){overflow:hidden}
+.inner{padding:24px}.sheetbody{margin:19px 0 5px}.foot{margin-top:22px}.foot .cta{flex:1}.inner h2{font-size:22px}.inner .cta{min-height:48px}
+#pop{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);padding:13px 19px;background:#142530;color:white;border-radius:13px;font-size:14px;width:max-content;max-width:92vw;pointer-events:none;z-index:9;box-shadow:0 6px 20px #04162722}
+@keyframes show{from{opacity:0;transform:translateY(9px)}}@keyframes enter{from{opacity:0;transform:translateY(5px)}}
+@media(max-width:1080px){:root{--gap:14px;--pad:19px}header{gap:22px}.tools small{display:none}.tabs button{padding:9px 11px}}
+@media(max-width:740px){:root{--pad:15px;--radius:15px;--gap:13px}header{height:auto;min-height:95px;flex-wrap:wrap;gap:2px 8px;padding:7px var(--pad) 9px}.mark strong{font-size:22px}.tools{gap:2px}.tools .icon,.tools a{height:35px;width:33px}header>.tabs{order:3;width:100%}header>.tabs button{flex:1;font-size:14px;padding:9px 8px}
+main{padding-top:18px}.heading{margin-bottom:16px}.heading p{font-size:13px}h1{font-size:23px}h2{font-size:18px}.cta,.outline{padding:0 12px;font-size:14px;gap:6px}.inner{padding:18px}.inner h2{font-size:19px}.row{font-size:13px}.pair small{font-size:12px}}
+@media(max-width:360px){:root{--pad:11px}.tabs button{font-size:13px;padding-inline:6px}.mark strong{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+@media(max-width:1080px){.mark:after{content:'자체 제작 데모 · 가상 데이터';color:var(--muted);margin-left:5px;font-size:10px;letter-spacing:-.04em}}@media(max-width:425px){.mark:after{font-size:9px;max-width:55px;white-space:normal;text-align:center;line-height:1.25;margin:0}}
+:root{--ink:#123853;--muted:#597990;--edge:#dcebf2;--bg:#eff7fb;--accent:#0977cc;--soft:#e0f1ff;--warn:#a75407;--warm:#fff0d7;--radius:21px}body{background:linear-gradient(#e7f4ff 0%,#f2f8fb 600px);min-height:100vh}.mark svg{width:34px}.mark strong{letter-spacing:.015em;font-size:23px}header{background:#ffffffd9}.heading p{margin-top:5px}.weather{display:flex;align-items:center;gap:8px;border-radius:40px;background:white;font-weight:650;padding:10px 16px}.weather svg{color:#f69a16}
+.site,.below{display:grid;grid-template-columns:1.9fr minmax(337px,1fr);gap:var(--gap)}.card{box-shadow:0 4px 20px #21538a04}.field{position:relative;display:flex;flex-direction:column;justify-content:space-between}.land{width:100%;height:auto;flex:1;background:#ade3fb}.float{position:absolute;top:5%;left:4%;display:flex;flex-direction:column;gap:2px;color:#0b4466;font-size:15px;font-weight:700}.float strong{font-size:clamp(34px,3.55vw,57px);line-height:1.16;letter-spacing:-.05em}.float small{font-size:.53em;font-weight:600;color:#185273}
+.meters{display:grid;grid-template-columns:repeat(3,1fr);padding:20px 0}.meters .pair{align-items:center;flex-direction:column-reverse;border-right:1px solid var(--edge);gap:3px}.meters .pair:last-child{border:0}.meters b{font-size:clamp(18px,1.58vw,25px)}
+.pad{padding:23px}.zones{display:flex;flex-direction:column;gap:10px;margin:21px 0}.zones button{justify-content:space-between;border:1px solid var(--edge);border-radius:13px;padding:12px 16px}.zones button:hover,.zones .chosen{border-color:#53a3e7;background:#f1f9ff}.zones .chosen{box-shadow:inset 0 0 0 1px #53a3e7}.zones .pair{flex-direction:row;align-items:center;gap:16px}.zones small{font-size:14px}.zones .badge:not(.warm),.status>.between .badge:not(.warm){color:#087e66;background:#ddf6ed}
+.status{display:flex;flex-direction:column;justify-content:space-between}.detail{background:#f1f7fc;border-radius:16px;padding:18px}.detail .bar{margin:13px 0 6px;background:#e1ebf3}.detail p{font-size:14px;min-height:42px}.detail button{width:100%}.below{margin-top:var(--gap);align-items:start}.more{color:var(--muted);font-size:13px;gap:1px}.reading{display:flex;gap:8px;align-items:center;margin-top:13px}.power{width:100%;max-height:245px}
+label{display:block;margin-top:18px;font-size:14px;color:var(--muted)}select{width:100%;font-size:16px;color:var(--ink);background:white;padding:12px;margin-top:7px;border:1px solid var(--edge);border-radius:10px}
+@media(max-width:1200px){.pad{padding:18px}.zones{margin:15px 0;gap:7px}.zones button{padding:10px 12px}.detail{padding:14px}}
+@media(max-width:1000px){.site,.below{grid-template-columns:1.6fr minmax(280px,1fr)}.meters b{font-size:17px}.zones .pair{gap:9px}.detail p{font-size:13px}.float{font-size:13px}}
+@media(max-width:820px){.site,.below{grid-template-columns:1fr}.zones{display:grid;grid-template-columns:repeat(2,1fr)}.land{flex:none}.meters{padding:14px 0}.detail p{min-height:0}.float strong{font-size:26px}.float{font-size:12px}}
+@media(max-width:520px){.float{font-size:10px;top:4%}.float strong{font-size:21px}.meters b{font-size:15px}.meters small{font-size:11px}.weather{font-size:12px;padding:8px 12px}.weather svg{width:19px}.heading h1{font-size:21px}.pad{padding:15px}.zones button{padding:9px}.zones .pair{flex-direction:column;align-items:flex-start;gap:1px}.zones small{font-size:12px}.zones .badge{font-size:11px;padding:4px 6px}.power text{font-size:18px}.land text{font-size:19px}.status h2{font-size:17px}}
+@media(max-width:360px){.meters b{font-size:13px}.zones button{padding:6px;gap:1px}.zones .badge{font-size:10px}.heading p{font-size:11px}.heading h1{font-size:19px}}.power .focusable:is(:hover,:focus) .plotTip{opacity:1}@media(max-width:520px){.power .plotTip{display:none}}</style></head><body><div id="app"></div><dialog id="modal" aria-label="작업 상세"></dialog><div role="status" id="pop" hidden></div><script>'use strict'
+const $=id=>document.getElementById(id),root=$('app'),modal=$('modal'),pop=$('pop')
+const n=v=>v.toLocaleString('ko-KR'),money=v=>n(v)+'원',two=i=>String(i).padStart(2,'0')
+const range=(a,fn)=>Array.from({length:a},(_,i)=>fn(i)).join('')
+const totals=(list,k)=>list.reduce((t,o)=>t+(typeof k==='function'?k(o):o[k]),0)
+const rect=(x,y,w,h,r,c,stroke='none')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" stroke="${stroke}"/>`
+const line=(d,c='none',w=1,b='none',attrs='')=>`<path d="${d}" stroke="${c}" stroke-linejoin="round" stroke-linecap="round" stroke-width="${w}" fill="${b}" ${attrs}/>`
+const circle=(x,y,r,c,d='none',w=1)=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="${d}" fill="${c}" stroke-width="${w}"/>`
+const group=(x,y,a,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${a}</g>`
+const label=(x,y,t,size=15,c='#172d3b',w=650,align='middle',space=-.025*size)=>`<text x="${x}" y="${y}" font-family="Pretendard" font-size="${size}" fill="${c}" font-weight="${w}" text-anchor="${align}" letter-spacing="${space}">${t}</text>`
+const graphic=(w,h,body,cls='',fit='xMidYMid meet')=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="${fit}" class="${cls}">${body}</svg>`
+const linear=(id,c,b,horiz=false)=>`<linearGradient id="${id}" x1="0" x2="${horiz?1:0}" y1="0" y2="${horiz?0:1}"><stop stop-color="${c}"/><stop offset="1" stop-color="${b}"/></linearGradient>`
+const focus=(action,t,body)=>`<g role="button" data-do="${action}" tabindex="0" aria-label="${t}" class="focusable">${body}</g>`
+const ic={
+ arrow:'M4 12h16M14 6l6 6-6 6',back:'M14 5l-7 7 7 7',next:'M9 5l7 7-7 7',
+ reset:'M21 12a9 9 0 1 1-2-6l2 2M21 2v6h-6',close:'M5 5l14 14M19 5L5 19',
+ check:'M4 12l5 5L20 6',plus:'M5 12h14M12 5v14',minus:'M5 12h14',
+ truck:'M2 5h13v12H8M4 17H2V5M15 9h4l3 4v4h-2M15 17h1M8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0M20 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ box:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4.5l9 5',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2',
+ route:'M5 11a4 4 0 1 1 4-4c0 2-4 7-4 7s-4-5-4-7M5 6v1M16 18a4 4 0 1 1 4-4c0 2-4 7-4 7s-4-5-4-7M16 13v1M2 19h7',
+ pin:'M12 22S4 14 4 9a8 8 0 0 1 16 0c0 5-8 13-8 13M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+ calendar:'M3 5h18v16H3zM3 10h18M7 3v4M17 3v4',
+ info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v1M12 12v5',
+ target:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 2v4M12 18v4M2 12h4M18 12h4M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ bars:'M3 21h18M6 16v-5M12 16V4M18 16V8',
+ scanner:'M2 9V3h6M16 3h6v6M2 15v6h6M16 21h6v-6M7 8v8M10 8v8M14 8v8M17 8v8',
+ warning:'M12 3L2 21h20zM12 9v5M12 17h.1',download:'M4 16v5h16v-5M12 3v12M7 10l5 5 5-5',
+ bolt:'M14 2L4 14h7l-1 8 10-12h-7z',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M20 4l-2 2M6 18l-2 2',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'
+}
+const icon=(name,size=18)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24">${line(ic[name],'currentColor',1.85)}</svg>`
+const button=(act,t,c='',title='',disabled=false)=>`<button type="button" data-do="${act}" class="${c}" ${title?'title="'+title+'" aria-label="'+title+'"':''} ${disabled?'disabled':''}>${t}</button>`
+const ico=(a,id,t)=>button(a,icon(id),'icon',t)
+const cta=(a,t,id='arrow',disabled=false)=>button(a,t+(id?icon(id):''),'cta','',disabled)
+const badge=(t,c='')=>`<span class="badge ${c}">${t}</span>`
+const pair=(a,b)=>`<span class="pair"><b>${a}</b><small>${b}</small></span>`
+const row=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`
+const bar=(v,c='var(--accent)')=>`<div class="bar"><i style="width:${Math.max(0,Math.min(v,100))}%;background:${c}"></i></div>`
+const tabs=(names,index,key='tab')=>`<div class="tabs">${names.map((t,i)=>button(key+':'+i,t,i===index?'is-on':'')).join('')}</div>`
+function mast(){
+ return `<header><div class="mark">${app.logo}<strong>${app.name}</strong></div>${tabs(app.tabs,state.tab)}<div class="tools"><small>자체 제작 데모 · 가상 데이터</small>${ico('help','info','사용 안내')}${ico('reset','reset','초기화')}<a href="../index.html" aria-label="전체 데모" title="전체 데모">${icon('grid')}</a></div></header>`
+}
+let timer=0
+function say(t){
+ clearTimeout(timer)
+ if(modal.open)modal.appendChild(pop);else document.body.appendChild(pop)
+ pop.textContent=t;pop.hidden=false;timer=setTimeout(()=>{pop.hidden=true},2350)
+}
+function sheet(title,body,actions=''){
+ modal.innerHTML=`<div class="inner"><div class="between"><h2>${title}</h2>${ico('close','close','닫기')}</div><div class="sheetbody">${body}</div>${actions?'<div class="foot">'+actions+'</div>':''}</div>`
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+}
+const dismiss=()=>{modal.close();pop.hidden=true}
+function historyList(log){return `<div class="logs">${log.map((t,i)=>`<div><span>${two(log.length-i)}</span>${t}</div>`).join('')}</div>`}
+function render(t='',top=false){
+ dismiss()
+ root.innerHTML=mast()+main()
+ if(top)window.scrollTo(0,0)
+ if(t)say(t)
+}
+function act(name){
+ const [a,v,w]=name.split(':'),i=Number(v)
+ if(a==='reset')return sheet('처음 상태로 돌아갈까요?','<p>체험 중 변경한 내역이 모두 사라집니다.</p>',button('close','취소','outline')+cta('restart','초기화','reset'))
+ if(a==='restart'){state=seed();return render('초기화했습니다.',true)}
+ if(a==='help')return sheet(app.name+' 사용 안내','<p>'+app.help+'</p><p>가상 데이터로 만든 자체 제작 데모입니다. 새로고침하면 초기 상태로 돌아갑니다. 입력 내용은 외부로 전송하지 않습니다.</p>',cta('close','확인','check'))
+ if(a==='close')return dismiss()
+ if(a==='tab'){state.tab=i;return render('',true)}
+ run(a,i,w)
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-do]')
+ if(b&&!b.disabled)act(b.dataset.do)
+ else if(e.target===modal)dismiss()
+})
+document.addEventListener('keydown',e=>{
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches('g[data-do]')){
+ e.preventDefault();act(e.target.dataset.do)
+ }
+})
+function exportRows(filename,rows){
+ const csv=rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8;'}));a.download=filename+'.csv';a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),1200)
+}
+const app={name:'SOLAR',logo:graphic(34,34,circle(17,17,10,'#ffad23')+range(10,j=>'<g transform="rotate('+j*36+' 17 17)">'+rect(15.3,0,3.4,5,1.7,'#ffa219')+'</g>')),tabs:['발전 현황','점검 이력'],help:'햇빛 1호의 가상 발전소입니다. 도면에서 출력이 낮은 B구역을 선택해 점검을 접수하세요. 완료 결과를 등록한 뒤 출력을 재측정하면 다음 시각의 데이터가 반영됩니다.'}
+const zones=['A','B','C','D'],teams=['운영지원팀','발전관리팀','관제 2팀']
+const hourly=[0,2.4,44.1,116.5,210.2,286.6,314.7,297.5,319.6,241.5,117.9,21.1,0]
+const irradiance=[0,11,137,346,615,796,876,853,824,660,365,98,0]
+const zoneData=[[86.7,44.9,83.5,82.4],[82.8,80.9,78.2,77.7]]
+function seed(){return {tab:0,zone:1,step:0,team:0,hour:7,series:0,log:['13:00 · INV-B 출력 저하 감지','12:00 · A~D구역 발전량 수집','09:00 · 당일 운영 시작']}}
+const period=()=>state.step===3?8:7,power=i=>zoneData[period()-7][i],low=i=>i===1&&state.step<3
+const status=i=>low(i)?['출력 저하','점검 접수','재측정 대기'][state.step]:'정상'
+const totalGen=()=>hourly.slice(0,period()).reduce((sum,v,i)=>sum+(v+hourly[i+1])/2,0)
+const sunPoint=(sx,sy)=>circle(sx,sy,100,'#ffffe136')+circle(sx,sy,75,'#ffffdf70')+circle(sx,sy,51,'#fff8bc')+circle(sx,sy,42,'#fffff4')
+function turbine(x,y,k){
+ const b=line('M-2 0L-1 -77H1L3 0Z','none',0,'#f7fcff')+range(3,i=>'<g transform="rotate('+(10+i*120)+' 0 -77)">'+line('M0 -76L-3 -87L1 -125L3 -87Z','none',0,'#f6fdff')+'</g>')+circle(0,-77,4,'#e7f2fe')
+ return group(x,y,b,k)
+}
+function field(i){
+ const x=i%2===0?82:480,y=i<2?261:425,w=322,H=103,shift=(i%2===0?-33:19),growth=25
+ const pt=(col,row)=>[x+col*(w+growth*row)+shift*row,y+H*row]
+ const d=(a,b,c,e)=>'M'+pt(a,b)+'L'+pt(c,b)+'L'+pt(c,e)+'L'+pt(a,e)+'Z'
+ const selected=state.zone===i
+ let b=''
+ b+=group(9,23,line(d(0,0,1,1),'none',0,'#254a4a38'))
+ for(let j=0;j<=6;j++){
+ const [cx,cy]=pt(j/6,1)
+ b+=rect(cx-2,cy,5,22,1,'#5f7984')+line('M'+(cx-7)+' '+(cy+22)+'h15','#a8c0ae',3)
+ }
+ const outline=low(i)?'#ffb238':'#66e2e2'
+ if(selected)b+=line(d(-.025,-.08,1.025,1.08),outline,4,'#ffffff22')
+ b+=group(0,6,line(d(0,0,1,1),'#193450',3,'#203c60'))+line(d(0,0,1,1),'#cbdfee',4,'url(#cells)')
+ for(let a=0;a<8;a++)for(let r=0;r<3;r++){
+ const ca=a/8,rb=r/3
+ b+=line(d(ca+.002,rb+.009,ca+.122,rb+.325),'#d2e6f6',1,'none')
+ for(let s=1;s<5;s++)b+=line('M'+pt(ca+s/40,rb+.016)+'L'+pt(ca+s/40,rb+.313),'#97c9ed88',.75)
+ for(let j=1;j<3;j++)b+=line('M'+pt(ca+.003,rb+j/9)+'L'+pt(ca+.122,rb+j/9),'#9bc9e966',.7)
+ }
+ b+=line('M'+pt(.21,0)+'L'+pt(.46,0)+'L'+pt(.28,1)+'L'+pt(.03,1)+'Z','none',0,'#d9f3ff18')
+ const cap=selected?'#143957':'#fff',ink=selected?'white':'#16435a'
+ b+=group(x+w/2,y-12,rect(-96,-24,192,43,13,'#2d4c6022')+rect(-96,-28,192,43,13,cap)+circle(-76,-6,5,low(i)?'#ff9f27':'#22c592')+label(-62,0,zones[i]+'구역',17,ink,700,'start')+label(78,0,power(i).toFixed(1)+' kW',17,ink,730,'end'))
+ return focus('zone:'+i,zones[i]+'구역 '+status(i),b)
+}
+function landscape(){
+ let b='<defs>'+`<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7bc9fc"/><stop offset=".63" stop-color="#c5ebff"/><stop offset="1" stop-color="#fff4c6"/></linearGradient>`+linear('ground','#b0d999','#7dba88')+linear('cells','#356da9','#122f5d')+'</defs>'
+ b+=rect(0,0,900,217,0,'url(#sky)')+sunPoint(674,91)
+ const cloud=(x,y,s)=>group(x,y,line('M-66 8Q-69 -4 -48 -7Q-36 -30 -14 -17Q1 -35 22 -16Q40 -17 50 -6Q76 -5 80 9Z','none',0,'#ffffff89'),s)
+ b+=cloud(491,87,.6)+cloud(813,49,.8)+cloud(277,129,.65)+cloud(98,35,.73)
+ b+=line('M0 160Q140 61 317 150T653 135Q731 91 900 147V245H0Z','none',0,'#91c7cc')+line('M0 186Q153 141 255 167Q392 107 496 155T745 164Q836 138 900 176V241H0Z','none',0,'#6bb1b4')
+ b+=turbine(788,181,.91)+turbine(832,189,.62)+turbine(517,178,.47)
+ b+=line('M0 180Q112 140 265 179T484 182Q637 150 781 183Q830 201 900 188V265H0Z','none',0,'#78b292')
+ b+=rect(0,200,900,390,0,'url(#ground)')
+ for(let j=0;j<40;j++){let x=j*23,y=194+Math.sin(j)*5;b+=circle(x,y,9+(j%6),'#589e79')+circle(x+7,y+4,8,'#6aaf7d')}
+ b+=line('M431 201L478 201L508 590H396Z','none',0,'#ddd8bc')+line('M0 374H900V400H0Z','none',0,'#e0dfc7')+line('M0 383H900M446 205L430 585M462 205L480 585','#f7f0dc',2,'none','stroke-dasharray="8 9"')
+ for(let j=0;j<90;j++)b+=line(`M${(j*41)%890} ${220+(j*71)%344}h${2+j%7}`,'#e5f8ba66',2)
+ b+=range(4,i=>field(i))
+ return b
+}
+function cover(){
+ return graphic(960,720,rect(0,0,960,720,0,'#7cbc86')+group(-94,0,landscape(),1.245)+rect(36,35,354,118,23,'#ffffffed')+group(63,58,circle(18,19,14,'#ffb531'))+label(114,90,'SOLAR',39,'#123e51',820,'start')+label(65,131,'햇빛 1호    /    297.5 kW',24,'#336778',650,'start'))
+}
+function powerChart(){
+ const arr=state.series?irradiance:hourly,top=state.series?950:380,pt=i=>[23+i*56,161-arr[i]/top*138],c=state.series?'#f19b19':'#167ee6',v=state.hour
+ let d=range(13,i=>(i?'L':'M')+pt(i)),b='<defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="'+c+'" stop-opacity=".22"/><stop offset="1" stop-color="'+c+'" stop-opacity=".02"/></linearGradient></defs>'
+ b+=range(4,j=>line('M23 '+(35+j*42)+'H695','#deebf4',1))
+ b+=line(d+'V161H23Z','none',0,'url(#fill)')+line(d,'#97b2c5',2,'none','stroke-dasharray="5 5"')+line(range(period()+1,i=>(i?'L':'M')+pt(i)),c,3)
+ const [x,y]=pt(v)
+ b+=line('M'+x+' '+y+'V161',c,1.5,'none','stroke-dasharray="4 3"')+circle(x,y,7,c,'white',2)
+ b+=range(13,i=>focus('hour:'+i,two(6+i)+'시 '+arr[i],(i%2===0?label(pt(i)[0],189,two(i+6)+'시',14,'#54728c',600):'')+rect(pt(i)[0]-23,3,46,188,0,'transparent')+group(Math.max(0,Math.min(560,pt(i)[0]-79)),Math.max(0,pt(i)[1]-56),'<g class="plotTip" opacity="0" pointer-events="none">'+rect(0,0,158,40,9,'#123e56')+label(79,25,two(i+6)+'시  '+arr[i]+(state.series?' W/㎡':' kW'),16,'#fff',630)+'</g>')))
+ return b
+}
+function main(){
+ const i=state.zone,level=state.step,now=period(),value=hourly[now]
+ if(state.tab)return `<main><div class="heading"><h1>점검 이력</h1>${button('tab:0','현황 보기','outline')}</div><article class="card pad">${historyList(state.log)}</article></main>`
+ const zonesel=zones.map((q,k)=>button('zone:'+k,pair(q+'구역',power(k)+' kW')+badge(status(k),low(k)?'warm':''),i===k?'chosen':'')).join('')
+ const call=low(i)?cta('check',['점검 접수','점검 결과 등록','출력 재측정'][level]):button('detail','발전 상세 보기','outline')
+ const sz=state.hour,arr=state.series?irradiance:hourly
+ return `<main><div class="heading"><div><h1>햇빛 1호 발전소</h1><p>2026. 12. 12 &nbsp; · &nbsp; ${6+now}:00 기준</p></div><div class="weather">${icon('sun',24)} 맑음 &nbsp; 12°C</div></div>
+ <div class="site"><article class="card field">${graphic(900,590,landscape(),'land')}<div class="float"><span>현재 발전 출력</span><strong>${value.toFixed(1)} <small>kW</small></strong></div>
+ <div class="meters">${pair(n(+totalGen().toFixed(1))+' kWh','누적 발전량')+pair((value/4).toFixed(1)+'%','설비 이용률')+pair(irradiance[now]+' W/㎡','일사량')}</div></article>
+ <article class="card pad status"><div class="between"><h2>인버터 현황</h2>${badge(level===3?'전체 정상':'점검 1구역',level===3?'':'warm')}</div><div class="zones">${zonesel}</div>
+ <div class="detail"><div class="between"><h3>INV-${zones[i]}</h3><small>정격 100 kW</small></div>${bar(power(i),low(i)?'#f6a640':'#1bb68a')}<p>${low(i)?['다른 구역보다 출력이 낮습니다. 점검을 접수하세요.',teams[state.team]+'에 배정됐습니다. 확인 결과를 등록하세요.','점검을 마쳤습니다. 다음 시각의 출력과 비교해 보세요.'][level]:'현재 출력 '+power(i)+' kW로 정상 범위입니다.'}</p>${call}</div></article></div>
+ <div class="below"><article class="card pad"><div class="between"><h2>시간대별 추이</h2>${tabs(['출력','일사량'],state.series,'series')}</div><div class="reading"><b>${two(sz+6)}시 &nbsp; ${arr[sz]} ${state.series?'W/㎡':'kW'}</b> ${badge(sz>now?'예측':'측정',sz>now?'gray':'')}</div>${graphic(718,198,powerChart(),'power')}</article>
+ <article class="card pad"><div class="between"><h2>최근 기록</h2>${button('tab:1','전체 보기 '+icon('next',14),'more')}</div>${historyList(state.log.slice(0,4))}</article></div></main>`
+}
+function run(a,i){
+ if(a==='zone'){state.zone=i;return render()}
+ if(a==='hour'){state.hour=i;return render()}
+ if(a==='series'){state.series=i;return render()}
+ if(a==='detail'){const k=state.zone;return sheet(zones[k]+'구역 발전 상세',row('인버터','INV-'+zones[k])+row('설비 용량','100 kW')+row('현재 출력',power(k)+' kW')+row('상태',status(k))+(state.step===3?row('13시 대비',(power(k)-zoneData[0][k]).toFixed(1)+' kW'):''),cta('close','확인','check'))}
+ if(a==='check'){
+ if(state.step===0)return sheet('B구역 점검 접수',row('대상','INV-B')+row('현재 출력','44.9 kW')+row('타 구역 평균','84.2 kW')+'<label>담당 반<select id="team">'+teams.map((t,j)=>'<option value="'+j+'">'+t+'</option>').join('')+'</select></label>',cta('assign','접수 확정'))
+ if(state.step===1)return sheet('점검 결과 등록',row('담당 반',teams[state.team])+row('가상 접수 번호','SV-1212-B')+'<p>담당 반의 확인 결과를 기록하면 다음 시각의 발전량을 비교할 수 있습니다.</p>',button('later','추가 확인','outline')+cta('finish','점검 완료','check'))
+ if(state.step===2)return sheet('발전 출력 재측정',row('비교 기준','13:00 · 44.9 kW')+row('다음 측정 시각','14:00')+'<p>가상 측정 시각을 한 시간 진행해 4개 구역의 발전 출력을 갱신합니다.</p>',cta('measure','다음 데이터 확인'))
+ }
+ if(a==='assign'){state.team=+$('team').value;state.step=1;state.log.unshift('INV-B 점검 접수 · '+teams[state.team]);return render('점검을 접수했습니다.')}
+ if(a==='later'){state.log.unshift('INV-B 추가 확인 요청');return render('추가 확인을 요청했습니다.')}
+ if(a==='finish'){state.step=2;state.log.unshift('INV-B 점검 완료 · '+teams[state.team]);return render('점검 완료 · 재측정 대기')}
+ if(a==='measure'){state.step=3;state.hour=8;state.log.unshift('14:00 · INV-B 출력 80.9 kW · 정상');render();return sheet('B구역 정상 출력 확인',row('13시 출력','44.9 kW')+row('14시 출력','80.9 kW')+row('변화량','+36.0 kW')+row('전체 발전 출력','319.6 kW'),cta('close','확인','check'))}
+}
+let state=seed();render()</script></body></html>

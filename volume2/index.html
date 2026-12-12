@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self' file:; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>직접 써보는 웹앱 20종 | 프로젝트 체험실</title>
+<meta name="description" content="숙소 예약부터 배송 배차, 생산 설비 관리까지. 업종과 기능으로 찾고 직접 써보는 스무 가지 웹앱입니다.">
+<style>
+@font-face{font-family:P;src:url('type.woff2') format('woff2');font-weight:100 950;font-display:swap}
+:root{--ink:#14231e;--sub:#526159;--muted:#65736c;--green:#067452;--paper:#fafbf8;--line:#dfe4de;--edge:clamp(24px,4.4vw,85px);--space:clamp(18px,1.65vw,32px);font:500 16px/1.5 P,"Malgun Gothic",sans-serif;letter-spacing:-.024em;word-break:keep-all;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+body,p,h1,h2,h3,figure{margin:0}
+body:has(dialog[open]){overflow:hidden}
+button,input,a{font:inherit;letter-spacing:inherit;color:inherit}
+button,a{cursor:pointer;text-decoration:none;border:0;background:none;padding:0}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:focus-visible,a:focus-visible{outline:3px solid #199c70;outline-offset:4px;border-radius:9px}
+button:active{transform:scale(.97)}
+button,a,button svg,.arrow{transition:background .21s,color .21s,transform .21s}
+[hidden]{display:none!important}
+svg{display:block;flex:none}
+.container{max-width:1940px;margin:auto;padding:0 var(--edge)}
+.top,.identity,.previous,.intro,.search,.toolbar,.filters,.switch,.caption,.meta,.preview-buttons,.controls,.preview-head,.foot,.top-link,.enter{display:flex;align-items:center}
+.top,.intro,.toolbar,.caption,.preview-buttons,.preview-head,.foot{justify-content:space-between}
+.top{height:73px;border-bottom:1px solid var(--line)}
+.identity{font-size:16px;font-weight:800;letter-spacing:-.04em;gap:11px}
+.identity .symbol{width:26px;height:20px;background:repeating-linear-gradient(90deg,var(--ink) 0 7px,transparent 7px 10px);transform:skew(-17deg);margin-inline:3px 2px}
+.edition{margin-left:3px;font-size:11px;color:var(--green);padding:4px 9px;border-radius:5px;background:#e3efe6;font-weight:760;letter-spacing:.025em}
+.previous{gap:8px;color:#3f5048;font-size:14px;font-weight:640}.previous:hover,.top-link:hover{color:var(--green)}.previous:hover svg{transform:translate(2px,-2px)}
+.previous .short{display:none}
+.intro{padding:clamp(29px,3.4vw,64px) 0 clamp(22px,2.1vw,36px);gap:32px}
+h1{font-size:clamp(42px,4.1vw,72px);font-weight:765;letter-spacing:-.072em;line-height:1.17}
+h1 span{color:var(--green)}
+.intro p{margin:10px 0 0;font-size:clamp(15px,1.12vw,20px);color:var(--sub);letter-spacing:-.032em}
+.search{gap:10px;width:clamp(286px,26vw,420px);padding:0 16px;border-radius:14px;height:53px;border:1px solid #d8dfd8;background:#fff;color:#607067;transition:border .2s,box-shadow .2s;flex-shrink:0}
+.search:focus-within{border-color:#268363;box-shadow:0 0 0 3px #1b815019}
+.search input{min-width:0;width:100%;height:100%;padding:0;outline:0;border:0;background:none;font-weight:510;font-size:16px;color:var(--ink)}
+.search input::placeholder{color:#768278}
+.search input::-webkit-search-cancel-button{display:none}
+kbd{font:550 13px P,sans-serif;padding:3px 8px;background:var(--paper);border:1px solid var(--line);border-radius:5px}
+.search button{width:24px;height:24px;border-radius:50%;background:#e9f0eb}
+.toolbar{position:sticky;top:0;z-index:5;gap:16px;margin:0 -3px;padding:12px 3px 17px;background:var(--paper);box-shadow:0 9px 11px -8px #fafbf8}
+.filters{flex:1;min-width:0;gap:5px;overflow:auto;scrollbar-width:none;padding:4px 3px;margin:-4px -3px;overscroll-behavior-inline:contain}
+.filters::-webkit-scrollbar{display:none}
+.filters button{font-size:15px;font-weight:620;white-space:nowrap;padding:10px 16px;color:#4e5d55;border-radius:30px;min-height:42px}
+.filters button:hover{background:#e9eee9;color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:white}
+.filters button small{font-size:12px;font-weight:580;opacity:.83}
+.switch{gap:2px;border:1px solid var(--line);background:#eff2ee;padding:3px;border-radius:12px;flex-shrink:0}
+.switch button{color:#64756c;border-radius:9px;width:38px;height:34px}
+.switch button:hover{color:var(--ink)}
+.switch button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #16271d17;color:var(--ink)}
+.filters button:focus-visible,.switch button:focus-visible{outline-offset:-2px}
+.results{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--sub);padding:4px 0 19px}
+.results button{font-size:13px;color:var(--green);font-weight:660}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(32px,3vw,58px) var(--space);margin-top:9px;align-items:start}
+.entry{position:relative;min-width:0;animation:appear .35s both;animation-delay:calc(min(6,var(--n)) * 22ms)}
+.entry>a{display:block;border-radius:15px}
+.image{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:16px;background:#e8eee9;isolation:isolate}
+.image:after{content:'';position:absolute;inset:0;z-index:1;border-radius:inherit;box-shadow:inset 0 0 0 1px #14261b0c;pointer-events:none}
+.image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.15,.67,.22,1)}
+.badimg{position:absolute;inset:0;display:grid;place-items:center;color:var(--green);font-weight:800;font-size:22px;letter-spacing:-.05em}
+.caption{gap:10px;margin:16px 0 6px}
+h2{font-size:clamp(19px,1.45vw,26px);letter-spacing:-.05em;line-height:1.32;font-weight:740}
+.entry p{color:#56625c;font-size:clamp(14px,1.02vw,17px);letter-spacing:-.028em;line-height:1.57}
+.arrow{width:30px;height:30px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;color:#36463c}
+.peek{position:absolute;z-index:2;top:12px;right:12px;width:36px;height:36px;border:1px solid #fff9;background:#fffffff2;border-radius:50%;box-shadow:0 2px 12px #09231a16;backdrop-filter:blur(10px)}
+.peek:hover,.peek:focus-visible{background:var(--ink);color:#fff;border-color:var(--ink)}
+#grid.dense{grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 20px}
+.dense .caption{margin:10px 0 0}.dense h2{font-size:17px}.dense .entry p{display:none}.dense .image{border-radius:12px}.dense .arrow{width:24px;height:24px}.dense .peek{top:8px;right:8px}
+@media(hover:hover) and (pointer:fine){
+ .entry>a:hover .image img,.entry>a:focus-visible .image img{transform:scale(1.038)}
+ .entry>a:hover .arrow,.entry>a:focus-visible .arrow{background:var(--ink);color:white;transform:translate(1px,-1px)}
+ .entry>a:hover h2{color:var(--green)}
+ .peek{opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s,background .2s,color .2s}
+ .entry:hover .peek,.entry:focus-within .peek{opacity:1;transform:none}
+}
+#empty{padding:85px 8px 110px;text-align:center;border-block:1px solid var(--line)}
+#empty>svg{margin:0 auto 16px;color:var(--muted)}
+#empty h2{font-size:23px}#empty p{font-size:15px;color:var(--sub);margin:7px auto 21px}
+#empty button,.enter{font-size:15px;font-weight:670;background:var(--ink);color:#fff;padding:13px 18px;border-radius:12px;justify-content:center;gap:15px}
+#empty button:hover,.enter:hover{background:var(--green)}
+.foot{align-items:flex-start;gap:24px;margin-top:62px;padding:28px 0 46px;border-top:1px solid var(--line)}
+.foot p{font-size:14px;color:var(--sub);line-height:1.75}
+.foot strong{color:var(--ink);font-weight:700}
+.top-link{white-space:nowrap;font-weight:650;gap:8px;font-size:14px}
+dialog{padding:0;margin:auto;border-radius:23px;border:0;background:#fff;width:min(1310px,94vw);max-width:96vw;max-height:93dvh;color:var(--ink);box-shadow:0 32px 120px #051b204d;overscroll-behavior:contain}
+dialog::backdrop{background:#0c1a16b8;backdrop-filter:blur(6px)}
+dialog[open]{animation:appear .2s}
+.preview-head{padding:16px 24px;border-bottom:1px solid var(--line)}
+.controls{gap:9px}.controls span{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;min-width:60px;text-align:center}
+.controls button,.dismiss{border-radius:50%;width:37px;height:37px;background:#f0f3ef}
+.controls button:hover,.dismiss:hover{background:#e1e9e2}.controls button:disabled{opacity:.4;cursor:default}
+.contents{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(330px,1fr)}
+.preview-image{border-radius:0;align-self:center}
+.preview-info{display:flex;flex-direction:column;padding:clamp(24px,3.3vw,50px);justify-content:center}
+.meta{color:var(--green);font-size:14px;font-weight:690;letter-spacing:.01em}
+#p-title{font-size:clamp(25px,2.4vw,38px);margin:7px 0 10px;letter-spacing:-.055em}
+#p-note{font-size:16px;color:var(--sub);line-height:1.66}
+#steps{padding:0;margin:25px 0;list-style:none;counter-reset:item;display:grid;gap:13px}
+#steps li{display:flex;gap:11px;font-size:15px;line-height:1.6;counter-increment:item;align-items:flex-start}
+#steps li:before{content:counter(item);display:grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;background:#e6f2ea;color:#116344;font-size:12px;font-weight:720}
+.enter{padding:15px;font-size:16px}
+@keyframes appear{from{transform:translateY(7px);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:1380px){.filters button{font-size:14px;padding:9px 12px}.filters{gap:3px}}
+@media(max-width:1210px){:root{--edge:3.4vw}#grid{grid-template-columns:repeat(3,minmax(0,1fr))}#grid.dense{grid-template-columns:repeat(4,minmax(0,1fr))}.filters button{padding-inline:10px}.filters button small{display:none}.filters button[aria-pressed=true] small{display:block}.caption{margin-top:13px}}
+@media(max-width:980px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}#grid.dense{grid-template-columns:repeat(3,minmax(0,1fr))}.toolbar{gap:9px}.filters button{padding-inline:12px}.filters{mask-image:linear-gradient(to right,#000 calc(100% - 11px),transparent);padding-right:16px}.intro{gap:15px}h1{font-size:36px}.intro p{font-size:14px}.search{width:263px;height:48px}.contents{grid-template-columns:1.4fr 1fr}.preview-info{padding:22px}#p-note{font-size:14px}#steps{margin:18px 0}#steps li{font-size:14px}}
+@media(max-width:760px){
+ :root{--edge:20px;--space:15px}.top{height:62px}.identity{font-size:14px;gap:8px}.identity .symbol{width:22px;height:17px;background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 8px)}
+ .edition{display:none}.previous{font-size:13px;gap:5px}.previous .long{display:none}.previous .short{display:inline}
+ .intro{display:block;padding:28px 0 8px}h1{font-size:clamp(31px,7.75vw,44px)}.intro p{margin-top:7px;font-size:14px}.search{margin-top:17px;width:100%;height:46px;border-radius:12px}.search kbd{display:none}
+ .toolbar{padding-block:10px 12px;gap:8px}.filters button{font-size:13px;padding:8px 12px;min-height:36px}.switch button{width:32px;height:30px}.switch svg{width:17px}.filters button small{font-size:11px}.filters button:not([aria-pressed=true]) small{display:none}
+ .filters{gap:1px}.results{padding-top:5px;padding-bottom:10px}
+ #grid{gap:25px 16px;margin-top:7px}#grid.dense{gap:21px 13px}
+ .caption{margin:11px 0 4px;gap:5px}h2{font-size:19px}.dense h2{font-size:15px}.dense .caption{margin-top:8px}.dense .arrow{display:none}.entry p{font-size:14px}.image{border-radius:13px}.peek{width:33px;height:33px;top:8px;right:8px}.dense .peek{width:28px;height:28px}.dense .peek svg{width:15px}
+ .foot{margin-top:40px;flex-direction:column;padding:22px 0 30px}.foot p{font-size:13px}
+ dialog{border-radius:18px;width:min(95vw,560px)}.preview-head{padding:11px 16px}.contents{display:block}.preview-image{border-radius:0}.preview-info{padding:19px}.meta{font-size:12px}#p-title{font-size:24px;margin:5px 0 4px}#steps{gap:9px;margin:15px 0}.enter{font-size:15px;padding:13px}
+}
+@media(max-width:575px){#grid{grid-template-columns:1fr;row-gap:30px}#grid.dense{grid-template-columns:repeat(2,minmax(0,1fr))}.entry p{font-size:15px}h2{font-size:21px}.dense h2{font-size:15px}.caption{margin-top:13px}.arrow{background:#edf0ea;width:29px;height:29px}.arrow svg{width:17px;height:17px}.dense .image{border-radius:9px}}
+@media(max-width:370px){:root{--edge:15px}h1{font-size:28px}.previous{font-size:12px}.intro p{font-size:13px}.filters button{padding-inline:10px}.dense h2{font-size:14px}}
+@media(max-width:760px){
+ .toolbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 3px;margin-inline:-5px;padding-inline:0}
+ .filters{display:contents}.filters button{padding-inline:2px;width:100%;letter-spacing:-.03em}
+ .filters button:not(:first-child) small{display:none}
+ .switch{justify-self:center;grid-area:2/4;gap:0;padding:2px}
+ .switch button{height:30px;width:30px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body id="top">
+<div class="container">
+<header class="top">
+ <div class="identity"><i class="symbol" aria-hidden="true"></i>프로젝트 체험실 <span class="edition">VOL. 02</span></div>
+ <a href="../index.html" class="previous"><span class="long">코트 예약 · 견적 · ERP 모음</span><span class="short">기존 데모 3종</span><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16L16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a>
+</header>
+<main>
+ <div class="intro">
+  <div><h1>직접 써보는 웹앱 <span>20종</span></h1><p>제주 숙소 예약부터 배송 배차, 매장 정산까지 체험하세요.</p></div>
+  <div role="search" class="search">
+   <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M16 16l5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+   <input type="search" id="query" placeholder="업종, 기능, 앱 이름 검색" aria-label="업종, 기능, 앱 이름 검색" autocomplete="off" spellcheck="false" maxlength="60" aria-controls="grid">
+   <kbd aria-hidden="true" id="key">/</kbd><button type="button" id="clear" aria-label="검색어 지우기" hidden></button>
+  </div>
+ </div>
+ <div class="toolbar">
+  <nav aria-label="업종 선택" class="filters" id="filters"></nav>
+  <div class="switch" role="group" aria-label="보기 방식">
+   <button id="large" title="카드 보기" aria-label="카드 보기" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2h5v5H2zM11 2h5v5h-5zM2 11h5v5H2zM11 11h5v5h-5z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/></svg></button>
+   <button id="dense" title="한눈에 보기" aria-label="한눈에 보기" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1.5 1.5h3v3h-3zM7.5 1.5h3v3h-3zM13.5 1.5h3v3h-3zM1.5 7.5h3v3h-3zM7.5 7.5h3v3h-3zM13.5 7.5h3v3h-3zM1.5 13.5h3v3h-3zM7.5 13.5h3v3h-3zM13.5 13.5h3v3h-3z" fill="currentColor"/></svg></button>
+  </div>
+ </div>
+ <div class="results" id="results" hidden><span id="count" role="status" aria-live="polite"></span><button data-all>전체 보기</button></div>
+ <section id="grid" aria-label="웹앱 목록"></section>
+ <section id="empty" hidden><h2>일치하는 웹앱이 없습니다</h2><p>검색어를 줄이거나 다른 업종을 선택해 보세요.</p><button data-all>웹앱 20종 전체 보기</button></section>
+ <noscript>웹앱 목록을 보려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+</main>
+<footer class="foot">
+ <p><strong>자체 제작 데모 · 가상 데이터</strong><br>실제 개인정보를 입력하지 마세요. 예약과 주문, 결제, 연락은 실제로 이루어지지 않습니다.<br>일부 이미지와 인물은 AI로 제작했습니다.</p>
+ <a class="top-link" href="#top">맨 위로 <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3M4 9l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</footer>
+</div>
+<dialog id="preview" aria-labelledby="p-title">
+ <div class="preview-head">
+ <div class="controls"><button id="prev" aria-label="이전 웹앱"></button><span id="position"></span><button id="next" aria-label="다음 웹앱"></button></div>
+ <button id="dismiss" class="dismiss" aria-label="닫기" autofocus></button>
+ </div>
+ <div class="contents" aria-live="polite">
+ <div class="image preview-image" id="hero"></div>
+ <div class="preview-info"><div class="meta" id="p-meta"></div><h2 id="p-title"></h2><p id="p-note"></p><ol id="steps"></ol><a class="enter" id="open">직접 체험하기</a></div>
+ </div>
+</dialog>
+<script>
+'use strict'
+const fields=['전체','숙박·외식','쇼핑·생활','교육·스포츠','문화·건축','기업 운영','산업·물류']
+const works=[
+['STAY',1,'문턱','제주 독채 숙소 예약','객실과 숙박일을 고르고, 인원과 조식에 따라 달라지는 금액을 확인하세요.','두 독채의 사진과 객실 정보를 비교하세요.|입실일과 퇴실일을 고르고 인원을 정하세요.|예약을 확정한 뒤 내 예약에서 일정을 바꿔 보세요.','호텔 펜션 풀빌라 숙박 여행 제주도 체크인 달력 예약 변경'],
+['BLOOM',2,'Miette','꽃 정기배송 구독','꽃다발과 배송 주기를 정한 뒤 다음 배송을 한 번 건너뛰어 보세요.','꽃의 색감과 크기를 고르세요.|배송 간격과 첫 배송일을 선택해 구독을 시작하세요.|내 구독에서 배송 한 회를 건너뛰거나 다시 복원하세요.','꽃집 플라워 꽃배달 쇼핑몰 정기구독 정기 배송 일시정지 꽃다발 미에트'],
+['PULSE',5,'Pulse','매장 매출 분석과 정산','매장별 매출을 비교하고 성수점의 정산 차이 12,000원을 대조하세요.','그래프에서 날짜를 골라 판매 채널별 비중을 확인하세요.|정산 대조에서 성수점을 열고 누락된 쿠폰 보전액을 반영하세요.|차이가 0원이 되면 마감을 확정하세요.','펄스 BI 통계 데이터 대시보드 매출관리 매장관리 매장 분석 카페 프랜차이즈 장부 마감 CSV'],
+['ROUTE',6,'Route','배송 배차 관제','지도에서 한강 남부선을 고르고 48kg을 실을 차량을 배정하세요.','한강 남부선에 적재 가능한 차량을 배정하세요.|지도에서 정류장별 배송 물량을 확인하세요.|세 곳의 배송을 마치고 운행 일지를 확인하세요.','라우트 차량관리 운송 물류 화물 배송관리 경로 지도 배차 관제 운행 기사'],
+['PACE',3,'Tempo','러닝 코스와 활동 기록','목표 페이스를 정해 가상 코스를 달리고 구간별 기록을 비교하세요.','달리고 싶은 코스를 고르세요.|목표 페이스를 조절하고 모의 러닝을 시작하세요.|구간별 시간을 살펴보고 활동 기록을 저장하세요.','템포 운동 러닝 달리기 지도 헬스 피트니스 스포츠 활동 기록 트래킹'],
+['PET',2,'뽀글살롱','반려견 미용 예약','반려견에 맞는 미용을 예약하고 다음 방문에 참고할 기록을 남겨 보세요.','반려견과 미용 서비스를 선택하세요.|스파 추가 여부와 방문 시각을 정해 예약하세요.|미용을 마쳤다고 가정하고 완료 기록을 저장하세요.','펫 반려동물 강아지 애견 견종 미용실 동물 뷰티 살롱 예약 관리'],
+['OCR',5,'Paperlay','영수증 검수와 경비 장부','영수증 원본과 추출값의 차이를 찾아 정확한 금액을 장부에 반영하세요.','해온 로스터스의 예시 전표를 열어 보세요.|품목 합계와 다른 금액을 16,500원으로 수정하세요.|검수를 확정하고 장부 합계를 확인하세요.','페이퍼레이 OCR 문서 자동화 회계 경비관리 경비정산 재무 지출 증빙 전표 검수 CSV'],
+['FORGE',6,'Forge','생산 설비 관리','공장 도면에서 멈춘 포장 설비를 찾아 점검을 접수하고 생산을 재개하세요.','포장 설비 03의 비가동 내역을 확인하세요.|사유와 담당 반을 지정하고 점검을 진행하세요.|점검 완료 후 생산을 재개하면 가동 대수가 4대로 바뀝니다.','포지 공장 제조 스마트팩토리 MES 설비 모니터링 비가동 정비 생산관리 공정 관리'],
+['FORM',2,'Verk','가구·조명 쇼핑몰','의자의 소재와 색상을 바꿔 보고 장바구니에서 배송 희망일을 정하세요.','제품 사진을 보며 옵션과 치수를 확인하세요.|옵션을 선택하고 수량을 정해 장바구니에 담으세요.|가상 배송지와 희망일을 선택해 주문을 확정하세요.','베르크 커머스 상품 상세 인테리어 소품 판매 장바구니 가격 가구 쇼핑몰 이커머스'],
+['HIRE',5,'Folio','디자이너 채용 보드','지원자의 작업물을 검토하고 면접을 예약한 뒤 채용 단계를 바꿔 보세요.','직무별 지원자를 찾아 포트폴리오를 확인하세요.|검토 메모를 남기고 면접 일정을 정하세요.|결과를 반영해 최종 합격이나 보관함으로 이동하세요.','폴리오 HR 인사 채용관리 지원자 면접 일정 ATS 인재 채용 칸반 관리자'],
+['CLASS',3,'Owl Club','학원 출결과 수강료 관리','반별 출석을 기록하고 수강료를 일부 수납해 남은 미수금을 확인하세요.','반을 선택하고 출석부에서 출결을 기록하세요.|수납 관리에서 원생과 납부액을 선택하세요.|미수금과 변경 기록이 어떻게 바뀌는지 확인하세요.','영어학원 학생관리 학원관리 출석관리 교육 수강생 수납 미납 원생 등록 출결 부엉이 아울클럽'],
+['SUSHI',1,'유온','오마카세 좌석 예약','런치와 디너 코스를 비교하고 열 자리 중 원하는 자리를 직접 고르세요.','코스와 방문 날짜를 고르세요.|시간과 인원에 맞춰 카운터 좌석을 지정하세요.|예약을 확정하고 내 예약에서 좌석을 바꿔 보세요.','스시 식당 일식 외식 음식점 다이닝 레스토랑 예약관리 테이블 좌석 배치'],
+['EXHIBIT',4,'Frame','사진전 예매와 입장 처리','전시 작품을 살펴본 뒤 시간대별 관람권을 발권하고 입장을 처리하세요.','사진전의 네 작품을 둘러보세요.|관람일과 회차, 관람 인원을 정하고 티켓을 발권하세요.|내 티켓에서 모의 입장을 처리하세요.','프레임 전시회 문화 예술 미술관 갤러리 모바일 티켓 발권 입장권 예매 예약'],
+['WMS',6,'Rackway','창고 바코드 피킹','진열 위치를 찾고 상품 코드를 대조한 뒤 주문 수량에 맞는 상자를 고르세요.','W-118의 첫 위치 A-04를 확인하세요.|바코드 스캔에서 샘플을 읽고 수량을 맞춰 피킹하세요.|세 품목을 모두 모아 7개가 들어갈 상자로 포장하세요.','랙웨이 WMS 재고관리 재고 시스템 바코드 스캔 창고관리 포장 물류 입고 출고 로케이션'],
+['ARCH',4,'Mado','건축 작품과 설계 상담','참고할 건축 작품을 고르고 공간의 용도와 면적을 담은 설계 요청서를 만드세요.','건축 사진을 넘겨 보며 참고 작품을 고르세요.|작품 정보에서 상담 준비를 시작하세요.|용도와 면적, 희망 착수 시점을 정해 요청서를 확인하세요.','마도 건축사무소 건축사 건축 설계 상담 포트폴리오 인테리어 공간 주거 건설 기업 홈페이지'],
+['PRICE',2,'Pivot','상품 판매가 추적','예시 판매처 세 곳의 배송비 포함 가격을 비교하고 목표가 도달 여부를 확인하세요.','헤드폰 상품을 선택하세요.|목표 가격에 230000을 입력해 설정하세요.|오늘 가격을 갱신하고 목표 도달 표시를 확인하세요.','피벗 가격비교 최저가 상품 쇼핑몰 가격 추적 판매가 수집 가격 모니터링 자동화 CSV'],
+['FIT',3,'Sola','필라테스 수강권 관리','정원이 찬 수업에 대기를 신청하고 빈자리가 생기면 예약으로 전환하세요.','시간표에서 정원이 찬 수업을 찾으세요.|대기를 신청한 뒤 내 수업에서 빈자리 발생을 체험하세요.|예약으로 전환하고 수강권 차감 내역을 확인하세요.','솔라 회원권 운동 헬스장 피트니스 PT 클래스 예약 수업 수강권 회원관리 대기 신청 출석'],
+['INBOX',5,'Thread','고객 문의 통합 관리','메일과 채팅 문의를 한곳에서 보고 담당자를 배정해 답변 초안을 남기세요.','공방에 들어온 단체 체험 견적 문의를 여세요.|문의 요약을 읽고 담당자와 분류를 정하세요.|답변을 다듬고 기록한 뒤 완료함에서 확인하세요.','스레드 메일 채팅 단체 견적 고객지원 상담관리 CS CRM 문의함 답변 자동화 카카오톡'],
+['SOLAR',6,'Solar','태양광 발전 모니터링','출력이 낮은 발전 구역을 점검하고 다음 시간의 측정값과 비교하세요.','발전소 도면에서 B구역을 고르세요.|담당 반을 지정해 점검을 접수하고 결과를 등록하세요.|다음 시각의 가상 데이터를 불러와 출력 변화를 확인하세요.','솔라 전력 에너지 인버터 신재생 발전소 발전량 태양광 관제 시설 대시보드 차트 점검'],
+['FIX',2,'Patchroom','쇼핑몰 오류 수정 전후','이미지와 모바일 버튼 오류를 하나씩 수정하고 원본과 비교해 보세요.','예시 쇼핑몰에 접수된 오류 세 가지를 확인하세요.|수정 항목을 적용하고 원본 화면과 비교하세요.|검사를 다시 실행하고 재입고 알림 신청을 체험하세요.','패치룸 웹사이트 유지보수 오류수정 모바일 반응형 홈페이지 수정 개발 버그 점검 QA 쇼핑몰']
+]
+const by=id=>document.getElementById(id)
+const grid=by('grid'),preview=by('preview'),query=by('query')
+const svg=(d,size=19)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+const diagonal=svg('M5 19L19 5M6 5H19V18',20)
+const expand=svg('M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14',18)
+const closeIcon=svg('M6 6L18 18M18 6L6 18',18)
+by('clear').innerHTML=by('dismiss').innerHTML=closeIcon
+by('prev').innerHTML=svg('M15 5L8 12L15 19')
+by('next').innerHTML=svg('M9 5L16 12L9 19')
+by('open').insertAdjacentHTML('beforeend',diagonal)
+let field=0,visible=[],position=0
+const normalize=t=>t.normalize('NFKC').toLowerCase().replace(/[\s·.,\-·/]/g,'')
+const catalog=works.map(([id,k,name,title,desc,steps,tags],index)=>({
+ id,k,name,title,desc,steps:steps.split('|'),index,
+ href:'./'+id+'/index.html',src:'./'+id+'/cover.webp',
+ keywords:normalize([id,fields[k],name,title,desc,steps,tags].join(' '))
+}))
+function imageMarkup(item,eager){
+ return '<img src="'+item.src+'" alt="" width="960" height="720" loading="'+(eager?'eager':'lazy')+'" decoding="async">'
+}
+document.addEventListener('error',event=>{
+ const el=event.target
+ if(el.tagName==='IMG'){
+  const replacement=document.createElement('span')
+  replacement.className='badimg'
+  replacement.textContent=el.getAttribute('src').split('/')[1]||'웹앱'
+  el.replaceWith(replacement)
+ }
+},true)
+by('filters').innerHTML=fields.map((label,k)=>'<button data-field="'+k+'" aria-pressed="'+(k===0)+'" aria-controls="grid">'+label+'<small>'+(k===0?catalog.length:catalog.filter(w=>w.k===k).length)+'</small></button>').join('')
+function card(item,i){
+ return '<article class="entry" style="--n:'+i+'">'+
+  '<a href="'+item.href+'" aria-label="'+item.title+' 체험하기">'+
+   '<div class="image">'+imageMarkup(item,i<8)+'</div>'+
+   '<div class="caption"><h2>'+item.title+'</h2><span class="arrow">'+diagonal+'</span></div>'+
+   '<p>'+item.desc+'</p>'+
+  '</a>'+
+  '<button class="peek" title="크게 보기 · 체험 순서" aria-label="'+item.title+' 크게 보기 및 체험 순서" aria-haspopup="dialog" data-peek="'+i+'">'+expand+'</button></article>'
+}
+function paint(){
+ const words=query.value.trim().split(/\s+/).map(normalize).filter(Boolean)
+ visible=catalog.filter(x=>(field===0||x.k===field)&&words.every(term=>x.keywords.includes(term)))
+ grid.innerHTML=visible.map(card).join('')
+ by('empty').hidden=visible.length>0
+ by('results').hidden=!visible.length||(!words.length&&field===0)
+ by('count').textContent=(field?fields[field]+' · ':'')+(words.length?'검색 결과 ':'')+visible.length+'개'
+ by('key').hidden=Boolean(query.value)
+ by('clear').hidden=!query.value
+}
+function scrollBack(){
+ const top=by('filters').parentElement
+ if(top.getBoundingClientRect().top<1&&window.scrollY>145)window.scrollTo({top:0,behavior:'instant'})
+}
+function applyField(k){
+ field=k
+ const list=[...by('filters').querySelectorAll('button')]
+ list.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===field)))
+ const target=list[field]
+ by('filters').scrollLeft=Math.max(0,target.offsetLeft-by('filters').clientWidth/2+target.offsetWidth/2)
+ scrollBack()
+ paint()
+}
+by('filters').onclick=e=>{
+ const b=e.target.closest('[data-field]')
+ if(b)applyField(+b.dataset.field)
+}
+query.addEventListener('input',paint)
+by('clear').onclick=()=>{query.value='';paint();query.focus()}
+document.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{query.value='';applyField(0);by('filters').firstElementChild.focus({preventScroll:true})})
+function changeLayout(dense){
+ grid.classList.toggle('dense',dense)
+ by('large').setAttribute('aria-pressed',String(!dense))
+ by('dense').setAttribute('aria-pressed',String(dense))
+ scrollBack()
+}
+by('large').onclick=()=>changeLayout(false)
+by('dense').onclick=()=>changeLayout(true)
+function detail(i){
+ if(!visible.length)return
+ position=(i+visible.length)%visible.length
+ const x=visible[position]
+ by('position').textContent=String(position+1).padStart(2,'0')+' / '+String(visible.length).padStart(2,'0')
+ by('next').disabled=by('prev').disabled=visible.length===1
+ by('hero').innerHTML=imageMarkup(x,true)
+ by('hero').firstElementChild.alt=x.title+' 미리보기'
+ by('p-meta').textContent=fields[x.k]+'   /   '+x.name
+ by('p-title').textContent=x.title
+ by('p-note').textContent=x.desc
+ by('steps').innerHTML=x.steps.map(step=>'<li>'+step+'</li>').join('')
+ by('open').href=x.href
+ if(!preview.open)preview.showModal()
+ preview.scrollTop=0
+}
+grid.onclick=e=>{const b=e.target.closest('button[data-peek]');if(b)detail(+b.dataset.peek)}
+by('next').onclick=()=>detail(position+1)
+by('prev').onclick=()=>detail(position-1)
+by('dismiss').onclick=()=>preview.close()
+preview.onclick=e=>{
+ if(e.target!==preview)return
+ const r=preview.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)preview.close()
+}
+let touch
+by('hero').addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true})
+by('hero').addEventListener('touchend',e=>{
+ if(!touch)return
+ const t=e.changedTouches[0],dx=t.clientX-touch.clientX,dy=t.clientY-touch.clientY
+ if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)detail(position+(dx<0?1:-1))
+ touch=null
+},{passive:true})
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return
+ if(preview.open){
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();detail(position+(e.key==='ArrowRight'?1:-1))}
+  return
+ }
+ if(e.key==='/'&&e.target!==query){e.preventDefault();query.focus()}
+ if(e.key==='Escape'&&e.target===query){e.preventDefault();query.value='';paint();query.blur()}
+})
+paint()
+</script>
+</body>
+</html>
