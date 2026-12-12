@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f8faf6">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self' file:; font-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>위시켓 프로젝트 체험실</title>
+<style>
+@font-face{font-family:Demo;src:url('../assets/type.woff2') format('woff2');font-weight:100 950;font-display:swap}
+:root{--ink:#14231e;--muted:#526159;--green:#006849;--paper:#f8faf6;--line:#d6e1da;--pad:clamp(14px,2.1vw,36px);font:500 16px/1.5 Demo,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--paper);letter-spacing:-.022em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;caret-color:var(--green);scrollbar-color:#81978b var(--paper)}
+*{box-sizing:border-box}
+::selection{background:#b6edd3;color:#113a2a}
+body,h1,h2,p,blockquote{margin:0}
+body{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header,button,a,.group,.context{display:flex;align-items:center}
+header{gap:1rem;justify-content:space-between;min-height:54px;padding:4px var(--pad);border-bottom:1px solid var(--line)}
+.group,.context{min-width:0;gap:14px}
+h1{font-size:1rem;letter-spacing:-.03em;line-height:1.3;font-weight:770}
+.context span{font-size:.8rem;font-weight:650;color:var(--green)}
+#hint{font-size:.91rem;line-height:1.38;color:var(--muted);border-left:1px solid #bdcfc4;padding-left:14px}
+button,a{font:inherit;letter-spacing:inherit;min-height:44px;justify-content:center;text-align:center;gap:9px;font-weight:690;font-size:.94rem;line-height:1.34;color:var(--ink);background:transparent;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;text-decoration:none;text-underline-offset:.22em}
+button:focus-visible,a:focus-visible,blockquote:focus-visible{outline:3px solid #118059;outline-offset:2px}
+svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.primary{background:var(--green);color:white}
+#ask{flex:none;font-size:.9rem;min-height:44px}
+#ask svg{width:16px;height:16px}
+@media(hover:hover){button:hover{background:#dfede5}.primary:hover{background:#034831}}
+button:active,a:active{opacity:.82}
+iframe{display:block;width:100%;height:100%;min-width:0;min-height:0;border:0;background:white}
+dialog{width:min(490px,calc(100% - 32px));max-width:none;max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px - env(safe-area-inset-top) - env(safe-area-inset-bottom));margin:auto;padding:clamp(20px,5vw,32px);background:white;color:var(--ink);border:none;border-radius:20px;box-shadow:0 22px 66px #001e1833;overscroll-behavior:contain}
+dialog::backdrop{background:#081b16a6}
+#close{position:absolute;right:10px;top:10px;width:44px;padding:0}
+#close svg{width:22px;height:22px}
+h2{font-size:clamp(1.29rem,4vw,1.56rem);font-weight:770;line-height:1.32;letter-spacing:-.035em;margin:0 30px 6px 0}
+#explain,#status{font-size:.89rem;line-height:1.5;color:var(--muted)}
+blockquote{padding:17px 0;margin:20px 0 13px;border-block:1px solid var(--line);line-height:1.65;white-space:pre-line;user-select:text;-webkit-user-select:text}
+#copy{background:#e7f3ec;color:#075539;width:100%}
+#copy:hover{background:#d9ede2}
+#status:not(:empty){margin-top:9px;color:var(--green)}
+.guide{font-size:.94rem;line-height:1.6;margin:22px 0 16px;color:#394f46}
+.guide strong{font-weight:730;color:var(--ink)}
+dialog a{min-height:48px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:720px){
+  header{gap:8px;min-height:56px}
+  .group{display:block;flex:1}
+  .context{gap:8px}
+  .context span{font-size:.69rem}
+  h1{font-size:.88rem}
+  #hint{border:0;padding:0;font-size:.79rem;margin-top:2px}
+  #ask{font-size:.84rem;padding-inline:12px;gap:4px}
+}
+@media(max-width:385px){
+  header{padding-inline:10px}
+  #ask{font-size:.82rem;padding-inline:10px}
+  #ask svg{display:none}
+  .context span{font-size:.68rem}
+  #hint{font-size:.765rem}
+}
+@media(max-width:345px){.context span{display:none}}
+@media(prefers-reduced-motion:no-preference){
+  dialog[open]{animation:enter .22s cubic-bezier(.16,1,.3,1)}
+  @keyframes enter{from{opacity:.5;transform:translateY(10px)}}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="group">
+    <div class="context"><h1 id="name">프로젝트 체험실</h1><span>가상 데이터 · 자체 데모</span></div>
+    <p id="hint">관심 있는 기능을 골라 보세요</p>
+  </div>
+  <button class="primary" id="ask" type="button" aria-haspopup="dialog" aria-controls="request">이 기능 의뢰하기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+</header>
+<iframe title="프로젝트 체험실" id="demo" referrerpolicy="no-referrer"></iframe>
+<dialog id="request" aria-labelledby="title" aria-describedby="explain">
+  <button type="button" id="close" aria-label="닫고 데모로 돌아가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  <h2 id="title">프로젝트 의뢰 예시</h2>
+  <p id="explain">가상 데이터로 만든 자체 데모입니다. 아래 예문은 복사만 되며 자동으로 전송되지 않습니다.</p>
+  <blockquote id="example" tabindex="-1"></blockquote>
+  <button id="copy" type="button" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg><span id="label">의뢰 예문 복사</span></button>
+  <p id="status" role="status" aria-live="polite"></p>
+  <p class="guide">모집 중인 프로젝트가 있다면 위시켓 프로필에서 <strong>지원 요청</strong>을 보내세요. 처음이라면 위시켓에서 <strong>프로젝트 등록</strong>을 먼저 진행해 주세요.</p>
+  <a class="primary" href="https://www.wishket.com/partners/p/thenthenthen/" target="_blank" rel="noopener noreferrer">위시켓 프로필로 이동<span class="sr"> (새 탭에서 열기)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+</dialog>
+<noscript>이 화면은 자바스크립트가 필요합니다. <a href="../index.html">체험실 열기</a></noscript>
+<script>
+'use strict';
+const demos = new Map([
+  ["RALLY", ["테니스 예약","코트 예약 시간을 바꿔 보세요","회원이 코트를 예약하거나 시간을 변경하면 운영자 시간표에도 반영되는 예약 서비스를 만들고 싶습니다. 라켓 대여와 예약 취소도 함께 관리하려고 합니다."]],
+  ["CRM", ["인테리어 견적","오크를 월넛으로 바꿔 보세요","인테리어 상담부터 견적 수정까지 한곳에서 관리하고 싶습니다. 마감재가 달라질 때 금액과 예산 차이가 자동으로 계산되고, 이전 견적과 비교할 수 있으면 좋겠습니다."]],
+  ["ERP", ["원두 재고 관리","부족한 원두 6kg을 생산해 보세요","주문별 부족 재고를 확인하고 생산과 입고, 출고를 이어서 처리하고 싶습니다. 거래명세서에서 원두의 생산 번호도 확인해야 합니다."]],
+  ["OCR", ["영수증 검수","금액을 16,500원으로 고쳐 보세요","영수증의 상호와 날짜, 금액을 자동으로 추출하고 싶습니다. 잘못 읽은 금액은 원본과 대조해 수정한 뒤 경비 장부에 반영하려고 합니다."]],
+  ["INBOX", ["고객 상담","단체 견적 담당자를 정해 보세요","여러 채널에서 들어오는 문의를 한 화면에서 분류하고 싶습니다. 문의 요약과 담당자 배정, 답변 초안 작성과 처리 이력까지 필요합니다."]],
+  ["ARCH", ["건축사무소","작품을 골라 설계를 요청해 보세요","설계 사례를 사진으로 보여 주는 홈페이지를 만들고 싶습니다. 고객이 마음에 드는 작품을 고른 뒤 공간의 용도와 면적을 담아 상담을 요청할 수 있으면 좋겠습니다."]],
+  ["FIX", ["쇼핑몰 오류 수정","모바일 버튼을 고쳐 보세요","모바일에서 상품 이미지와 버튼이 제대로 표시되지 않는 문제를 해결하고 싶습니다. 원인을 진단하고 수정 전후 화면과 주요 기능을 함께 확인하려고 합니다."]],
+  ["PRICE", ["가격 추적","목표가를 23만 원으로 설정해 보세요","상품별로 판매처의 가격과 배송비를 비교하고 싶습니다. 정해진 시각마다 가격을 갱신하고 목표가에 도달한 상품을 한눈에 확인하고 싶습니다."]],
+  ["STAY", ["숙소 예약","인원별 요금을 비교해 보세요","객실별 숙박 일정과 인원, 조식 옵션에 따라 요금이 계산되는 예약 사이트가 필요합니다. 고객이 예약 내역을 확인하고 날짜를 변경할 수 있으면 좋겠습니다."]],
+  ["PULSE", ["지점별 정산","성수점 정산 차이를 맞춰 보세요","매장별 매출과 판매 채널별 정산 내역을 비교하고 싶습니다. 쿠폰 보전액이 누락된 거래를 찾아 반영하고 지점별 마감을 확정하려고 합니다."]],
+  ["CLASS", ["학원 관리","수강료를 일부만 수납해 보세요","반별 출결과 수강료를 한 화면에서 관리하고 싶습니다. 수강료를 나누어 낼 때마다 남은 미수금과 변경 이력을 확인할 수 있어야 합니다."]],
+  ["WMS", ["창고 피킹","A-04에서 바코드를 읽어 보세요","주문한 상품의 진열 위치를 안내하고 바코드로 상품과 수량을 검증하는 시스템이 필요합니다. 피킹을 마치면 포장까지 처리하려고 합니다."]],
+  ["ROUTE", ["배송 배차","한강 남부선에 차를 배정해 보세요","배송 코스별 물량과 차량 적재 한도를 비교해 배차하고 싶습니다. 지도에서 배송 순서를 확인하고 완료 기록을 운행 일지에 남기려 합니다."]],
+  ["FORGE", ["생산 설비","포장 설비 03을 점검해 보세요","공장 도면에서 멈춘 설비를 찾아 점검 담당자를 지정하고 싶습니다. 정비 시작부터 생산 재개까지 걸린 시간과 사유도 기록하려고 합니다."]],
+  ["SOLAR", ["태양광 관제","B구역의 출력을 비교해 보세요","태양광 설비의 구역별 출력을 비교하고 이상이 있는 구역에 점검을 요청하고 싶습니다. 정비 전후의 발전량도 확인하려고 합니다."]],
+  ["BLOOM", ["꽃 정기배송","다음 배송을 건너뛰어 보세요","꽃다발과 배송 주기를 직접 선택할 수 있는 구독 서비스가 필요합니다. 고객이 다음 배송을 한 번 쉬거나 다시 받도록 일정을 조정할 수 있으면 좋겠습니다."]],
+  ["FORM", ["가구 쇼핑몰","의자의 소재를 바꿔 보세요","가구의 소재와 색상에 따라 제품 사진과 옵션이 달라지는 쇼핑몰이 필요합니다. 장바구니에서 수량과 배송 희망일도 선택하게 하고 싶습니다."]],
+  ["FIT", ["필라테스 수업","마감 수업에 대기 신청해 보세요","회원이 마감된 수업에 대기를 신청하고 빈자리가 나면 예약으로 전환하는 기능이 필요합니다. 수강권 차감 내역도 함께 보여 주고 싶습니다."]],
+  ["PET", ["반려견 미용","미용 후 방문 기록을 남겨 보세요","반려견별로 미용 서비스와 방문 시간을 정하는 예약 시스템이 필요합니다. 지난 미용 내역을 참고해 다음 방문을 예약할 수 있으면 좋겠습니다."]],
+  ["SUSHI", ["오마카세 예약","예약한 좌석을 옮겨 보세요","고객이 코스와 시간을 고른 뒤 좌석 배치도에서 원하는 자리를 직접 예약하게 하고 싶습니다. 예약 후 인원과 좌석 변경도 지원해야 합니다."]],
+  ["EXHIBIT", ["사진전 예매","티켓으로 입장 처리해 보세요","전시 작품을 둘러보고 회차별로 관람권을 예매하는 사이트가 필요합니다. 회차마다 입장 인원을 관리하고 발급한 티켓으로 입장을 확인하려고 합니다."]],
+  ["PACE", ["러닝 기록","목표 페이스를 바꿔 보세요","코스와 목표 페이스를 정한 뒤 러닝 기록을 남기는 앱을 만들고 싶습니다. 운동을 마치면 구간별 기록과 지난 활동을 비교할 수 있으면 좋겠습니다."]],
+  ["HIRE", ["채용 관리","지원자의 면접 일정을 잡아 보세요","지원자별 포트폴리오와 검토 메모를 모아 보고 싶습니다. 면접 일정을 정하고 채용 단계를 바꿀 때마다 진행 이력이 남으면 좋겠습니다."]]
+]);
+const fallback=['프로젝트 체험실','관심 있는 기능을 골라 보세요','업무에 맞는 웹앱을 의뢰하고 싶습니다. 먼저 고객이 사용하는 화면과 담당자가 관리하는 기능을 나눠 개발 범위를 정하려고 합니다.'];
+const by=id=>document.getElementById(id);
+const app=by('demo'), sheet=by('request'), ask=by('ask'), example=by('example');
+const root=new URL('../',location.href);
+const paths=new Map();
+for(const id of demos.keys()){
+  const prefix=['RALLY','CRM','ERP'].includes(id)?'':'volume2/';
+  paths.set(id,new URL(prefix+id+'/',root));
+}
+const active=new URL(location.href).searchParams.get('demo');
+const local=location.protocol==='file:';
+let current, revision=0;
+function resetCopy(){
+  revision++;
+  by('label').textContent='의뢰 예문 복사';
+  by('status').textContent='';
+}
+function showContext(key){
+  const id=demos.has(key)?key:null;
+  if(current===id)return;
+  current=id;
+  const [name,hint,request]=demos.get(id)||fallback;
+  by('name').textContent=name;
+  by('hint').textContent=hint;
+  by('title').textContent=id?name+' 의뢰 예시':'프로젝트 의뢰 예시';
+  ask.firstChild.nodeValue=id?'이 기능 의뢰하기':'프로젝트 의뢰하기';
+  app.title=name+' 체험 화면';
+  document.title=name+' | 위시켓 프로젝트 체험실';
+  example.textContent=request+'\n\n우선 구현할 범위와 예상 기간, 비용을 제안해 주세요.';
+  resetCopy();
+}
+function syncFrame(){
+  // Keep the request aligned when a visitor switches demos via the in-frame hub.
+  let url;
+  try{url=new URL(app.contentWindow.location.href)}catch{
+    if(!local)showContext(null);
+    return;
+  }
+  if(url.protocol==='about:')return;
+  const directory=url.pathname.replace(/index\.html$/,'');
+  let key=null;
+  for(const [id,path] of paths){
+    if(url.origin===path.origin && directory===path.pathname){key=id;break}
+  }
+  showContext(key);
+  if(local)return;
+  const parentURL=new URL(location.href);
+  if(key)parentURL.searchParams.set('demo',key);
+  else parentURL.searchParams.delete('demo');
+  if(parentURL.href!==location.href)history.replaceState(null,'',parentURL.href);
+}
+function closePanel(){sheet.close()}
+ask.addEventListener('click',()=>{
+  resetCopy();
+  sheet.showModal();
+  sheet.scrollTop=0;
+});
+sheet.addEventListener('close',()=>{
+  resetCopy();
+  window.getSelection()?.removeAllRanges();
+  ask.focus({preventScroll:true});
+});
+by('close').addEventListener('click',closePanel);
+sheet.addEventListener('click',event=>{
+  if(event.target!==sheet)return;
+  const r=sheet.getBoundingClientRect();
+  if(event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom)closePanel();
+});
+by('copy').addEventListener('click',async()=>{
+  const rev=++revision;
+  try{
+    await navigator.clipboard.writeText(example.textContent);
+    if(rev!==revision)return;
+    by('label').textContent='복사 완료';
+    by('status').textContent='위시켓에 붙여 넣고 필요한 부분만 바꿔 쓰세요.';
+  }catch{
+    if(rev!==revision)return;
+    by('label').textContent='의뢰 예문 복사';
+    by('status').textContent='예문을 선택했습니다. 복사 메뉴 또는 Ctrl+C, ⌘C를 사용해 주세요.';
+    example.focus({preventScroll:true});
+    const range=document.createRange();
+    range.selectNodeContents(example);
+    const selection=window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
+});
+showContext(active);
+app.addEventListener('load',syncFrame);
+app.src=new URL(local?'index.html':'',paths.get(active)||root).href;
+</script>
+</body>
+</html>
