@@ -1,0 +1,43 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self' file:; frame-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>가격·배송비를 엑셀로 체험 · 웹인스튜디오</title><meta name="description" content="목표가를 23만 원으로 바꿔 보세요. 웹인스튜디오의 자체 제작 시연입니다.">
+<meta property="og:title" content="가격·배송비를 엑셀로 · 웹인스튜디오"><meta property="og:description" content="목표가를 23만 원으로 바꿔 보세요."><meta property="og:image" content="https://webinstudio-plugins.github.io/studio-demos/volume2/PRICE/cover.webp">
+<style>
+@font-face{font-family:Demo;src:url(../../assets/type.woff2) format("woff2");font-style:normal;font-weight:100 950;font-display:swap}
+*{box-sizing:border-box}body,h1,h2,p,blockquote{margin:0}body{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);color:#112c27;background:#fbfbf9;font:500 16px/1.5 Demo,"Malgun Gothic",sans-serif;letter-spacing:-.022em;word-break:keep-all;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header,.context,.actions,a,button,.choice{display:flex;align-items:center}header{min-height:64px;justify-content:space-between;padding:7px clamp(14px,3vw,52px);gap:14px;border-bottom:1px solid #d8dfda;background:white}.context{gap:18px}.context h1{font-size:17px;line-height:1.32;letter-spacing:-.035em}small{font-size:12px;color:#42685f;font-weight:670}.context p{color:#4b615b;border-left:1px solid #c9d5d2;padding-left:18px;font-size:14px}.actions{gap:9px;flex:none}button,a{font:inherit;color:inherit;letter-spacing:inherit;font-weight:690;text-decoration:none;justify-content:center;gap:7px;background:transparent;padding:10px 15px;border:0;border-radius:9px;cursor:pointer;min-height:44px;font-size:15px}button:hover{background:#eaf1ee}.main{background:#074f41;color:#fff}.main:hover{background:#023e30}a:focus-visible,button:focus-visible,blockquote:focus-visible{outline:3px solid #067e68;outline-offset:2px}svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}iframe{width:100%;height:100%;min-width:0;min-height:0;border:0;display:block}
+dialog{margin:auto;max-width:none;width:min(486px,calc(100vw - 28px));padding:28px;color:inherit;border:0;border-radius:18px;max-height:90vh;max-height:calc(100dvh - 34px);box-shadow:0 22px 96px #0c211d30;overscroll-behavior:contain}dialog::backdrop{background:#051c18a8}#close{position:absolute;top:9px;right:9px;width:44px;padding:0}#close svg{width:22px;height:22px}h2{font-size:23px;line-height:1.35;letter-spacing:-.04em;margin:4px 10px 16px 0}.options{display:grid;gap:5px}.choice{display:grid;grid-template-columns:1fr auto;gap:10px;padding:11px 12px;text-align:left;width:100%;background:#f4f6f5;border:1px solid transparent;color:#35483e}.choice[aria-pressed=true]{background:#e7f5ed;color:#074f41;border-color:#12715e}.choice[aria-pressed=true] b:before{content:'✓ ';font-size:14px}.choice span{font-variant-numeric:tabular-nums}#scope{font-size:15px;margin:10px 0 5px}.note,#status{color:#566660;font-size:14px}blockquote{margin:18px 0 8px;border-top:1px solid #dce3e0;padding:16px 0 5px;font-size:17px;font-weight:620;line-height:1.55;user-select:text;-webkit-user-select:text}#copy,dialog a{width:100%;min-height:47px}#copy{background:#eaf1ee;color:#014f40}#status{margin:10px 0 16px}#jump{white-space:nowrap}
+@media(max-width:800px){.context{display:block}.context p{display:none}.context h1{font-size:15px}small{font-size:11px}header{gap:5px;padding:5px 12px;min-height:57px}.actions{gap:3px}.actions>*{font-size:13px;padding:9px 10px}#jump svg{width:14px}.wide{display:none}dialog{padding:22px}h2{font-size:21px}}
+@media(min-width:801px){.short{display:none}}@media(max-width:370px){header{padding-inline:8px}.actions>*{padding-inline:7px;font-size:12px}.context h1{font-size:14px}#jump svg{display:none}dialog{padding:18px}.choice{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:slide .18s ease-out}@keyframes slide{from{opacity:.2;transform:translateY(8px)}}}
+</style></head>
+<body><header><div class="context"><div><small>웹인스튜디오 · 자체 데모</small><h1>가격 수집</h1></div><p>목표가를 23만 원으로 바꿔 보세요.</p></div>
+<div class="actions"><button id="open" aria-controls="box" aria-haspopup="dialog"><span class="wide">가격과 문의 예시</span><span class="short">가격 보기</span></button>
+<a class="main" id="jump" href="https://kmong.com/gig/891786" target="_blank" rel="noopener noreferrer">크몽 상품 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></div></header>
+<iframe id="frame" title="가격 수집 가상 데이터 체험" src="../../volume2/PRICE/index.html" referrerpolicy="no-referrer"></iframe>
+<dialog id="box" aria-labelledby="title"><button id="close" aria-label="체험 계속하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<small>가격 수집 · 작업 범위 선택</small><h2 id="title">매일 반복하는 가격 조사, 어디까지 맡길까요?</h2>
+<div class="options" role="group" aria-label="작업 범위"><button class="choice"><b>엑셀 한 번 받기</b><span>5만 원</span></button><button class="choice"><b>매일 자동 실행</b><span>15만 원</span></button><button class="choice"><b>여러 사이트 통합</b><span>39만 원</span></button></div><p id="scope"></p><p class="note">시연에 나오는 비교 화면과 목표가 기능은 별도 협의가 필요합니다.</p>
+<blockquote id="quote" tabindex="-1"></blockquote><button id="copy">문의 문장 복사</button>
+<p id="status" role="status" aria-live="polite">크몽 상품에서 ‘문의하기’를 누른 뒤 붙여 넣으세요. 자동 전송되거나 결제되지 않습니다.</p>
+<a class="main" href="https://kmong.com/gig/891786" target="_blank" rel="noopener noreferrer">크몽에서 가격 수집 상담하기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></dialog>
+<script>
+const $=id=>document.getElementById(id),box=$('box'),options=[["엑셀 한 번 받기", "5만 원", "수집이 허용된 정적 사이트 한 곳을 엑셀로 정리합니다.", "한 사이트의 상품명, 가격, 배송비를 엑셀로 한 번 받고 싶어요. 수집 가능 여부와 일정을 알려 주세요."], ["매일 자동 실행", "15만 원", "윈도우에서 정해진 시각에 실행하는 프로그램입니다.", "윈도우에서 매일 아침 판매가와 배송비를 수집하고 싶어요. 필요한 자료와 견적을 알려 주세요."], ["여러 사이트 통합", "39만 원", "여러 사이트의 데이터를 저장하고 보고서로 정리합니다.", "여러 판매처의 가격과 배송비를 모아 정기 보고서를 받고 싶어요. 가능한 범위와 비용을 알려 주세요."]],selection=Array.from(document.querySelectorAll('.choice'));
+let rev=0;
+function pick(i){
+ rev++;
+ selection.forEach((b,k)=>b.setAttribute('aria-pressed',k===i?'true':'false'));
+ $('scope').textContent=options[i][2];$('quote').textContent=options[i][3];$('copy').textContent='문의 문장 복사';
+ $('status').textContent='크몽 상품에서 ‘문의하기’를 누른 뒤 붙여 넣으세요. 자동 전송되거나 결제되지 않습니다.';
+}
+selection.forEach((b,i)=>b.onclick=()=>pick(i));pick(0);
+$('open').onclick=()=>{box.showModal();box.scrollTop=0};$('close').onclick=()=>box.close();
+box.addEventListener('click',e=>{if(e.target!==box)return;const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()});
+box.onclose=()=>{pick(selection.findIndex(b=>b.getAttribute('aria-pressed')==='true'));$('open').focus({preventScroll:true})};
+$('copy').onclick=async()=>{const v=++rev;try{await navigator.clipboard.writeText($('quote').textContent);if(v!==rev)return;
+$('copy').textContent='복사 완료';$('status').textContent='복사했습니다. 아래 버튼으로 상품을 열어 크몽 문의창에 붙여 넣으세요.'}
+catch{if(v!==rev)return;const range=document.createRange();range.selectNodeContents($('quote'));$('quote').focus();const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);$('status').textContent='문장을 선택했습니다. 길게 눌러 복사하거나 Ctrl+C 또는 ⌘C를 눌러 주세요.'}};
+$('frame').addEventListener('load',()=>{let mismatch=false;try{const path=$('frame').contentWindow.location.pathname;mismatch=!path.includes('/volume2/PRICE/')}catch{}if(mismatch)location.replace('../../index.html')});
+</script></body></html>
