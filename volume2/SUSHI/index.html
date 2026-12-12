@@ -1,5 +1,20 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; font-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>유온 · 스시 오마카세</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; font-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>유온 · 스시 오마카세</title>
+<link rel="canonical" href="https://webinstudio-plugins.github.io/studio-demos/volume2/SUSHI/">
+<meta name="description" content="런치와 디너 코스를 비교하고 열 자리 중 원하는 자리를 직접 고르세요. 웹인스튜디오가 가상 데이터로 만든 체험용 예시입니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="웹인스튜디오 체험실">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="오마카세 좌석 예약 | 유온 · 자체 데모">
+<meta property="og:description" content="런치와 디너 코스를 비교하고 열 자리 중 원하는 자리를 직접 고르세요. 웹인스튜디오가 가상 데이터로 만든 체험용 예시입니다.">
+<meta property="og:url" content="https://webinstudio-plugins.github.io/studio-demos/volume2/SUSHI/">
+<meta property="og:image" content="https://webinstudio-plugins.github.io/studio-demos/volume2/SUSHI/cover.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="유온 · 오마카세 좌석 예약 데모">
+<meta name="twitter:card" content="summary_large_image">
+<style>
 @font-face{font-family:Pr;src:url(../type.woff2) format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
 :root{--ink:#22221e;--bg:#fff;--dim:#72726d;--line:#deded8;--button:var(--ink);--button-ink:var(--bg);--radius:7px;--pad:clamp(20px,5vw,105px);--serif:Georgia,'Times New Roman',Batang,serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -169,7 +184,8 @@ header{padding:14px var(--pad)}.brand{font-size:19px;letter-spacing:4px;gap:8px}
  .reserve .cta{gap:11px}
 }
 @media(max-width:359px){.brand{font-size:17px;letter-spacing:3px}.brand svg{width:24px}.legend{font-size:10px}.week button{font-size:13px}.seat{font-size:12px}.counter{gap:8px}.reserve strong{font-size:18px}.reserve small{font-size:11px}.title h2{font-size:21px}}
-</style></head><body><main id="app"></main><dialog id="sheet" aria-labelledby="mh"></dialog><dialog id="ask" aria-labelledby="asktitle"></dialog><div role="status" id="toast"></div><script>
+</style>
+</head><body><main id="app"></main><dialog id="sheet" aria-labelledby="mh"></dialog><dialog id="ask" aria-labelledby="asktitle"></dialog><div role="status" id="toast"></div><script>
 const APP='SUSHI'
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)],root=$('#app'),mod=$('#sheet'),asker=$('#ask')
 const pad=n=>String(n).padStart(2,'0'),money=n=>n.toLocaleString('ko-KR')+'원',num=n=>n.toLocaleString('ko-KR'),copy=v=>JSON.parse(JSON.stringify(v))

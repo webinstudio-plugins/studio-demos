@@ -1,4 +1,19 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' data: file:; img-src data:; connect-src 'none'; form-action 'none'"><title>라우트 · 배송 배차 관제 | 자체 제작 데모</title><style>@font-face{font-family:Pretendard;src:url('../type.woff2') format('woff2');font-weight:100 950;font-display:swap}
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' data: file:; img-src data:; connect-src 'none'; form-action 'none'"><title>라우트 · 배송 배차 관제 | 자체 제작 데모</title>
+<link rel="canonical" href="https://webinstudio-plugins.github.io/studio-demos/volume2/ROUTE/">
+<meta name="description" content="지도에서 한강 남부선을 고르고 48kg을 실을 차량을 배정하세요. 웹인스튜디오가 가상 데이터로 만든 체험용 예시입니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="웹인스튜디오 체험실">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="배송 배차 관제 | Route · 자체 데모">
+<meta property="og:description" content="지도에서 한강 남부선을 고르고 48kg을 실을 차량을 배정하세요. 웹인스튜디오가 가상 데이터로 만든 체험용 예시입니다.">
+<meta property="og:url" content="https://webinstudio-plugins.github.io/studio-demos/volume2/ROUTE/">
+<meta property="og:image" content="https://webinstudio-plugins.github.io/studio-demos/volume2/ROUTE/cover.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Route · 배송 배차 관제 데모">
+<meta name="twitter:card" content="summary_large_image">
+<style>@font-face{font-family:Pretendard;src:url('../type.woff2') format('woff2');font-weight:100 950;font-display:swap}
 *{box-sizing:border-box}html{font:500 15px/1.45 Pretendard,"Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);letter-spacing:-.026em;font-variant-numeric:tabular-nums}
 :root{--ink:#142d38;--muted:#637980;--edge:#e0e8ea;--bg:#f3f6f7;--card:white;--accent:#007457;--on:white;--soft:#dcf6ed;--pad:clamp(20px,2.5vw,48px);--radius:18px;--gap:20px;--warn:#b6570a;--warm:#ffebd7}
 body,h1,h2,h3,p{margin:0}body{word-break:keep-all}h1,h2,h3,strong,b{letter-spacing:-.038em}h1{font-size:30px;line-height:1.25}h2{font-size:21px}h3{font-size:17px}p{line-height:1.65;color:var(--muted);margin:12px 0}small{font-size:13px;font-weight:500;color:var(--muted)}
@@ -58,7 +73,8 @@ section{display:flex;flex-direction:column;background:#e9efe9;min-width:0;positi
 @media(min-width:871px){.dock{padding-block:15px}.delivery{margin-top:10px}.status{padding-block:12px}}
 @media(max-width:870px){.map{height:clamp(263px,calc(100dvh - 463px),min(106vw,520px))}.controls .icon{width:34px;height:36px}.list{scroll-snap-type:x proximity;scroll-padding-inline:2px}.trip{scroll-snap-align:start}.stops button{min-height:44px}.payload{margin-top:9px;font-size:12px}.delivery{margin-top:8px}.route-map{touch-action:pan-y}.route-map.enlarged{touch-action:none}}
 @media(max-width:520px){.route-map text{font-size:21px}.route-map .focusable text{font-size:21px}.status{gap:10px;padding:10px 13px}.list{padding:2px}.trip{flex-basis:min(168px,47vw)}.map{min-height:260px}.route-map .focusable text:first-of-type{font-size:23px}}
-@media(max-width:360px){.status small{font-size:10px}.status{gap:7px;font-size:12px;padding-inline:10px}.stops .pair{font-size:11px}.dock{padding:12px}.trip{padding-inline:8px}.trip .badge{font-size:9px}.stops button{gap:4px}.eta small{font-size:12px}}</style></head><body><div id="app"></div><dialog id="modal" aria-label="작업 상세"></dialog><div role="status" id="pop" hidden></div><script>'use strict'
+@media(max-width:360px){.status small{font-size:10px}.status{gap:7px;font-size:12px;padding-inline:10px}.stops .pair{font-size:11px}.dock{padding:12px}.trip{padding-inline:8px}.trip .badge{font-size:9px}.stops button{gap:4px}.eta small{font-size:12px}}</style>
+</head><body><div id="app"></div><dialog id="modal" aria-label="작업 상세"></dialog><div role="status" id="pop" hidden></div><script>'use strict'
 const $=id=>document.getElementById(id),root=$('app'),modal=$('modal'),pop=$('pop')
 const n=v=>v.toLocaleString('ko-KR'),money=v=>n(v)+'원',two=i=>String(i).padStart(2,'0')
 const range=(a,fn)=>Array.from({length:a},(_,i)=>fn(i)).join('')

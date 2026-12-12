@@ -1,5 +1,20 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; font-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>TEMPO · 러닝 클럽</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; font-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>TEMPO · 러닝 클럽</title>
+<link rel="canonical" href="https://webinstudio-plugins.github.io/studio-demos/volume2/PACE/">
+<meta name="description" content="목표 페이스를 정해 가상 코스를 달리고 구간별 기록을 비교하세요. 웹인스튜디오가 가상 데이터로 만든 체험용 예시입니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="웹인스튜디오 체험실">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="러닝 코스와 활동 기록 | Tempo · 자체 데모">
+<meta property="og:description" content="목표 페이스를 정해 가상 코스를 달리고 구간별 기록을 비교하세요. 웹인스튜디오가 가상 데이터로 만든 체험용 예시입니다.">
+<meta property="og:url" content="https://webinstudio-plugins.github.io/studio-demos/volume2/PACE/">
+<meta property="og:image" content="https://webinstudio-plugins.github.io/studio-demos/volume2/PACE/cover.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Tempo · 러닝 코스와 활동 기록 데모">
+<meta name="twitter:card" content="summary_large_image">
+<style>
 @font-face{font-family:Pr;src:url(../type.woff2) format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
 :root{--ink:#22221e;--bg:#fff;--dim:#72726d;--line:#deded8;--button:var(--ink);--button-ink:var(--bg);--radius:7px;--pad:clamp(20px,5vw,105px);--serif:Georgia,'Times New Roman',Batang,serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -132,7 +147,8 @@ article h1{font-size:clamp(47px,5.2vw,84px);line-height:.94;letter-spacing:-.06e
  .land img{height:clamp(135px,40vw,215px)}.effort{left:16px;top:12px}
 }
 @media(max-width:355px){.stats .value{font-size:32px}.recstats b{font-size:14px}.target strong{font-size:16px}.target span{font-size:12px}.rec{gap:8px}}
-</style></head><body><main id="app"></main><dialog id="sheet" aria-labelledby="mh"></dialog><dialog id="ask" aria-labelledby="asktitle"></dialog><div role="status" id="toast"></div><script>
+</style>
+</head><body><main id="app"></main><dialog id="sheet" aria-labelledby="mh"></dialog><dialog id="ask" aria-labelledby="asktitle"></dialog><div role="status" id="toast"></div><script>
 const APP='PACE'
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)],root=$('#app'),mod=$('#sheet'),asker=$('#ask')
 const pad=n=>String(n).padStart(2,'0'),money=n=>n.toLocaleString('ko-KR')+'원',num=n=>n.toLocaleString('ko-KR'),copy=v=>JSON.parse(JSON.stringify(v))

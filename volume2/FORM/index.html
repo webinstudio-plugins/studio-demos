@@ -1,5 +1,20 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; font-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>VERK · 가구와 조명</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; font-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>VERK · 가구와 조명</title>
+<link rel="canonical" href="https://webinstudio-plugins.github.io/studio-demos/volume2/FORM/">
+<meta name="description" content="의자의 소재와 색상을 바꿔 보고 장바구니에서 배송 희망일을 정하세요. 웹인스튜디오가 가상 데이터로 만든 체험용 예시입니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="웹인스튜디오 체험실">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="가구·조명 쇼핑몰 | Verk · 자체 데모">
+<meta property="og:description" content="의자의 소재와 색상을 바꿔 보고 장바구니에서 배송 희망일을 정하세요. 웹인스튜디오가 가상 데이터로 만든 체험용 예시입니다.">
+<meta property="og:url" content="https://webinstudio-plugins.github.io/studio-demos/volume2/FORM/">
+<meta property="og:image" content="https://webinstudio-plugins.github.io/studio-demos/volume2/FORM/cover.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Verk · 가구·조명 쇼핑몰 데모">
+<meta name="twitter:card" content="summary_large_image">
+<style>
 @font-face{font-family:Pr;src:url(../type.woff2) format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
 :root{--ink:#22221e;--bg:#fff;--dim:#72726d;--line:#deded8;--button:var(--ink);--button-ink:var(--bg);--radius:7px;--pad:clamp(20px,5vw,105px);--serif:Georgia,'Times New Roman',Batang,serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -159,7 +174,8 @@ details p{margin:0 0 17px!important;font-size:14px!important}
  .actions{gap:12px}.brand{font-size:27px}.bag{gap:4px}.purchase{gap:8px}.step button{width:30px}.tone .row{gap:4px}.line img{width:56px}
 }
 
-</style></head><body><main id="app"></main><dialog id="sheet" aria-labelledby="mh"></dialog><dialog id="ask" aria-labelledby="asktitle"></dialog><div role="status" id="toast"></div><script>
+</style>
+</head><body><main id="app"></main><dialog id="sheet" aria-labelledby="mh"></dialog><dialog id="ask" aria-labelledby="asktitle"></dialog><div role="status" id="toast"></div><script>
 const APP='FORM'
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)],root=$('#app'),mod=$('#sheet'),asker=$('#ask')
 const pad=n=>String(n).padStart(2,'0'),money=n=>n.toLocaleString('ko-KR')+'원',num=n=>n.toLocaleString('ko-KR'),copy=v=>JSON.parse(JSON.stringify(v))

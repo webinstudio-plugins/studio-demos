@@ -1,5 +1,20 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; font-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>문턱 · 제주 독채 스테이</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; font-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>문턱 · 제주 독채 스테이</title>
+<link rel="canonical" href="https://webinstudio-plugins.github.io/studio-demos/volume2/STAY/">
+<meta name="description" content="객실과 숙박일을 고르고, 인원과 조식에 따라 달라지는 금액을 확인하세요. 웹인스튜디오가 가상 데이터로 만든 체험용 예시입니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="웹인스튜디오 체험실">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="제주 독채 숙소 예약 | 문턱 · 자체 데모">
+<meta property="og:description" content="객실과 숙박일을 고르고, 인원과 조식에 따라 달라지는 금액을 확인하세요. 웹인스튜디오가 가상 데이터로 만든 체험용 예시입니다.">
+<meta property="og:url" content="https://webinstudio-plugins.github.io/studio-demos/volume2/STAY/">
+<meta property="og:image" content="https://webinstudio-plugins.github.io/studio-demos/volume2/STAY/cover.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="문턱 · 제주 독채 숙소 예약 데모">
+<meta name="twitter:card" content="summary_large_image">
+<style>
 @font-face{font-family:Pr;src:url(../type.woff2) format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
 :root{--ink:#22221e;--bg:#fff;--dim:#72726d;--line:#deded8;--button:var(--ink);--button-ink:var(--bg);--radius:7px;--pad:clamp(20px,5vw,105px);--serif:Georgia,'Times New Roman',Batang,serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -157,7 +172,8 @@ header .row{gap:36px;font-size:14px}
 }
 @media(max-width:360px){.caption h1{font-size:34px}.booking .cta span{font-size:14px}.booking b{font-size:15px}.booking button:not(.cta){column-gap:4px}.booking .cta small{font-size:12px}.week{gap:2px 0}}
 @media(max-height:740px){.cal .week button{min-height:40px}.cal .note{margin:9px 0}.cal .sel{margin:12px 0}.cal .week small{padding-block:8px 5px}}
-</style></head><body><main id="app"></main><dialog id="sheet" aria-labelledby="mh"></dialog><dialog id="ask" aria-labelledby="asktitle"></dialog><div role="status" id="toast"></div><script>
+</style>
+</head><body><main id="app"></main><dialog id="sheet" aria-labelledby="mh"></dialog><dialog id="ask" aria-labelledby="asktitle"></dialog><div role="status" id="toast"></div><script>
 const APP='STAY'
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)],root=$('#app'),mod=$('#sheet'),asker=$('#ask')
 const pad=n=>String(n).padStart(2,'0'),money=n=>n.toLocaleString('ko-KR')+'원',num=n=>n.toLocaleString('ko-KR'),copy=v=>JSON.parse(JSON.stringify(v))

@@ -1,4 +1,19 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' data: file:; img-src data:; connect-src 'none'; form-action 'none'"><title>펄스 · 매장 매출 분석 | 자체 제작 데모</title><style>@font-face{font-family:Pretendard;src:url('../type.woff2') format('woff2');font-weight:100 950;font-display:swap}
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' data: file:; img-src data:; connect-src 'none'; form-action 'none'"><title>펄스 · 매장 매출 분석 | 자체 제작 데모</title>
+<link rel="canonical" href="https://webinstudio-plugins.github.io/studio-demos/volume2/PULSE/">
+<meta name="description" content="매장별 매출을 비교하고 성수점의 정산 차이 12,000원을 대조하세요. 웹인스튜디오가 가상 데이터로 만든 체험용 예시입니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="웹인스튜디오 체험실">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="매장 매출 분석과 정산 | Pulse · 자체 데모">
+<meta property="og:description" content="매장별 매출을 비교하고 성수점의 정산 차이 12,000원을 대조하세요. 웹인스튜디오가 가상 데이터로 만든 체험용 예시입니다.">
+<meta property="og:url" content="https://webinstudio-plugins.github.io/studio-demos/volume2/PULSE/">
+<meta property="og:image" content="https://webinstudio-plugins.github.io/studio-demos/volume2/PULSE/cover.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Pulse · 매장 매출 분석과 정산 데모">
+<meta name="twitter:card" content="summary_large_image">
+<style>@font-face{font-family:Pretendard;src:url('../type.woff2') format('woff2');font-weight:100 950;font-display:swap}
 *{box-sizing:border-box}html{font:500 15px/1.45 Pretendard,"Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);letter-spacing:-.026em;font-variant-numeric:tabular-nums}
 :root{--ink:#142d38;--muted:#637980;--edge:#e0e8ea;--bg:#f3f6f7;--card:white;--accent:#007457;--on:white;--soft:#dcf6ed;--pad:clamp(20px,2.5vw,48px);--radius:18px;--gap:20px;--warn:#b6570a;--warm:#ffebd7}
 body,h1,h2,h3,p{margin:0}body{word-break:keep-all}h1,h2,h3,strong,b{letter-spacing:-.038em}h1{font-size:30px;line-height:1.25}h2{font-size:21px}h3{font-size:17px}p{line-height:1.65;color:var(--muted);margin:12px 0}small{font-size:13px;font-weight:500;color:var(--muted)}
@@ -71,7 +86,8 @@ select{font-size:15px;font-weight:620;padding:12px 24px 12px 15px;background:whi
 @media(max-width:1080px) and (min-width:821px){.spark{width:39px}.facts .stat:last-child .spark{display:none}}
 @media(max-width:820px){.facts .stat:nth-child(3){border-left:0}.spark{width:29%;max-width:64px}}
 @media(max-width:520px){.trend text{font-size:19px}.chart .tabs button{min-height:31px}.mismatch{padding:12px;font-size:13px;gap:5px}.mismatch strong{font-size:12px}.chart .lastweek{font-size:11px}.lastweek:before{width:10px}.chart .between{gap:4px}.chart{padding:15px 13px 9px}.chart strong{letter-spacing:-.045em}.channels button{min-height:36px}.facts .stat{padding-inline:13px}.facts .stat:last-child .spark{display:none}.facts .stat b{font-size:18px}.channels .ring text:last-of-type{font-size:29px}.channels .ring text:first-of-type{font-size:21px}}
-@media(max-width:360px){.lastweek:before{display:none}.chart span{font-size:11px}.trend text{font-size:20px}.channels{grid-template-columns:26% 1fr;gap:5px}.mismatch b{margin-left:1px}.mismatch{font-size:12px}.mismatch svg:first-child{display:none}.heading p{font-size:11px}.heading h1{font-size:21px}.facts .stat .spark{max-width:34px}.facts .stat{padding-inline:9px}.facts .stat b{font-size:17px}}</style></head><body><div id="app"></div><dialog id="modal" aria-label="작업 상세"></dialog><div role="status" id="pop" hidden></div><script>'use strict'
+@media(max-width:360px){.lastweek:before{display:none}.chart span{font-size:11px}.trend text{font-size:20px}.channels{grid-template-columns:26% 1fr;gap:5px}.mismatch b{margin-left:1px}.mismatch{font-size:12px}.mismatch svg:first-child{display:none}.heading p{font-size:11px}.heading h1{font-size:21px}.facts .stat .spark{max-width:34px}.facts .stat{padding-inline:9px}.facts .stat b{font-size:17px}}</style>
+</head><body><div id="app"></div><dialog id="modal" aria-label="작업 상세"></dialog><div role="status" id="pop" hidden></div><script>'use strict'
 const $=id=>document.getElementById(id),root=$('app'),modal=$('modal'),pop=$('pop')
 const n=v=>v.toLocaleString('ko-KR'),money=v=>n(v)+'원',two=i=>String(i).padStart(2,'0')
 const range=(a,fn)=>Array.from({length:a},(_,i)=>fn(i)).join('')
