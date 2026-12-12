@@ -35,6 +35,16 @@ main{padding-top:18px}.heading{margin-bottom:16px}.heading p{font-size:13px}h1{f
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
 @media(max-width:1080px){.mark:after{content:'자체 제작 데모 · 가상 데이터';color:var(--muted);margin-left:5px;font-size:10px;letter-spacing:-.04em}}@media(max-width:425px){.mark:after{font-size:9px;max-width:55px;white-space:normal;text-align:center;line-height:1.25;margin:0}}
+
+.mobileDemo,.guide span,.mark:after{display:none}
+:root{font-synthesis:none}
+:where(button,a,.focusable){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.card{box-shadow:0 2px 5px rgba(9,26,59,.025)}
+@media(min-width:1180px){.tools .guide{width:auto;gap:6px;padding-inline:12px;font-size:13px;border:1px solid var(--edge);background:var(--card)}.guide span{display:inline}}
+@media(max-width:1080px){.mobileDemo{display:inline-flex;align-items:center;font-size:11px;letter-spacing:-.02em;color:var(--muted);padding:3px 6px;line-height:1.25;border-radius:5px;border:1px solid var(--edge)}}
+@media(max-width:740px){.tools{gap:1px}.tools a,.tools .icon{width:37px;height:39px}.mark{gap:7px}.mark strong{font-size:21px!important}.mark .mobileDemo{font-size:10px}.mark svg{max-width:29px}header{padding-top:5px;row-gap:5px}.tabs button{min-height:38px}#pop{bottom:calc(15px + env(safe-area-inset-bottom));box-shadow:0 6px 22px #08173333}dialog{border-radius:19px}}
+@media(max-width:334px){.mark{gap:5px}.mark .mobileDemo{font-size:9px;padding-inline:4px}.mark strong{font-size:18px!important}.tools .icon,.tools a{width:35px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 :root{--ink:#123853;--muted:#597990;--edge:#dcebf2;--bg:#eff7fb;--accent:#0977cc;--soft:#e0f1ff;--warn:#a75407;--warm:#fff0d7;--radius:21px}body{background:linear-gradient(#e7f4ff 0%,#f2f8fb 600px);min-height:100vh}.mark svg{width:34px}.mark strong{letter-spacing:.015em;font-size:23px}header{background:#ffffffd9}.heading p{margin-top:5px}.weather{display:flex;align-items:center;gap:8px;border-radius:40px;background:white;font-weight:650;padding:10px 16px}.weather svg{color:#f69a16}
 .site,.below{display:grid;grid-template-columns:1.9fr minmax(337px,1fr);gap:var(--gap)}.card{box-shadow:0 4px 20px #21538a04}.field{position:relative;display:flex;flex-direction:column;justify-content:space-between}.land{width:100%;height:auto;flex:1;background:#ade3fb}.float{position:absolute;top:5%;left:4%;display:flex;flex-direction:column;gap:2px;color:#0b4466;font-size:15px;font-weight:700}.float strong{font-size:clamp(34px,3.55vw,57px);line-height:1.16;letter-spacing:-.05em}.float small{font-size:.53em;font-weight:600;color:#185273}
 .meters{display:grid;grid-template-columns:repeat(3,1fr);padding:20px 0}.meters .pair{align-items:center;flex-direction:column-reverse;border-right:1px solid var(--edge);gap:3px}.meters .pair:last-child{border:0}.meters b{font-size:clamp(18px,1.58vw,25px)}
@@ -45,7 +55,19 @@ label{display:block;margin-top:18px;font-size:14px;color:var(--muted)}select{wid
 @media(max-width:1000px){.site,.below{grid-template-columns:1.6fr minmax(280px,1fr)}.meters b{font-size:17px}.zones .pair{gap:9px}.detail p{font-size:13px}.float{font-size:13px}}
 @media(max-width:820px){.site,.below{grid-template-columns:1fr}.zones{display:grid;grid-template-columns:repeat(2,1fr)}.land{flex:none}.meters{padding:14px 0}.detail p{min-height:0}.float strong{font-size:26px}.float{font-size:12px}}
 @media(max-width:520px){.float{font-size:10px;top:4%}.float strong{font-size:21px}.meters b{font-size:15px}.meters small{font-size:11px}.weather{font-size:12px;padding:8px 12px}.weather svg{width:19px}.heading h1{font-size:21px}.pad{padding:15px}.zones button{padding:9px}.zones .pair{flex-direction:column;align-items:flex-start;gap:1px}.zones small{font-size:12px}.zones .badge{font-size:11px;padding:4px 6px}.power text{font-size:18px}.land text{font-size:19px}.status h2{font-size:17px}}
-@media(max-width:360px){.meters b{font-size:13px}.zones button{padding:6px;gap:1px}.zones .badge{font-size:10px}.heading p{font-size:11px}.heading h1{font-size:19px}}.power .focusable:is(:hover,:focus) .plotTip{opacity:1}@media(max-width:520px){.power .plotTip{display:none}}</style></head><body><div id="app"></div><dialog id="modal" aria-label="작업 상세"></dialog><div role="status" id="pop" hidden></div><script>'use strict'
+@media(max-width:360px){.meters b{font-size:13px}.zones button{padding:6px;gap:1px}.zones .badge{font-size:10px}.heading p{font-size:11px}.heading h1{font-size:19px}}.power .focusable:is(:hover,:focus) .plotTip{opacity:1}@media(max-width:520px){.power .plotTip{display:none}}
+
+.rotor{transform-origin:0 -77px;animation:turbine 18s linear infinite}
+@keyframes turbine{to{transform:rotate(360deg)}}
+.zones button{position:relative;overflow:hidden;padding-bottom:15px}.zones .bar{position:absolute;bottom:0;left:0;right:0;height:3px;background:#ebf2f5}.zones button.chosen:has(.warm){border-color:#eca243;background:#fffcf4;box-shadow:inset 0 0 0 1px #f7bb66}.zones button.chosen .bar{height:4px}
+.detail small b{font-size:17px;color:var(--ink)}.reading small{margin-left:auto}.power .focusable:is(:hover,:focus-visible){filter:none}
+.land{flex:none;aspect-ratio:90/59}.field{align-self:start}.float{top:3.8%;pointer-events:none}.float span{font-size:clamp(11px,1.25vw,18px)}
+.status{gap:14px}.zones{margin:0}.status .detail p{min-height:0}
+@media(max-width:1200px){.zones button{padding-bottom:13px}}
+@media(min-width:821px) and (max-width:1130px){.status{padding:15px;gap:12px}.zones{gap:7px}.zones button{padding:7px 12px 9px}.detail p{margin:7px 0}.detail{padding:12px}.detail .bar{margin:8px 0}.float strong{font-size:3.7vw}}
+@media(max-width:820px){.float{top:3.5%}.float strong{font-size:clamp(21px,5.35vw,35px)}.float span{font-size:clamp(10px,2.6vw,17px)}.status{gap:12px}}
+@media(max-width:520px){.float{top:3%;gap:1px}.land text{font-size:22px}.power text{font-size:21px}.zones button{padding:7px 9px 10px}.status .detail{padding:13px}.detail p{margin:8px 0}.detail .bar{margin-top:9px}.meters{padding:12px 0}.reading small{font-size:11px}.power .plotTip{display:none}.detail button{min-height:44px}}
+@media(max-width:365px){.float span{font-size:9px}.float strong{font-size:18px}.zones .badge{font-size:10px;padding-inline:4px}.zones button{padding-inline:7px}.weather{gap:4px;padding:7px 9px}.reading small{font-size:10px}.reading b{font-size:13px}.zones .pair{font-size:13px}.zones .pair small{font-size:11px}}</style></head><body><div id="app"></div><dialog id="modal" aria-label="작업 상세"></dialog><div role="status" id="pop" hidden></div><script>'use strict'
 const $=id=>document.getElementById(id),root=$('app'),modal=$('modal'),pop=$('pop')
 const n=v=>v.toLocaleString('ko-KR'),money=v=>n(v)+'원',two=i=>String(i).padStart(2,'0')
 const range=(a,fn)=>Array.from({length:a},(_,i)=>fn(i)).join('')
@@ -76,7 +98,7 @@ const ic={
  bolt:'M14 2L4 14h7l-1 8 10-12h-7z',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M20 4l-2 2M6 18l-2 2',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'
 }
 const icon=(name,size=18)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24">${line(ic[name],'currentColor',1.85)}</svg>`
-const button=(act,t,c='',title='',disabled=false)=>`<button type="button" data-do="${act}" class="${c}" ${title?'title="'+title+'" aria-label="'+title+'"':''} ${disabled?'disabled':''}>${t}</button>`
+const button=(act,t,c='',title='',disabled=false)=>`<button type="button" data-do="${act}" class="${c}" ${c==='is-on'?'aria-pressed="true"':c===''&&/^(tab|axis|series|switch|filter):/.test(act)?'aria-pressed="false"':''} ${title?'title="'+title+'" aria-label="'+title+'"':''} ${disabled?'disabled':''}>${t}</button>`
 const ico=(a,id,t)=>button(a,icon(id),'icon',t)
 const cta=(a,t,id='arrow',disabled=false)=>button(a,t+(id?icon(id):''),'cta','',disabled)
 const badge=(t,c='')=>`<span class="badge ${c}">${t}</span>`
@@ -85,7 +107,7 @@ const row=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`
 const bar=(v,c='var(--accent)')=>`<div class="bar"><i style="width:${Math.max(0,Math.min(v,100))}%;background:${c}"></i></div>`
 const tabs=(names,index,key='tab')=>`<div class="tabs">${names.map((t,i)=>button(key+':'+i,t,i===index?'is-on':'')).join('')}</div>`
 function mast(){
- return `<header><div class="mark">${app.logo}<strong>${app.name}</strong></div>${tabs(app.tabs,state.tab)}<div class="tools"><small>자체 제작 데모 · 가상 데이터</small>${ico('help','info','사용 안내')}${ico('reset','reset','초기화')}<a href="../index.html" aria-label="전체 데모" title="전체 데모">${icon('grid')}</a></div></header>`
+ return `<header><div class="mark">${app.logo}<strong>${app.name}</strong><span class="mobileDemo">가상 데이터</span></div>${tabs(app.tabs,state.tab)}<div class="tools"><small>자체 제작 데모 · 가상 데이터</small>${button('help',icon('info')+'<span>사용 안내</span>','icon guide','사용 안내')}${ico('reset','reset','초기화')}<a href="../index.html" aria-label="전체 데모" title="전체 데모">${icon('grid')}</a></div></header>`
 }
 let timer=0
 function say(t){
@@ -95,14 +117,22 @@ function say(t){
 }
 function sheet(title,body,actions=''){
  modal.innerHTML=`<div class="inner"><div class="between"><h2>${title}</h2>${ico('close','close','닫기')}</div><div class="sheetbody">${body}</div>${actions?'<div class="foot">'+actions+'</div>':''}</div>`
+ modal.setAttribute('aria-label',title)
  if(!modal.open)modal.showModal()
+ else modal.querySelector('button')?.focus({preventScroll:true})
  modal.scrollTop=0
 }
 const dismiss=()=>{modal.close();pop.hidden=true}
 function historyList(log){return `<div class="logs">${log.map((t,i)=>`<div><span>${two(log.length-i)}</span>${t}</div>`).join('')}</div>`}
 function render(t='',top=false){
+ const active=document.activeElement
+ const restore=active?.dataset?.do
+ const keyboard=active?.matches?.(':focus-visible')
+ const previousList=root.querySelector('.list')?.scrollLeft||0
  dismiss()
  root.innerHTML=mast()+main()
+ if(previousList&&root.querySelector('.list'))root.querySelector('.list').scrollLeft=previousList
+ if(keyboard&&restore)root.querySelector('[data-do="'+restore+'"]')?.focus({preventScroll:true})
  if(top)window.scrollTo(0,0)
  if(t)say(t)
 }
@@ -127,7 +157,7 @@ document.addEventListener('keydown',e=>{
 })
 function exportRows(filename,rows){
  const csv=rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8;'}));a.download=filename+'.csv';a.click()
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8;'}));a.download=filename.replace(/\.csv$/i,'')+'.csv';a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),1200)
 }
 const app={name:'SOLAR',logo:graphic(34,34,circle(17,17,10,'#ffad23')+range(10,j=>'<g transform="rotate('+j*36+' 17 17)">'+rect(15.3,0,3.4,5,1.7,'#ffa219')+'</g>')),tabs:['발전 현황','점검 이력'],help:'햇빛 1호의 가상 발전소입니다. 도면에서 출력이 낮은 B구역을 선택해 점검을 접수하세요. 완료 결과를 등록한 뒤 출력을 재측정하면 다음 시각의 데이터가 반영됩니다.'}
@@ -141,7 +171,7 @@ const status=i=>low(i)?['출력 저하','점검 접수','재측정 대기'][stat
 const totalGen=()=>hourly.slice(0,period()).reduce((sum,v,i)=>sum+(v+hourly[i+1])/2,0)
 const sunPoint=(sx,sy)=>circle(sx,sy,100,'#ffffe136')+circle(sx,sy,75,'#ffffdf70')+circle(sx,sy,51,'#fff8bc')+circle(sx,sy,42,'#fffff4')
 function turbine(x,y,k){
- const b=line('M-2 0L-1 -77H1L3 0Z','none',0,'#f7fcff')+range(3,i=>'<g transform="rotate('+(10+i*120)+' 0 -77)">'+line('M0 -76L-3 -87L1 -125L3 -87Z','none',0,'#f6fdff')+'</g>')+circle(0,-77,4,'#e7f2fe')
+ const b=line('M-2 0L-1 -77H1L3 0Z','none',0,'#f7fcff')+'<g class="rotor">'+range(3,i=>'<g transform="rotate('+(10+i*120)+' 0 -77)">'+line('M0 -76L-3 -87L1 -125L3 -87Z','none',0,'#f6fdff')+'</g>')+'</g>'+circle(0,-77,4,'#e7f2fe')
  return group(x,y,b,k)
 }
 function field(i){
@@ -166,33 +196,37 @@ function field(i){
  }
  b+=line('M'+pt(.21,0)+'L'+pt(.46,0)+'L'+pt(.28,1)+'L'+pt(.03,1)+'Z','none',0,'#d9f3ff18')
  const cap=selected?'#143957':'#fff',ink=selected?'white':'#16435a'
- b+=group(x+w/2,y-12,rect(-96,-24,192,43,13,'#2d4c6022')+rect(-96,-28,192,43,13,cap)+circle(-76,-6,5,low(i)?'#ff9f27':'#22c592')+label(-62,0,zones[i]+'구역',17,ink,700,'start')+label(78,0,power(i).toFixed(1)+' kW',17,ink,730,'end'))
+ b+=group(x+w/2,y-12,rect(-114,-26,228,50,13,'#2d4c6030')+rect(-114,-31,228,50,13,cap)+circle(-93,-6,6,low(i)?'#ffac34':'#18bd91')+label(-78,1,zones[i]+'구역',20,ink,700,'start')+label(96,1,power(i).toFixed(1)+' kW',20,ink,730,'end'))
  return focus('zone:'+i,zones[i]+'구역 '+status(i),b)
 }
 function landscape(){
- let b='<defs>'+`<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7bc9fc"/><stop offset=".63" stop-color="#c5ebff"/><stop offset="1" stop-color="#fff4c6"/></linearGradient>`+linear('ground','#b0d999','#7dba88')+linear('cells','#356da9','#122f5d')+'</defs>'
- b+=rect(0,0,900,217,0,'url(#sky)')+sunPoint(674,91)
+ let b='<defs>'+`<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7bc9fc"/><stop offset=".63" stop-color="#c5ebff"/><stop offset="1" stop-color="#fff4c6"/></linearGradient>`+linear('ground','#b6d895','#71ac82')+linear('cells','#377aba','#0d2956')+linear('mist','#dcf5ff77','#ffffff00')+'</defs>'
+ b+=rect(0,0,900,217,0,'url(#sky)')+sunPoint(period()===7?674:622,period()===7?91:115)
  const cloud=(x,y,s)=>group(x,y,line('M-66 8Q-69 -4 -48 -7Q-36 -30 -14 -17Q1 -35 22 -16Q40 -17 50 -6Q76 -5 80 9Z','none',0,'#ffffff89'),s)
- b+=cloud(491,87,.6)+cloud(813,49,.8)+cloud(277,129,.65)+cloud(98,35,.73)
- b+=line('M0 160Q140 61 317 150T653 135Q731 91 900 147V245H0Z','none',0,'#91c7cc')+line('M0 186Q153 141 255 167Q392 107 496 155T745 164Q836 138 900 176V241H0Z','none',0,'#6bb1b4')
+ b+=cloud(491,87,.6)+cloud(813,49,.8)+cloud(277,129,.65)+cloud(348,27,.53)
+ b+=line('M0 160Q140 96 317 152T653 135Q731 91 900 147V245H0Z','none',0,'#91c7cc')+line('M0 186Q153 141 255 167Q392 107 496 155T745 164Q836 138 900 176V241H0Z','none',0,'#6bb1b4')
+ b+=rect(0,0,900,164,0,'url(#mist)')
  b+=turbine(788,181,.91)+turbine(832,189,.62)+turbine(517,178,.47)
  b+=line('M0 180Q112 140 265 179T484 182Q637 150 781 183Q830 201 900 188V265H0Z','none',0,'#78b292')
  b+=rect(0,200,900,390,0,'url(#ground)')
  for(let j=0;j<40;j++){let x=j*23,y=194+Math.sin(j)*5;b+=circle(x,y,9+(j%6),'#589e79')+circle(x+7,y+4,8,'#6aaf7d')}
  b+=line('M431 201L478 201L508 590H396Z','none',0,'#ddd8bc')+line('M0 374H900V400H0Z','none',0,'#e0dfc7')+line('M0 383H900M446 205L430 585M462 205L480 585','#f7f0dc',2,'none','stroke-dasharray="8 9"')
  for(let j=0;j<90;j++)b+=line(`M${(j*41)%890} ${220+(j*71)%344}h${2+j%7}`,'#e5f8ba66',2)
+ b+=line('M535 0L605 0L340 190H170Z','none',0,'#fff9ca1f')+line('M617 0H637L412 186H365Z','none',0,'#fff9df20')
  b+=range(4,i=>field(i))
  return b
 }
 function cover(){
- return graphic(960,720,rect(0,0,960,720,0,'#7cbc86')+group(-94,0,landscape(),1.245)+rect(36,35,354,118,23,'#ffffffed')+group(63,58,circle(18,19,14,'#ffb531'))+label(114,90,'SOLAR',39,'#123e51',820,'start')+label(65,131,'햇빛 1호    /    297.5 kW',24,'#336778',650,'start'))
+ return graphic(960,720,rect(0,0,960,720,0,'#7cbc86')+group(-74,0,landscape(),1.23)+rect(36,35,354,118,23,'#ffffffed')+group(63,58,circle(18,19,14,'#ffb531'))+label(114,90,'SOLAR',39,'#123e51',820,'start')+label(65,131,'햇빛 1호    /    297.5 kW',24,'#336778',650,'start'))
 }
 function powerChart(){
  const arr=state.series?irradiance:hourly,top=state.series?950:380,pt=i=>[23+i*56,161-arr[i]/top*138],c=state.series?'#f19b19':'#167ee6',v=state.hour
  let d=range(13,i=>(i?'L':'M')+pt(i)),b='<defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="'+c+'" stop-opacity=".22"/><stop offset="1" stop-color="'+c+'" stop-opacity=".02"/></linearGradient></defs>'
+ b+=rect(pt(period())[0],15,695-pt(period())[0],146,7,'#eff3f8')
  b+=range(4,j=>line('M23 '+(35+j*42)+'H695','#deebf4',1))
  b+=line(d+'V161H23Z','none',0,'url(#fill)')+line(d,'#97b2c5',2,'none','stroke-dasharray="5 5"')+line(range(period()+1,i=>(i?'L':'M')+pt(i)),c,3)
  const [x,y]=pt(v)
+ b+=range(13,i=>circle(...pt(i),3.6,i<=period()?c:'#aabcc9','white',1.3))
  b+=line('M'+x+' '+y+'V161',c,1.5,'none','stroke-dasharray="4 3"')+circle(x,y,7,c,'white',2)
  b+=range(13,i=>focus('hour:'+i,two(6+i)+'시 '+arr[i],(i%2===0?label(pt(i)[0],189,two(i+6)+'시',14,'#54728c',600):'')+rect(pt(i)[0]-23,3,46,188,0,'transparent')+group(Math.max(0,Math.min(560,pt(i)[0]-79)),Math.max(0,pt(i)[1]-56),'<g class="plotTip" opacity="0" pointer-events="none">'+rect(0,0,158,40,9,'#123e56')+label(79,25,two(i+6)+'시  '+arr[i]+(state.series?' W/㎡':' kW'),16,'#fff',630)+'</g>')))
  return b
@@ -200,19 +234,19 @@ function powerChart(){
 function main(){
  const i=state.zone,level=state.step,now=period(),value=hourly[now]
  if(state.tab)return `<main><div class="heading"><h1>점검 이력</h1>${button('tab:0','현황 보기','outline')}</div><article class="card pad">${historyList(state.log)}</article></main>`
- const zonesel=zones.map((q,k)=>button('zone:'+k,pair(q+'구역',power(k)+' kW')+badge(status(k),low(k)?'warm':''),i===k?'chosen':'')).join('')
+ const zonesel=zones.map((q,k)=>button('zone:'+k,pair(q+'구역',power(k).toFixed(1)+' kW')+bar(power(k),low(k)?'#f3a026':'#14b68b')+badge(status(k),low(k)?'warm':''),i===k?'chosen':'')).join('')
  const call=low(i)?cta('check',['점검 접수','점검 결과 등록','출력 재측정'][level]):button('detail','발전 상세 보기','outline')
  const sz=state.hour,arr=state.series?irradiance:hourly
  return `<main><div class="heading"><div><h1>햇빛 1호 발전소</h1><p>2026. 12. 12 &nbsp; · &nbsp; ${6+now}:00 기준</p></div><div class="weather">${icon('sun',24)} 맑음 &nbsp; 12°C</div></div>
  <div class="site"><article class="card field">${graphic(900,590,landscape(),'land')}<div class="float"><span>현재 발전 출력</span><strong>${value.toFixed(1)} <small>kW</small></strong></div>
- <div class="meters">${pair(n(+totalGen().toFixed(1))+' kWh','누적 발전량')+pair((value/4).toFixed(1)+'%','설비 이용률')+pair(irradiance[now]+' W/㎡','일사량')}</div></article>
+ <div class="meters">${pair(n(+totalGen().toFixed(1))+' kWh','누적 발전량')+pair((value/4).toFixed(1)+'%','정격 대비 출력')+pair(irradiance[now]+' W/㎡','일사량')}</div></article>
  <article class="card pad status"><div class="between"><h2>인버터 현황</h2>${badge(level===3?'전체 정상':'점검 1구역',level===3?'':'warm')}</div><div class="zones">${zonesel}</div>
- <div class="detail"><div class="between"><h3>INV-${zones[i]}</h3><small>정격 100 kW</small></div>${bar(power(i),low(i)?'#f6a640':'#1bb68a')}<p>${low(i)?['다른 구역보다 출력이 낮습니다. 점검을 접수하세요.',teams[state.team]+'에 배정됐습니다. 확인 결과를 등록하세요.','점검을 마쳤습니다. 다음 시각의 출력과 비교해 보세요.'][level]:'현재 출력 '+power(i)+' kW로 정상 범위입니다.'}</p>${call}</div></article></div>
- <div class="below"><article class="card pad"><div class="between"><h2>시간대별 추이</h2>${tabs(['출력','일사량'],state.series,'series')}</div><div class="reading"><b>${two(sz+6)}시 &nbsp; ${arr[sz]} ${state.series?'W/㎡':'kW'}</b> ${badge(sz>now?'예측':'측정',sz>now?'gray':'')}</div>${graphic(718,198,powerChart(),'power')}</article>
+ <div class="detail"><div class="between"><h3>INV-${zones[i]}</h3><small><b>${power(i).toFixed(1)}</b> / 100 kW</small></div>${bar(power(i),low(i)?'#f6a640':'#1bb68a')}<p>${low(i)?['다른 구역보다 출력이 낮습니다. 점검을 접수하세요.',teams[state.team]+'에 배정됐습니다. 확인 결과를 등록하세요.','점검을 마쳤습니다. 다음 시각의 출력과 비교해 보세요.'][level]:'현재 출력 '+power(i)+' kW로 정상 범위입니다.'}</p>${call}</div></article></div>
+ <div class="below"><article class="card pad"><div class="between"><h2>시간대별 추이</h2>${tabs(['출력','일사량'],state.series,'series')}</div><div class="reading"><b>${two(sz+6)}시 &nbsp; ${arr[sz]} ${state.series?'W/㎡':'kW'}</b> ${badge(sz>now?'예측':'측정',sz>now?'gray':'')}<small>점선은 예측값</small></div>${graphic(718,198,powerChart(),'power')}</article>
  <article class="card pad"><div class="between"><h2>최근 기록</h2>${button('tab:1','전체 보기 '+icon('next',14),'more')}</div>${historyList(state.log.slice(0,4))}</article></div></main>`
 }
 function run(a,i){
- if(a==='zone'){state.zone=i;return render()}
+ if(a==='zone'){state.zone=i;render();document.querySelector('.status .detail').scrollIntoView?.({block:'nearest'});return}
  if(a==='hour'){state.hour=i;return render()}
  if(a==='series'){state.series=i;return render()}
  if(a==='detail'){const k=state.zone;return sheet(zones[k]+'구역 발전 상세',row('인버터','INV-'+zones[k])+row('설비 용량','100 kW')+row('현재 출력',power(k)+' kW')+row('상태',status(k))+(state.step===3?row('13시 대비',(power(k)-zoneData[0][k]).toFixed(1)+' kW'):''),cta('close','확인','check'))}

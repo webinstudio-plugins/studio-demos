@@ -4,6 +4,23 @@
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{body:has(dialog[open]) :is(.toolbox,#app,.foot,#tip),dialog button,.tools{display:none!important}html:has(dialog[open]){overflow:visible}dialog[open]{position:static;overflow:visible;max-height:none;box-shadow:none;max-width:100%}dialog::backdrop{background:white}}
 
+/* Touch ergonomics, adaptive dialog surfaces and keyboard navigation. */
+@media screen{
+html:has(dialog[open]) body{overscroll-behavior:none}
+dialog[open]{animation:show-card .18s cubic-bezier(.2,.7,.25,1)}
+@keyframes show-card{from{opacity:.3;translate:0 8px}}
+dialog .boxhead .round{width:40px;height:40px}
+dialog .main,dialog .soft{min-height:48px}
+.dialog-copy,.explain,.tiny,.foot{overflow-wrap:break-word}
+@media(max-width:650px){
+ .tools button,.tools a{min-height:39px}
+ #tip{bottom:max(24px,env(safe-area-inset-bottom))}
+ dialog{max-height:calc(100dvh - 30px - env(safe-area-inset-bottom))}
+ dialog .boxhead h2{font-size:20px}
+ .days b{letter-spacing:-.05em}
+}
+}
+
 :root{--tool:#151515;--toolink:#cfcece;--bg:#161617;--ink:#f3f3f4;--accent:#c8ff54;--contrast:#171717;--soft:#323234;--muted:#a6a6b1;--line:#323235;--paper:#222224;--r:9px;--dr:16px;--wide:1490px;color-scheme:dark}
 header{border-bottom:1px solid #323234}header .wrap{min-height:77px}.logo{font-size:30px;font-weight:920;display:flex;align-items:center;letter-spacing:-.065em}.logo span{color:var(--accent)}.logo i{width:24px;height:23px;background:repeating-linear-gradient(90deg,var(--accent) 0 5px,transparent 5px 9px);transform:skew(-20deg);margin-right:11px}
 nav,.jobs,.caption,.switches,.filters label{display:flex;align-items:center;gap:6px}nav button,.jobs button{padding:10px 17px;font-size:14px;font-weight:600;color:#afafb8;border-radius:8px}nav button.on{background:#36363a;color:white}.role,.eyebrow{letter-spacing:.105em;font-size:11px;color:#aaaab2;font-weight:680}.eyebrow{color:var(--accent)}.intro{padding:46px 0 33px}.intro h1{font-size:clamp(36px,3vw,50px);margin-top:8px;font-weight:760;letter-spacing:-.055em}.intro sup{font-size:19px;color:#9f9fa9;vertical-align:super}.action{padding:14px 22px;background:var(--accent);color:#19191a;min-height:49px;font-weight:690;border-radius:10px}.action strong{font-weight:840}
@@ -14,3 +31,20 @@ nav,.jobs,.caption,.switches,.filters label{display:flex;align-items:center;gap:
 @media(max-width:870px){.switches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}.switches button{font-size:13px;color:#c0c0c7;padding:12px 2px;border-bottom:2px solid #414143}.switches button.on{border-color:var(--accent);color:var(--accent)}.pipeline{display:block}.lane:not(.on),.caption{display:none}.lane,.bag{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px;min-height:auto}.candidate{margin:0}.filters{display:grid}.filters input{width:100%;font-size:16px}.jobs{margin-bottom:4px}.intro{padding:29px 0}.intro h1{font-size:32px}.eyebrow{font-size:10px}.action{padding:10px 14px;font-size:14px;min-height:40px}.empty{grid-column:1/-1}}
 @media(max-width:620px){header .wrap{display:block;padding:14px 0 7px}.logo{font-size:24px}.logo i{height:17px;width:22px}nav{margin-top:14px;justify-content:space-between;gap:0}nav button{font-size:13px;padding:8px 11px}.intro{position:relative;padding:24px 0}.intro h1{font-size:26px}.intro sup{font-size:13px}.action{position:absolute;right:0;bottom:23px;min-height:32px;font-size:12px;gap:5px;padding:8px 10px}.action svg:last-child{display:none}.action svg{width:15px}.eyebrow{font-size:9px}.jobs{display:grid;grid-template-columns:repeat(4,auto);gap:4px}.jobs button{font-size:12px;padding:9px 3px;white-space:nowrap}.filters{gap:6px;padding-bottom:11px}.switches{gap:1px}.switches button{font-size:12px}.lane,.bag{display:grid;grid-template-columns:1fr;background:none;padding:0}.bio{padding:15px}.profile img{aspect-ratio:1.9}.filters label{padding-block:9px}.appointment{padding:14px 9px;font-size:13px}.box .main,.box .soft{font-size:13px}.hours button{font-size:12px}}
 @media(max-width:365px){.intro h1{font-size:23px}.action{font-size:11px}.action svg{display:none}nav button{padding-inline:6px}.jobs button,.switches button{font-size:11px}}
+
+/* Keep the work visible at every stage. */
+.profile .cover{width:100%;height:auto;aspect-ratio:1.52;transition:transform .3s ease}
+.profile:hover .cover{transform:scale(1.035)}
+.work{display:block;width:100%;height:auto;aspect-ratio:auto;max-height:33svh;object-fit:contain;background:#171719}
+.intro{padding:34px 0 26px}
+.candidate{transition:border-color .2s,box-shadow .2s}
+.candidate:hover,.candidate:focus-within{border-color:#ffffff65;box-shadow:0 9px 25px #0002}
+.quick,.pin{min-height:38px}.pin{width:38px}
+.noMatch{text-align:center;padding:62px 16px;border-radius:14px;background:#202023}
+.noMatch p{margin:9px 0 19px;color:#bfbfc7}
+.filters input::placeholder{color:#a5a5ae}
+.filters label{background:#202023}
+@media(max-width:870px){.filters{grid-template-columns:minmax(0,1fr);justify-content:stretch}.filters label{width:100%;min-width:0}.jobs{width:100%}.jobs button{flex:1}.intro{padding:24px 0}.switches button{min-height:42px}}
+@media(max-width:620px){header .wrap{padding-top:11px}nav{margin-top:9px}nav button{min-height:38px}.intro{padding:20px 0}.action{bottom:18px;min-height:36px}.profile .cover{aspect-ratio:1.6}.bio{padding:13px 15px}.cardFoot{padding:4px 14px}.quick,.pin{min-height:39px}.filters label{padding-block:8px}.jobs button{font-size:12px;min-height:37px}.jobs{gap:5px}.switches{margin-bottom:11px}.box .buttons{gap:6px}.box .buttons button{padding:8px 5px}}
+@media(max-width:360px){.intro h1{font-size:22px}.jobs button{font-size:11px}.switches button{font-size:11px}.hours button{font-size:11px}}
+

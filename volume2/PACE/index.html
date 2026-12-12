@@ -107,6 +107,31 @@ dialog{background:#17191e}
 @media(max-width:690px){
 .wrap{padding-top:15px}header{padding-block:14px}.brand{font-size:24px;gap:3px}.brand svg{width:31px}nav{gap:20px}.top,.routes{grid-template-columns:1fr}article{min-height:280px}article h1{font-size:50px}.eyebrow{font-size:9px}.stats{padding:20px;gap:11px}.stats .split>b{font-size:16px}.bars{height:105px}.stats p{font-size:13px}.value{font-size:40px}.headline{margin:27px 0 14px}.headline h2{font-size:21px}.headline small{font-size:11px}.course .split{padding-top:12px}.rec{gap:11px;padding:13px}.rec img{width:50px;height:45px}.rec strong{width:auto;font-size:14px}.runinfo{display:none}.target{gap:7px}.target span{font-size:13px}.target strong{font-size:18px}.cta,.alt{padding:8px}.recstats b{font-size:16px}.life{gap:8px}.life .cta{margin-top:14px}
 }
+article{background:linear-gradient(155deg,#071127 0%,#0e1f36 65%,#0a0d19)}
+article img{object-fit:contain;object-position:right center;mask-image:linear-gradient(90deg,transparent,black 35%),linear-gradient(180deg,transparent,#000 11%,#000 88%,transparent);mask-composite:intersect}
+article:before{content:"";position:absolute;inset:0;z-index:-2;background:url("0.webp") center/cover;filter:blur(24px) brightness(.56);opacity:.65;transform:scale(1.2)}
+article:after{background:linear-gradient(90deg,#060a14e6 0,#080d1888 35%,transparent 73%)}
+article h1{font-size:clamp(47px,5.2vw,84px);line-height:.94;letter-spacing:-.06em}
+.stats .bar{display:flex;height:100%;flex-direction:column;justify-content:end;gap:0;font-size:12px;background:transparent;border-radius:7px}
+.stats .bar:hover{opacity:1;background:#ffffff0b}
+.stats .bar:hover i{background:white}.stats .bar.rest i{background:#494d55}
+.stats .bar.today span,.stats .bar:hover span{color:var(--button)}
+.stats .bar small{font-size:12px;font-weight:600;color:#dedfe5}
+.effort{position:absolute;top:14px;left:18px;padding:3px 9px;border:1px solid #ffffff4d;border-radius:20px;font-size:11px;letter-spacing:0.2px;background:#090d1866;backdrop-filter:blur(9px)}
+.land{overflow:hidden}.land img{transition:transform .55s ease}.course:hover{opacity:1;background:#1e2126}
+.course:hover img{transform:scale(1.05)}.course:hover svg{color:var(--button)}.course:focus-visible{outline-color:var(--button)}
+.daytot{border-bottom:1px solid #363a42;padding-bottom:13px}.daytot strong{display:block;color:var(--button);font-size:35px;letter-spacing:-.04em}
+.dayview .runinfo{display:none}.dayview .rec{padding:14px 0;gap:10px}.dayview .rec strong{width:auto;font-size:14px}.dayview .rec img{width:53px;height:47px}
+@media(min-width:691px){article img{inset:0 0 auto auto;width:auto;max-width:none;mask-image:linear-gradient(90deg,transparent,black 35%)}}
+@media(min-width:691px) and (max-width:1000px){article img{width:100%;object-fit:cover;object-position:62% 0}}
+@media(max-width:900px){article h1{font-size:4.9vw}.top article{padding:5%}article .eyebrow{font-size:9px}}
+@media(max-width:690px){
+ article{min-height:0;aspect-ratio:1.47}article h1{font-size:clamp(32px,10.45vw,65px);margin:16px 0 23px}
+ article img{mask-image:none;object-fit:cover;object-position:70% 10%}
+ article .eyebrow{letter-spacing:1.3px;font-size:8px}article .cta{min-height:44px;min-width:127px;gap:13px;padding-inline:14px}
+ .land img{height:clamp(135px,40vw,215px)}.effort{left:16px;top:12px}
+}
+@media(max-width:355px){.stats .value{font-size:32px}.recstats b{font-size:14px}.target strong{font-size:16px}.target span{font-size:12px}.rec{gap:8px}}
 </style></head><body><main id="app"></main><dialog id="sheet" aria-labelledby="mh"></dialog><dialog id="ask" aria-labelledby="asktitle"></dialog><div role="status" id="toast"></div><script>
 const APP='PACE'
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)],root=$('#app'),mod=$('#sheet'),asker=$('#ask')
@@ -124,14 +149,15 @@ function persist(){try{localStorage.setItem(key,JSON.stringify(db))}catch{}}
 let timer,yes
 function flash(t){const v=$('#toast');v.textContent=t;v.className='visible';clearTimeout(timer);timer=setTimeout(()=>v.className='',2450)}
 function modal(title,html,cls='',retain=false){
- const y=mod.scrollTop;mod.className=cls;mod.innerHTML='<div class="mhead"><h2 id="mh">'+title+'</h2>'+ar('x')+'</div><div class="inside">'+html+'</div>'
+ const y=mod.scrollTop,focus=mod.open&&retain?document.activeElement?.dataset:null;mod.className=cls;mod.innerHTML='<div class="mhead"><h2 id="mh">'+title+'</h2>'+ar('x')+'</div><div class="inside">'+html+'</div>'
  if(!mod.open)mod.showModal()
+ if(focus?.action)Array.from(mod.querySelectorAll('button')).find(t=>t.dataset.action===focus.action&&t.dataset.i===focus.i)?.focus({preventScroll:true})
  mod.scrollTop=retain?y:0
 }
 function close(){if(mod.open)mod.close()}
 function ask(t,sub,confirm,fn){yes=fn;asker.innerHTML='<h2 id="asktitle">'+t+'</h2><p>'+sub+'</p><div class="cols">'+b('no','돌아가기','','alt')+b('yes',confirm,'','cta')+'</div>';asker.showModal()}
 const rowButtons=(a,h)=>'<div class="cols">'+a+h+'</div>',primary=(a,t,i='',extra='')=>b(a,t+' '+ic('arrow'),i,'cta',extra)
-function quantity(key,n,min,max){return '<div class="step">'+b(key,ic('minus',16),-1,'',label('수량 줄이기')+off(n<=min))+'<b>'+n+'</b>'+b(key,ic('plus',16),1,'',label('수량 늘리기')+off(n>=max))+'</div>'}
+function quantity(key,n,min,max){return '<div class="step">'+b(key,ic('minus',16),-1,'',label((['people','count'].includes(key)?'인원':'수량')+' 줄이기')+' '+off(n<=min))+'<b>'+n+'</b>'+b(key,ic('plus',16),1,'',label((['people','count'].includes(key)?'인원':'수량')+' 늘리기')+' '+off(n>=max))+'</div>'}
 function boot(){
  document.addEventListener('click',e=>{
  const t=e.target.closest('button[data-action]')
@@ -141,9 +167,22 @@ function boot(){
  if(op==='reset'){ask('처음 상태로 되돌릴까요?','이 데모에서 바꾼 내용과 체험 기록을 지웁니다.','초기화',()=>{close();try{localStorage.removeItem(key)}catch{}reset();flash('처음 상태로 돌아왔습니다.')});return}
  if(op==='no')return asker.close()
  if(op==='yes'){asker.close();yes();return}
+ const restore=root.contains(t)&&document.activeElement===t
  action(op,Number(z),z,t)
+ if(restore&&!mod.open&&!asker.open&&!t.isConnected)Array.from(root.querySelectorAll('button')).find(el=>el.dataset.action===op&&el.dataset.i===z)?.focus({preventScroll:true})
  })
  render()
+}
+function swipe(area,fn){
+ let start
+ root.addEventListener('touchstart',e=>{start=e.touches.length===1&&e.target.closest(area)&&!e.target.closest('button,a,input')?e.touches[0]:null},{passive:true})
+ root.addEventListener('touchend',e=>{
+  if(!start)return
+  const end=e.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY
+  start=null
+  if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5)fn(dx<0?1:-1)
+ },{passive:true})
+ root.addEventListener('touchcancel',()=>start=null,{passive:true})
 }
 
 const routes=[['한강 선셋 루프','여의도',5,18,'M70 184 138 166 208 151 293 107 364 82 437 77 526 51 582 78 542 111 499 123 449 129 399 146 323 159 268 200 211 222 121 233Z'],['나이트 트랙','잠실',3,4,'M188 228a79 79 0 0 1 0-158h240a79 79 0 0 1 0 158Z'],['숲길 언덕 코스','남산',8,146,'M75 225 144 206 117 164 184 161 208 111 248 135 281 46 332 90 366 64 396 75 428 44 508 51 531 119 492 170 542 196 491 227 400 197 361 209 307 185 257 215 201 243 129 245Z']].map(([name,loc,km,up,path])=>({name,loc,km,up,path}))
@@ -155,14 +194,14 @@ const logo='<svg viewBox="0 0 46 34" width="44" height="34" aria-hidden="true"><
 function reset(){clearInterval(interval);db=seed();route=page=0;run=null;speed=335;render();window.scrollTo(0,0)}
 function panel(){
  const bars=week(),max=Math.max(1,...bars),percent=Math.round(sum()/db.goal*100)
- return '<div class="stats"><div class="split"><b>최근 7일</b>'+b('goal','목표 수정 '+ic('diag',15))+'</div><div class="split"><div class="value">'+sum().toFixed(1)+'<small> / '+db.goal+' km</small></div><strong>'+percent+'%</strong></div><div class="track"><div style="width:'+Math.min(100,percent)+'%"></div></div><div class="bars">'+join(bars,(d,i)=>'<div class="bar"><small>'+(d||'')+'</small><i style="height:'+Math.max(3,62*d/max)+'px"></i><span>'+(i===6?'오늘':'일월화수목금토'[date(i-6).getDay()])+'</span></div>')+'</div><p>'+(sum()>=db.goal?'목표 거리를 달렸습니다.':'목표까지 <b>'+(db.goal-sum()).toFixed(1)+' km</b> 남았어요.')+'</p></div>'
+ return '<div class="stats"><div class="split"><b>최근 7일</b>'+b('goal','목표 수정 '+ic('diag',15))+'</div><div class="split"><div class="value">'+sum().toFixed(1)+'<small> / '+db.goal+' km</small></div><strong>'+percent+'%</strong></div><div class="track"><div style="width:'+Math.min(100,percent)+'%"></div></div><div class="bars">'+join(bars,(d,i)=>b('day','<small>'+(d||'')+'</small><i style="height:'+Math.max(3,62*d/max)+'px"></i><span>'+(i===6?'오늘':'일월화수목금토'[date(i-6).getDay()])+'</span>',i-6,'bar'+(d?'':' rest')+(i===6?' today':''),label(fmt(i-6,true)+' '+d+'km 기록 보기')))+'</div><p>'+(sum()>=db.goal?'목표 거리를 달렸습니다.':'목표까지 <b>'+(db.goal-sum()).toFixed(1)+' km</b> 남았어요.')+'</p></div>'
 }
 function feed(list){
  return '<div class="feed">'+(join(list,r=>b('detail',pic(r.r+1)+'<span><b>'+routes[r.r].name+'</b><small>'+r.when+'</small></span><strong>'+r.d.toFixed(2)+' km</strong><span class="runinfo">'+sec(r.d*r.s)+'<small>시간</small></span><span class="runinfo">'+pace(r.s)+'<small>평균 페이스</small></span>'+ic('next',17),r.id,'rec'))||'<div class="empty">아직 저장한 러닝이 없습니다.</div>')+'</div>'
 }
 function render(){
  root.innerHTML='<header><div class="row brand">'+logo+'TEMPO</div><nav>'+b('page','러닝',0,!page?'on':'')+b('page','활동 기록',1,page?'on':'')+'</nav><div class="topright">자체 제작 데모 <i>T</i></div></header><div class="wrap">'+(page?'<div class="headline"><h1>활동 기록</h1><span>'+db.runs.length+' RUNS</span></div><div class="top">'+panel()+'<div class="life"><div class="eyebrow">ALL TIME</div><strong>'+db.runs.reduce((s,v)=>s+v.d,0).toFixed(2)+' km</strong><p>전체 누적 거리</p>'+primary('quick','러닝 시작')+'</div></div>'+feed(db.runs):
- '<section class="top"><article>'+pic(0,'한강 다리 아래를 달리는 두 사람')+'<div><div class="eyebrow">TEMPO RUN CLUB &nbsp; / &nbsp; SEOUL</div><h1>FIND YOUR<br><em>PACE.</em></h1>'+primary('quick','러닝 시작')+'</div></article>'+panel()+'</section><div class="headline"><h2>오늘의 코스</h2><small>가상 코스 · 위치 수집 없음</small></div><div class="routes">'+join(routes,(r,i)=>b('route','<div class="land">'+pic(i+1,r.loc)+'<strong>'+r.km+'<i> KM</i></strong><svg viewBox="0 0 640 300"><path d="'+r.path+'" stroke="#caff30" stroke-width="14" stroke-linejoin="round" fill="none"/></svg></div><div class="split"><b>'+r.name+'</b>'+ic('diag')+'</div><small>'+r.loc+' · 상승 '+r.up+' m</small>',i,'course'))+'</div><div class="headline"><h2>최근 러닝</h2>'+b('page','전체 기록 '+ic('arrow',15),1)+'</div>'+feed(db.runs.slice(0,3)))+'</div>'+footer()
+ '<section class="top"><article>'+pic(0,'한강 다리 아래를 달리는 두 사람')+'<div><div class="eyebrow">TEMPO RUN CLUB &nbsp; / &nbsp; SEOUL</div><h1>FIND YOUR<br><em>PACE.</em></h1>'+primary('quick','러닝 시작')+'</div></article>'+panel()+'</section><div class="headline"><h2>오늘의 코스</h2><small>가상 코스 · 위치 수집 없음</small></div><div class="routes">'+join(routes,(r,i)=>b('route','<div class="land">'+pic(i+1,r.loc)+'<span class="effort">'+['평지','인터벌','오르막'][i]+'</span><strong>'+r.km+'<i> KM</i></strong><svg viewBox="0 0 640 300"><path d="'+r.path+'" stroke="#caff30" stroke-width="14" stroke-linejoin="round" fill="none"/></svg></div><div class="split"><b>'+r.name+'</b>'+ic('diag')+'</div><small>'+r.loc+' · 상승 '+r.up+' m</small>',i,'course'))+'</div><div class="headline"><h2>최근 러닝</h2>'+b('page','전체 기록 '+ic('arrow',15),1)+'</div>'+feed(db.runs.slice(0,3)))+'</div>'+footer()
 }
 function map(r,n){
  let lines=''
@@ -175,7 +214,7 @@ function map(r,n){
 }
 function setup(){
  let r=routes[route]
- modal('러닝 준비','<div class="cols routepick">'+join(routes,(r,i)=>b('route',r.km+' km',i,route===i?'chosen':''))+'</div>'+map(r,100)+'<div class="split routename"><b>'+r.name+'</b><small>'+r.loc+' · 상승 '+r.up+' m</small></div><div class="split target"><span>목표 페이스 / km</span>'+b('speed',ic('minus'),-5,'icon',off(speed<=240)+label('5초 빠르게'))+'<strong>'+pace(speed)+'</strong>'+b('speed',ic('plus'),5,'icon',off(speed>=480)+label('5초 느리게'))+'</div>'+pair('예상 기록',sec(speed*r.km))+'<p class="note">20초 동안 가상 코스를 달립니다. 실제 위치나 운동 데이터를 수집하지 않습니다.</p>'+primary('start','출발'))
+ modal('러닝 준비','<div class="cols routepick">'+join(routes,(r,i)=>b('route',r.km+' km',i,route===i?'chosen':'','aria-pressed="'+(route===i)+'"'))+'</div>'+map(r,100)+'<div class="split routename"><b>'+r.name+'</b><small>'+r.loc+' · 상승 '+r.up+' m</small></div><div class="split target"><span>목표 페이스 / km</span>'+b('speed',ic('minus'),-5,'icon',off(speed<=240)+' '+label('5초 빠르게'))+'<strong>'+pace(speed)+'</strong>'+b('speed',ic('plus'),5,'icon',off(speed>=480)+' '+label('5초 느리게'))+'</div>'+pair('예상 기록',sec(speed*r.km))+'<p class="note">20초 동안 가상 코스를 달립니다. 실제 위치나 운동 데이터를 수집하지 않습니다.</p>'+primary('start','출발'),'',mod.open&&!!$('.routepick'))
 }
 function tick(){
  if(!run||run.paused||run.done||!mod.open)return
@@ -200,6 +239,11 @@ function goals(){modal('7일 목표 거리','<div class="goal"><b>'+newGoal+' km
 mod.addEventListener('close',()=>{if(!mod.open){clearInterval(interval);run=null}})
 function action(k,i){
  switch(k){
+ case 'day':{
+  const list=db.runs.filter(v=>v.when===mark(i)),km=list.reduce((a,v)=>a+v.d,0)
+  modal(fmt(i,true)+' 활동',list.length?'<div class="daytot"><small>총 '+list.length+'회 · '+sec(list.reduce((a,v)=>a+v.s*v.d,0))+'</small><strong>'+km.toFixed(2)+' km</strong></div>'+feed(list):'<div class="empty">이날 저장한 러닝이 없어요.</div>','dayview')
+  break
+ }
  case 'speed':speed+=i;setup();break
  case 'page':page=i;render();window.scrollTo(0,0);break
  case 'goal':newGoal=db.goal;goals();break

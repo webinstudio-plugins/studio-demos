@@ -129,6 +129,26 @@ dialog[open]{animation:appear .2s}
  .switch button{height:30px;width:30px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+#grid:not(.dense) .peek{position:static;display:flex;margin-top:12px;width:auto;height:36px;opacity:1;transform:none;padding:0 3px;background:none;border-radius:0;box-shadow:none;color:#196548;font-size:14px;font-weight:680;gap:7px}
+#grid:not(.dense) .peek:after{content:"화면 비교 · 문의 예시"}
+#grid:not(.dense) .peek:hover{text-decoration:underline;text-underline-offset:4px}
+#grid:not(.dense) .peek svg{width:16px;height:16px}
+.views{display:flex;gap:3px;background:#f0f3ef;padding:3px;border-radius:12px}
+.views button{border-radius:9px;padding:8px 16px;font-size:14px;color:#385247;font-weight:660}
+.views [aria-pressed=true]{color:white;background:#153a2c}
+.preview-head{position:sticky;top:0;background:white;z-index:6}
+#hero{background:linear-gradient(140deg,#d6e2db,#f3f6f3);display:flex;align-items:center;justify-content:center}
+#hero img{width:94%;height:auto;max-height:94%;object-fit:contain;border-radius:8px;box-shadow:0 10px 28px #0a1c1421}
+#hero.phone img{width:auto;height:94%;border-radius:23px;outline:5px solid #121615}
+#hero.phone{background:radial-gradient(ellipse at 45% 45%, #fff,#d6e2db)}
+#ask{margin-top:10px;border-radius:12px;border:1px solid #cbdcd0;padding:12px;color:#144835;font-weight:650;font-size:15px}
+#ask:hover{background:#edf4ef}
+#brief{font-size:14px;line-height:1.55;color:#243d33;padding:13px;background:#eef5ee;border-radius:12px;margin-top:10px;white-space:pre-line}
+#copy{font-weight:bold;color:#005837;font-size:14px;min-height:36px}
+#sample{user-select:text}
+@media(max-width:760px){.preview-head{padding:10px;gap:5px}.views button{padding:8px 10px;font-size:13px}.controls{gap:4px}.controls span{font-size:12px;min-width:44px}.controls button,.dismiss{width:32px;height:32px}#hero.phone{aspect-ratio:1/1.12}#hero.phone img{border-radius:16px;outline-width:3px}#grid:not(.dense) .peek{margin-top:4px}#hero:not(.phone){aspect-ratio:1.4}}
+@media(max-width:365px){.views button{padding:7px}.controls span{min-width:36px}.controls button,.dismiss{width:29px;height:29px}}
 </style></head>
 <body id="top">
 <div class="container">
@@ -165,11 +185,12 @@ dialog[open]{animation:appear .2s}
 <dialog id="preview" aria-labelledby="p-title">
  <div class="preview-head">
  <div class="controls"><button id="prev" aria-label="이전 웹앱"></button><span id="position"></span><button id="next" aria-label="다음 웹앱"></button></div>
+ <div class="views" role="group" aria-label="미리 볼 기기"><button id="pcView">PC</button><button id="phoneView">모바일</button></div>
  <button id="dismiss" class="dismiss" aria-label="닫기" autofocus></button>
  </div>
  <div class="contents" aria-live="polite">
  <div class="image preview-image" id="hero"></div>
- <div class="preview-info"><div class="meta" id="p-meta"></div><h2 id="p-title"></h2><p id="p-note"></p><ol id="steps"></ol><a class="enter" id="open">직접 체험하기</a></div>
+ <div class="preview-info"><div class="meta" id="p-meta"></div><h2 id="p-title"></h2><p id="p-note"></p><ol id="steps"></ol><a class="enter" id="open">직접 체험하기</a><button id="ask" aria-expanded="false" aria-controls="brief">이 기능으로 문의하려면?</button><div id="brief" hidden><p id="sample"></p><button id="copy">문의 예시 복사</button><div id="hint" role="status"></div></div></div>
  </div>
 </dialog>
 <script>
@@ -234,7 +255,7 @@ function card(item,i){
    '<div class="caption"><h2>'+item.title+'</h2><span class="arrow">'+diagonal+'</span></div>'+
    '<p>'+item.desc+'</p>'+
   '</a>'+
-  '<button class="peek" title="크게 보기 · 체험 순서" aria-label="'+item.title+' 크게 보기 및 체험 순서" aria-haspopup="dialog" data-peek="'+i+'">'+expand+'</button></article>'
+  '<button class="peek" title="크게 보기 · 체험 순서" aria-label="'+item.title+' PC와 모바일 화면 비교 및 문의 예시" aria-haspopup="dialog" data-peek="'+i+'">'+expand+'</button></article>'
 }
 function paint(){
  const words=query.value.trim().split(/\s+/).map(normalize).filter(Boolean)
@@ -274,14 +295,32 @@ function changeLayout(dense){
 }
 by('large').onclick=()=>changeLayout(false)
 by('dense').onclick=()=>changeLayout(true)
+const scopes={"STAY":"객실과 숙박일 선택 → 인원·조식 확인 후 예약 → 내 예약에서 일정 변경","SUSHI":"코스와 회차 확인 → 두 사람의 좌석 선택 → 인원 변경 후 다시 배정","PET":"강아지와 미용 종류 선택 → 시간을 정하고 요청 기록 → 완료 기록에서 다시 예약","FIT":"정원 마감 수업 대기 신청 → 빈자리에 예약 확정 → 출석 후 수강 이력 확인","EXHIBIT":"관람일과 입장 시간 선택 → 인원 확인 후 티켓 발권 → 내 티켓에서 입장 처리","PACE":"코스와 목표 페이스 선택 → 모의 러닝 완료 후 저장 → 구간 기록과 누적 거리 비교","BLOOM":"꽃다발과 배송 주기 선택 → 첫 배송일과 화병 확인 → 배송 건너뛰기 또는 재개","FORM":"마감 옵션과 치수 확인 → 장바구니 수량 조정 → 희망 배송일 선택 후 주문","PRICE":"상품별 목표 설정 → 예시 데이터 갱신 → 기간별 추이와 목표 비교","PULSE":"매장별 매출 비교 → 쿠폰 보전액 대조·반영 → 마감 확정 후 이력 확인","CLASS":"반 선택과 출결 기록 → 일부 수납 후 잔액 확인 → 변경 기록에서 수납 취소","HIRE":"작업물과 검토 메모 확인 → 겹치지 않는 면접 시간 선택 → 결과 기록과 보관함 확인","ARCH":"작품 상세 둘러보기 → 용도·면적·착수 시점 선택 → 설계 요청서 요약 확인","INBOX":"대기 중인 문의 선택 → 답변 초안 검토 후 기록 → 완료 건을 다시 열기","OCR":"원본과 품목 합계 비교 → 금액 수정 후 검수 확정 → 장부 반영과 확정 취소","FIX":"원본 오류 세 가지 확인 → 항목별 수정 적용 → 신청 완료 화면 재검사","WMS":"진열 위치와 상품 확인 → 샘플 코드 대조 후 피킹 → 상자 선택과 포장 완료","ROUTE":"노선별 물량 확인 → 적재 가능한 차량 배정 → 배송 완료 후 운행 일지 확인","FORGE":"비가동 설비 선택 → 담당 반과 점검 결과 등록 → 생산 재개 후 이력 확인","SOLAR":"B구역 출력 확인 → 점검 배정과 결과 등록 → 재측정 후 구역별 비교"}
+let phone=matchMedia('(max-width:600px)').matches
+function device(m){
+ phone=m;const x=visible[position],area=by('hero')
+ by('pcView').setAttribute('aria-pressed',String(!m));by('phoneView').setAttribute('aria-pressed',String(m))
+ area.classList.toggle('phone',m)
+ const photo=new Image();photo.alt=x.title+(m?' 모바일':' PC')+' 화면';photo.src='./'+x.id+'/'+(m?'mobile':'pc')+'.webp';area.replaceChildren(photo)
+}
+by('pcView').onclick=()=>device(false)
+by('phoneView').onclick=()=>device(true)
+by('ask').onclick=()=>{
+ const area=by('brief');area.hidden=!area.hidden; by('ask').setAttribute('aria-expanded',String(!area.hidden))
+ if(!area.hidden)area.scrollIntoView({block:'nearest'})
+}
+by('copy').onclick=async()=>{
+ const msg=by('sample');try{await navigator.clipboard.writeText(msg.innerText);by('hint').textContent='복사했어요. 필요한 부분을 바꿔 문의창에 붙여 넣어 주세요.'}catch{const range=document.createRange();range.selectNodeContents(msg);getSelection().removeAllRanges();getSelection().addRange(range);by('hint').textContent='선택한 문장을 복사해 주세요.'}
+}
 function detail(i){
  if(!visible.length)return
  position=(i+visible.length)%visible.length
  const x=visible[position]
  by('position').textContent=String(position+1).padStart(2,'0')+' / '+String(visible.length).padStart(2,'0')
  by('next').disabled=by('prev').disabled=visible.length===1
- by('hero').innerHTML=imageMarkup(x,true)
- by('hero').firstElementChild.alt=x.title+' 미리보기'
+ device(phone)
+ by('ask').setAttribute('aria-expanded','false');by('brief').hidden=true;by('hint').textContent=''
+ by('sample').textContent='안녕하세요. '+x.title+' 데모를 보고 문의드립니다.\n'+scopes[x.id]+' 순서로 작업할 수 있으면 좋겠습니다. 먼저 필요한 기능과 예상 제작 기간, 비용을 알려주실 수 있을까요?'
  by('p-meta').textContent=fields[x.k]+'   /   '+x.name
  by('p-title').textContent=x.title
  by('p-note').textContent=x.desc

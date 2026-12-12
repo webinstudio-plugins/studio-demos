@@ -26,9 +26,9 @@ const pressed=v=>`aria-pressed="${!!v}"`;
 const disabled=v=>v?'disabled ':'';
 const arr=(n,f)=>Array.from({length:n},(_,a)=>f(a)).join('');
 const pair=(label,text)=>`<div class="pair"><span>${label}</span><strong>${text}</strong></div>`;
-const dates=(start,count,chosen,key='day')=>`<div class="days">${arr(count,j=>b(key+':'+(j+start),day(j+start),on(chosen===j+start),pressed(chosen===j+start)+' aria-label="'+md(j+start)+'"'))}</div>`;
+const dates=(start,count,chosen,key='day')=>`<div class="days">${arr(count,j=>b(key+':'+(j+start),day(j+start,dateAt(j+start).getDate()===1),on(chosen===j+start),pressed(chosen===j+start)+' aria-label="'+md(j+start)+'"'))}</div>`;
 const sec=(label,text)=>`<div class="field"><label>${label}</label>${text}</div>`;
-const panel=(title,html,cl='')=>{dlg.className=cl;dlg.innerHTML=`<div class="box"><div class="boxhead"><h2>${title}</h2>${b('close',i('x',20),'round','aria-label="닫기"')}</div>${html}</div>`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0};
+const panel=(title,html,cl='')=>{dlg.className=cl;dlg.innerHTML=`<div class="box"><div class="boxhead"><h2>${title}</h2>${b('close',i('x',20),'round','aria-label="닫기"')}</div>${html}</div>`;dlg.setAttribute('aria-label',dlg.querySelector('h2').textContent);if(!dlg.open)dlg.showModal();else dlg.querySelector('.round').focus({preventScroll:true});dlg.scrollTop=0};
 const hide=()=>{if(dlg.open)dlg.close()};
 let timer;
 function notify(text){tip.textContent=text;tip.hidden=false;clearTimeout(timer);timer=setTimeout(()=>tip.hidden=true,2450)}
@@ -45,7 +45,12 @@ document.addEventListener('click',ev=>{
  if(op==='clear'){reset();return done('처음 상태로 돌아왔습니다.',true)}
  if(op==='close')return hide();
  if(op==='print')return window.print();
+ const area=dlg.open?dlg:root;
  act(op,...args);
+ if(!el.isConnected&&area===(dlg.open?dlg:root)){
+  const next=[...area.querySelectorAll('button[data-a]')].find(k=>k.dataset.a===el.dataset.a&&!k.disabled);
+  if(next)next.focus({preventScroll:true});
+ }
 });
 document.addEventListener('submit',ev=>ev.preventDefault());
 
@@ -62,41 +67,41 @@ function reset(){
 }
 const left=()=>ledger.reduce((v,x)=>v+x.value,0);
 const future=x=>x.status==='예약 확정'||x.status==='대기';
-const mine=(d,t)=>list.find(x=>x.d===d&&x.t===t&&future(x));
-const seats=(d,t)=>Math.max(0,[2,4,1,0,3][(t+d-1)%5]-(mine(d,t)?.status==='예약 확정'?1:0));
+const mine=(d,t)=>list.find(x=>x.d===d&&x.t===t&&x.status!=='취소');
+const seats=(d,t)=>Math.max(0,[2,4,1,0,3][(t+d-1)%5]-(mine(d,t)&&mine(d,t).status!=='대기'?1:0));
 const dt=(d,t)=>md(d)+' · '+hours[t];
 function member(){
  return `<div class="member"><div class="spread"><span>SOLA MEMBERSHIP</span>${b('ledger','사용 내역 '+i('next',15))}</div><h2>서윤 님의 수강권</h2>
- <div class="credit"><strong>${left()}회</strong> / ${total}회</div><div class="meter">${arr(total,n=>'<i class="'+(n<left()?'active':'')+'"></i>')}</div>
+ <div class="credit" aria-live="polite"><strong>${left()}회</strong><span> / ${total}회 남음</span></div><div class="meter" aria-hidden="true">${arr(total,n=>'<i class="'+(n<left()?'active':'')+'"></i>')}</div>
  <div class="spread"><div>그룹 클래스 <br>${md(42)}까지</div>${b('charge',i('plus',16)+'수강권 추가','renew',disabled(total>=32))}</div></div>`;
 }
 function card(d,t,item){
  const q=course(d,t),o=item||mine(d,t),n=seats(d,t);
- return `<div class="lesson"><div class="when">${item?'<small>'+md(d)+'</small>':''}<b>${hours[t]}</b><span>50분</span></div>
- <img src="${q[1]}.webp" alt="${q[0]}"><div><small>${q[3]}</small><h3>${q[0]}</h3><span>${q[2]} 강사</span></div>
- <div class="capacity">${item?'':n?'잔여 '+n+'석':'정원 마감'}</div>
+ return `<div class="lesson${on(!!item,'history')}"><div class="when">${item?'<small>'+md(d)+'</small>':''}<b>${hours[t]}</b><span>50분</span></div>
+ <img data-art="${q[1]}" src="${q[1]}.webp" alt="${q[0]}"><div><small>${q[3]}</small><h3>${q[0]}</h3><span>${q[2]} 강사</span></div>
+ <div class="capacity${on(n===1,'few')}">${item?'':n?'잔여 '+n+'석':'정원 마감'}</div>
  ${b(o?'manage:'+o.id:'open:'+t,o?.status||(n?'예약하기':'대기 신청'),'reserve'+on(!!o)+(!n&&!o?' waiting':''))}</div>`
 }
 function page(){
  const next=list.filter(future).sort((a,b)=>a.d-b.d||a.t-b.t)[0];
  return `<header class="wrap spread"><div class="row"><div class="logo">SOLA<i>.</i></div><span class="descriptor">PILATES<br>& FITNESS</span></div>
  <nav>${b('book','클래스 예약',on(!tab))}${b('mine','내 수업 <strong>'+list.filter(future).length+'</strong>',on(tab))}${b('ledger','수강권 내역')}</nav></header>
- <div class="wrap lead"><div class="scene"><img src="hero.webp" alt="리포머 위에서 스트레칭하는 강사"><div class="copy"><span>BUSAN &nbsp; / &nbsp; MARINE STUDIO</span><h1>Move<br>in <em>balance.</em></h1></div>
+ <div class="wrap lead"><div class="scene"><img src="hero.webp" alt="리포머 위에서 스트레칭하는 강사"><div class="copy"><span>BUSAN &nbsp; / &nbsp; SOLA</span><h1>Move<br>in <em>balance.</em></h1></div>
  ${next?b('manage:'+next.id,'다음 일정 &nbsp; '+dt(next.d,next.t)+' '+i('up',16),'nextLesson'):'<span class="loc">'+i('pin',16)+' 해운대 마린점</span>'}</div>
  ${member()}</div>
  ${tab?`<div class="wrap planner"><div class="spread"><h2>예정된 수업</h2>${b('book','수업 더 보기 '+i('arr'))}</div>
- ${list.filter(future).length?list.filter(future).map(x=>card(x.d,x.t,x)).join(''):empty('예약하거나 대기 중인 수업이 없습니다.')}
+ ${list.filter(future).length?list.filter(future).sort((a,b)=>a.d-b.d||a.t-b.t).map(x=>card(x.d,x.t,x)).join(''):empty('예약하거나 대기 중인 수업이 없습니다.')}
  <h2>수강 이력</h2>${list.filter(x=>!future(x)).map(x=>card(x.d,x.t,x)).join('')}</div>`:
  `<div class="wrap planner"><div class="spread"><h2>수업 일정</h2><span class="row">${i('cal',17)}${md(chosen)}</span></div>
  <div class="planGrid"><aside>${dates(1,7,chosen)}<div class="filters">${types.map((s,j)=>b('filter:'+j,s,on(j===filter),pressed(j===filter))).join('')}</div>
- <p>예약하면 수강권에서 1회가 차감됩니다. 대기는 차감 없이 신청할 수 있습니다.</p></aside>
- <section>${hours.map((v,t)=>!filter||course(chosen,t)[3]===types[filter]?card(chosen,t):'').join('')}</section></div></div>`}`;
+ <p>예약 시 수강권 1회가 차감됩니다. 대기는 빈자리가 나서 예약으로 전환할 때 차감됩니다.</p></aside>
+ <section class="times">${hours.map((v,t)=>!filter||course(chosen,t)[3]===types[filter]?card(chosen,t):'').join('')}</section></div></div>`}`;
 }
 function preview(d,t,row){
  let q=course(d,t),can=seats(d,t)>0;
  let controls=row?(future(row)?`<div class="buttons">${b('cancel:'+row.id,row.status==='대기'?'대기 취소':'예약 취소','soft')}${row.status==='대기'?b('vacancy:'+row.id,'빈자리 발생 체험','main',disabled(left()===0)):b('attend:'+row.id,'출석 처리 체험','main')}</div>`:''):
- (can&&left()===0?b('charge','수강권 추가','main wide'):b('reserve:'+t,can?'수강권 1회로 예약하기':'대기 신청하기','main wide'));
- panel(q[0],`<img class="coursePic" src="${q[1]}.webp" alt="${q[0]}"><p class="explain">${q[4]}</p><div class="summary">${pair('일정',dt(d,t))+pair('수업',q[2]+' 강사 · 50분')+(row?pair('예약 상태',row.status):pair('잔여 좌석',seats(d,t)+'석'))+pair('보유 수강권',left()+'회')}</div>${controls}<p class="tiny">${row?.status==='대기'?'빈자리가 생긴 상황을 체험합니다. 전환하려면 수강권 1회가 필요합니다.':row?.status==='예약 확정'?'취소하면 1회가 복구됩니다. 출석 처리 후에는 취소할 수 없습니다.':'가상 수업입니다. 실제 등록이나 결제는 진행되지 않습니다.'}</p>`)
+ (can&&left()===0?total>=32?b('ledger','수강권 소진 · 내역 보기','main wide'):b('charge','수강권 추가','main wide'):b('reserve:'+t,can?'수강권 1회로 예약하기':'대기 신청하기','main wide'));
+ panel(q[0],`<img class="coursePic" data-art="${q[1]}" src="${q[1]}.webp" alt="${q[0]}"><p class="explain">${q[4]}</p><div class="summary">${pair('일정',dt(d,t))+pair('수업',q[2]+' 강사 · 50분')+(row?pair('예약 상태',row.status):pair('잔여 좌석',seats(d,t)+'석'))+pair('보유 수강권',left()+'회')}</div>${controls}<p class="tiny">${row?.status==='대기'?'빈자리가 생긴 상황을 체험합니다. 전환하려면 수강권 1회가 필요합니다.':row?.status==='예약 확정'?'취소하면 1회가 복구됩니다. 출석 처리 후에는 취소할 수 없습니다.':'가상 수업입니다. 실제 등록이나 결제는 진행되지 않습니다.'}</p>`)
 }
 function log(x,op,n){ledger.unshift({label:course(x.d,x.t)[0],value:n,note:dt(x.d,x.t)+' · '+op})}
 function act(a,v){

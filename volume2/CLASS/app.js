@@ -26,9 +26,9 @@ const pressed=v=>`aria-pressed="${!!v}"`;
 const disabled=v=>v?'disabled ':'';
 const arr=(n,f)=>Array.from({length:n},(_,a)=>f(a)).join('');
 const pair=(label,text)=>`<div class="pair"><span>${label}</span><strong>${text}</strong></div>`;
-const dates=(start,count,chosen,key='day')=>`<div class="days">${arr(count,j=>b(key+':'+(j+start),day(j+start),on(chosen===j+start),pressed(chosen===j+start)+' aria-label="'+md(j+start)+'"'))}</div>`;
+const dates=(start,count,chosen,key='day')=>`<div class="days">${arr(count,j=>b(key+':'+(j+start),day(j+start,dateAt(j+start).getDate()===1),on(chosen===j+start),pressed(chosen===j+start)+' aria-label="'+md(j+start)+'"'))}</div>`;
 const sec=(label,text)=>`<div class="field"><label>${label}</label>${text}</div>`;
-const panel=(title,html,cl='')=>{dlg.className=cl;dlg.innerHTML=`<div class="box"><div class="boxhead"><h2>${title}</h2>${b('close',i('x',20),'round','aria-label="닫기"')}</div>${html}</div>`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0};
+const panel=(title,html,cl='')=>{dlg.className=cl;dlg.innerHTML=`<div class="box"><div class="boxhead"><h2>${title}</h2>${b('close',i('x',20),'round','aria-label="닫기"')}</div>${html}</div>`;dlg.setAttribute('aria-label',dlg.querySelector('h2').textContent);if(!dlg.open)dlg.showModal();else dlg.querySelector('.round').focus({preventScroll:true});dlg.scrollTop=0};
 const hide=()=>{if(dlg.open)dlg.close()};
 let timer;
 function notify(text){tip.textContent=text;tip.hidden=false;clearTimeout(timer);timer=setTimeout(()=>tip.hidden=true,2450)}
@@ -45,7 +45,12 @@ document.addEventListener('click',ev=>{
  if(op==='clear'){reset();return done('처음 상태로 돌아왔습니다.',true)}
  if(op==='close')return hide();
  if(op==='print')return window.print();
+ const area=dlg.open?dlg:root;
  act(op,...args);
+ if(!el.isConnected&&area===(dlg.open?dlg:root)){
+  const next=[...area.querySelectorAll('button[data-a]')].find(k=>k.dataset.a===el.dataset.a&&!k.disabled);
+  if(next)next.focus({preventScroll:true});
+ }
 });
 document.addEventListener('submit',ev=>ev.preventDefault());
 
@@ -63,7 +68,7 @@ const status=x=>x.att[date+2];
 const remain=x=>classes[x.r][3]-x.paid;
 const money=()=>group().reduce((n,x)=>n+remain(x),0);
 const attended=()=>group().filter(x=>[1,2].includes(status(x))).length;
-const avatar=x=>`<span class="avatar c${x.j%4}">${x.name.slice(-2,-1)||x.name.slice(-1)}</span>`;
+const avatar=x=>`<span class="avatar c${x.j%4}">${e(x.name.length>1?x.name.slice(1,2):x.name)}</span>`;
 const entry=(x,label,c)=>events.unshift({id:x.j,name:x.name,label,c,room:x.r,order:events.length+1});
 function row(x){
  const state=status(x),n=remain(x);
@@ -74,6 +79,16 @@ function row(x){
 function journal(entries){
  return entries.length?entries.map((val,j)=>`<div class="event"><div><small>${classes[val.room][0]} · 기록 ${String(val.order).padStart(2,'0')}</small><h3>${e(val.name)}</h3></div><b>${e(val.label)}</b>${val.c&&!val.cancelled?b('undo:'+events.indexOf(val),'수납 취소','link'):val.cancelled?'<small>취소됨</small>':''}</div>`).join(''):empty('기록이 없습니다. 출석이나 수납을 등록해 보세요.')
 }
+function progress(list){
+ const tuition=classes[room][3]*list.length,received=tuition-money();
+ const settled=tab===1;
+ const counts=[1,2,3,0].map(k=>list.filter(x=>status(x)===k).length);
+ const paid=[received,tuition-received],total=settled?tuition:list.length;
+ const segments=(settled?paid:counts).map((n,k)=>n?`<i class="mark${k}" style="flex:${n}"></i>`:'').join('');
+ const summary=settled?'수납률 '+Math.round(100*received/tuition)+'%':(counts[3]?'확인 '+(total-counts[3])+' / '+total+'명':'모두 확인');
+ const legends=settled?['수납 '+won(received),'미수 '+won(money())]:[1,2,3,0].map((k,j)=>labels[k]+' '+counts[j]);
+ return `<div class="progress${on(settled,'paid')}" aria-live="polite"><div class="spread"><b>${summary}</b><div class="keys">${legends.map((label,j)=>`<span><i class="mark${j}"></i>${label}</span>`).join('')}</div></div><div class="track" aria-hidden="true">${segments}</div></div>`;
+}
 function page(){
  const cl=classes[room],list=group();
  const filtered=filter?list.filter(x=>tab===0?status(x)===0:remain(x)>0):list;
@@ -83,24 +98,30 @@ function page(){
  <header class="spread"><div class="brand">owl<span>club</span><i>.</i></div><div class="staff">${i('user',17)} 민아 선생님</div></header>
  <div class="board"><aside><h2>우리 반</h2>${classes.map(([t,k,h],j)=>b('class:'+j,`<i></i><div><b>${t}</b><small>${k} · ${h}</small></div>`,'class c'+j+on(room===j),pressed(room===j))).join('')}
  ${b('add',i('plus')+'원생 등록','add')}</aside>
- <section><div class="hero"><img src="owl.webp" alt="책을 읽는 부엉이 캐릭터"><div><span>OWL CLUB &nbsp; / &nbsp; 어린이 영어학원</span><h1>${cl[0]} <small>${cl[1]}</small></h1>
- <div class="facts"><div>등원<b>${attended()}명 <small>/ ${list.length}명</small></b></div><div>결석<b>${absent}명</b></div><div>이번 달 미수금<b>${won(money())}</b></div></div></div></div>
+ <section><div class="hero c${room}"><img src="owl.webp" alt="책을 읽는 부엉이 캐릭터"><div><span>OWL CLUB &nbsp; / &nbsp; 어린이 영어학원</span><h1>${cl[0]} <small>${cl[1]} · ${cl[2]}</small></h1>
+ <div class="facts"><div>등원<b>${attended()}명 <small>/ ${list.length}명</small></b></div><div>결석<b>${absent}명</b></div>${b('unpaid','이번 달 미수금 '+i('up',14)+'<b>'+won(money())+'</b>','debt')}</div></div></div>
  <nav>${['출석부','수납 관리','변경 기록'].map((s,j)=>b('tab:'+j,s,on(j===tab),pressed(j===tab))).join('')}</nav>
- <div class="paper"><div class="spread head">${tab===0?`<div class="date">${b('day:'+(date-1),i('prev'),'round',disabled(date===-2)+' aria-label="전날"')}<b>${md(date)}</b>${b('day:'+(date+1),i('next'),'round',disabled(!date)+' aria-label="다음 날"')}</div>${b('all',i('check',16)+'미확인 '+open+'명 출석','main',disabled(!open))}`:
+ <div class="paper"><div class="spread head">${tab===0?`<div class="date">${b('day:'+(date-1),i('prev'),'round',disabled(date===-2)+' aria-label="전날"')}<b>${md(date)}</b>${b('day:'+(date+1),i('next'),'round',disabled(!date)+' aria-label="다음 날"')}</div>${b('all',i('check',16)+(open?'미확인 '+open+'명 출석':'확인 완료'),'main',disabled(!open))}`:
  tab===1?`<h2>${dateAt(0).getMonth()+1}월 수강료</h2><span>1인당 ${won(cl[3])}</span>`:`<h2>이번 체험 기록</h2><span>최신순</span>`}</div>
- ${tab!==2?`<div class="spread intro"><b>원생 ${filtered.length}명</b>${b('filter',(filter?'전체 보기':tab===0?'미확인만 보기':'미수납만 보기')+' '+i('list',15),'link',pressed(filter))}</div>
+ ${tab!==2?`${progress(list)}<div class="spread intro"><b>원생 ${filtered.length}명</b>${b('filter',(filter?'전체 보기':tab===0?'미확인만 보기':'미수납만 보기')+' '+i('list',15),'link',pressed(filter))}</div>
  ${filtered.length?filtered.map(row).join(''):empty('해당하는 원생이 없습니다.')}
  <p class="tiny">${tab===0?'지각도 등원 인원에 포함합니다. 선택한 항목을 다시 누르면 미확인으로 돌아갑니다.':'체험용 장부입니다. 실제 결제와 안내 문자는 발생하지 않습니다.'}</p>`:journal(events.filter(x=>x.room===room))}
  </div></section></div></div>`;
 }
 function record(x,k){const before=status(x);x.att[date+2]=k;entry(x,md(date)+' · '+labels[before]+' → '+labels[k])}
 function pay(x){
- panel(e(x.name)+' · 수납 등록',pair('등록 반',classes[x.r][0])+pair('남은 수강료',won(remain(x)))+sec('이번 수납액 (원)',`<input id="amount" type="number" inputmode="numeric" class="input" aria-label="수납액" min="1" max="${remain(x)}" step="1" value="${remain(x)}">`)+sec('수납 방법','<div class="ways">'+methods.map((z,k)=>b('method:'+k,z,on(k===method),pressed(k===method))).join('')+'</div>')+'<p id="error" role="alert"></p>'+b('save:'+x.j,'장부에 수납 기록','main wide')+'<p class="tiny">모의 수납이며 실제 결제되지 않습니다.</p>')
+ panel(e(x.name)+' · 수납 등록',pair('등록 반',classes[x.r][0])+pair('남은 수강료',won(remain(x)))+sec('이번 수납액 (원)',`<input id="amount" type="number" inputmode="numeric" class="input" aria-label="수납액" min="1" max="${remain(x)}" step="1" value="${remain(x)}">`)+sec('수납 방법','<div class="ways">'+methods.map((z,k)=>b('method:'+k,z,on(k===method),pressed(k===method))).join('')+'</div>')+'<div id="remaining" aria-live="polite">기록 후 미수금 0원</div><p id="error" role="alert"></p>'+b('save:'+x.j,'장부에 수납 기록','main wide')+'<p class="tiny">모의 수납이며 실제 결제되지 않습니다.</p>');
+ $('#amount').addEventListener('input',ev=>{
+  const n=Number(ev.target.value),valid=Number.isSafeInteger(n)&&n>0&&n<=remain(x);
+  $('#remaining').textContent=valid?'기록 후 미수금 '+won(remain(x)-n):'';
+  $('#error').textContent=valid?'':'1원부터 '+won(remain(x))+'까지 정수로 입력하세요.';
+ })
 }
 function act(op,v,w){
  const j=Number(v),x=data[j];
  if(op==='class'){room=j;filter=0;return draw()}
  if(op==='tab'){tab=j;filter=0;return draw()}
+ if(op==='unpaid'){tab=1;filter=money()>0;return draw()}
  if(op==='filter'){filter=!filter;return draw()}
  if(op==='day'){date=j;return draw()}
  if(op==='mark'){record(x,status(x)===+w?0:+w);return draw()}

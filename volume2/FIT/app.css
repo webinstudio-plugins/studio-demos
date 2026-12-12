@@ -4,6 +4,23 @@
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{body:has(dialog[open]) :is(.toolbox,#app,.foot,#tip),dialog button,.tools{display:none!important}html:has(dialog[open]){overflow:visible}dialog[open]{position:static;overflow:visible;max-height:none;box-shadow:none;max-width:100%}dialog::backdrop{background:white}}
 
+/* Touch ergonomics, adaptive dialog surfaces and keyboard navigation. */
+@media screen{
+html:has(dialog[open]) body{overscroll-behavior:none}
+dialog[open]{animation:show-card .18s cubic-bezier(.2,.7,.25,1)}
+@keyframes show-card{from{opacity:.3;translate:0 8px}}
+dialog .boxhead .round{width:40px;height:40px}
+dialog .main,dialog .soft{min-height:48px}
+.dialog-copy,.explain,.tiny,.foot{overflow-wrap:break-word}
+@media(max-width:650px){
+ .tools button,.tools a{min-height:39px}
+ #tip{bottom:max(24px,env(safe-area-inset-bottom))}
+ dialog{max-height:calc(100dvh - 30px - env(safe-area-inset-bottom))}
+ dialog .boxhead h2{font-size:20px}
+ .days b{letter-spacing:-.05em}
+}
+}
+
 :root{--tool:#302b23;--ink:#302b24;--muted:#736c63;--accent:#874428;--soft:#f2ede5;--line:#e0dbd3;--bg:#f8f6f1;--r:32px;--dr:19px;--wide:1240px}
 header{height:92px}.logo{font-size:37px;font-weight:770;line-height:1;letter-spacing:-.085em}.logo i{font-style:normal;color:var(--accent)}
 .descriptor{font-size:10px;font-weight:720;line-height:1.1;letter-spacing:.02em;border-left:1px solid #cec5b4;padding-left:12px}nav{display:flex;gap:28px}nav button{font-size:15px;font-weight:620;padding:10px 0;border-bottom:2px solid transparent;color:var(--muted)}nav button.on{color:var(--ink);border-color:var(--ink)}nav strong{border-radius:20px;background:#e9dfd0;padding:0 6px;color:#6a3e28;font-size:12px}
@@ -16,3 +33,44 @@ header{height:92px}.logo{font-size:37px;font-weight:770;line-height:1;letter-spa
 @media(max-width:1060px){.lead{grid-template-columns:1.15fr 1fr}.planGrid{grid-template-columns:1fr;gap:22px}.planGrid aside{display:grid;grid-template-columns:1fr 1fr;gap:20px}.filters{margin:0;padding:0 0 0 15px;border:0;border-left:1px solid #d4cabb;align-items:center}aside p{display:none}.lesson{grid-template-columns:80px 118px 1fr 65px 103px}.scene img{object-position:52% center}}
 @media(max-width:750px){header{height:72px}.logo{font-size:29px}.descriptor{display:none}nav{gap:17px}nav button{font-size:13px}.lead{grid-template-columns:1fr;gap:10px}.scene{height:clamp(229px,52vw,295px)}.copy h1{font-size:55px}.copy span,.member .spread span{font-size:10px}.member{padding:20px 21px}.member,.scene{border-radius:18px}.member h2{margin-top:13px;font-size:16px}.credit strong{font-size:39px}.meter{margin:11px 0 14px}.renew{padding:8px 11px}.member .spread{font-size:12px}.planner{margin-top:26px}.planner h2{font-size:23px}.planner>.spread{margin-bottom:13px}.planGrid aside{display:block;padding:12px}.days button{padding-block:10px}.filters{margin-top:12px;padding:11px 0 0;border:0;border-top:1px solid #d5d0c5;gap:6px}.filters button{font-size:12px;flex:1 1 auto;padding:8px 6px}.planGrid{gap:14px}.lesson{grid-template-columns:62px 1fr 83px;gap:12px;padding:15px 0;position:relative}.when b{font-size:17px}.lesson img{display:none}.lesson small,.lesson span{font-size:11px}.lesson .when small{font-size:10px}.lesson h3{font-size:16px}.reserve{font-size:12px;align-self:start;margin-top:2px}.planner>.lesson .reserve{align-self:center}.capacity{position:absolute;right:0;bottom:15px;font-size:12px;width:83px}.copy{top:13%}.copy h1{margin-top:9px}.nextLesson,.loc{font-size:12px}}
 @media(max-width:390px){.logo{font-size:24px}nav button{font-size:12px}nav{gap:11px}.lesson{grid-template-columns:56px 1fr 75px;gap:6px}.capacity{width:75px}}
+
+/* Keep the full pose on wide screens and move the typography into its own light. */
+.scene{background:#392315;container-type:inline-size}
+.scene img{inset:0 0 0 auto;width:auto;max-width:100%;height:100%;object-position:50% 8%;mask-image:linear-gradient(to left,transparent 0%,#000 24%)}
+.scene:before{background:linear-gradient(90deg,#301a0bc9 0%,#301a0b7d 28%,transparent 65%),linear-gradient(0deg,#27170766,transparent 37%)}
+.scene .copy{top:13%}
+.copy h1{letter-spacing:-.055em;line-height:.96;font-size:clamp(32px,9.3cqw,73px)}
+.copy span{font-size:clamp(10px,1.8cqw,12px);letter-spacing:.17em}
+.member .spread button{min-height:36px}
+.member h2{margin-top:17px}
+.capacity.few{color:#894726;font-weight:680}
+.lesson img[data-art="stretch"],.coursePic[data-art="stretch"],.lesson img[data-art="hero"],.coursePic[data-art="hero"]{object-position:center 12%}
+.coursePic{height:clamp(150px,30svh,228px)}
+.lesson .reserve{min-height:44px}
+.lesson.history .when small{font-size:12px}
+@media(min-width:1061px){.lead{grid-template-columns:1.56fr 1fr}.planGrid{grid-template-columns:minmax(305px,.8fr) 1.6fr;gap:28px}.lesson{grid-template-columns:80px 98px minmax(121px,1fr) 65px 93px;gap:clamp(10px,1.3vw,22px)}.planner{margin-top:32px}}
+@media(min-width:751px) and (max-width:1060px){.scene img{width:84%;object-position:62% 12%}.copy h1{font-size:10.5cqw}}
+@media(max-width:750px){
+ header{height:64px}
+ .scene{height:clamp(185px,48vw,253px)}
+ .scene img{width:auto;right:-2%;max-width:86%}
+ .scene .copy{top:9%}.copy h1{font-size:clamp(34px,11.3cqw,52px);margin-top:10px}
+ .scene .loc,.nextLesson{bottom:8%;font-size:12px}.nextLesson{background:#312214a6}
+ .member{padding:12px 19px 16px}.member h2{margin-top:6px;font-size:15px}.member .credit{gap:8px;margin:1px 0;font-size:13px}.credit strong{font-size:37px}
+ .member .spread{font-size:12px}.meter{margin:9px 0 12px}.renew{padding:8px 12px;min-height:37px}
+ .planner{margin-top:21px}.planner>.spread{margin-bottom:12px}.planner h2{font-size:21px}
+ .planGrid aside{padding:9px 11px}.filters{padding-top:9px;margin-top:9px}
+ .days button{padding:7px 0}.lesson{padding:14px 0}
+ .lesson .reserve{min-height:39px;padding-block:8px}.lesson.history .capacity{display:none}
+ .lesson.history .when small{font-size:10.5px}
+ .when,.capacity{gap:2px}.filters button{min-height:37px}
+ .lesson h3{font-size:15px}
+ .lesson .capacity{bottom:14px}
+}
+@media(min-width:371px) and (max-width:750px){
+ .lesson{grid-template-columns:54px clamp(44px,14vw,76px) minmax(0,1fr) 74px;gap:8px}
+ .lesson img{display:block;aspect-ratio:.9;height:auto;border-radius:9px}
+ .lesson .capacity{width:74px}
+}
+@media(max-width:360px){.filters{gap:4px}.filters button{padding:8px 4px;font-size:11px}.member .spread span{font-size:9px}.member .spread{font-size:11px}.member .spread button{gap:2px}.lesson{grid-template-columns:50px 1fr 74px}}
+

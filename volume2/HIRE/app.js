@@ -26,9 +26,9 @@ const pressed=v=>`aria-pressed="${!!v}"`;
 const disabled=v=>v?'disabled ':'';
 const arr=(n,f)=>Array.from({length:n},(_,a)=>f(a)).join('');
 const pair=(label,text)=>`<div class="pair"><span>${label}</span><strong>${text}</strong></div>`;
-const dates=(start,count,chosen,key='day')=>`<div class="days">${arr(count,j=>b(key+':'+(j+start),day(j+start),on(chosen===j+start),pressed(chosen===j+start)+' aria-label="'+md(j+start)+'"'))}</div>`;
+const dates=(start,count,chosen,key='day')=>`<div class="days">${arr(count,j=>b(key+':'+(j+start),day(j+start,dateAt(j+start).getDate()===1),on(chosen===j+start),pressed(chosen===j+start)+' aria-label="'+md(j+start)+'"'))}</div>`;
 const sec=(label,text)=>`<div class="field"><label>${label}</label>${text}</div>`;
-const panel=(title,html,cl='')=>{dlg.className=cl;dlg.innerHTML=`<div class="box"><div class="boxhead"><h2>${title}</h2>${b('close',i('x',20),'round','aria-label="닫기"')}</div>${html}</div>`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0};
+const panel=(title,html,cl='')=>{dlg.className=cl;dlg.innerHTML=`<div class="box"><div class="boxhead"><h2>${title}</h2>${b('close',i('x',20),'round','aria-label="닫기"')}</div>${html}</div>`;dlg.setAttribute('aria-label',dlg.querySelector('h2').textContent);if(!dlg.open)dlg.showModal();else dlg.querySelector('.round').focus({preventScroll:true});dlg.scrollTop=0};
 const hide=()=>{if(dlg.open)dlg.close()};
 let timer;
 function notify(text){tip.textContent=text;tip.hidden=false;clearTimeout(timer);timer=setTimeout(()=>tip.hidden=true,2450)}
@@ -45,7 +45,12 @@ document.addEventListener('click',ev=>{
  if(op==='clear'){reset();return done('처음 상태로 돌아왔습니다.',true)}
  if(op==='close')return hide();
  if(op==='print')return window.print();
+ const area=dlg.open?dlg:root;
  act(op,...args);
+ if(!el.isConnected&&area===(dlg.open?dlg:root)){
+  const next=[...area.querySelectorAll('button[data-a]')].find(k=>k.dataset.a===el.dataset.a&&!k.disabled);
+  if(next)next.focus({preventScroll:true});
+ }
 });
 document.addEventListener('submit',ev=>ev.preventDefault());
 
@@ -57,12 +62,28 @@ const works=[
  ['hero','FOLD','기하학과 색의 대비를 활용한 문구 브랜드의 아트 디렉션. 종이의 접힌 면과 그림자로 시각 언어를 설계했습니다.'],
  ['perfume','AMBRE','계절의 향을 표현한 패키지와 촬영 연출. 앰버 유리와 마른 나뭇가지로 빛의 질감을 살렸습니다.'],
  ['glass','ORBIT','유리 재질과 곡선을 조합한 디지털 캠페인. 투과와 반사를 강조한 3D 그래픽 시리즈입니다.'],
- ['chair','FORM 01','라운지 체어를 중심으로 구성한 쇼룸 디자인. 타일과 콘크리트의 대비로 가구를 드러냈습니다.']
+ ['chair','FORM 01','라운지 체어를 중심으로 구성한 쇼룸 디자인. 타일과 콘크리트의 대비로 가구를 드러냈습니다.'],
+ ['helix','HELIX','반투명 레이어가 겹쳐 만들어지는 색을 연구한 전시용 타이틀 그래픽입니다. 회전하는 단면의 리듬으로 깊이감을 표현했습니다.'],
+ ['sun','MORNING','모닝 티 패키지를 위해 수평선과 떠오르는 해를 하나의 모티프로 그렸습니다. 선 간격의 변화로 차가 우러나는 시간을 담았습니다.'],
+ ['passage','PASSAGE','아치가 반복되는 동선과 천창으로 들어오는 빛을 중심으로 구상한 전시장 입구 콘셉트입니다.'],
+ ['wave','TIDAL','독립 음반사의 재킷 그래픽입니다. 진폭과 파장을 바꿔 앨범마다 다른 파동이 생기도록 했습니다.'],
+ ['mineral','MINERAL','절단된 광물의 반사면을 색면으로 나눈 타이틀 그래픽입니다. 청록과 보라의 보색 대비를 탐색했습니다.']
 ];
+function workImage(w,large=false){
+ const [key,title]=w,cls=large?'work':'cover';
+ if(['hero','perfume','glass','chair'].includes(key))return `<img class="${cls}" src="${key}.webp" alt="${title} 프로젝트">`;
+ const poster=(bg,s)=>`<svg class="${cls}" viewBox="0 0 480 315" aria-label="${title} 프로젝트" role="img" preserveAspectRatio="xMidYMid slice"><rect width="480" height="315" fill="${bg}"/>${s}</svg>`;
+ if(key==='helix')return poster('#0a1654',arr(59,j=>`<ellipse cx="${80+5.7*j}" cy="${169+41*Math.cos(j/11)}" rx="68" ry="108" fill="none" stroke="hsl(${172+j*2.34},95%,72%)" stroke-width="5" transform="rotate(${6*j} ${80+5.7*j} ${169+41*Math.cos(j/11)})"/>`));
+ if(key==='sun')return poster('#ffd989',`<circle cx="255" cy="152" r="110" fill="#f3411a"/><rect y="163" width="480" height="152" fill="#223426"/>${arr(12,j=>`<rect x="${148+j*8}" y="${166+12*j}" width="${205-16*j}" height="${9-j/2}" rx="3" fill="#ff9747"/>`)}<path d="M0 163 Q112 84 203 163 M313 163 Q402 123 480 110V163" fill="#223426"/>`);
+ if(key==='passage')return poster('#ffe3bd',arr(7,j=>`<path transform="translate(264 190) scale(${.8**j}) translate(-264 -190)" fill="${['#712d21','#aa4432','#da6c44','#ffa364','#ffba79','#ffd193','#ffeecc'][j]}" fill-rule="evenodd" d="M-120 -160H650V500H-120Z M90 470V190a174 174 0 0 1 348 0V470Z"/>`)+'<path d="M0 315L240 211H310L480 315" fill="#f5bc90"/>');
+ if(key==='wave')return poster('#12261a',arr(29,j=>`<path d="M-40 ${74+5*j}C110 ${-98+13*j} 158 ${427-5*j} 288 ${144-3*j}S490 ${360-j*6} 530 105" stroke="#cbff54" stroke-width="3" fill="none"/>`));
+ return poster('#b6c0fc','<path d="M29 133 162 34 382 57 449 196 228 285Z" fill="#2b2794"/><path d="M29 133 162 34 181 118 228 285Z" fill="#21c6af"/><path d="M162 34 382 57 181 118Z" fill="#dcf9ef"/><path d="M181 118 382 57 295 173Z" fill="#6b50f0"/><path d="M295 173 382 57 449 196Z" fill="#98ffe3"/><path d="M295 173 228 285 449 196Z" fill="#3c75dc"/>')
+}
+
 const times=['10:00','11:30','14:00','15:30','17:00'];
 let cards,tab,filter,query,focusDay,focusTime,note,stage;
 function reset(){
- cards=['이지안','문태오','한여름','김소라','백지후','오혜원','서준우','김현수','이루다'].map((name,j)=>({name,id:j,r:[1,1,2,3,2,1,3,1,2][j],phase:[0,1,2,3,0,1,0,2,1][j],exp:[4,5,3,7,2,3,4,2,5][j],art:j<4?j:null,
+ cards=['이지안','문태오','한여름','김소라','백지후','오혜원','서준우','김현수','이루다'].map((name,j)=>({name,id:j,r:[1,1,2,3,2,1,3,1,2][j],phase:[0,1,2,3,0,1,0,2,1][j],exp:[4,5,3,7,2,3,4,2,5][j],art:j,
  meet:j===2?[1,0]:j===7?[2,1]:null,memo:j===1?'패키지 전개 방식과 촬영 시안 검토 예정.':'',log:['지원서 접수'],pin:j===1}));
  tab=0;filter=0;query='';focusDay=1;focusTime=-1;stage=0;
 }
@@ -72,7 +93,7 @@ const count=n=>cards.filter(x=>x.phase===n&&(!filter||x.r===filter)&&(!query||(x
 function tile(x,small=false){
  const w=works[x.art];
  return `<div class="candidate">
- ${b('person:'+x.id,`${w&&!small?`<figure><img src="${w[0]}.webp" alt="${w[1]} 프로젝트"><figcaption>${w[1]}</figcaption></figure>`:''}<div class="bio">
+ ${b('person:'+x.id,`${w&&!small?`<figure>${workImage(w)}<figcaption>${w[1]}</figcaption></figure>`:''}<div class="bio">
  <div class="spread"><h3>${x.name}</h3>${i('up',16)}</div><small>${jobs[x.r]} · 경력 ${x.exp}년</small>
  ${x.meet?`<div class="meet">${i('time',14)}${slot(x)}</div>`:''}
  </div>`,'profile')}
@@ -86,6 +107,8 @@ function board(){
  return `<div class="filters spread"><div class="jobs">${jobs.map((z,j)=>b('job:'+j,z,on(j===filter),pressed(j===filter))).join('')}</div><label>${i('search',16)}<input id="query" type="search" autocomplete="off" aria-label="지원자 검색" placeholder="이름, 직무 또는 작업명" maxlength="35" value="${e(query)}"></label></div><div id="lanes">${lanes()}</div>`
 }
 function lanes(){
+ const matches=[0,1,2,3].some(j=>count(j).length);
+ if(!matches)return `<div class="noMatch"><h3>조건에 맞는 지원자가 없습니다</h3><p>이름, 직무 또는 작업명을 바꿔 보세요.</p>${b('nav:0','검색 조건 지우기','main')}</div>`;
  return `<div class="switches">${arr(4,j=>b('lane:'+j,stages[j]+' '+count(j).length,on(stage===j),pressed(stage===j)))}</div><div class="pipeline">${arr(4,j=>`<section class="lane l${j}${on(stage===j)}"><div class="caption"><i></i>${stages[j]} <span>${count(j).length}</span></div>${count(j).length?count(j).map(x=>tile(x)).join(''):empty('지원자가 없습니다.')}</section>`)}</div>`
 }
 function page(){
@@ -97,7 +120,7 @@ function page(){
 }
 function person(x){
  const w=works[x.art];
- panel(x.name+' · '+stages[x.phase],`${w?`<img class="work" src="${w[0]}.webp" alt="${w[1]}"><h3>${w[1]}</h3><p class="explain">${w[2]}</p>`:`<div class="resume">${x.name}<span>${jobs[x.r]} · 경력 ${x.exp}년</span></div>`}
+ panel(x.name+' · '+stages[x.phase],`${w?`${workImage(w,true)}<h3>${w[1]}</h3><p class="explain">${w[2]}</p>`:`<div class="resume">${x.name}<span>${jobs[x.r]} · 경력 ${x.exp}년</span></div>`}
  ${pair('지원 직무',jobs[x.r])+pair('경력',x.exp+'년')+(x.meet?pair('면접 일정',slot(x)):'')}
  ${sec('내부 검토 메모',`<textarea id="note" class="input" maxlength="320" placeholder="담당 역할과 면접에서 확인할 내용을 기록하세요." aria-label="검토 메모">${e(x.memo)}</textarea>`)}
  <div class="spread">${b('memo:'+x.id,'메모 저장','minor')}${b('detailpin:'+x.id,(x.pin?'관심 해제':'관심 추가')+i('star',15),'minor')}</div>

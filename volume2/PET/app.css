@@ -4,6 +4,23 @@
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{body:has(dialog[open]) :is(.toolbox,#app,.foot,#tip),dialog button,.tools{display:none!important}html:has(dialog[open]){overflow:visible}dialog[open]{position:static;overflow:visible;max-height:none;box-shadow:none;max-width:100%}dialog::backdrop{background:white}}
 
+/* Touch ergonomics, adaptive dialog surfaces and keyboard navigation. */
+@media screen{
+html:has(dialog[open]) body{overscroll-behavior:none}
+dialog[open]{animation:show-card .18s cubic-bezier(.2,.7,.25,1)}
+@keyframes show-card{from{opacity:.3;translate:0 8px}}
+dialog .boxhead .round{width:40px;height:40px}
+dialog .main,dialog .soft{min-height:48px}
+.dialog-copy,.explain,.tiny,.foot{overflow-wrap:break-word}
+@media(max-width:650px){
+ .tools button,.tools a{min-height:39px}
+ #tip{bottom:max(24px,env(safe-area-inset-bottom))}
+ dialog{max-height:calc(100dvh - 30px - env(safe-area-inset-bottom))}
+ dialog .boxhead h2{font-size:20px}
+ .days b{letter-spacing:-.05em}
+}
+}
+
 :root{--tool:#193d9d;--ink:#142c55;--bg:#fffaf1;--accent:#1f50d5;--muted:#65748b;--soft:#eef3ff;--line:#dce5ef;--wide:1190px;--r:16px}
 header{height:87px}.logo{display:flex;align-items:center;gap:9px;font-size:29px;font-weight:920;color:#1b46be;letter-spacing:-.08em}.logo svg{width:38px;transform:rotate(-19deg)}
 nav{display:flex;gap:8px}nav button{border-radius:40px;color:#5f6a79;padding:11px 19px;font-size:15px;font-weight:690}nav .on{color:var(--accent);background:#e8efff}
@@ -19,3 +36,48 @@ nav{display:flex;gap:8px}nav button{border-radius:40px;color:#5f6a79;padding:11p
 @media(max-width:850px){.petGrid{grid-template-columns:1fr;max-width:625px;padding-top:0}.hero{aspect-ratio:1.86}.hero img{object-position:50% 34%}.hero h1{bottom:10%}.dogs button{flex-direction:row;justify-content:center}.pickDog{padding:17px 20px}.old{margin-top:10px}.dogs img{width:34px;height:34px}.booking{padding:23px}.pickDog .spread span{font-size:12px}.services img{height:90px}.services span{display:none}.bookingHead{margin-top:22px}.petGrid aside{gap:13px}}
 @media(max-width:540px){header{height:69px}.logo{font-size:21px;gap:4px}.logo svg{width:24px}nav{gap:0}nav button{font-size:13px;padding:9px 10px}.hero{border-radius:23px;aspect-ratio:1.58}.sun{height:36px;width:36px;box-shadow:0 0 0 2px #fff8}.sun svg{width:23px}.hero h1{font-size:36px}.pickDog,.booking,.diary{padding:17px 15px;border-radius:21px}.dogs,.services{gap:7px}.dogs button{border-radius:13px;padding:6px 3px;font-size:13px;gap:6px}.dogs img{width:29px;height:29px}.old{font-size:12px;padding:0}.booking h2,.pickDog h2{font-size:18px}.services button{padding:5px 4px 9px;gap:3px;border-radius:13px}.services img{height:71px;border-radius:10px}.services strong,.services b{font-size:12.5px;margin-left:2px}.bookingHead b,.note,.spa,.slots button{font-size:12.5px}.pay button{font-size:14px;padding:0 10px}.pay b{font-size:21px}.diary img{width:43px;height:43px;border-radius:13px}.diary h3{font-size:16px}.diary .row{gap:9px}.recordActions button{padding:0 10px;font-size:13px}.diary em{font-size:11px}.bill,.memo{font-size:14px}.booking>.spread span{font-size:11px}}
 @media(max-width:370px){.logo{font-size:18px}nav button{padding:8px 6px}.services strong,.services b{font-size:11px}.spa{font-size:12px;padding-inline:8px}.booking h2{font-size:16px}}
+
+
+/* Keep the portrait and service selection legible on compact phones. */
+.hero:after{inset:0;background:linear-gradient(24deg,#4926078c,transparent 44%),linear-gradient(0deg,#34161535,transparent 38%)}
+.hero h1{font-size:clamp(34px,3.9vw,58px);font-weight:810;letter-spacing:-.055em;line-height:1.12}
+.dog1{background:#98cdee}.dog2{background:#c3e7d3}
+.hero img{object-position:center 8%}
+.services button{position:relative;grid-template-columns:minmax(0,1fr)}
+.services img{aspect-ratio:1.55;height:auto}
+.services img[data-art="poodle"]{object-position:center 5%}
+.services img[data-art="hero"]{object-position:center 20%}
+.services button span{display:none}
+.services button.on span{display:grid;place-items:center;position:absolute;top:13px;right:9px;border:2px solid white;border-radius:100%;background:var(--accent);color:white;width:23px;height:23px}
+.services button.on span svg{stroke-width:2.7}
+.services button:hover:not(.on),.dogs button:hover:not(.on){outline-color:#83a2f5}
+.services strong,.services b{grid-column:1/-1}
+.note{display:flex;align-items:center;gap:5px;min-height:22px;color:#485c79}
+.note strong{color:var(--accent);flex:none;padding-right:4px}
+.old{min-height:38px;margin-top:9px}
+.diary .row>div{flex:1}
+.pay button:disabled{background:#e9eef9;color:#4b6080;opacity:1}
+.booking .slots button.on{background:var(--accent);color:white;outline:none}
+@media(max-width:850px){
+ .hero{aspect-ratio:1.95}
+ .hero img{width:auto;right:0;left:auto;max-width:84%;object-position:center 8%;mask-image:linear-gradient(90deg,transparent 0%,#000 21%)}
+ .hero:after{background:linear-gradient(72deg,#33180760,transparent 57%)}
+ .hero h1{bottom:11%;left:6%;font-size:clamp(27px,7.7vw,44px)}
+ .sun{top:8%;right:auto;left:7%;transform:rotate(-15deg)}
+ .old{margin-top:6px}
+ .services img{height:auto;aspect-ratio:1.35}
+ .services button.on span{width:20px;height:20px;top:8px;right:4px}
+ .services button.on span svg{width:12px}
+ .booking .pay{position:sticky;bottom:0;z-index:1;background:#fff;padding:13px 2px calc(13px + env(safe-area-inset-bottom));box-shadow:0 -6px 16px #23397409}
+ .booking:has(.pay){padding-bottom:5px}
+ .pay button{min-height:49px}
+}
+@media(max-width:540px){
+ .pickDog{padding-bottom:7px}.dogs{margin-top:11px}.dogs button{min-height:44px}
+ .note{font-size:12px;gap:4px}.services{margin-top:14px}
+ .hero:after{background:linear-gradient(45deg,#4c1e078a,transparent 51%)}
+ .services strong,.services b{font-size:clamp(11px,3.17vw,14px)}
+ .recordActions button{padding-inline:8px}
+}
+@media(max-width:360px){.hero h1{font-size:24px}.services button{padding-inline:2px}.services strong,.services b{margin-left:0;font-size:10.7px;text-align:center}.spa{font-size:11px}.recordActions button{font-size:12px}}
+

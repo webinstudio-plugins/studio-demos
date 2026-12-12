@@ -4,6 +4,23 @@
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{body:has(dialog[open]) :is(.toolbox,#app,.foot,#tip),dialog button,.tools{display:none!important}html:has(dialog[open]){overflow:visible}dialog[open]{position:static;overflow:visible;max-height:none;box-shadow:none;max-width:100%}dialog::backdrop{background:white}}
 
+/* Touch ergonomics, adaptive dialog surfaces and keyboard navigation. */
+@media screen{
+html:has(dialog[open]) body{overscroll-behavior:none}
+dialog[open]{animation:show-card .18s cubic-bezier(.2,.7,.25,1)}
+@keyframes show-card{from{opacity:.3;translate:0 8px}}
+dialog .boxhead .round{width:40px;height:40px}
+dialog .main,dialog .soft{min-height:48px}
+.dialog-copy,.explain,.tiny,.foot{overflow-wrap:break-word}
+@media(max-width:650px){
+ .tools button,.tools a{min-height:39px}
+ #tip{bottom:max(24px,env(safe-area-inset-bottom))}
+ dialog{max-height:calc(100dvh - 30px - env(safe-area-inset-bottom))}
+ dialog .boxhead h2{font-size:20px}
+ .days b{letter-spacing:-.05em}
+}
+}
+
 :root{--bg:#f6f7fd;--ink:#202044;--accent:#5843d7;--soft:#f1f0fc;--muted:#6d7191;--line:#e6e7f2;--tool:#28274c;--wide:1188px;--r:12px}
 header{height:90px}.brand{font-size:36px;letter-spacing:-.083em;font-weight:900;line-height:1;color:#4f43d6}.brand span{color:#202044}.brand i{font-style:normal;color:#ef9640}.staff{display:flex;gap:7px;align-items:center;font-weight:650;font-size:14px}.board{display:grid;grid-template-columns:218px 1fr;gap:26px;align-items:start}aside{display:grid;align-content:start;gap:8px;background:white;border:1px solid var(--line);padding:20px 14px;border-radius:22px}
 aside h2{font-size:17px;margin:3px 11px 12px}.class{text-align:left;padding:17px 12px;gap:12px;justify-content:flex-start;min-height:74px;border-radius:15px}.class i{display:block;width:15px;height:15px;border-radius:45%;background:var(--dot);box-shadow:0 0 0 4px var(--tint)}
@@ -16,3 +33,45 @@ nav{display:flex;gap:32px;margin:15px 0}nav button{height:47px;font-size:16px;fo
 @media(max-width:1040px){.board{grid-template-columns:1fr;gap:17px}aside{grid-template-columns:repeat(3,1fr) auto;background:none;padding:0;border:0;align-items:center}aside h2{display:none}.add{padding-inline:20px;margin:0}.class{padding:8px 15px;min-height:58px}.hero img{right:0}}
 @media(max-width:670px){header{height:63px}.brand{font-size:28px}.staff{font-size:13px}.class small{display:none}.class b{font-size:13px}.class{min-height:38px;justify-content:center;gap:6px;padding:7px 4px}.class i{height:8px;width:8px;box-shadow:none}.add{font-size:12px;min-height:36px;gap:2px;padding-inline:6px}.add svg{width:13px}.board{gap:12px}aside{gap:3px}.hero{min-height:183px;padding:20px 17px;border-radius:21px;align-items:start}.hero img{height:66%;right:-2%;top:-3px;mask-image:radial-gradient(ellipse 63% 64%,#000 72%,transparent)}.hero span{font-size:10px}.hero h1{font-size:30px;margin:2px 0 0}.hero h1 small{display:block;font-size:13px;letter-spacing:-.02em;margin-top:2px}.facts{position:absolute;bottom:17px;left:5%;right:5%;justify-content:space-between;gap:0;font-size:12px}.facts b{font-size:19px}.facts b small{font-size:12px}.facts>div+div{padding-left:6%}nav{margin:7px 0 11px;gap:21px}nav button{height:43px;font-size:14px}.paper{padding:16px 13px}.date{gap:6px;font-size:14px}.date .round{width:26px;height:26px}.date svg{width:14px}.head .main{font-size:12px;padding-inline:9px;min-height:38px;gap:4px}.head .main svg{width:14px}.intro{margin-top:13px;font-size:13px}.student{grid-template-columns:minmax(90px,1fr) 1.65fr;gap:8px;padding:11px 0}.status,.identity svg{display:none}.identity{gap:6px;font-size:14px}.avatar{width:31px;height:31px;border-radius:11px}.marks{gap:4px}.mk{font-size:13px;padding:10px 4px}.student:has(.money){grid-template-columns:1fr 1fr auto}.money b{font-size:12px}.money span{font-size:11px}.student .main,.student .soft{font-size:12px;padding-inline:8px}.event{gap:7px;flex-wrap:wrap}.event>b{font-size:12px}.event small{font-size:11px}.head h2{font-size:18px}.head span{font-size:13px}}
 @media(max-width:370px){.class i{display:none}.hero img{height:60%}.date{font-size:12px;gap:3px}.head .main svg{display:none}.facts b{font-size:17px}}
+
+/* Attendance and tuition share the same compact legend. */
+.hero{background:linear-gradient(112deg,#dedaff 0%,#d4d1ff 72%)}
+.hero.c1{background:linear-gradient(112deg,#c8e5ff,#d4d1ff 74%)}
+.hero.c2{background:linear-gradient(112deg,#c4f2da,#d4d1ff 74%)}
+.hero img{height:95%;top:2.5%;right:3%;mask-image:radial-gradient(ellipse 68% 68%,#000 68%,transparent)}
+.hero h1 small{font-size:15px;letter-spacing:-.025em}
+.facts .debt{display:block;text-align:left;font-size:inherit;line-height:1.5;padding-left:28px;border-left:1px solid #b4afe4}
+.debt svg{display:inline;vertical-align:middle}
+.facts .debt:hover{color:#4635b9}
+.facts b{white-space:nowrap}
+.progress{margin-top:19px;color:#555678;font-size:13px}
+.progress .spread{flex-wrap:wrap;gap:7px}
+.progress i{display:block;border-radius:99px}
+.track,.keys,.keys span{display:flex;align-items:center}
+.track{height:7px;gap:3px;margin-top:9px}
+.track i{height:100%}
+.keys{gap:16px}.keys span{gap:5px}
+.keys i{width:8px;height:8px}
+.mark0{background:#24ad7c}.mark1{background:#f1aa31}.mark2{background:#e7738c}.mark3{background:#d8dcf0}
+.paid .mark0{background:#6457d6}.paid .mark1{background:#dcd9f9}
+#remaining{font-size:14px;color:var(--accent);font-weight:680;margin:8px 0 17px}
+.intro{margin-top:12px}
+.class:enabled:hover,.add:enabled:hover{background:#f1f0fc}
+.identity{min-width:0}.identity b{overflow-wrap:anywhere}
+.mk,.identity{min-height:40px}
+@media(min-width:671px) and (max-width:790px){.hero{padding:23px 21px}.hero img{height:86%;top:7%;right:2%}.facts{gap:14px}.facts .debt,.facts>div+div{padding-left:14px}.facts b{font-size:22px}.hero h1 small{display:block}}
+@media(max-width:670px){
+ .hero img{height:60%;top:2%;right:3%;max-width:35%}
+ .hero h1 small{font-size:12.5px}
+ .facts .debt,.facts>div+div{padding-left:5%}
+ .facts .debt{font-size:12px}
+ .progress{margin-top:15px;font-size:11.5px}
+ .progress .spread{gap:5px}
+ .keys{gap:9px}.keys span{gap:3px}.keys i{width:6px;height:6px}
+ .track{height:6px;margin-top:7px}.intro{margin-top:7px}.date .round{width:31px;height:31px}
+ .class,.add{min-height:40px}
+ .student{padding:9px 0}.student:has(.money){grid-template-columns:minmax(72px,1fr) minmax(86px,1.16fr) auto}
+ .hero .facts b{font-size:clamp(15px,4.6vw,20px)}
+}
+@media(max-width:365px){.keys{gap:6px}.progress{font-size:10.8px}.progress .spread{gap:4px}.hero .facts b small{font-size:10px}.hero h1 small{font-size:11px}.hero span{font-size:9px}.date .round{width:26px;height:26px}.date{gap:4px}.identity{font-size:13px}}
+

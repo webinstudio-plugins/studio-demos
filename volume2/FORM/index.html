@@ -122,6 +122,42 @@ details p{margin:0 0 17px!important;font-size:14px!important}
 .order+.order{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
 @media(max-width:930px){.show{grid-template-columns:1fr 1fr}.photo img{object-fit:contain;background:#e3d9cd}.info{padding:32px 25px}.purchase .cta{font-size:14px}.step{gap:0}}
 @media(max-width:735px){header{padding-block:16px;gap:13px;display:grid;grid-template-columns:auto 1fr}.brand{font-size:32px}.actions{gap:19px;font-size:13px}nav{grid-area:2/1/3/3;justify-content:center;gap:50px;margin-block:0 -10px}nav button{font-size:13px}.show{display:block}.photo{min-height:0;aspect-ratio:1.03}.photo>img{object-fit:cover}.photo .icon,.heart{width:36px;height:36px}.photo>.split{font-size:10px}.measure{font-size:12px;padding:8px 12px}.info{padding:24px var(--pad) 13px}.info h1{font-size:45px;margin:9px 0}.info h2{font-size:16px}.info p{font-size:14px;margin:13px 0;line-height:1.5}.price{font-size:21px;margin:18px 0 10px}.tone{padding-top:12px;margin-bottom:16px}.tone button{width:37px;height:37px}.catalog{padding-block:30px}.catalog h2{font-size:31px}.tiles{gap:8px}.tiles button .split svg{display:none}.tiles b{font-size:13px}.tiles p{font-size:11px}.tiles img{margin-bottom:9px}.line{gap:10px}.line img{width:68px}.days button{font-size:12px}.favlink{gap:10px}}
+.photo{background:#e3d9cd;align-self:start;min-height:0;aspect-ratio:1;position:sticky;top:0}
+.photo>img{object-fit:contain;animation:none}
+.price{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.price small{font-size:13px;letter-spacing:-.1px}
+.tone b small{display:block;font-size:12px;margin-bottom:2px}.tone b{font-size:16px;font-weight:620}
+.info{padding-block:clamp(26px,3.6vw,68px)}
+.info h1{margin-top:14px}
+.info p{margin-block:16px}
+.info>small{margin-bottom:22px}
+.tone{margin-bottom:22px;padding-top:17px}
+.tone button{width:45px;height:45px;padding:5px}
+.photo .row button,.measure,.photo .heart{backdrop-filter:blur(12px);background:#fffdf5d9;box-shadow:0 2px 12px #2618060a}
+.measure,.photo .heart{min-height:41px}
+.widthdim,.heightdim{color:white;filter:drop-shadow(0 1px 3px #2d1d13a6)}
+.widthdim span,.heightdim span{background:#201f1af2}
+.heightdim{right:9%}.widthdim{bottom:20%}
+.actions button{min-height:38px}.tiles button:hover{opacity:1}.tiles button:hover b{text-decoration:underline;text-underline-offset:4px}.tiles img{aspect-ratio:1}
+.line .split{gap:8px;flex-wrap:wrap}.line .split>b{white-space:nowrap}
+.line>div>b{display:block;padding-right:22px}
+.line .remove{width:30px;height:30px;right:-7px;top:12px}
+@media(min-width:736px) and (max-width:1100px){
+ .show{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.info{padding:28px 24px}.info h1{font-size:4.95vw}
+ .photo{min-height:0}.price{margin:18px 0 14px}.info>small{margin-bottom:18px}.tone{margin-bottom:15px}.info p{font-size:14px}
+ .photo .row{right:4%}.measure{left:4%}
+}
+@media(max-width:735px){
+ .photo{position:relative;top:auto;aspect-ratio:1}.photo>img{object-fit:contain}
+ .info{padding:19px var(--pad) 15px}.info h1{font-size:clamp(33px,10.75vw,48px);margin:7px 0}.info p{margin:11px 0;font-size:13.5px}
+ .price{margin:13px 0 9px}.tone{padding-top:10px;margin-bottom:13px}.tone b{font-size:14px}.tone button{width:40px;height:40px}
+ .purchase .cta{padding-inline:8px;font-size:14px}
+ .photo .icon,.heart{width:40px;height:40px}.measure{font-weight:550}
+ .days button{padding-inline:2px}.line .step button{width:32px;height:33px}
+}
+@media(max-width:365px){
+ .actions{gap:12px}.brand{font-size:27px}.bag{gap:4px}.purchase{gap:8px}.step button{width:30px}.tone .row{gap:4px}.line img{width:56px}
+}
 
 </style></head><body><main id="app"></main><dialog id="sheet" aria-labelledby="mh"></dialog><dialog id="ask" aria-labelledby="asktitle"></dialog><div role="status" id="toast"></div><script>
 const APP='FORM'
@@ -140,14 +176,15 @@ function persist(){try{localStorage.setItem(key,JSON.stringify(db))}catch{}}
 let timer,yes
 function flash(t){const v=$('#toast');v.textContent=t;v.className='visible';clearTimeout(timer);timer=setTimeout(()=>v.className='',2450)}
 function modal(title,html,cls='',retain=false){
- const y=mod.scrollTop;mod.className=cls;mod.innerHTML='<div class="mhead"><h2 id="mh">'+title+'</h2>'+ar('x')+'</div><div class="inside">'+html+'</div>'
+ const y=mod.scrollTop,focus=mod.open&&retain?document.activeElement?.dataset:null;mod.className=cls;mod.innerHTML='<div class="mhead"><h2 id="mh">'+title+'</h2>'+ar('x')+'</div><div class="inside">'+html+'</div>'
  if(!mod.open)mod.showModal()
+ if(focus?.action)Array.from(mod.querySelectorAll('button')).find(t=>t.dataset.action===focus.action&&t.dataset.i===focus.i)?.focus({preventScroll:true})
  mod.scrollTop=retain?y:0
 }
 function close(){if(mod.open)mod.close()}
 function ask(t,sub,confirm,fn){yes=fn;asker.innerHTML='<h2 id="asktitle">'+t+'</h2><p>'+sub+'</p><div class="cols">'+b('no','돌아가기','','alt')+b('yes',confirm,'','cta')+'</div>';asker.showModal()}
 const rowButtons=(a,h)=>'<div class="cols">'+a+h+'</div>',primary=(a,t,i='',extra='')=>b(a,t+' '+ic('arrow'),i,'cta',extra)
-function quantity(key,n,min,max){return '<div class="step">'+b(key,ic('minus',16),-1,'',label('수량 줄이기')+off(n<=min))+'<b>'+n+'</b>'+b(key,ic('plus',16),1,'',label('수량 늘리기')+off(n>=max))+'</div>'}
+function quantity(key,n,min,max){return '<div class="step">'+b(key,ic('minus',16),-1,'',label((['people','count'].includes(key)?'인원':'수량')+' 줄이기')+' '+off(n<=min))+'<b>'+n+'</b>'+b(key,ic('plus',16),1,'',label((['people','count'].includes(key)?'인원':'수량')+' 늘리기')+' '+off(n>=max))+'</div>'}
 function boot(){
  document.addEventListener('click',e=>{
  const t=e.target.closest('button[data-action]')
@@ -157,9 +194,22 @@ function boot(){
  if(op==='reset'){ask('처음 상태로 되돌릴까요?','이 데모에서 바꾼 내용과 체험 기록을 지웁니다.','초기화',()=>{close();try{localStorage.removeItem(key)}catch{}reset();flash('처음 상태로 돌아왔습니다.')});return}
  if(op==='no')return asker.close()
  if(op==='yes'){asker.close();yes();return}
+ const restore=root.contains(t)&&document.activeElement===t
  action(op,Number(z),z,t)
+ if(restore&&!mod.open&&!asker.open&&!t.isConnected)Array.from(root.querySelectorAll('button')).find(el=>el.dataset.action===op&&el.dataset.i===z)?.focus({preventScroll:true})
  })
  render()
+}
+function swipe(area,fn){
+ let start
+ root.addEventListener('touchstart',e=>{start=e.touches.length===1&&e.target.closest(area)&&!e.target.closest('button,a,input')?e.touches[0]:null},{passive:true})
+ root.addEventListener('touchend',e=>{
+  if(!start)return
+  const end=e.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY
+  start=null
+  if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5)fn(dx<0?1:-1)
+ },{passive:true})
+ root.addEventListener('touchcancel',()=>start=null,{passive:true})
 }
 
 const collection=[
@@ -173,8 +223,10 @@ const love=id=>b('like',ic('heart',22),id,'heart '+(likes(id)?'liked':''),label(
 function reset(){db=copy(seed);item=variant=delivery=addr=0;qty=1;dims=false;render();window.scrollTo(0,0)}
 const switchItem=(n)=>{item=Math.floor(n/3);variant=n%3;qty=1;dims=false;close();render();window.scrollTo({top:0,behavior:'smooth'})}
 function render(){
+ const opened=all('details').map(el=>el.open)
  const v=collection[item],id=current()
- root.innerHTML='<header><b class="brand">VERK<span>®</span></b><nav>'+join(collection,(p,i)=>b('select',p.kind,i*3,i===item?'active':''))+'</nav><div class="actions">'+b('orders','주문 내역')+b('favorites',ic('heart',20)+(db.love.length?' '+db.love.length:''),'','',label('관심 상품'))+b('cart',ic('bag',20)+'<b>'+count()+'</b>','','bag',label('장바구니'))+'</div></header><section class="show"><div class="photo">'+pic(id,v.ko+' '+color(id))+'<div class="split"><span>V–0'+(item+1)+' &nbsp; / &nbsp; '+(variant+1)+' OF 3</span>'+love(id)+'</div>'+b('dims',dims?'치수 닫기':'↔  치수 보기','','measure')+(dims?'<div class="widthdim"><span>'+v.size[0]+' cm</span></div><div class="heightdim"><span>'+v.size[2]+' cm</span></div>':'')+'<div class="row">'+ar('before','prev')+ar('after','next')+'</div></div><div class="info"><div class="eyebrow">COLLECTION &nbsp; / &nbsp; 0'+(item+1)+'</div><h1>'+v.name+'</h1><h2>'+v.ko+'</h2><p>'+v.desc+'</p><div class="price">'+money(price(id))+'</div><div class="tone"><b>'+color(id)+'</b><div class="row">'+join(v.colors,(c,i)=>b('tone','<span style="background:'+c+'"></span>',i,i===variant?'picked':'',label(v.tones[i])+' title="'+v.tones[i]+'" aria-pressed="'+(i===variant)+'"'))+'</div></div><div class="purchase">'+quantity('amount',qty,1,8)+b('add',ic('bag',18)+' 장바구니 담기','','cta')+'</div><small>자체 제작 데모 · 실제 결제와 배송은 진행되지 않습니다.</small><details><summary>크기와 소재 '+ic('plus',16)+'</summary><p>너비 '+v.size[0]+' × 깊이 '+v.size[1]+' × 높이 '+v.size[2]+' cm<br>'+['월넛 원목 프레임 · '+color(id),'원목 상판 및 다리 · '+color(id),'파우더 코팅 스틸 · E26 전구 별도'][item]+'</p></details><details><summary>배송 안내 '+ic('plus',16)+'</summary><p>가상 배송지를 선택하고 희망일을 지정해 보세요. 배송비는 상품 합계 30만 원 미만일 때 5,000원입니다.</p></details></div></section><section class="catalog"><div class="split"><h2>Collection</h2><small>가구와 조명  /  03</small></div><div class="tiles">'+join(collection,(v,i)=>b('select',pic(i*3,v.name)+'<div class="split"><b>'+v.name+'</b>'+ic('diag')+'</div><p>'+money(Math.min(...v.prices))+'부터</p>',i*3))+'</div></section>'+footer()
+ root.innerHTML='<header><b class="brand">VERK<span>®</span></b><nav>'+join(collection,(p,i)=>b('select',p.kind,i*3,i===item?'active':''))+'</nav><div class="actions">'+b('orders','주문 내역')+b('favorites',ic('heart',20)+(db.love.length?' '+db.love.length:''),'','',label('관심 상품'))+b('cart',ic('bag',20)+'<b>'+count()+'</b>','','bag',label('장바구니'))+'</div></header><section class="show"><div class="photo">'+pic(id,v.ko+' '+color(id))+'<div class="split"><span>V–0'+(item+1)+' &nbsp; / &nbsp; '+(variant+1)+' OF 3</span>'+love(id)+'</div>'+b('dims',dims?'치수 닫기':'↔  치수 보기','','measure','aria-pressed="'+dims+'"')+(dims?'<div class="widthdim"><span>'+v.size[0]+' cm</span></div><div class="heightdim"><span>'+v.size[2]+' cm</span></div>':'')+'<div class="row">'+ar('before','prev')+ar('after','next')+'</div></div><div class="info"><div class="eyebrow">COLLECTION &nbsp; / &nbsp; 0'+(item+1)+'</div><h1>'+v.name+'</h1><h2>'+v.ko+'</h2><p>'+v.desc+'</p><div class="price" aria-live="polite">'+money(price(id)*qty)+'<small>'+(qty>1?qty+'개 합계 · ':'')+(price(id)*qty>=300000?'무료 배송':'배송비 5,000원')+'</small></div><div class="tone"><b><small>소재 · 색상</small>'+color(id)+'</b><div class="row">'+join(v.colors,(c,i)=>b('tone','<span style="background:'+c+'"></span>',i,i===variant?'picked':'',label(v.tones[i])+' title="'+v.tones[i]+'" aria-pressed="'+(i===variant)+'"'))+'</div></div><div class="purchase">'+quantity('amount',qty,1,8)+b('add',ic('bag',18)+' 장바구니 담기','','cta')+'</div><small>자체 제작 데모 · 실제 결제와 배송은 진행되지 않습니다.</small><details><summary>크기와 소재 '+ic('plus',16)+'</summary><p>너비 '+v.size[0]+' × 깊이 '+v.size[1]+' × 높이 '+v.size[2]+' cm<br>'+['월넛 원목 프레임 · '+color(id),'원목 상판 및 다리 · '+color(id),'파우더 코팅 스틸 · E26 전구 별도'][item]+'</p></details><details><summary>배송 안내 '+ic('plus',16)+'</summary><p>가상 배송지를 선택하고 희망일을 지정해 보세요. 배송비는 상품 합계 30만 원 미만일 때 5,000원입니다.</p></details></div></section><section class="catalog"><div class="split"><h2>Collection</h2><small>가구와 조명  /  03</small></div><div class="tiles">'+join(collection,(v,i)=>b('select',pic(i*3,v.name)+'<div class="split"><b>'+v.name+'</b>'+ic('diag')+'</div><p>'+money(Math.min(...v.prices))+'부터</p>',i*3))+'</div></section>'+footer()
+ all('details').forEach((el,i)=>el.open=opened[i]||false)
 }
 function favorites(){
  modal('관심 상품',db.love.length?join(db.love,id=>'<div class="line">'+b('select',pic(id)+'<span>'+prod(id).ko+'<small>'+color(id)+' · '+money(price(id))+'</small></span>',id,'favlink')+love(id)+'</div>'):'<div class="empty">마음에 드는 제품에서 하트를 눌러 주세요.</div>'+primary('x','계속 둘러보기'))
@@ -182,10 +234,10 @@ function favorites(){
 const cartItems=(rows,editable=false)=>join(rows,r=>'<div class="line">'+pic(r.id,prod(r.id).ko)+'<div><b>'+prod(r.id).ko+'</b><small>'+color(r.id)+(editable?'':' · '+r.q+'개')+'</small><div class="split">'+(editable?quantity('units'+r.id,r.q,1,8):'')+'<b>'+money(price(r.id)*r.q)+'</b></div></div>'+(editable?b('remove',ic('x',16),r.id,'remove',label('제품 삭제')):'')+'</div>')
 function totals(rows){let n=total(rows),fee=n>=300000?0:5000;return pair('상품 합계',money(n))+pair('배송비',fee?money(fee):'무료')+pair('총 주문 금액',money(n+fee),'total')}
 function cart(msg=''){
- modal('장바구니 · '+count(),msg+' '+(count()?cartItems(db.cart,true)+totals(db.cart)+primary('checkout','주문서 작성')+b('x','계속 쇼핑하기','','continue'):'<div class="empty">장바구니가 비어 있습니다.</div>'+primary('x','제품 둘러보기')),'drawer')
+ modal('장바구니 · '+count(),msg+' '+(count()?cartItems(db.cart,true)+totals(db.cart)+primary('checkout','주문서 작성')+b('x','계속 쇼핑하기','','continue'):'<div class="empty">장바구니가 비어 있습니다.</div>'+primary('x','제품 둘러보기')),'drawer',mod.open&&mod.querySelector('[data-action=remove]')!==null)
 }
 function checkout(){
- modal('배송 정보 선택','<div class="eyebrow">DELIVERY &nbsp; / &nbsp; 01</div><h4>체험용 배송지</h4><div class="cols">'+join(['집 · 거실','작업실'],(s,i)=>b('addr',s,i,addr===i?'active':'alt'))+'</div><h4>희망 배송일</h4><div class="cols days">'+join([0,1,2],i=>b('deliver',fmt(4+i*2,true),i,delivery===i?'active':'alt'))+'</div><h4>주문 품목</h4>'+cartItems(db.cart)+totals(db.cart)+'<p class="note">가상 주문입니다. 실제 결제 정보나 주소를 입력하지 않습니다.</p>'+rowButtons(b('cart','이전','','alt'),b('buy','주문 확정','','cta')),'drawer')
+ modal('배송 정보 선택','<div class="eyebrow">DELIVERY</div><h4>체험용 배송지</h4><div class="cols">'+join(['집 · 거실','작업실'],(s,i)=>b('addr',s,i,addr===i?'active':'alt'))+'</div><h4>희망 배송일</h4><div class="cols days">'+join([0,1,2],i=>b('deliver',fmt(4+i*2,true),i,delivery===i?'active':'alt'))+'</div><h4>주문 품목</h4>'+cartItems(db.cart)+totals(db.cart)+'<p class="note">가상 주문입니다. 실제 결제 정보나 주소를 입력하지 않습니다.</p>'+rowButtons(b('cart','이전','','alt'),b('buy','주문 확정','','cta')),'drawer',mod.open&&mod.querySelector('[data-action=addr]')!==null)
 }
 function orders(fresh=false){
  modal(fresh?'주문이 완료되었습니다':'주문 내역',db.orders.length?join(db.orders,r=>'<div class="order">'+pair('V–'+String(r.n).padStart(4,'0'),r.cancel?'주문 취소':'주문 완료')+pair('희망 배송일',r.day+' · '+r.addr)+cartItems(r.rows)+totals(r.rows)+(!r.cancel?b('cancel','주문 취소',r.n,'alt'):b('again','다시 담기',r.n,'alt'))+'</div>'):'<div class="empty">아직 주문 내역이 없습니다.</div>'+primary('x','제품 둘러보기'),'drawer')
@@ -215,5 +267,6 @@ function action(k,i){
  }
  persist();render()
 }
+swipe('.photo',d=>action(d>0?'after':'before'))
 
 boot()</script></body></html>

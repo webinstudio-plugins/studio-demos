@@ -26,9 +26,9 @@ const pressed=v=>`aria-pressed="${!!v}"`;
 const disabled=v=>v?'disabled ':'';
 const arr=(n,f)=>Array.from({length:n},(_,a)=>f(a)).join('');
 const pair=(label,text)=>`<div class="pair"><span>${label}</span><strong>${text}</strong></div>`;
-const dates=(start,count,chosen,key='day')=>`<div class="days">${arr(count,j=>b(key+':'+(j+start),day(j+start),on(chosen===j+start),pressed(chosen===j+start)+' aria-label="'+md(j+start)+'"'))}</div>`;
+const dates=(start,count,chosen,key='day')=>`<div class="days">${arr(count,j=>b(key+':'+(j+start),day(j+start,dateAt(j+start).getDate()===1),on(chosen===j+start),pressed(chosen===j+start)+' aria-label="'+md(j+start)+'"'))}</div>`;
 const sec=(label,text)=>`<div class="field"><label>${label}</label>${text}</div>`;
-const panel=(title,html,cl='')=>{dlg.className=cl;dlg.innerHTML=`<div class="box"><div class="boxhead"><h2>${title}</h2>${b('close',i('x',20),'round','aria-label="닫기"')}</div>${html}</div>`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0};
+const panel=(title,html,cl='')=>{dlg.className=cl;dlg.innerHTML=`<div class="box"><div class="boxhead"><h2>${title}</h2>${b('close',i('x',20),'round','aria-label="닫기"')}</div>${html}</div>`;dlg.setAttribute('aria-label',dlg.querySelector('h2').textContent);if(!dlg.open)dlg.showModal();else dlg.querySelector('.round').focus({preventScroll:true});dlg.scrollTop=0};
 const hide=()=>{if(dlg.open)dlg.close()};
 let timer;
 function notify(text){tip.textContent=text;tip.hidden=false;clearTimeout(timer);timer=setTimeout(()=>tip.hidden=true,2450)}
@@ -45,7 +45,12 @@ document.addEventListener('click',ev=>{
  if(op==='clear'){reset();return done('처음 상태로 돌아왔습니다.',true)}
  if(op==='close')return hide();
  if(op==='print')return window.print();
+ const area=dlg.open?dlg:root;
  act(op,...args);
+ if(!el.isConnected&&area===(dlg.open?dlg:root)){
+  const next=[...area.querySelectorAll('button[data-a]')].find(k=>k.dataset.a===el.dataset.a&&!k.disabled);
+  if(next)next.focus({preventScroll:true});
+ }
 });
 document.addEventListener('submit',ev=>ev.preventDefault());
 
@@ -62,19 +67,19 @@ const pretty=q=>q.map((v,j)=>v?tickets[j]+' '+v+'매':'').filter(Boolean).join('
 const step=(q,j)=>`<div class="spread tier"><div><strong>${tickets[j]}</strong><small>${j?'만 7~18세':'만 19세 이상'} · ${won(prices[j])}</small></div><div class="counter">${b('minus:'+j,i('minus',16),'',disabled(!q[j])+' aria-label="'+tickets[j]+' 줄이기"')}<b>${q[j]}</b>${b('plus:'+j,i('plus',16),'',disabled(heads(q)>=Math.min(6,time<0?6:room(date,time)))+' aria-label="'+tickets[j]+' 늘리기"')}</div></div>`;
 function photo(x,wide=false){
  const [file,title]=shots[x];
- return `<img src="${file}.webp" alt="전시 이미지 ${title}"><div class="photoLine"><div>0${x+1} / 04 <span>${title}</span></div><div class="row">${b('prev',i('back',20),'circle','aria-label="이전 작품"')}${b('next',i('arr',20),'circle','aria-label="다음 작품"')}</div></div>`;
+ return `<img data-art="${file}" src="${file}.webp" alt="전시 이미지 ${title}"><div class="photoLine" aria-live="polite"><div>0${x+1} / 04 <span>${title}</span></div><div class="row">${b('prev',i('back',20),'circle','aria-label="이전 작품"')}${b('next',i('arr',20),'circle','aria-label="다음 작품"')}</div></div>`;
 }
 function poster(){
- return `<div class="poster">${photo(pic)}<span class="edition">FRAME GALLERY &nbsp; / &nbsp; PHOTO EXHIBITION</span><div class="title"><h1>시선의 틈</h1><em>Between Lines</em></div><div class="venue"><span>프레임 갤러리 · 성수 1관</span>${b('about','전시 소개 '+i('up',15))}</div></div>`
+ return `<div class="poster">${photo(pic)}<div class="edition"><span>FRAME GALLERY</span><span>PHOTO SERIES &nbsp; 01</span></div>${b('art:'+pic,i('up',17)+'작품 크게 보기','zoom')}<div class="title"><h1>시선의 틈</h1><em>Between Lines</em></div><div class="venue"><span>프레임 갤러리 · 성수 1관</span>${b('about','전시 소개 '+i('up',15))}</div></div>`
 }
 function reserve(){
  return `<article class="order"><div class="spread"><h2>관람 예매</h2><span class="stamp">TIME SLOT</span></div>
  <div class="spread dateLabel"><b>관람일</b><span>${md(date)}</span></div>${dates(1,7,date)}
  <div class="spread dateLabel"><b>입장 시간</b><small>90분 관람</small></div>
- <div class="slotList">${hours.map((h,j)=>{const left=room(date,j);return b('time:'+j,h+'<small>'+(left?left+'석':'마감')+'</small>',on(time===j),disabled(!left)+pressed(time===j))}).join('')}</div>
- <div class="spread dateLabel"><b>인원</b><small>한 번에 최대 6매</small></div>
+ <div class="slotList">${hours.map((h,j)=>{const left=room(date,j);return b('time:'+j,h+'<small>'+(left?left+'석':'마감')+'</small>',on(time===j)+on(left>0&&left<=3,'few'),disabled(!left||heads(qty)>left)+pressed(time===j)+' aria-label="'+h+' '+(left?'잔여 '+left+'석':'마감')+'"')}).join('')}</div>
+ <div class="spread dateLabel"><b>인원</b><small>${time<0?'한 번에 최대 6매':hours[time]+' · 최대 '+Math.min(6,room(date,time))+'매'}</small></div>
  ${step(qty,0)+step(qty,1)}
- <div class="orderFooter"><div class="spread"><span>총 ${heads(qty)}매</span><strong>${won(price(qty))}</strong></div>
+ <div class="orderFooter" aria-live="polite"><div class="spread"><span>${time<0?'총 ':hours[time]+' 입장 · '}${heads(qty)}매</span><strong>${won(price(qty))}</strong></div>
  ${b('review',time<0?'입장 시간을 선택하세요':heads(qty)?'예매 확인 '+i('arr'):'인원을 선택하세요','main wide',disabled(time<0||!heads(qty)))}
  <p>체험용 전시입니다. 실제 결제나 입장은 불가능합니다.</p></div></article>`;
 }
@@ -83,7 +88,7 @@ function page(){
  (view?`<section class="wrap issued"><div class="spread"><h1>내 티켓</h1>${b('browse','다른 회차 예매 '+i('plus',16))}</div>
  ${list.length?list.map((t,id)=>b('ticket:'+id,`<img src="${shots[t.art][0]}.webp" alt=""><div><small>FRAME / ${t.code}</small><h3>시선의 틈</h3><span>${md(t.day)} · ${hours[t.slot]} · ${heads(t.qty)}매</span></div><em>${t.status}</em>${i('next')}`,'ticketRow wide')).join(''):empty('아직 발권한 티켓이 없습니다.')+b('browse','전시 예매하기','main wide')}</section>`:
  `<section class="wrap gallery">${poster()}${reserve()}</section>
- <section class="wrap previews"><h2>전시 미리보기 <sup>04</sup></h2><div>${shots.map(([f,t],j)=>b('art:'+j,`<img src="${f}.webp" alt="${t}"><div class="spread">0${j+1} &nbsp; ${t} ${i('up',16)}</div>`)).join('')}</div></section>`)
+ <section class="wrap previews"><h2>전시 미리보기 <sup>04</sup></h2><div>${shots.map(([f,t],j)=>b('art:'+j,`<img data-art="${f}" src="${f}.webp" alt="${t}"><div class="spread">0${j+1} &nbsp; ${t} ${i('up',16)}</div>`)).join('')}</div></section>`)
 }
 function bar(n){
  const code=['nnnwwnwnn','wnnwnnnnw','nnwwnnnnw','wnwwnnnnn','nnnwwnnnw','wnnwwnnnn','nnwwwnnnn','nnnwnnwnw','wnnwnnwnn','nnwwnnwnn','nwnnwnwnn'];
@@ -104,8 +109,8 @@ function act(op,a){
  if(op==='art'){pic=j;$('.poster').outerHTML=poster();return panel(shots[j][1],`<div class="artImg">${photo(j,true)}</div><p class="tiny">${shots[j][2]}</p>`,'viewer')}
  if(op==='about')return panel('시선의 틈',`<p class="explain">거리와 바다, 계단과 창문을 가로지르는 선을 따라 걷는 사진전입니다. 일상에서 스쳐 지나가는 빛과 사람의 거리를 네 장의 이미지에 담았습니다.</p><br>${pair('전시장','프레임 갤러리 성수 1관')+pair('관람 시간','10:00 - 19:00')+pair('회차당 관람','90분')}<p class="tiny">가상 전시와 AI로 만든 작품입니다.</p>`)
  if(op==='browse'||op==='list'){view=op==='list';return draw(true)}
- if(op==='day'){date=j;time=-1}
- if(op==='time'){if(!room(date,j))return;time=j;if(heads(qty)>room(date,j)){qty=[1,0];notify('남은 좌석에 맞춰 인원을 다시 선택해 주세요.')}}
+ if(op==='day'&&date!==j){date=j;time=-1}
+ if(op==='time'){if(!room(date,j)||room(date,j)<heads(qty))return;time=j}
  if(op==='plus'||op==='minus')qty[j]+=op==='plus'?1:-1;
  if(op==='review')return panel('예매 확인',pair('전시','시선의 틈')+pair('일시',md(date)+' '+hours[time])+pair('관람객',pretty(qty))+pair('예매 금액',won(price(qty)))+'<p class="tiny">실제 결제 없이 체험 티켓을 발권합니다.</p><div class="buttons">'+b('close','수정','soft')+b('issue','티켓 발권','main')+'</div>');
  if(op==='issue'){
@@ -122,5 +127,26 @@ function act(op,a){
  }
  draw()
 }
+
+document.addEventListener('keydown',ev=>{
+ if(view||(dlg.open&&!dlg.classList.contains('viewer')))return;
+ if(ev.key!=='ArrowLeft'&&ev.key!=='ArrowRight')return;
+ if(!ev.target.closest('.poster,.viewer'))return;
+ ev.preventDefault();
+ const dir=ev.key==='ArrowLeft'?'prev':'next';
+ act(dir);
+ (dlg.open?dlg:root).querySelector('[data-a="'+dir+'"]').focus({preventScroll:true});
+});
+let startTouch;
+document.addEventListener('touchstart',ev=>{
+ startTouch=ev.target.closest('.poster,.artImg')&&ev.touches.length===1?ev.touches[0]:null
+},{passive:true});
+document.addEventListener('touchend',ev=>{
+ if(!startTouch||ev.touches.length)return;
+ let end=ev.changedTouches[0],dx=end.clientX-startTouch.clientX,dy=end.clientY-startTouch.clientY;
+ startTouch=null;
+ if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*2)act(dx<0?'next':'prev')
+},{passive:true});
+document.addEventListener('touchcancel',()=>startTouch=null);
 
 reset();draw();

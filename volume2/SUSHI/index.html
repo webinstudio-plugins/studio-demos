@@ -70,8 +70,8 @@ header .row{gap:35px;font-size:14px}
 header button+button{color:#ebca9d;border:1px solid #766344;padding:9px 17px;border-radius:3px}
 .canvas{display:grid;grid-template-columns:1.2fr 1fr;max-width:1820px;margin:auto}
 #scene{position:relative;overflow:hidden;isolation:isolate;min-height:calc(100svh - 82px)}
-#scene img,#scene:after{position:absolute;width:100%;height:100%;inset:0;z-index:-2}
-#scene img{animation:arrive .65s ease-out}
+#scene>img,#scene:after{position:absolute;width:100%;height:100%;inset:0;z-index:-2}
+#scene>img{animation:arrive .65s ease-out}
 @keyframes arrive{from{transform:scale(1.03);opacity:.5}}
 #scene:after{content:"";z-index:-1;background:linear-gradient(0deg,#070703ed 0%,#100a0361 29%,transparent 61%,#100a0347)}
 .intro,.gallery{position:absolute;left:9%;right:9%}
@@ -133,6 +133,42 @@ header{padding:14px var(--pad)}.brand{font-size:19px;letter-spacing:4px;gap:8px}
 .field{margin:14px 0 9px;font-size:14px}.week{gap:4px}.week button{padding:7px 2px;gap:1px;font-size:15px}.courses button{padding:7px;min-height:56px;font-size:14px;gap:3px}.courses small{font-size:12px}
 .counter{padding:10px 3% 6px;gap:9px;grid-template-rows:repeat(3,38px)}.seat{min-height:37px}.instruction{padding:13px 0;font-size:12px}.reserve{padding-top:13px}.reserve strong{font-size:20px}.reserve small{font-size:12px}.legend{gap:8px}.step button{height:29px;width:29px}
 }
+#scene{background:#0e0503}
+#scene>img{object-fit:contain;object-position:center 20%;mask-image:linear-gradient(transparent,black 10%,black 80%,transparent)}
+#scene:after{background:linear-gradient(0deg,#070703fa 0%,#100a036d 31%,transparent 63%,#100a031c)}
+.intro{bottom:15%}.gallery{bottom:4.8%}
+.gallery .slides{display:flex;gap:9px}
+.slides button{width:47px;height:40px;overflow:hidden;border:1px solid #ffffff5c;border-radius:3px;opacity:.68}
+.slides img{width:100%;height:100%}.slides .current{opacity:1;outline:1px solid #edca8d;outline-offset:2px}
+.slides button:hover{opacity:1}
+#controls{padding-block:30px}
+.title{margin-bottom:20px}
+.field{margin-top:20px;margin-bottom:11px}
+.field .icon{width:33px;height:33px}
+.week button{padding-block:9px}
+.courses button{padding:9px 4px;gap:2px}
+.remain{font-size:11px;color:#c8c5b9;font-weight:500}.selected .remain{color:#efcb92}
+.island{background:repeating-linear-gradient(4deg,#8a603633 0px 1px,transparent 2px 6px),linear-gradient(145deg,#765740,#392e22)}
+.seat.active{box-shadow:0 3px 0 #997142,0 0 12px #dcbc8e42}
+.seat:not(.active):not(.sold):hover{border-color:#e6bf89;color:#e6bf89;opacity:1}
+.seat.sold{opacity:.68}.instruction{min-height:56px;padding:8px 0 10px}
+.instruction button{color:#efd1a7;border-bottom:1px solid #816c4a;padding-block:5px}
+.reserve{padding-top:17px}
+@media(min-width:761px) and (max-width:1060px){
+ .gallery .slides{gap:6px}.slides button{width:32px;height:32px}
+ .gallery>span{display:none}.intro,.gallery{left:7%;right:7%}
+ #scene>img{object-position:center 30%}
+}
+@media(max-width:760px){
+ .gallery .slides{display:none}.gallery{bottom:18px}.gallery button{width:37px;height:37px;background:#100b0644}
+ #scene>img{object-fit:cover;object-position:50% 52%;mask-image:none}
+ #controls{padding-block:21px 24px}.title{margin-bottom:12px}.field{margin:13px 0 8px}
+ .week button{padding:6px 2px}.courses button{gap:1px;padding-block:6px}.remain{font-size:11px}
+ .counter{padding-top:8px}.instruction{min-height:47px;padding-block:7px}
+ .reserve{position:sticky;bottom:0;background:#10100df5;backdrop-filter:blur(8px);padding:12px 0 max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line);margin-top:-1px;z-index:2}
+ .reserve .cta{gap:11px}
+}
+@media(max-width:359px){.brand{font-size:17px;letter-spacing:3px}.brand svg{width:24px}.legend{font-size:10px}.week button{font-size:13px}.seat{font-size:12px}.counter{gap:8px}.reserve strong{font-size:18px}.reserve small{font-size:11px}.title h2{font-size:21px}}
 </style></head><body><main id="app"></main><dialog id="sheet" aria-labelledby="mh"></dialog><dialog id="ask" aria-labelledby="asktitle"></dialog><div role="status" id="toast"></div><script>
 const APP='SUSHI'
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)],root=$('#app'),mod=$('#sheet'),asker=$('#ask')
@@ -150,14 +186,15 @@ function persist(){try{localStorage.setItem(key,JSON.stringify(db))}catch{}}
 let timer,yes
 function flash(t){const v=$('#toast');v.textContent=t;v.className='visible';clearTimeout(timer);timer=setTimeout(()=>v.className='',2450)}
 function modal(title,html,cls='',retain=false){
- const y=mod.scrollTop;mod.className=cls;mod.innerHTML='<div class="mhead"><h2 id="mh">'+title+'</h2>'+ar('x')+'</div><div class="inside">'+html+'</div>'
+ const y=mod.scrollTop,focus=mod.open&&retain?document.activeElement?.dataset:null;mod.className=cls;mod.innerHTML='<div class="mhead"><h2 id="mh">'+title+'</h2>'+ar('x')+'</div><div class="inside">'+html+'</div>'
  if(!mod.open)mod.showModal()
+ if(focus?.action)Array.from(mod.querySelectorAll('button')).find(t=>t.dataset.action===focus.action&&t.dataset.i===focus.i)?.focus({preventScroll:true})
  mod.scrollTop=retain?y:0
 }
 function close(){if(mod.open)mod.close()}
 function ask(t,sub,confirm,fn){yes=fn;asker.innerHTML='<h2 id="asktitle">'+t+'</h2><p>'+sub+'</p><div class="cols">'+b('no','돌아가기','','alt')+b('yes',confirm,'','cta')+'</div>';asker.showModal()}
 const rowButtons=(a,h)=>'<div class="cols">'+a+h+'</div>',primary=(a,t,i='',extra='')=>b(a,t+' '+ic('arrow'),i,'cta',extra)
-function quantity(key,n,min,max){return '<div class="step">'+b(key,ic('minus',16),-1,'',label('수량 줄이기')+off(n<=min))+'<b>'+n+'</b>'+b(key,ic('plus',16),1,'',label('수량 늘리기')+off(n>=max))+'</div>'}
+function quantity(key,n,min,max){return '<div class="step">'+b(key,ic('minus',16),-1,'',label((['people','count'].includes(key)?'인원':'수량')+' 줄이기')+' '+off(n<=min))+'<b>'+n+'</b>'+b(key,ic('plus',16),1,'',label((['people','count'].includes(key)?'인원':'수량')+' 늘리기')+' '+off(n>=max))+'</div>'}
 function boot(){
  document.addEventListener('click',e=>{
  const t=e.target.closest('button[data-action]')
@@ -167,9 +204,22 @@ function boot(){
  if(op==='reset'){ask('처음 상태로 되돌릴까요?','이 데모에서 바꾼 내용과 체험 기록을 지웁니다.','초기화',()=>{close();try{localStorage.removeItem(key)}catch{}reset();flash('처음 상태로 돌아왔습니다.')});return}
  if(op==='no')return asker.close()
  if(op==='yes'){asker.close();yes();return}
+ const restore=root.contains(t)&&document.activeElement===t
  action(op,Number(z),z,t)
+ if(restore&&!mod.open&&!asker.open&&!t.isConnected)Array.from(root.querySelectorAll('button')).find(el=>el.dataset.action===op&&el.dataset.i===z)?.focus({preventScroll:true})
  })
  render()
+}
+function swipe(area,fn){
+ let start
+ root.addEventListener('touchstart',e=>{start=e.touches.length===1&&e.target.closest(area)&&!e.target.closest('button,a,input')?e.touches[0]:null},{passive:true})
+ root.addEventListener('touchend',e=>{
+  if(!start)return
+  const end=e.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY
+  start=null
+  if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5)fn(dx<0?1:-1)
+ },{passive:true})
+ root.addEventListener('touchcancel',()=>start=null,{passive:true})
 }
 
 const courses=[
@@ -182,19 +232,25 @@ function blocked(d=day,c=course){
  const sold=[[3,7,8],[1,4,9],[4,5,9],[2,6,7],[1,5,8,9],[2,3,7],[4,7,8,9]][(date(d).getDate()+c)%7]
  return new Set([...sold,...db.orders.filter(v=>!v.cancel&&v.id!==editing&&v.date===markOf(d)&&v.c===c).flatMap(v=>v.seats)])
 }
+function neighbors(){
+ const sold=blocked()
+ const blocks=Array.from({length:11-people},(_,i)=>Array.from({length:people},(_,j)=>i+j+1))
+ const cost=v=>Math.abs((v[0]+v[v.length-1])/2-5.5)+([2,8].some(i=>v.includes(i)&&v.includes(i+1))?10:0)
+ return blocks.filter(v=>v.every(n=>!sold.has(n))).sort((a,b)=>cost(a)-cost(b))[0]
+}
 const enough=()=>seats.length===people&&!seats.some(i=>blocked().has(i))
 const markIcon='<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#dcb98a" stroke-width="1.4"><circle cx="20" cy="20" r="18"/><path d="M4 26q17-5 20-17 5 4 1 11l10-3q-5 9-15 9l-6 8-1-9zM10 14q5-6 10-6"/></g></svg>'
 function reset(){db=copy(seed);offset=picture=editing=0;day=1;course=1;people=2;seats=[];render();window.scrollTo(0,0)}
 function scene(){
- return pic(picture,caption[picture])+'<div class="intro"><div class="eyebrow">SUSHI &nbsp; / &nbsp; OMAKASE</div><h1>유온 <span>鮨</span></h1><p>제철의 맛을 담은 열 자리.</p>'+b('menu','코스 살펴보기 '+ic('diag',17))+'</div><div class="gallery split"><span>0'+(picture+1)+' &nbsp; ─ &nbsp; '+caption[picture]+'</span><div class="row">'+ar('prev')+ar('next')+'</div></div>'
+ return pic(picture,caption[picture])+'<div class="intro"><div class="eyebrow">SUSHI &nbsp; / &nbsp; OMAKASE</div><h1>유온 <span>鮨</span></h1><p>제철의 맛을 담은 열 자리.</p>'+b('menu','코스 살펴보기 '+ic('diag',17))+'</div><div class="gallery split"><span>0'+(picture+1)+' &nbsp; ─ &nbsp; '+caption[picture]+'</span><div class="slides">'+join(caption,(name,i)=>b('slide',pic(i),i,i===picture?'current':'',label(name+' 사진')+' aria-pressed="'+(i===picture)+'"'))+'</div><div class="row">'+ar('prev')+ar('next')+'</div></div>'
 }
 function seat(i){
  const taken=blocked().has(i),active=seats.includes(i)
  return b('seat',pad(i),i,'seat s'+i+(taken?' sold':active?' active':''),off(taken)+' '+label(i+'번 좌석'+(taken?' 마감':active?' 선택됨':''))+' aria-pressed="'+active+'"')
 }
 function controls(){
- let c=courses[course],count=people-seats.length
- return '<div class="split title"><h2>'+(editing?'예약 변경':'좌석 예약')+'</h2>'+(editing?b('abort','변경 취소'):'<small>자체 제작 데모 · 가상 예약</small>')+'</div><div class="split field"><b>'+date(offset+1).getFullYear()+'년 '+(date(offset+1).getMonth()+1)+'월</b><div class="row">'+b('week',ic('prev',16),-7,'icon',off(!offset)+' '+label('이전 주'))+b('week',ic('next',16),7,'icon',off(offset>=21)+' '+label('다음 주'))+'</div></div><div class="week">'+join(Array.from({length:7},(_,i)=>offset+1+i),d=>b('date','<small>'+'일월화수목금토'[date(d).getDay()]+'</small><b>'+(date(d).getDate()===1?(date(d).getMonth()+1)+'/':'')+date(d).getDate()+'</b>',d,d===day?'selected':'',label(fmt(d,true))))+'</div><div class="split field"><b>시간과 인원</b>'+quantity('people',people,1,4)+'</div><div class="cols courses">'+join(courses,(v,i)=>b('course','<b>'+v.n+' &nbsp; '+v.time+'</b><small>1인 '+money(v.fee)+'</small>',i,i===course?'selected':''))+'</div><div class="split field"><b>카운터 좌석</b><div class="legend"><span>가능</span><span>선택</span><span>마감</span></div></div><div class="counter"><div class="island">'+markIcon+'<span>CHEF</span></div>'+join(Array.from({length:10},(_,i)=>i+1),seat)+'</div><div class="split instruction"><span>'+(count?'좌석 '+count+'개를 '+(seats.length?'더 ':'')+'골라 주세요':'선택 좌석 &nbsp; '+seats.map(pad).join(' · '))+'</span>'+b('clear','선택 해제','','',off(!seats.length))+'</div><div class="reserve"><div><small>'+fmt(day)+' · '+c.time+' · '+people+'인</small><strong>'+money(people*c.fee)+'</strong></div>'+b('review','예약 확인 '+ic('arrow'),0,'cta',off(!enough()))+'</div>'
+ let c=courses[course],count=people-seats.length,free=10-blocked().size,near=neighbors()
+ return '<div class="split title"><h2>'+(editing?'예약 변경':'좌석 예약')+'</h2>'+(editing?b('abort','변경 취소'):'<small>자체 제작 데모 · 가상 예약</small>')+'</div><div class="split field"><b>'+date(day).getFullYear()+'년 '+(date(day).getMonth()+1)+'월</b><div class="row">'+b('week',ic('prev',16),-7,'icon',off(!offset)+' '+label('이전 주'))+b('week',ic('next',16),7,'icon',off(offset>=21)+' '+label('다음 주'))+'</div></div><div class="week">'+join(Array.from({length:7},(_,i)=>offset+1+i),d=>b('date','<small>'+'일월화수목금토'[date(d).getDay()]+'</small><b>'+(date(d).getDate()===1?(date(d).getMonth()+1)+'/':'')+date(d).getDate()+'</b>',d,d===day?'selected':'',label(fmt(d,true))+' aria-pressed="'+(day===d)+'"'))+'</div><div class="split field"><b>시간과 인원</b>'+quantity('people',people,1,4)+'</div><div class="cols courses">'+join(courses,(v,i)=>b('course','<b>'+v.n+' &nbsp; '+v.time+'</b><small>1인 '+money(v.fee)+'</small><span class="remain">'+(10-blocked(day,i).size?'잔여 '+(10-blocked(day,i).size)+'석':'마감')+'</span>',i,i===course?'selected':'','aria-pressed="'+(i===course)+'"'))+'</div><div class="split field"><b>카운터 좌석</b><div class="legend"><span>가능</span><span>선택</span><span>마감</span></div></div><div class="counter"><div class="island">'+markIcon+'<span>CHEF</span></div>'+join(Array.from({length:10},(_,i)=>i+1),seat)+'</div><div class="split instruction"><span>'+(free<people?'잔여 '+free+'석 · 인원이나 시간을 바꿔 주세요':count?'좌석 '+count+'개를 '+(seats.length?'더 ':'')+'골라 주세요':'선택 좌석 &nbsp; '+seats.map(pad).join(' · '))+'</span>'+(seats.length?b('clear','선택 해제'):near?b('auto',people===1?'추천 좌석 선택':'연석 자동 선택'):'')+'</div><div class="reserve"><div><small>'+fmt(day)+' · '+c.time+' · '+people+'인</small><strong>'+money(people*c.fee)+'</strong></div>'+b('review','예약 확인 '+ic('arrow'),0,'cta',off(!enough()))+'</div>'
 }
 function render(){
  root.innerHTML='<header><div class="brand">'+markIcon+'YUON</div><div class="row">'+b('menu','코스 안내')+b('history',ic('cal',17)+'내 예약')+'</div></header><div class="canvas"><section id="scene">'+scene()+'</section><section id="controls">'+controls()+'</section></div>'+footer()
@@ -212,13 +268,14 @@ function menu(k=course){
 }
 function action(k,i){
  switch(k){
- case 'prev':case 'next':picture=(picture+(k==='prev'?3:1))%4;$('#scene').innerHTML=scene();return
+ case 'auto':seats=neighbors()||[];break
+ case 'slide':case 'prev':case 'next':picture=k==='slide'?i:(picture+(k==='prev'?3:1))%4;$('#scene').innerHTML=scene();return
  case 'menu':menu();return
  case 'preview':menu(i);return
- case 'menuPick':close();course=i;seats=[];break
- case 'week':offset+=i;day=offset+1;seats=[];break
- case 'date':day=i;seats=[];break
- case 'course':course=i;seats=[];break
+ case 'menuPick':close();if(course!==i){course=i;seats=[]}$('#controls').scrollIntoView({behavior:'smooth',block:'nearest'});break
+ case 'week':offset+=i;day+=i;seats=[];break
+ case 'date':if(day!==i){day=i;seats=[]}break
+ case 'course':if(course!==i){course=i;seats=[]}break
  case 'people':people+=i;seats=seats.slice(0,people);break
  case 'seat':
  if(blocked().has(i))return
@@ -239,5 +296,6 @@ function action(k,i){
  }
  $('#controls').innerHTML=controls()
 }
+swipe('#scene',d=>action(d>0?'next':'prev'))
 
 boot()</script></body></html>

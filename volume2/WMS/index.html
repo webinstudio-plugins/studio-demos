@@ -35,12 +35,33 @@ main{padding-top:18px}.heading{margin-bottom:16px}.heading p{font-size:13px}h1{f
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
 @media(max-width:1080px){.mark:after{content:'자체 제작 데모 · 가상 데이터';color:var(--muted);margin-left:5px;font-size:10px;letter-spacing:-.04em}}@media(max-width:425px){.mark:after{font-size:9px;max-width:55px;white-space:normal;text-align:center;line-height:1.25;margin:0}}
+
+.mobileDemo,.guide span,.mark:after{display:none}
+:root{font-synthesis:none}
+:where(button,a,.focusable){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.card{box-shadow:0 2px 5px rgba(9,26,59,.025)}
+@media(min-width:1180px){.tools .guide{width:auto;gap:6px;padding-inline:12px;font-size:13px;border:1px solid var(--edge);background:var(--card)}.guide span{display:inline}}
+@media(max-width:1080px){.mobileDemo{display:inline-flex;align-items:center;font-size:11px;letter-spacing:-.02em;color:var(--muted);padding:3px 6px;line-height:1.25;border-radius:5px;border:1px solid var(--edge)}}
+@media(max-width:740px){.tools{gap:1px}.tools a,.tools .icon{width:37px;height:39px}.mark{gap:7px}.mark strong{font-size:21px!important}.mark .mobileDemo{font-size:10px}.mark svg{max-width:29px}header{padding-top:5px;row-gap:5px}.tabs button{min-height:38px}#pop{bottom:calc(15px + env(safe-area-inset-bottom));box-shadow:0 6px 22px #08173333}dialog{border-radius:19px}}
+@media(max-width:334px){.mark{gap:5px}.mark .mobileDemo{font-size:9px;padding-inline:4px}.mark strong{font-size:18px!important}.tools .icon,.tools a{width:35px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 :root{--ink:#162441;--muted:#687895;--accent:#3149ed;--soft:#e9edff;--bg:#f1f4fa;--edge:#dee5f2}.mark svg{width:33px}.mark strong{font-size:26px}main{max-width:1490px}.heading .tabs,.filters .tabs{background:#e4e9f4;padding:4px;border-radius:12px}.heading .is-on,.filters .is-on{background:white;box-shadow:0 1px 4px #16244113}.layout{display:grid;grid-template-columns:1.55fr 1fr;gap:var(--gap)}.plan,.pad,.order{padding:22px}.rack{width:100%;max-height:54vh;margin:16px 0}.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.mini button{border-radius:11px;background:var(--bg);padding:9px;gap:13px}.mini button>span:first-child{width:29px;height:29px;background:white;color:var(--accent);border-radius:50%;display:grid;place-items:center}.mini .target{background:var(--soft);color:var(--accent)}.mini .pass,.green{background:#e3f8ef;color:#027759}
 .navy{padding:24px 26px;background:linear-gradient(125deg,#15257c,#344eec);color:white}.navy small{color:#d7ddff}.navy strong{font-size:50px;letter-spacing:-.05em}.navy b{font-size:29px;color:#fff}.details{padding:25px}.goods{display:flex;align-items:center;gap:25px}.goods p{margin:4px 0 13px;font-size:15px}.goods h2{font-size:24px}.product{width:35%;max-width:155px;border-radius:14px;background:#f3f5fc}.reader{padding:17px;border:1px dashed #c8d2e5;border-radius:13px;text-align:center;margin:19px 0}.reader .code{width:100%;max-width:265px;height:40px;margin:auto}.reader b{display:block;font-size:13px;letter-spacing:.4em;margin-top:6px}.details .cta{width:100%;height:53px;font-size:16px}.smallbtn{color:var(--accent);font-size:14px}.counter{display:flex;justify-content:space-between;align-items:center;margin:10px 0}.counter button{background:var(--bg)}.counter b{font-size:20px}.packed{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:42px}.packed svg{color:var(--accent)}.packed .cta svg{color:white}.packed .row{width:100%}.option,.shelf button,.order button{display:flex;width:100%;justify-content:flex-start;align-items:center;gap:18px;padding:12px;margin-top:10px;border-radius:13px}.option{border:1px solid var(--edge)}.option .badge,.shelf .badge{margin-left:auto}.option.selected{border-color:var(--accent)}.order{margin-top:var(--gap)}.order .product,.shelf .product{width:52px}.order button{border-top:1px solid var(--edge);border-radius:0}.order button:hover,.shelf button:hover{background:var(--soft)}.order button>span:nth-child(3){margin-left:auto}.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:19px}.shelf button{margin:0;gap:10px}.filters{display:flex}
 input{width:100%;font-size:17px;letter-spacing:.08em;padding:13px;border-radius:10px;border:1px solid #c8d2e5}#error{font-size:14px;color:#c43817;margin-top:7px}
 @media(max-width:1020px){.layout{grid-template-columns:1.2fr 1fr}.details,.plan,.order{padding:17px}.goods{gap:14px}.goods h2{font-size:20px}.shelf{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:790px){.layout{grid-template-columns:1fr}.navy{padding:13px 19px}.navy strong{font-size:33px}.navy b{font-size:22px}.goods .product{width:85px}.heading .tabs button{padding:8px 10px;font-size:13px}.rack{margin:10px 0;height:auto;max-height:38vh}.plan,.order,.details{padding:14px}.mini button{font-size:13px;gap:7px;padding:7px}.mini button>span:first-child{width:23px;height:23px}.mini .pair{gap:0}.reader{margin:11px 0;padding:10px}.reader .code{height:33px}.details .cta{height:46px}.goods p{margin-bottom:3px}.order button{gap:9px;padding:8px 0;font-size:13px}.order .product{width:35px}.shelf{grid-template-columns:1fr}.filters .tabs{width:100%}.filters button{flex:1}.heading p{font-size:11px}.order .pair small{font-size:11px}}
-@media(max-width:365px){.order .product{display:none}.mini button{padding:5px}.navy small{font-size:11px}.mini .pair{font-size:11px}.filters .tabs button{padding:7px 5px}}</style></head><body><div id="app"></div><dialog id="modal" aria-label="작업 상세"></dialog><div role="status" id="pop" hidden></div><script>'use strict'
+@media(max-width:365px){.order .product{display:none}.mini button{padding:5px}.navy small{font-size:11px}.mini .pair{font-size:11px}.filters .tabs button{padding:7px 5px}}
+
+.tasknote,.pickprogress{display:flex;align-items:center;gap:9px;font-size:13px;color:#52678d}
+.tasknote{justify-content:center;margin-top:15px;font-size:13px}
+.pickprogress{margin-top:8px}.pickprogress .bar{flex:1;height:6px;background:#e8eef9}.pickprogress span{font-weight:650}
+.product{background:radial-gradient(ellipse at 38% 32%,#fff,#edf1f9)}
+.walk{animation:walk 1.8s linear infinite}@keyframes walk{to{stroke-dashoffset:-22}}
+.navy{background:radial-gradient(ellipse at 90% -40%,#7087fd44,transparent 75%),linear-gradient(123deg,#192b84,#3752ef)}
+.mini .target{box-shadow:inset 0 0 0 1.5px #ff9a47;background:#fff4e7;color:#973d00}
+.mini .target>span:first-child{background:#ff8e2d;color:#322410}
+@media(max-width:790px){.layout .task{order:-1}.plan,.order,.details{padding:13px}.navy{padding:12px 16px}.tasknote{font-size:12px;margin-top:11px}.navy strong{font-size:29px}.reader{display:flex;justify-content:space-around;align-items:center;gap:8px;padding-inline:7px}.reader .code{width:56%;height:29px;margin:0}.reader b{margin:0;font-size:13px;letter-spacing:.21em}.goods .product{width:74px}.goods h2{font-size:19px}.goods p{font-size:14px}.rack{margin-top:6px}.mini button{min-height:50px}.reader:has(+.between){display:none}.pickprogress{margin-top:4px}.filters .tabs button{min-width:0;padding-inline:5px}.filters{width:100%}.foot .outline{white-space:nowrap}}
+@media(max-width:360px){.heading .tabs button{font-size:12px;padding:6px 7px}.tasknote{font-size:11px;gap:5px}.heading h1{font-size:21px}.heading p{font-size:10px}.goods .product{width:67px}.filters .tabs{gap:2px}.reader b{font-size:12px}.mini button{gap:4px}}</style></head><body><div id="app"></div><dialog id="modal" aria-label="작업 상세"></dialog><div role="status" id="pop" hidden></div><script>'use strict'
 const $=id=>document.getElementById(id),root=$('app'),modal=$('modal'),pop=$('pop')
 const n=v=>v.toLocaleString('ko-KR'),money=v=>n(v)+'원',two=i=>String(i).padStart(2,'0')
 const range=(a,fn)=>Array.from({length:a},(_,i)=>fn(i)).join('')
@@ -71,7 +92,7 @@ const ic={
  bolt:'M14 2L4 14h7l-1 8 10-12h-7z',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M20 4l-2 2M6 18l-2 2',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'
 }
 const icon=(name,size=18)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24">${line(ic[name],'currentColor',1.85)}</svg>`
-const button=(act,t,c='',title='',disabled=false)=>`<button type="button" data-do="${act}" class="${c}" ${title?'title="'+title+'" aria-label="'+title+'"':''} ${disabled?'disabled':''}>${t}</button>`
+const button=(act,t,c='',title='',disabled=false)=>`<button type="button" data-do="${act}" class="${c}" ${c==='is-on'?'aria-pressed="true"':c===''&&/^(tab|axis|series|switch|filter):/.test(act)?'aria-pressed="false"':''} ${title?'title="'+title+'" aria-label="'+title+'"':''} ${disabled?'disabled':''}>${t}</button>`
 const ico=(a,id,t)=>button(a,icon(id),'icon',t)
 const cta=(a,t,id='arrow',disabled=false)=>button(a,t+(id?icon(id):''),'cta','',disabled)
 const badge=(t,c='')=>`<span class="badge ${c}">${t}</span>`
@@ -80,7 +101,7 @@ const row=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`
 const bar=(v,c='var(--accent)')=>`<div class="bar"><i style="width:${Math.max(0,Math.min(v,100))}%;background:${c}"></i></div>`
 const tabs=(names,index,key='tab')=>`<div class="tabs">${names.map((t,i)=>button(key+':'+i,t,i===index?'is-on':'')).join('')}</div>`
 function mast(){
- return `<header><div class="mark">${app.logo}<strong>${app.name}</strong></div>${tabs(app.tabs,state.tab)}<div class="tools"><small>자체 제작 데모 · 가상 데이터</small>${ico('help','info','사용 안내')}${ico('reset','reset','초기화')}<a href="../index.html" aria-label="전체 데모" title="전체 데모">${icon('grid')}</a></div></header>`
+ return `<header><div class="mark">${app.logo}<strong>${app.name}</strong><span class="mobileDemo">가상 데이터</span></div>${tabs(app.tabs,state.tab)}<div class="tools"><small>자체 제작 데모 · 가상 데이터</small>${button('help',icon('info')+'<span>사용 안내</span>','icon guide','사용 안내')}${ico('reset','reset','초기화')}<a href="../index.html" aria-label="전체 데모" title="전체 데모">${icon('grid')}</a></div></header>`
 }
 let timer=0
 function say(t){
@@ -90,14 +111,22 @@ function say(t){
 }
 function sheet(title,body,actions=''){
  modal.innerHTML=`<div class="inner"><div class="between"><h2>${title}</h2>${ico('close','close','닫기')}</div><div class="sheetbody">${body}</div>${actions?'<div class="foot">'+actions+'</div>':''}</div>`
+ modal.setAttribute('aria-label',title)
  if(!modal.open)modal.showModal()
+ else modal.querySelector('button')?.focus({preventScroll:true})
  modal.scrollTop=0
 }
 const dismiss=()=>{modal.close();pop.hidden=true}
 function historyList(log){return `<div class="logs">${log.map((t,i)=>`<div><span>${two(log.length-i)}</span>${t}</div>`).join('')}</div>`}
 function render(t='',top=false){
+ const active=document.activeElement
+ const restore=active?.dataset?.do
+ const keyboard=active?.matches?.(':focus-visible')
+ const previousList=root.querySelector('.list')?.scrollLeft||0
  dismiss()
  root.innerHTML=mast()+main()
+ if(previousList&&root.querySelector('.list'))root.querySelector('.list').scrollLeft=previousList
+ if(keyboard&&restore)root.querySelector('[data-do="'+restore+'"]')?.focus({preventScroll:true})
  if(top)window.scrollTo(0,0)
  if(t)say(t)
 }
@@ -122,7 +151,7 @@ document.addEventListener('keydown',e=>{
 })
 function exportRows(filename,rows){
  const csv=rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8;'}));a.download=filename+'.csv';a.click()
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8;'}));a.download=filename.replace(/\.csv$/i,'')+'.csv';a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),1200)
 }
 const app={name:'Rackway',logo:graphic(34,32,rect(1,1,32,30,8,'#3045e6')+line('M7 9H27M7 16H27M7 23H27','#fff',3)+line('M13 8V24M21 8V24','#3045e6',2)),tabs:['피킹 작업','재고 현황','작업 이력'],help:'작업 순서대로 진열 위치를 선택하세요. 바코드 스캔에서 샘플 코드를 읽거나 상품 번호를 직접 입력하고 수량을 확인합니다. 모두 피킹하면 상자를 선택해 포장하세요.'}
@@ -148,15 +177,19 @@ function barcode(k){
  }
  return graphic(x+10,26,b,'code','none')
 }
+let productSequence=0
 function product(k){
  const i=goodsAt(k),[title,tag,c]=goods[i],t=i%3
- let b='<defs>'+linear('paint'+i,'#ffffff55','#00000030',true)+'</defs>'
+ const paint='paint'+(++productSequence)
+ let b='<defs><linearGradient id="'+paint+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a1433" stop-opacity=".15"/><stop offset=".19" stop-color="white" stop-opacity=".28"/><stop offset=".5" stop-color="white" stop-opacity=".04"/><stop offset=".9" stop-color="#020c29" stop-opacity=".24"/><stop offset="1" stop-color="white" stop-opacity=".11"/></linearGradient></defs>'
+ b+='<ellipse cx="68" cy="150" rx="39" ry="6" fill="#2a3f7011"/><ellipse cx="68" cy="150" rx="31" ry="3" fill="#263e7922"/>'
  if(t===0){
- b+=rect(43,12,47,34,8,'#20345a')+rect(46,30,41,20,3,c)+rect(36,40,61,111,14,c)+rect(36,40,61,111,14,'url(#paint'+i+')')+line('M48 46Q39 50 42 123','#ffffff44',3)+rect(41,20,51,3,1,'#54617b')+label(66,98,'ROAM',11,'white',820)
+ b+=rect(43,12,47,34,8,'#20345a')+rect(46,30,41,20,3,c)+rect(36,40,61,111,14,c)+rect(36,40,61,111,14,'url(#'+paint+')')+line('M48 46Q39 50 42 123','#ffffff44',3)+rect(41,20,51,3,1,'#54617b')+label(66,98,'ROAM',12,'white',800)
+ b+=range(9,j=>rect(48+j*4.5,14,1.7,5,1,'#a6bcec55'))+line('M41 135H92','#ffffff40',1)+label(66,129,'500 ML',6,'#f3f5ff',600,'middle',1)+line('M55 81L63 70L72 81M67 75L72 69L80 81','#fff',1.6)+rect(44,23,45,7,2,'url(#'+paint+')')
  }else if(t===1){
- b+=rect(62,14,11,26,3,'#142338')+rect(42,12,44,7,3,'#1a253a')+rect(54,33,27,12,2,'#1a253a')+rect(34,43,66,106,17,c)+rect(34,43,66,106,17,'url(#paint'+i+')')+rect(34,67,66,60,1,'#fbf2de')+label(67,93,'PURE',16,'#242824',760)+label(67,109,'HAND WASH',7,'#242824',600)
+ b+=rect(62,14,11,26,3,'#142338')+rect(42,12,44,7,3,'#1a253a')+rect(54,33,27,12,2,'#1a253a')+rect(34,43,66,106,17,c)+rect(34,43,66,106,17,'url(#'+paint+')')+rect(34,67,66,60,1,'#fbf2de')+label(67,93,'PURE',16,'#242824',760)+label(67,109,'HAND WASH',7,'#242824',600)+rect(34,67,66,60,1,'url(#'+paint+')')+line('M40 135H94','#ffffff55',1)+label(67,120,'300 ML',5,'#5a544d',700,'middle',.7)+line('M40 58q0 -8 8 -9','#ffffff77',2)
  }else{
- b+=line('M20 43L46 25L115 32L97 51Z','none',0,'#d6c5ab')+line('M97 51L115 32V125L97 146Z','none',0,'#87745b')+line('M20 43L97 51V146L20 138Z','none',0,c)+circle(59,101,22,'#fff8df')+label(59,105,'DRIP',13,c,800)
+ b+=line('M20 43L46 25L115 32L97 51Z','none',0,'#d6c5ab')+line('M97 51L115 32V125L97 146Z','none',0,'#87745b')+line('M20 43L97 51V146L20 138Z','none',0,c)+circle(59,101,22,'#fff8df')+label(59,105,'DRIP',13,c,800)+line('M26 50L90 57M26 132L90 139','#fff9db99',1.5)+label(58,68,'ROASTERS',7,'#fff9df',700,'middle',1)+range(5,j=>line('M103 '+(89+j*5)+'l9 -10','#dcc399',1))
  }
  return b
 }
@@ -174,8 +207,9 @@ function rackMap(){
  const k=j*8+i,y=99+i*42,item=wave().items.findIndex(q=>q[0]===k),done=wave().picked[item],target=item>=0&&!done,sel=target&&state.sel===item
  const c=done?'#20966e':sel?'#ff7d2e':target?'#3d50ed':'#bcc9df'
  let row=rect(x-35,y-13,70,31,4,c)+rect(x-35,y-17,70,31,4,done?'#36b88f':sel?'#ff8f37':target?'#5268fa':'#d4dff0','#fff')
+ if(sel)row=rect(x-39,y-21,78,44,8,'#fff3df','#f69c34')+row
  if(item<0)row+=line('M'+(x-12)+' '+(y-15)+'v27M'+(x+11)+' '+(y-15)+'v27','#f4f8ff',2)+range(3,t=>rect(x-31+t*23,y-13,16,7,1,'#c7d4e9'))
- else row+=label(x,y+4,done?'✓ '+bin(k):bin(k),15,sel?'#382408':'white',750)
+ else row+=label(x,y+4,done?'✓ '+bin(k):bin(k),done?15:18,sel?'#382408':'white',750)
  b+=focus('bin:'+k,bin(k)+' 재고 및 위치',row)
  }
  }
@@ -184,7 +218,10 @@ function rackMap(){
  let d=start
  paths.forEach(([x,y],i)=>{d+=i===0?' L'+(x-58)+' 448V'+y:' V'+(i===1?69:429)+'H'+(x-58)+'V'+y})
  d+='V446H610'
- b+=line(d,'white',8)+line(d,'#4c62ef',4,'none','stroke-dasharray="6 5"')
+ b+=line(d,'white',8)+line(d,complete(wave())?'#199270':'#4c62ef',4,'none','class="walk" stroke-dasharray="6 5"')
+ for(const [px,py,r] of [[30,411,-90],[state.wave?94:168,69,0],[state.wave?222:411,429,0]]){
+  b+='<g transform="translate('+px+' '+py+') rotate('+r+')">'+line('M-5 -6L3 0L-5 6','#3448d1',3.8,'#fff')+'</g>'
+ }
  paths.forEach(([x,y],i)=>{const c=wave().picked[i]?'#169779':state.sel===i?'#ff781b':'#3d50ed'
  b+=focus('select:'+i,'피킹 순번 '+(i+1),circle(x-58,y,14,c,'#fff',3)+label(x-58,y+5,i+1,14,'white',750))})
  b+=rect(28,452,140,33,7,'#e9effe')+label(98,474,'피킹 시작점',15,'#3e4cd6',700)+rect(502,446,145,41,8,'#273953')+label(574,472,'패킹 스테이션',15,'#fff',700)
@@ -203,16 +240,16 @@ function pickCard(){
  return `<section class="card task"><div class="navy"><div class="between"><small>피킹 위치 &nbsp; / &nbsp; ${w.id}</small>${badge((i+1)+'번째 · 3품목')}</div><div class="between"><strong>${bin(k)}</strong><b>${q}개</b></div></div>
  <div class="details"><div class="goods">${graphic(134,166,product(k),'product')}<div><h2>${p[0]}</h2><p>${p[1]}</p><small>가용 재고 ${state.stock[k]}개</small></div></div>
  <div class="reader">${barcode(k)}<b>${code(k)}</b></div>
- ${!scanned?cta('scan','바코드 스캔','scanner'):`<div class="between">${badge('코드 일치')}${button('fill','전량 선택','smallbtn')}</div><div class="counter">${ico('down','minus','수량 감소')}<b>${state.qty} / ${q}개</b>${ico('up','plus','수량 증가')}</div>${cta('pick','피킹 확정','check',state.qty!==q)}`}</div></section>`
+ ${!scanned?cta('scan','바코드 스캔','scanner'):`<div class="between">${badge('코드 일치')}${button('fill','전량 선택','smallbtn')}</div><div class="counter">${ico('down','minus','수량 감소')}<b>${state.qty} / ${q}개</b>${ico('up','plus','수량 증가')}</div>${cta('pick','피킹 확정','check',state.qty!==q)}`}<div class="tasknote">${icon(scanned?'check':'info',16)} ${scanned?'주문 수량 '+q+'개에 맞춰 피킹을 확정하세요.':'샘플 코드나 상품 번호로 재고를 대조하세요.'}</div></div></section>`
 }
 function main(){
  if(state.tab===2)return `<main><div class="heading"><h1>작업 이력</h1>${button('tab:0','작업 보기','outline')}</div><div class="card pad">${historyList(state.log)}</div></main>`
  if(state.tab===1)return `<main><div class="heading"><h1>로케이션 재고</h1>${badge('총 '+n(totals(state.stock,x=>x))+'개')}</div>
  <div class="filters">${tabs(['A','B','C','D','E','전체'],state.filter,'filter')}</div>
  <div class="shelf">${range(40,k=>{const g=goods[goodsAt(k)];return state.filter!==5&&state.filter!==Math.floor(k/8)?'':button('bin:'+k,graphic(134,166,product(k),'product')+pair(bin(k)+' · '+g[0],g[1])+badge(n(state.stock[k])+'개'),'card')})}</div></main>`
- const w=wave(),done=w.picked.filter(Boolean).length
+ const w=wave(),done=w.picked.filter(Boolean).length,picked=w.items.reduce((sum,[,qty],idx)=>sum+(w.picked[idx]?qty:0),0)
  return `<main><div class="heading"><div><h1>출고 피킹</h1><p>1센터 &nbsp; / &nbsp; 일반 출고 &nbsp; / &nbsp; ${w.id}</p></div>${tabs(['W-118','W-119'],state.wave,'switch')}</div>
- <div class="layout"><article class="card plan"><div class="between"><h2>피킹 경로</h2>${badge(done+' / 3품목 완료')}</div>${graphic(680,514,rackMap(),'rack')}<div class="mini">${w.items.map(([k,q],i)=>button('select:'+i,`<span>${w.picked[i]?'✓':i+1}</span>${pair(bin(k),q+'개')}`,w.picked[i]?'pass':state.sel===i?'target':'')).join('')}</div></article>${pickCard()}</div>
+ <div class="layout"><article class="card plan"><div class="between"><h2>피킹 경로</h2>${badge(done+' / 3품목 완료')}</div><div class="pickprogress">${bar(picked/unitCount(w)*100)}<span>${picked} / ${unitCount(w)}개</span></div>${graphic(680,514,rackMap(),'rack')}<div class="mini">${w.items.map(([k,q],i)=>button('select:'+i,`<span>${w.picked[i]?'✓':i+1}</span>${pair(bin(k),q+'개')}`,w.picked[i]?'pass':state.sel===i?'target':'')).join('')}</div></article>${pickCard()}</div>
  <article class="card order"><h2>작업 품목</h2>${w.items.map(([k,q],i)=>button('select:'+i,graphic(134,166,product(k),'product')+pair(goods[goodsAt(k)][0],goods[goodsAt(k)][1])+`<span>${bin(k)}</span><b>${q}개</b>${badge(w.picked[i]?'완료':state.sel===i?'진행 중':'대기',w.picked[i]?'green':state.sel===i?'':'gray')}`)).join('')}</article></main>`
 }
 function scan(){
@@ -226,7 +263,7 @@ function run(a,i){
  if(a==='filter'){state.filter=i;return render()}
  if(a==='select'){
  if(w.picked[i])return run('bin',w.items[i][0])
- state.sel=i;state.scan=-1;state.qty=1;render();if(window.innerWidth<740)document.querySelector('.task').scrollIntoView?.({block:'nearest'});return
+ if(state.sel!==i){state.sel=i;state.scan=-1;state.qty=1}render();document.querySelector('.task').scrollIntoView?.({block:'nearest'});return
  }
  if(a==='bin'){
  const id=w.items.findIndex(t=>t[0]===i)
@@ -238,12 +275,12 @@ function run(a,i){
  if(a==='sample'){$('value').value=code(k);$('error').textContent='';return}
  if(a==='verify'){
  if($('value').value!==code(k)){$('error').textContent='코드가 다릅니다. 위치와 상품을 확인하세요.';return}
- state.scan=k;state.qty=1;return render('상품이 일치합니다.')
+ state.scan=k;state.qty=1;render('상품이 일치합니다.');document.querySelector('.task').scrollIntoView?.({block:'nearest'});return
  }
  if(a==='fill'||a==='up'||a==='down'){state.qty=a==='fill'?q:Math.max(1,Math.min(q,state.qty+(a==='up'?1:-1)));return render()}
  if(a==='pick'&&state.scan===k&&!w.picked[state.sel]&&state.qty===q){
  state.stock[k]-=q;w.picked[state.sel]=true;state.log.unshift(w.id+' · '+bin(k)+' '+goods[goodsAt(k)][0]+' '+q+'개 피킹')
- state.sel=Math.max(0,w.picked.indexOf(false));state.scan=-1;return render(bin(k)+' 피킹 완료')
+ state.sel=Math.max(0,w.picked.indexOf(false));state.scan=-1;render(bin(k)+' 피킹 완료');document.querySelector('.task').scrollIntoView?.({block:'nearest'});return
  }
  if(a==='pack'||a==='size'){
  state.box=a==='pack'?boxes.findIndex(box=>box[1]>=unitCount(w)):i
