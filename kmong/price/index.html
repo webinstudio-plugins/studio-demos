@@ -19,12 +19,12 @@ dialog{margin:auto;max-width:none;width:min(486px,calc(100vw - 28px));padding:28
 <iframe id="frame" title="가격 수집 가상 데이터 체험" src="../../volume2/PRICE/index.html" referrerpolicy="no-referrer"></iframe>
 <dialog id="box" aria-labelledby="title"><button id="close" aria-label="체험 계속하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 <small>가격 수집 · 작업 범위 선택</small><h2 id="title">매일 반복하는 가격 조사, 어디까지 맡길까요?</h2>
-<div class="options" role="group" aria-label="작업 범위"><button class="choice"><b>엑셀 한 번 받기</b><span>5만 원</span></button><button class="choice"><b>매일 자동 실행</b><span>15만 원</span></button><button class="choice"><b>여러 사이트 통합</b><span>39만 원</span></button></div><p id="scope"></p><p class="note">시연에 나오는 비교 화면과 목표가 기능은 별도 협의가 필요합니다.</p>
+<div class="options" role="group" aria-label="작업 범위"><button class="choice"><b>엑셀 한 번 받기</b><span>크몽에서 가격 확인</span></button><button class="choice"><b>매일 자동 실행</b><span>15만 원</span></button><button class="choice"><b>여러 사이트 통합</b><span>39만 원</span></button></div><p id="scope"></p><p class="note">시연에 나오는 비교 화면과 목표가 기능은 별도 협의가 필요합니다.</p>
 <blockquote id="quote" tabindex="-1"></blockquote><button id="copy" type="button" class="main" aria-describedby="status">문의 예시 복사하고 크몽 열기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></button>
 <p id="status" role="status" aria-live="polite">새 탭에서 ‘문의하기’를 눌러 문장을 붙여 넣으세요. 자동 전송되거나 결제되지 않습니다.</p>
 <a id="direct" hidden aria-label="크몽 상품 직접 열기 (새 탭)" href="https://kmong.com/gig/891786" target="_blank" rel="noopener noreferrer">크몽 상품 직접 열기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></dialog>
 <script>
-const $=id=>document.getElementById(id),box=$('box'),options=[["엑셀 한 번 받기", "5만 원", "수집이 허용된 정적 사이트 한 곳을 엑셀로 정리합니다.", "한 사이트의 상품명, 가격, 배송비를 엑셀로 한 번 받고 싶어요. 수집 가능 여부와 일정을 알려 주세요."], ["매일 자동 실행", "15만 원", "윈도우에서 정해진 시각에 실행하는 프로그램입니다.", "윈도우에서 매일 아침 판매가와 배송비를 수집하고 싶어요. 필요한 자료와 견적을 알려 주세요."], ["여러 사이트 통합", "39만 원", "여러 사이트의 데이터를 저장하고 보고서로 정리합니다.", "여러 판매처의 가격과 배송비를 모아 정기 보고서를 받고 싶어요. 가능한 범위와 비용을 알려 주세요."]],selection=Array.from(document.querySelectorAll('.choice'));
+const $=id=>document.getElementById(id),box=$('box'),options=[["엑셀 한 번 받기", "크몽에서 가격 확인", "수집이 허용된 정적 사이트 한 곳을 엑셀로 정리합니다.", "한 사이트의 상품명, 가격, 배송비를 엑셀로 한 번 받고 싶어요. 수집 가능 여부와 일정을 알려 주세요."], ["매일 자동 실행", "15만 원", "윈도우에서 정해진 시각에 실행하는 프로그램입니다.", "윈도우에서 매일 아침 판매가와 배송비를 수집하고 싶어요. 필요한 자료와 견적을 알려 주세요."], ["여러 사이트 통합", "39만 원", "여러 사이트의 데이터를 저장하고 보고서로 정리합니다.", "여러 판매처의 가격과 배송비를 모아 정기 보고서를 받고 싶어요. 가능한 범위와 비용을 알려 주세요."]],selection=Array.from(document.querySelectorAll('.choice'));
 const action=$('copy'),direct=$('direct'),statusText=$('status'),initialStatus=statusText.textContent;
 let rev=0;
 function pick(i){
