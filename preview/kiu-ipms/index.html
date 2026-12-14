@@ -1,481 +1,1051 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>경일대학교 산학협력단 | 지식재산 통합관리시스템 (IPMS) 규격 시안</title>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #F5F6F8;
-      --surface: #FFFFFF;
-      --surface-alt: #EEF1F5;
-      --ink: #111B2B;
-      --ink-sec: #4A5568;
-      --ink-muted: #718096;
-      --line: rgba(17, 27, 43, 0.1);
-      --line-strong: rgba(17, 27, 43, 0.22);
-      --navy: #142A4F;
-      --navy-soft: #E8EEF7;
-      --warn: #B45309;
-      --warn-soft: #FEF3C7;
-      --danger: #B91C1C;
-      --danger-soft: #FEE2E2;
-      --ok: #0F6B4E;
-      --ok-soft: #E3F5EE;
-      --font-sans: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, monospace;
-      --radius: 10px;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      line-height: 1.6;
-      word-break: keep-all;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-    button, input, select { font-family: inherit; }
-    button { cursor: pointer; }
-    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-    .tnum { font-variant-numeric: tabular-nums; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>경일대학교 산학협력단 | 지식재산 통합관리시스템 (KIU IPMS)</title>
+<meta name="description" content="경일대학교 산학협력단 IPMS 규격 시연. 지식재산 사건 조회부터 직무발명 신고·평가, 법정기일 알림, 관납료 및 대리인 수수료 정산까지 한 곳에서 관리합니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root{--ink:#0f2744;--blue:#1d4ed8;--royal:#1853df;--muted:#576980;--line:#e1e7ef;--paper:#f4f6fa;--amber:#d97706;--mono:'JetBrains Mono',Consolas,monospace;--display:'Space Grotesk',Arial,sans-serif;--gap:20px;--radius:17px;--bar:76px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;letter-spacing:-.022em;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+button{background:none;border:0;cursor:pointer;padding:0;transition:background-color .18s,color .18s,border-color .18s,box-shadow .18s}
+button:disabled{cursor:default;opacity:.45}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #659bff;outline-offset:3px}
+svg{display:block;flex:none}
+.ico{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
+[hidden]{display:none!important}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,h3{line-height:1.28;letter-spacing:-.04em}
+h2{font-size:21px;font-weight:730}h3{font-size:18px}
+.mono,time,.amount{font-family:var(--mono);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.wrap{width:min(91%,1500px);margin:auto}
+.row,.tool,.btn,.inline,.more,.square,.nav,.profile,.brand,.tab,.status,.label,.legend{display:flex;align-items:center}
+.row{justify-content:space-between;gap:14px}
+.tool{gap:10px;flex-wrap:wrap}.inline{gap:8px}
+.muted,small{color:var(--muted)}small{font-size:13px}
+.blue{color:var(--blue)}.strong,strong{font-weight:680}
+.top{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.top .wrap{height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{gap:10px;white-space:nowrap;font:700 26px/1 var(--display);letter-spacing:-1.4px}
+.brand svg{width:41px;height:40px}
+.nav{gap:clamp(22px,2.65vw,48px);height:100%;margin-right:1vw}
+.nav button{height:100%;color:#394a61;font-weight:620;font-size:16px;letter-spacing:-.035em;position:relative;white-space:nowrap}
+.nav button:hover,.nav .current{color:var(--blue)}
+.nav .current{font-weight:760}
+.nav .current:after{content:"";position:absolute;bottom:-1px;left:-3px;right:-3px;height:3px;background:var(--blue);border-radius:3px 3px 0 0}
+.account{display:flex;align-items:center;position:relative;gap:16px}
+.square{width:36px;height:36px;justify-content:center;border-radius:9px;flex:none}
+.square:hover{background:#eef3fb}
+#bell{position:relative}
+#bell .ico{width:23px;height:23px}
+#bell:after{content:"";width:7px;height:7px;border:2px solid white;border-radius:50%;position:absolute;right:5px;top:4px;background:#f04438}
+#bell.read:after{display:none}
+.divider{height:23px;width:1px;background:var(--line)}
+.profile{gap:10px;font-weight:640;white-space:nowrap}
+.avatar{display:grid;place-items:center;width:36px;height:36px;background:#e6eeff;color:var(--blue);font:700 15px var(--display);border-radius:50%}
+.profile .ico,.more .ico{width:16px;height:16px}
+.pop{position:absolute;width:288px;right:0;top:calc(100% + 14px);background:white;border:1px solid var(--line);border-radius:15px;padding:10px;box-shadow:0 16px 54px #0f274426;z-index:5}
+.pop>small{display:block;padding:8px 10px}
+.pop button{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;padding:11px;border-radius:9px;font-weight:650}
+.pop button:hover,.pop [aria-pressed=true]{background:#eef4ff;color:var(--blue)}
+.pop small{display:block;font-weight:500}
+main{padding:28px 0 40px;min-height:calc(100svh - 173px)}
+.hero{isolation:isolate;position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(112deg,#0c36a1 -10%,#154dcc 42%,#1f61e7 77%,#1450cd);color:white;display:flex;align-items:center;min-height:clamp(263px,20.7vw,333px)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(#cceaff22 1px,transparent 1px),linear-gradient(90deg,#cceaff22 1px,transparent 1px),linear-gradient(#cceaff12 1px,transparent 1px),linear-gradient(90deg,#cceaff12 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px;mask-image:linear-gradient(90deg,transparent 15%,black 74%)}
+.intro{padding:36px clamp(32px,3.45vw,62px);pointer-events:none}
+.intro .inline{font-size:17px;letter-spacing:-.025em;color:#f2f7ff;font-weight:550;gap:9px}
+.intro .ico{width:21px;height:21px}
+.hero h1{font-weight:740;font-size:clamp(40px,3.8vw,66px);letter-spacing:-.055em;margin:9px 0 30px;line-height:1.23}
+.hero h1 span{display:inline-block}.hero h1{word-spacing:.045em}
+.hero .tool{pointer-events:auto;gap:12px;width:fit-content}
+.btn{justify-content:center;gap:8px;padding:0 17px;min-height:42px;line-height:1.25;background:white;border:1px solid #d6deea;font-size:14px;font-weight:620;border-radius:9px;white-space:nowrap}
+.btn .ico{width:18px;height:18px}
+.btn:hover{background:#f1f6ff;color:var(--blue);border-color:#a9c2f9}
+.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.btn.primary:hover{background:#163fb5}
+.hero .btn{min-height:45px;font-size:15px;padding:0 19px;color:#144bcc;border-color:transparent;font-weight:670}
+.hero .btn .ico{width:19px;height:19px;stroke-width:2}
+.hero .ghost{background:#ffffff0b;border-color:#ffffff80;color:white;gap:13px}
+.hero .ghost:hover,.controls button:hover{background:#ffffff30}
+#art{position:absolute;inset:0 2.5% 0 auto;width:56%;z-index:-1}
+#art svg{width:100%;height:100%;overflow:visible}
+.controls{display:flex;align-items:center;position:absolute;bottom:22px;right:27px;gap:7px}
+.controls button{border:1px solid #ffffff80;border-radius:50%;width:33px;height:33px;color:white;background:#1246ae66}
+.controls .ico{width:17px;height:17px}
+.controls .mono{font-size:12px;font-weight:600;letter-spacing:.03em;margin-right:7px;text-shadow:0 1px 2px #1242bc}
+.controls i{font-style:normal;margin:0 6px;color:#bad5ff}
+.box,.kpi{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 3px 6px #14365d03,0 1px 2px #14365d03;min-width:0}
+.box{overflow:hidden}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin:var(--gap) 0}
+.kpi{position:relative;padding:21px 23px;text-align:left;display:flex;flex-direction:column;justify-content:space-between}
+.kpi:hover{border-color:#b3c9ed;box-shadow:0 6px 18px #14365d0c}
+.label{font-size:15px;font-weight:630;color:#384c64;gap:10px}
+.tile{display:grid;place-items:center;width:35px;height:35px;color:var(--tone);background:var(--tint);border-radius:10px;flex:none}
+.kpi>.ico{position:absolute;right:19px;top:25px;color:#8494ab;width:17px;height:17px}
+.kpi:hover>.ico{color:var(--blue)}
+.value{display:flex;align-items:baseline;gap:5px;min-height:clamp(34px,2.86vw,49px);margin-top:13px;font-weight:590;font-size:17px;line-height:1.1}
+.value b{font:700 clamp(32px,2.7vw,46px)/1.06 var(--display);letter-spacing:-.041em}
+.value .money{font-size:clamp(27px,2.25vw,39px)}.value:has(.money){align-content:center;flex-wrap:wrap}.value .large{font-size:clamp(18px,1.9vw,30px)}
+.value em{font-style:normal;color:#687a92;font-size:20px;font-family:var(--display)}
+.kpi small{display:block;margin-top:9px;font-size:13px;letter-spacing:-.015em}
+.spark{width:30%;height:44px;position:absolute;right:7%;bottom:49px;overflow:visible}
+.kpi:nth-child(3) .spark{width:23%}
+.dashGrid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(355px,1fr);gap:var(--gap)}
+.panelHead{padding:23px 25px 20px}
+.more{gap:4px;color:var(--muted);font-size:14px;font-weight:550;white-space:nowrap}
+.more:hover{color:var(--blue)}
+table{border-collapse:collapse;text-align:left;width:100%;font-size:14px}
+th,td{padding:15px 13px;border-bottom:1px solid #e9edf3;line-height:1.5}
+th{font-size:13px;font-weight:580;color:#586a81;background:#f7f9fc;padding-block:11px;white-space:nowrap}
+th:first-child,td:first-child{padding-left:24px}th:last-child,td:last-child{padding-right:24px}
+tr:last-child td{border:0}
+tbody tr[data-case]{cursor:pointer}
+tbody tr[data-case]:hover,.notice:hover,.queueItem:hover{background:#f6f9ff}
+td.mono,.id{white-space:nowrap;color:#50637c;font:500 13px var(--mono);letter-spacing:-.04em}
+td time{white-space:nowrap;font-size:13px;color:#4d6079}
+.subject{font-weight:610;text-align:left;line-height:1.5;display:block}
+.subject:hover{color:var(--blue)}
+.status{display:inline-flex;gap:6px;border-radius:6px;background:#ebf2ff;color:#1b51c5;padding:4px 9px;font-size:12.5px;font-weight:650;white-space:nowrap;letter-spacing:-.02em}
+.status.warn,.dd.warn{background:#fff4df;color:#a35302}.status.red,.dd.red{background:#fff0ef;color:#bc3127}
+.status.ok{background:#e6f7f1;color:#077654}.status.neutral{background:#edf1f7;color:#52637b}
+.recent td{height:63px}.recent .subject{font-size:15px}
+.recent th:nth-child(2){width:50%}
+.recent .subject{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;word-break:break-all}
+.recent td:nth-child(2){max-width:0}
+.recent th:last-child,.recent td:last-child{text-align:right}
+.count{font:700 18px var(--display);color:var(--blue);margin-left:7px;letter-spacing:-.03em}
+#notices{padding:0 23px}
+.notice{width:100%;text-align:left;display:flex;align-items:center;gap:14px;border-top:1px solid #e9edf3;min-height:72px}
+.notice:first-child{border:0}
+.notice>span:nth-child(2){min-width:0;flex:1}
+.notice strong,.notice small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.notice strong{font-size:15px;margin-bottom:3px}
+.notice time{color:var(--muted);font-size:13px}
+.dd{font:700 14px var(--mono);display:inline-grid;place-items:center;min-width:53px;height:32px;letter-spacing:-.04em;border-radius:7px;background:#ecf3ff;color:#1d4ed8}
+.pipe{margin-top:var(--gap)}
+.pipe .panelHead{padding-bottom:12px}
+.pipeBody{position:relative;padding:20px 0 25px}
+.rail{position:absolute;left:10%;width:80%;top:44px;height:3px;background:#e1e9f6}
+.rail svg{width:100%;height:100%}
+.nodes{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.node{display:flex;align-items:center;flex-direction:column;gap:9px;font-weight:610}
+.node .tile{width:50px;height:50px;background:#eff4ff;border:1px solid #d3e1fc;color:var(--blue);border-radius:18px;box-shadow:0 0 0 8px white;margin-bottom:6px}
+.node:hover .tile,.node.selected .tile,.node.lit .tile{background:var(--blue);color:white}
+.node b{font:700 24px var(--display);line-height:1}
+.pipeRead{border-top:1px solid var(--line);padding:16px 26px;background:#f9fbff;font-size:14px}
+footer{border-top:1px solid var(--line);color:#596b83;padding:21px 0;font-size:13px}
+footer .row{flex-wrap:wrap}
+footer .mono{font-size:11px;letter-spacing:0}
+.dot{width:7px;height:7px;background:#059669;border-radius:50%;display:inline-block}
 
-    /* App Shell */
-    .shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; }
-    .sidebar {
-      background: var(--navy);
-      color: #E2E8F0;
-      padding: 24px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-    .side-brand { padding: 4px 8px 18px; border-bottom: 1px solid rgba(255,255,255,0.12); }
-    .side-title { font-size: 1.02rem; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
-    .side-sub { font-size: 0.76rem; color: #94A8C4; margin-top: 4px; }
-    .side-nav { display: flex; flex-direction: column; gap: 4px; }
-    .nav-btn {
-      text-align: left;
-      padding: 11px 13px;
-      border-radius: 8px;
-      border: none;
-      background: transparent;
-      color: #CBD5E1;
-      font-size: 0.9rem;
-      font-weight: 500;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .nav-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
-    .nav-btn.active { background: rgba(255,255,255,0.16); color: #fff; font-weight: 600; }
-    .nav-pill { font-family: var(--font-mono); font-size: 0.72rem; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,0.14); }
-    .side-foot {
-      margin-top: auto;
-      padding: 14px 12px;
-      border-radius: 8px;
-      background: rgba(0,0,0,0.22);
-      font-size: 0.76rem;
-      color: #A5B8D0;
-      line-height: 1.55;
-    }
-
-    /* Main column */
-    .main { display: flex; flex-direction: column; min-width: 0; }
-    .topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-      padding: 14px 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .role-switch {
-      display: inline-flex;
-      background: var(--surface-alt);
-      padding: 3px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-    }
-    .role-btn {
-      padding: 7px 14px;
-      border-radius: 6px;
-      border: none;
-      background: transparent;
-      color: var(--ink-sec);
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-    .role-btn.active { background: var(--surface); color: var(--navy); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
-    .sec-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.78rem;
-      color: var(--ok);
-      background: var(--ok-soft);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
-
-    .content { padding: 26px 28px 48px; max-width: 1220px; width: 100%; }
-    .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
-    .page-h1 { margin: 0; font-size: 1.45rem; font-weight: 700; letter-spacing: -0.025em; }
-    .page-sub { margin: 4px 0 0; font-size: 0.88rem; color: var(--ink-sec); }
-
-    /* KPI Strip */
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
-    .kpi-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
-    .kpi-label { font-size: 0.8rem; color: var(--ink-muted); font-weight: 500; }
-    .kpi-val { margin-top: 6px; font-family: var(--font-mono); font-size: 1.55rem; font-weight: 600; color: var(--ink); }
-    .kpi-note { margin-top: 4px; font-size: 0.78rem; color: var(--ink-sec); }
-
-    /* Panel & Table */
-    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-bottom: 20px; }
-    .panel-head {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .panel-title { margin: 0; font-size: 1rem; font-weight: 700; letter-spacing: -0.015em; }
-    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .chip {
-      padding: 6px 12px;
-      border-radius: 6px;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--ink-sec);
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-    .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .table-scroll { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 720px; }
-    th, td { padding: 13px 18px; text-align: left; border-bottom: 1px solid var(--line); font-size: 0.87rem; }
-    th { background: var(--surface-alt); font-weight: 600; color: var(--ink-sec); font-size: 0.81rem; }
-    tr:last-child td { border-bottom: none; }
-    .st-tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
-    .st-urgent { background: var(--danger-soft); color: var(--danger); }
-    .st-warn { background: var(--warn-soft); color: var(--warn); }
-    .st-ok { background: var(--ok-soft); color: var(--ok); }
-    .st-info { background: var(--navy-soft); color: var(--navy); }
-
-    /* Form grid for 직무발명 */
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 20px; }
-    .field label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--ink-sec); margin-bottom: 6px; }
-    .field input, .field select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 7px;
-      border: 1px solid var(--line-strong);
-      font-size: 0.9rem;
-      background: var(--surface);
-    }
-    .btn-navy {
-      padding: 10px 18px;
-      border-radius: 7px;
-      border: none;
-      background: var(--navy);
-      color: #fff;
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-    .view-sec { display: none; }
-    .view-sec.active { display: block; }
-
-    @media (max-width: 960px) {
-      .shell { grid-template-columns: 1fr; }
-      .sidebar { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 14px 18px; gap: 12px; }
-      .side-brand { border-bottom: none; padding: 0; }
-      .side-nav { flex-direction: row; flex-wrap: wrap; }
-      .side-foot { display: none; }
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .form-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 560px) {
-      .kpi-grid { grid-template-columns: 1fr; }
-      .content, .topbar { padding-left: 16px; padding-right: 16px; }
-    }
-  </style>
+.heading{padding:14px 0 26px;flex-wrap:wrap}
+.heading h1{font-size:clamp(28px,2.3vw,39px)}
+.heading p,.explain{margin-top:8px;color:var(--muted);line-height:1.65}
+.tabs{display:flex;gap:26px;border-bottom:1px solid var(--line);padding:0 24px;flex-wrap:wrap}
+.tab{height:58px;white-space:nowrap;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;padding-top:3px}
+.tab.active{color:var(--blue);border-color:var(--blue)}
+.filters{padding:19px 24px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{position:relative;flex:1;min-width:min(100%,265px)}
+.search input{padding-left:42px}
+.search .ico{position:absolute;left:14px;top:12px;color:#687a92}
+input,select{max-width:100%;padding:0 13px;height:44px;background:white;border-radius:8px;border:1px solid #d0d9e5;font-size:14px;min-width:0}
+input{width:100%}
+input::placeholder{color:#677990}
+select{padding-right:25px;cursor:pointer}
+.filters .total{margin-left:auto;padding-left:8px;font-size:14px}
+.filters .btn{height:44px}
+.pages{display:flex;align-items:center;justify-content:center;gap:4px;padding:18px 0;border-top:1px solid var(--line)}
+.pages button{font:600 14px var(--mono)}
+.pages .active{color:white;background:var(--blue)}
+.data td{font-size:14px}
+.data td.mono{font-size:13px}
+.data .subject{min-width:116px}
+.data small,.subject+small{display:block;margin-top:4px;font-size:12px}
+.empty{padding:48px 18px;color:var(--muted);text-align:center}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--gap);align-items:start}
+.padded{padding:28px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:21px 15px;margin-top:26px}
+.form label{display:grid;gap:8px;font-size:14px;font-weight:600;min-width:0}
+.form input,.form select{font-weight:460;width:100%;height:46px}
+.full{grid-column:1/-1}
+.success{font-size:14px;color:#087454}
+.success:empty{display:none}
+.form .btn{min-height:48px;white-space:normal;padding-block:10px}
+.queueItem{display:block;padding:21px 25px;text-align:left;width:100%;border-top:1px solid var(--line)}
+.queueItem strong{display:block;margin:10px 0 4px;font-size:16px}
+.queueItem time{display:block;font-size:13px;color:var(--blue);margin-top:5px}
+.stack{display:grid;gap:var(--gap);min-width:0}
+.legend{gap:8px;font-size:13px;font-weight:550;color:var(--muted)}
+.summary{display:flex;flex-wrap:wrap;align-items:center;gap:20px 48px;padding:8px 26px 25px}
+.summary b{display:block;font:700 25px var(--display);margin-top:3px}
+.summary small{font-size:14px}
+.cost td:nth-child(n+4):nth-child(-n+6),.cost th:nth-child(n+4):nth-child(-n+6){text-align:right;white-space:nowrap}
+.cost .btn{color:var(--blue);display:inline-flex;padding:0 10px;min-height:31px;font-size:13px}
+.amount{font-size:14px}
+.ruleList{display:grid;gap:21px;margin-top:20px}
+.ruleList li{list-style:none;line-height:1.7;color:var(--muted)}
+.ruleList strong{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+ul{margin:0;padding:0}
+.rules{font-size:14px}
+.acct td{padding-block:12px}
+.acct td:last-child{color:var(--blue)}
+dialog{padding:0;border:0;background:white;color:inherit;border-radius:20px;width:min(92vw,560px);max-height:92dvh;max-width:100vw;box-shadow:0 25px 95px #00193833;overscroll-behavior:contain}
+dialog::backdrop{background:#081d3d66}
+body:has(dialog[open]){overflow:hidden}
+dialog.side{margin:0 0 0 auto;border-radius:20px 0 0 20px;max-height:100dvh;height:100dvh;width:min(100%,540px)}
+.dialogTop{position:sticky;top:0;z-index:1;padding:19px 24px;background:white;border-bottom:1px solid var(--line)}
+.dialogTop h2{font-size:19px}
+.dialogBody{padding:26px}
+.dialogBody h3{font-size:24px;margin:13px 0 9px}
+.detail{margin:25px 0;border-top:2px solid var(--ink);font-size:14px}
+.detail>div{display:flex;gap:15px;padding:14px 1px;border-bottom:1px solid var(--line)}
+.detail dt{min-width:30%;color:var(--muted)}
+.detail dd{font-weight:580;flex:1;min-width:0}
+.totalRow{border-block:1px solid #ccdbf8;color:var(--blue);padding:15px 0;font-size:16px}
+.totalRow b{font:700 24px var(--display)}
+#toast{pointer-events:none;position:fixed;bottom:28px;left:50%;transform:translateX(-50%);border-radius:11px;padding:15px 22px;background:var(--ink);color:white;box-shadow:0 10px 40px #10294a2b;z-index:40;width:max-content;max-width:90vw;font-weight:520;inset:auto auto 28px 50%;border:0;margin:0;font-size:15px}
+#toast:popover-open{display:flex;align-items:center;gap:10px}
+#toast .ico{color:#7de5c4}
+#printout{display:none}
+@media(min-width:1500px){.recent td{height:69px}.notice{min-height:78px}.kpi{padding:24px 27px}.panelHead{padding:26px 28px 22px}}
+@media(max-width:1300px){
+:root{--gap:17px;--bar:70px}
+.wrap{width:92%}
+main{padding-top:23px}
+.kpi{padding:18px}.kpi>.ico{right:14px;top:22px}
+.kpi small{font-size:12.5px}.spark{bottom:45px}
+th,td{padding-inline:10px}
+.recent td{height:60px}
+.panelHead{padding:21px 21px 18px}
+.notice{min-height:69px;gap:12px}
+#notices{padding-inline:20px}
+.nav{gap:2.15vw}
+.dashGrid{grid-template-columns:minmax(0,1.75fr) minmax(345px,1fr)}
+}
+@media(max-width:1110px){
+.wrap{width:94%}
+.nav{gap:1.9vw;margin:0}.nav button{font-size:15px}
+.account{gap:10px}.brand{font-size:23px;gap:7px}.brand svg{width:34px}
+.kpi{padding:15px}.label{font-size:14px;gap:7px}.kpi>.ico{right:12px;top:19px}
+.spark{width:25%;bottom:41px}.kpi:nth-child(3) .spark{width:18%}
+.value .money{font-size:25px}
+.kpi small{font-size:12px}
+.recent :is(th,td):last-child{display:none}
+.dashGrid{grid-template-columns:minmax(0,1.6fr) minmax(325px,1fr)}
+.recent th:nth-child(2){width:54%}
+.hero h1{font-size:3.9vw}
+.hero{min-height:240px}
+.data td,.data td.mono,td time{font-size:12px}.cost .inline{flex-wrap:wrap}.cost .subject{min-width:0}
+td:first-child,th:first-child{padding-left:16px}td:last-child,th:last-child{padding-right:16px}
+}
+@media(min-width:701px) and (max-width:1180px){
+.controls .mono{display:none}.controls button{background:#1146bc}
+}
+@media(max-width:960px){
+:root{--bar:63px;--gap:15px}
+.wrap{width:92%}
+.nav{display:none}
+#menuBtn{display:flex!important}
+.account .divider{display:none}
+.nav.open{display:grid;height:auto;position:absolute;left:0;top:100%;background:white;width:100%;padding:14px 4% 21px;box-shadow:0 15px 26px #0f274414;gap:0}
+.nav button{height:47px;text-align:left}.nav .current:after{display:none}
+.metrics{grid-template-columns:1fr 1fr}
+.kpi{padding:18px 21px}.kpi small{font-size:13px}
+.kpi>.ico{right:18px;top:24px}
+.kpi:nth-child(3) .spark{width:24%}
+.dashGrid,.split{grid-template-columns:1fr}
+.recent :is(th,td):last-child{display:table-cell}
+.hero h1{font-size:4.1vw}.hero .btn{font-size:14px;padding:0 13px}
+.intro{padding:32px 26px}
+#art{right:0;width:54%}.controls{right:12px;bottom:12px}
+.data thead{display:none}
+.data,.data tbody{display:block}
+.data tr{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px 16px;border-top:1px solid var(--line);padding:18px 22px}
+.data tr td{border:none;padding:0!important;text-align:left!important;font-size:14px;min-width:0;white-space:normal}
+.data td:before{content:attr(data-label);display:block;font:500 12px/1.7 'Pretendard Variable',sans-serif;color:var(--muted);letter-spacing:-.02em}
+.data td:has(.subject),.data .empty{grid-column:1/-1}
+.data .subject{font-size:16px}
+.data .empty{text-align:center!important}
+.acct tr{grid-template-columns:repeat(3,1fr)}
+.tabs{gap:16px}
+}
+@media(max-width:700px){
+:root{--gap:12px;--radius:14px;--bar:60px}
+main{padding:16px 0 26px}
+.brand{font-size:21px}.brand svg{width:31px}
+.account{gap:7px}.profile span:not(.avatar),.profile .ico{display:none}.avatar{width:32px;height:32px;font-size:13px}
+.pop{max-width:90vw}
+.hero{display:block;min-height:0;height:clamp(339px,87vw,420px);border-radius:16px}
+.intro{padding:25px 21px}
+.intro .inline{font-size:14px;gap:6px}.intro .inline .ico{width:17px}
+.hero h1{font-size:clamp(22px,7.15vw,38px);margin:8px 0 17px}
+.hero .btn{font-size:13px;min-height:39px;padding:0 12px;gap:5px;border-radius:8px}
+.hero .btn .ico{width:16px}.hero .tool{gap:8px}
+#art{width:100%;height:55%;right:2%;top:auto;bottom:-7%}
+#art svg{overflow:visible}
+.controls{bottom:12px;right:13px;gap:5px}.controls button{width:32px;height:32px}.controls .mono{display:none}.controls button{background:#1446bb}
+.hero:before{mask-image:linear-gradient(transparent,black)}
+.kpi{padding:14px 13px}.kpi>.ico{display:none}
+.tile{width:28px;height:28px;border-radius:8px}.tile .ico{width:17px}
+.label{font-size:13px;gap:7px;letter-spacing:-.04em}
+.value{margin-top:11px;min-height:30px;gap:3px;font-size:14px}
+.value b{font-size:28px}.value .money{font-size:clamp(19px,5.9vw,25px)}.value em{font-size:16px}
+.kpi small{font-size:11px;margin-top:6px;letter-spacing:-.04em;line-height:1.4}
+.spark{height:26px;width:32%;bottom:auto;top:57px;right:9%}.kpi:nth-child(3) .spark{display:none}
+.panelHead{padding:18px 17px 16px;flex-wrap:wrap}.more{font-size:13px}
+h2{font-size:18px}.count{font-size:16px}
+.recent thead{display:none}.recent,.recent tbody{display:block}
+.recent tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 7px;border-top:1px solid var(--line);padding:14px 16px;align-items:center}
+.recent td,.recent td:last-child{display:block;height:auto;border:0;padding:0;font-size:12px}
+.recent td:nth-child(2){grid-column:1;grid-row:1;max-width:none;font-size:14px}
+.recent td:nth-child(3){grid-column:2;grid-row:1;justify-self:end}
+.recent td time{font-size:11px}.recent .subject{font-size:14px}.value .money.large{font-size:clamp(14px,4.1vw,22px)}
+.status{font-size:11px;padding:3px 7px}
+.notice{gap:10px}#notices{padding-inline:16px}.notice strong{font-size:14px}.notice small{font-size:12px}
+.pipeBody{padding:5px 18px 17px}.nodes{display:flex;flex-direction:column;gap:18px}
+.node{flex-direction:row;gap:15px;font-size:14px}.node b{margin-left:auto;font-size:20px}
+.node .tile{width:40px;height:40px;border-radius:14px;margin:0}
+.rail{width:232px;left:38px;transform:rotate(90deg);transform-origin:left center;top:24px}
+.pipeRead{padding:14px 18px;flex-wrap:wrap}
+.heading{gap:17px;padding:8px 0 19px}.heading p,.explain{font-size:14px}
+.btn{font-size:13px;padding-inline:12px;min-height:40px}
+.tabs{padding:10px 16px;gap:2px 15px}.tab{font-size:14px;height:37px}
+.filters{padding:15px;gap:8px}.filters select{flex:1;padding-inline:9px}.filters .total{display:block;width:100%;padding:0}
+.search{flex-basis:100%}.filters .btn{padding-inline:9px}
+.padded,.dialogBody{padding:20px}.dialogTop{padding:14px 20px}
+.data tr,.queueItem{padding:17px}.data tr td{font-size:13px}
+.form{grid-template-columns:1fr;gap:16px}
+.summary{gap:15px 25px;padding:0 17px 20px}.summary b{font-size:20px}
+.acct tr{grid-template-columns:1fr 1fr}.cost .inline{flex-wrap:wrap}
+footer{font-size:12px}footer .mono{font-size:10px}
+}
+@media(max-width:370px){.kpi{padding:12px 9px}.label{font-size:12px}.kpi small{font-size:10px}.hero .btn{padding:0 8px;font-size:12px}.spark{top:52px}.intro{padding-inline:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+body{background:white!important;overflow:visible!important}
+body>*:not(#printout){display:none!important}
+#printout{display:block;padding:24px}#printout h3{font-size:26px;margin:15px 0}#printout .detail{break-inside:avoid;margin:12px 0}#printout .detail>div{padding:5px 0}dialog::backdrop{display:none}
+}
+</style>
 </head>
 <body>
-  <div class="shell">
-    <aside class="sidebar">
-      <div class="side-brand">
-        <div class="side-title">경일대 산학협력단 IPMS</div>
-        <div class="side-sub mono">R26BK01887609 · SPEC PROTOTYPE</div>
-      </div>
-      <nav class="side-nav" aria-label="IPMS 모듈">
-        <button type="button" class="nav-btn active" data-view="cases"><span>사건 통합 관리</span><span class="nav-pill">14</span></button>
-        <button type="button" class="nav-btn" data-view="invention"><span>직무발명 신고·평가</span><span class="nav-pill">3</span></button>
-        <button type="button" class="nav-btn" data-view="deadlines"><span>통합 법정기일 관리</span><span class="nav-pill">5</span></button>
-        <button type="button" class="nav-btn" data-view="billing"><span>관납료·수수료 청구</span><span class="nav-pill">4</span></button>
-        <button type="button" class="nav-btn" data-view="security"><span>권한(10 User)·이관·보안</span><span class="nav-pill">IDC</span></button>
-      </nav>
-      <div class="side-foot">
-        <strong>IDC 호스팅 · 보안 규격</strong><br />
-        전용 방화벽 · 중복 로그인 차단<br />
-        일일 DB/첨부파일 자동 백업<br />
-        제작 시안: 웹인스튜디오 (SW 1468)
-      </div>
-    </aside>
-
-    <div class="main">
-      <header class="topbar">
-        <div class="role-switch" role="group" aria-label="계정 권한 전환">
-          <button type="button" class="role-btn active" data-role="ip">IP팀 관리자 (전체 사건 조회)</button>
-          <button type="button" class="role-btn" data-role="agent">국내대리인 (위임 사건 한정)</button>
-        </div>
-        <div class="sec-badge">
-          <span class="dot"></span>
-          <span class="mono">IDC FIREWALL ACTIVE · SINGLE SESSION (10 USER LICENSE)</span>
-        </div>
-      </header>
-
-      <main class="content">
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-label">관리 중 전체 지식재산 사건</div>
-            <div class="kpi-val" id="kpiTotal">142건</div>
-            <div class="kpi-note">국내출원 · 해외출원 · 심판 · 조사</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">14일 이내 법정·OA 마감</div>
-            <div class="kpi-val" style="color:var(--danger);">5건</div>
-            <div class="kpi-note">의견제출통지서(OA) 3 · 연차료 2</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">금월 관납료·대리인 청구</div>
-            <div class="kpi-val">₩8,420,000</div>
-            <div class="kpi-note">승인 대기 2건 · 정산 완료 2건</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">활성 계정 현황 (기본 10 User)</div>
-            <div class="kpi-val">10 / 10</div>
-            <div class="kpi-note">IP팀 6계정 · 국내대리인 4계정</div>
-          </div>
-        </div>
-
-        <!-- VIEW 1: 사건 통합 관리 -->
-        <section class="view-sec active" id="view-cases">
-          <div class="page-head">
-            <div>
-              <h1 class="page-h1">지식재산권 사건 통합 관리</h1>
-              <p class="page-sub" id="roleHint">IP팀 관리자 권한으로 국내출원·해외출원·심판소송·기타조사 전체 사건을 조회합니다.</p>
-            </div>
-            <div class="filter-row" id="caseFilters">
-              <button type="button" class="chip active" data-type="all">전체 사건</button>
-              <button type="button" class="chip" data-type="kr">국내출원</button>
-              <button type="button" class="chip" data-type="intl">해외출원</button>
-              <button type="button" class="chip" data-type="trial">심판·소송</button>
-              <button type="button" class="chip" data-type="etc">선행기술·상표조사</button>
-            </div>
-          </div>
-          <div class="panel">
-            <div class="table-scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th>관리번호</th>
-                    <th>구분</th>
-                    <th>발명·사건 명칭</th>
-                    <th>발명자 / 학과</th>
-                    <th>위임 대리인</th>
-                    <th>진행 단계</th>
-                    <th>차기 법정기일</th>
-                  </tr>
-                </thead>
-                <tbody id="caseTbody"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- VIEW 2: 직무발명 신고 -->
-        <section class="view-sec" id="view-invention">
-          <div class="page-head">
-            <div>
-              <h1 class="page-h1">직무발명 신고서 접수 · IP팀 평가 워크플로우</h1>
-              <p class="page-sub">경일대학교 산학협력단 기존 직무발명신고서 양식에 맞춰 사용자 UI를 1:1 커스터마이징합니다.</p>
-            </div>
-          </div>
-          <div class="panel">
-            <div class="panel-head"><h2 class="panel-title">신규 직무발명 신고서 등록 (산학협력단 양식 연동)</h2></div>
-            <form id="invForm" class="form-grid">
-              <div class="field"><label>발명의 국문 명칭</label><input id="invTitle" value="자율주행 라이다 점군 노이즈 실시간 보정 알고리즘" required /></div>
-              <div class="field"><label>주발명자 / 소속 학과</label><input id="invAuthor" value="김도현 교수 · 스마트모빌리티공학과" required /></div>
-              <div class="field"><label>권리 유형</label><select id="invKind"><option>국내 특허 출원</option><option>해외 PCT 출원</option><option>프로그램 저작권 등록</option></select></div>
-              <div class="field"><label>연구과제 연계 번호 (AGORA 사업단)</label><input id="invGrant" value="KIU-AGORA-2026-041" /></div>
-              <div style="grid-column: 1 / -1; display:flex; align-items:center; gap:14px;">
-                <button type="submit" class="btn-navy">신고서 접수 → IP팀 평가 대기열 등록</button>
-                <span id="invMsg" style="font-size:0.85rem; color:var(--ok); font-weight:600;"></span>
-              </div>
-            </form>
-          </div>
-        </section>
-
-        <!-- VIEW 3: 통합 기일 관리 -->
-        <section class="view-sec" id="view-deadlines">
-          <div class="page-head">
-            <div>
-              <h1 class="page-h1">통합 법정기일 · 관리 마감일 단일 조회</h1>
-              <p class="page-sub">국내·해외출원 OA 제출기한, 우선권 주장일, 연차등록료 납부기한을 단일 화면에서 D-Day 순으로 통제합니다.</p>
-            </div>
-          </div>
-          <div class="panel">
-            <div class="table-scroll">
-              <table>
-                <thead>
-                  <tr><th>잔여일</th><th>마감일자</th><th>사건번호</th><th>기일 구분</th><th>사건명</th><th>담당 대리인</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td><span class="st-tag st-urgent mono">D-4</span></td><td class="mono">2026-12-18</td><td class="mono">KIU-KR-2026-084</td><td>의견제출통지서(OA)</td><td>경량 복합소재 배터리 하우징 냉각 구조</td><td>특허법인 한성</td></tr>
-                  <tr><td><span class="st-tag st-urgent mono">D-7</span></td><td class="mono">2026-12-21</td><td class="mono">KIU-US-2025-019</td><td>해외 OA 보정서</td><td>AI 기반 미세균열 비파괴 영상 판독 장치</td><td>지명 국제특허</td></tr>
-                  <tr><td><span class="st-tag st-warn mono">D-11</span></td><td class="mono">2026-12-25</td><td class="mono">KIU-KR-2022-031</td><td>4년차 연차료 납부</td><td>고효율 태양광 인버터 전력 제어 방법</td><td>특허법인 한성</td></tr>
-                  <tr><td><span class="st-tag st-warn mono">D-14</span></td><td class="mono">2026-12-28</td><td class="mono">KIU-TR-2026-004</td><td>심판 답변서 제출</td><td>의료용 광학 센서 무효심판 대응</td><td>법무·특허 세움</td></tr>
-                  <tr><td><span class="st-tag st-ok mono">D-26</span></td><td class="mono">2027-01-09</td><td class="mono">KIU-ETC-2026-112</td><td>선행기술조사 완료</td><td>스마트팜 복합환경제어 IoT 게이트웨이</td><td>지명 국제특허</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- VIEW 4: 청구 관리 -->
-        <section class="view-sec" id="view-billing">
-          <div class="page-head">
-            <div>
-              <h1 class="page-h1">특허청 관납료 · 국내대리인 수수료 청구 정산</h1>
-              <p class="page-sub">사건별 관납료와 대리인 수수료를 분리 집계하고 원클릭 승인 및 엑셀 회계 내보내기를 지원합니다.</p>
-            </div>
-          </div>
-          <div class="panel">
-            <div class="table-scroll">
-              <table>
-                <thead>
-                  <tr><th>청구번호</th><th>사건번호</th><th>청구처(대리인)</th><th>관납료</th><th>대리인 수수료</th><th>합계 (VAT 포함)</th><th>상태</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td class="mono">INV-2026-1201</td><td class="mono">KIU-KR-2026-084</td><td>특허법인 한성</td><td class="mono">₩218,000</td><td class="mono">₩1,650,000</td><td class="mono" style="font-weight:700;">₩1,868,000</td><td><span class="st-tag st-warn">승인 대기</span></td></tr>
-                  <tr><td class="mono">INV-2026-1202</td><td class="mono">KIU-US-2025-019</td><td>지명 국제특허</td><td class="mono">₩940,000</td><td class="mono">₩3,200,000</td><td class="mono" style="font-weight:700;">₩4,140,000</td><td><span class="st-tag st-warn">승인 대기</span></td></tr>
-                  <tr><td class="mono">INV-2026-1194</td><td class="mono">KIU-KR-2026-071</td><td>특허법인 한성</td><td class="mono">₩143,000</td><td class="mono">₩1,320,000</td><td class="mono" style="font-weight:700;">₩1,463,000</td><td><span class="st-tag st-ok">정산 완료</span></td></tr>
-                  <tr><td class="mono">INV-2026-1188</td><td class="mono">KIU-ETC-2026-112</td><td>지명 국제특허</td><td class="mono">₩0</td><td class="mono">₩949,000</td><td class="mono" style="font-weight:700;">₩949,000</td><td><span class="st-tag st-ok">정산 완료</span></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- VIEW 5: 보안 및 초기 데이터 이관 -->
-        <section class="view-sec" id="view-security">
-          <div class="page-head">
-            <div>
-              <h1 class="page-h1">IDC 호스팅 보안 · 10 User 권한 · Excel/CSV 데이터 이관</h1>
-              <p class="page-sub">규격설명서 4-바 및 9항 요구사항(전용 방화벽, 다중 PC 중복 로그인 차단, 백업/복구, 초기 사건 데이터 일괄 이관)을 기본 충족합니다.</p>
-            </div>
-          </div>
-          <div class="panel" style="padding:22px;">
-            <ul style="margin:0; padding-left:20px; line-height:2; font-size:0.92rem; color:var(--ink-sec);">
-              <li><strong style="color:var(--ink);">전용 IDC 호스팅 및 방화벽</strong> — 교내 물리 서버 설치 없이 국내 인증 IDC(KT/Naver Cloud IDC) 전용 방화벽 환경 제공</li>
-              <li><strong style="color:var(--ink);">세션 접속 통제</strong> — 동일 PC 내 다중 창 실행은 허용하되, 타 PC에서 동일 계정 중복 로그인 시 즉시 차단·세션 만료</li>
-              <li><strong style="color:var(--ink);">자동 백업 및 시점 복구</strong> — 매일 새벽 03:00 DB + 첨부파일(명세서·통지서 PDF) 암호화 스냅샷 보관 및 장애 시 시점 복구</li>
-              <li><strong style="color:var(--ink);">초기 데이터 일괄 이관</strong> — 기존 산학협력단 보유 IP 엑셀/CSV 사건 목록 정합성 검수 후 무손실 일괄 등록 지원</li>
-            </ul>
-          </div>
-        </section>
-      </main>
-    </div>
+<header class="top">
+ <div class="wrap">
+  <button class="brand" data-view="home" aria-label="KIU IPMS 대시보드">
+   <svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#1756e6" d="M2 8 13 3v15L29 3h13L23 21l18 18H27L13 25v13L2 33Z"/><path fill="#0e3097" d="m13 25 10-4 18 18H27Z"/><path fill="#85baff" d="M2 8 13 3v6L2 14Z"/></svg>
+   KIU IPMS
+  </button>
+  <nav class="nav" aria-label="IPMS 모듈" id="nav">
+   <button data-view="home" class="current">대시보드</button>
+   <button data-view="cases">사건 관리</button>
+   <button data-view="invention">직무발명</button>
+   <button data-view="deadlines">법정기일</button>
+   <button data-view="billing">비용 정산</button>
+   <button data-view="security">권한·보안</button>
+  </nav>
+  <div class="account">
+   <button class="square" id="bell" aria-label="기일 알림" data-icon="bell"></button>
+   <span class="divider"></span>
+   <button class="profile" id="profile" aria-expanded="false" aria-controls="roles" aria-label="계정 권한 전환"><span class="avatar">IP</span><span id="roleName">IP팀 관리자</span><span data-icon="down"></span></button>
+   <button class="square" id="menuBtn" style="display:none" aria-label="메뉴" aria-expanded="false" aria-controls="nav" data-icon="menu"></button>
+   <div class="pop" id="roles" hidden>
+    <small>계정 권한 전환</small>
+    <button data-role="ip"><span>IP팀 관리자<small>전체 사건 조회</small></span></button>
+    <button data-role="agent"><span>국내대리인<small>특허법인 한성 · 위임 사건 한정</small></span></button>
+   </div>
   </div>
+ </div>
+</header>
+<main class="wrap">
+ <section id="home">
+  <div class="hero">
+   <div id="art" role="img" aria-label="기계 설계 도면"></div>
+   <div class="intro">
+    <div class="inline"><span data-icon="school"></span>경일대학교 산학협력단</div>
+    <h1><span>지식재산</span> <span>통합관리시스템</span></h1>
+    <div class="tool">
+     <button class="btn" data-view="invention" id="newBtn"><span data-icon="plus"></span>직무발명 신고</button>
+     <button class="btn ghost" data-view="cases">사건 통합 관리<span data-icon="arrow"></span></button>
+    </div>
+   </div>
+   <div class="controls"><span class="mono" aria-live="polite"><b id="plate">01</b><i>/</i>03</span><button class="square" data-slide="-1" aria-label="이전 도면" data-icon="left"></button><button class="square" data-slide="1" aria-label="다음 도면" data-icon="right"></button></div>
+  </div>
+  <div class="metrics" id="metrics"></div>
+  <div class="dashGrid">
+   <section class="box">
+    <div class="row panelHead"><h2>최근 사건 현황</h2><button data-view="cases" class="more">전체 보기<span data-icon="right"></span></button></div>
+    <table class="recent"><thead><tr><th>관리번호</th><th>발명·사건 명칭</th><th>진행 단계</th><th>차기 법정기일</th></tr></thead><tbody id="recent"></tbody></table>
+   </section>
+   <section class="box">
+    <div class="row panelHead"><h2>법정기일 알림<span class="count" id="nCount"></span></h2><button data-view="deadlines" class="more">전체 보기<span data-icon="right"></span></button></div>
+    <div id="notices"></div>
+   </section>
+  </div>
+  <section class="box pipe">
+   <div class="row panelHead"><h2>특허 진행 단계</h2><button class="btn" id="simulate"><span data-icon="play"></span>절차 시연</button></div>
+   <div class="pipeBody">
+    <div class="rail"><svg viewBox="0 0 100 3" preserveAspectRatio="none" aria-hidden="true"><path id="trace" stroke="#2662e4" stroke-width="3" stroke-dasharray="100" d="M0 1.5H100"/></svg></div>
+    <div class="nodes" id="nodes"></div>
+   </div>
+   <div class="row pipeRead"><span id="read" aria-live="polite"></span><button class="more" id="readMore">사건 보기<span data-icon="right"></span></button></div>
+  </section>
+ </section>
+ <section id="cases" hidden>
+  <div class="row heading"><div><h1>지식재산권 사건 통합 관리</h1><p id="roleHint"></p></div><div class="tool"><button class="btn" data-csv="cases"><span data-icon="download"></span>CSV 다운로드</button><button class="btn primary" data-view="invention" data-admin><span data-icon="plus"></span>신규 직무발명 신고</button></div></div>
+  <div class="box">
+   <div class="tabs" id="caseFilters"></div>
+   <div class="filters">
+    <label class="search"><span data-icon="search"></span><input type="search" id="query" aria-label="사건 검색" placeholder="관리번호, 사건명, 발명자, 대리인 검색"></label>
+    <select id="kind" aria-label="권리 유형"></select><select id="stage" aria-label="진행 상태"></select>
+    <button class="btn" data-action="reset"><span data-icon="reset"></span>초기화</button><span class="total" id="total" aria-live="polite"></span>
+   </div>
+   <table class="data" id="caseTable"></table>
+   <nav class="pages" id="pages" aria-label="사건 페이지"></nav>
+  </div>
+ </section>
+ <section id="invention" hidden>
+  <div class="row heading"><div><h1>직무발명 신고·평가</h1><p>경일대학교 산학협력단 직무발명신고서 양식과 1:1로 연동해 접수하고 IP팀에서 평가합니다.</p></div></div>
+  <div class="split">
+   <section class="box padded">
+    <h2>신규 직무발명 신고서 등록</h2>
+    <form id="invForm" class="form">
+     <label class="full">발명의 국문 명칭<input id="invTitle" value="자율주행 라이다 점군 노이즈 실시간 보정 알고리즘" required maxlength="160"></label>
+     <label class="full">주발명자 / 소속 학과<input id="invAuthor" value="김도현 교수 · 스마트모빌리티공학과" required maxlength="85"></label>
+     <label class="full">권리 유형<select id="invKind"><option>국내 특허 출원</option><option>해외 PCT 출원</option><option>프로그램 저작권 등록</option><option>실용신안 출원</option><option>디자인 출원</option><option>상표 출원</option></select></label>
+     <label class="full">연구과제 연계 번호 (AGORA 사업단)<input id="invGrant" value="KIU-AGORA-2026-041" maxlength="55"></label>
+     <button class="btn primary full" type="submit">신고서 접수<span data-icon="arrow"></span>IP팀 평가 대기열 등록</button>
+     <p class="success full" id="invMsg" role="status"></p>
+    </form>
+   </section>
+   <section class="box"><div class="row panelHead"><h2>IP팀 평가 대기열<span id="qCount" class="count"></span></h2><button class="more" data-view="cases">사건 관리<span data-icon="right"></span></button></div><div id="queue"></div></section>
+  </div>
+ </section>
+ <section id="deadlines" hidden>
+  <div class="row heading"><div><h1>통합 법정기일 관리</h1><p>국내·해외출원 OA 제출, 우선권 주장, 연차등록료 납부 및 관리 마감일을 아울러 조회합니다.</p></div><button class="btn" data-csv="deadlines"><span data-icon="download"></span>CSV 다운로드</button></div>
+  <div class="box"><div class="row panelHead"><h2>기일 알림<span class="count" id="dueCount"></span></h2><span class="legend"><span data-icon="calendar"></span>2026.12.14 기준</span></div>
+   <div class="tabs" id="dueTabs"></div><table class="data" id="dueTable"></table><nav id="duePages" class="pages" aria-label="기일 페이지"></nav>
+  </div>
+ </section>
+ <section id="billing" hidden>
+  <div class="row heading"><div><h1>관납료·수수료 청구 정산</h1><p>특허청 관납료와 국내대리인 수수료를 사건별로 집계합니다.</p></div>
+   <div class="tool"><button class="btn" data-csv="billing"><span data-icon="download"></span>회계 CSV</button><button class="btn primary" data-action="calc"><span data-icon="calculator"></span>정산 계산기</button></div>
+  </div>
+  <div class="box"><div class="row panelHead"><h2>12월 청구 내역</h2><button class="more" data-action="print"><span data-icon="print"></span>정산서 인쇄 / PDF</button></div><div class="summary" id="billStats"></div><table class="data cost" id="billTable"></table></div>
+ </section>
+ <section id="security" hidden>
+  <div class="row heading"><div><h1>권한·이관·보안</h1><p>규격설명서 4-바 및 9항 · IDC 호스팅 보안 및 초기 사건 데이터 이관</p></div><button class="btn" data-csv="users"><span data-icon="download"></span>권한표 CSV</button></div>
+  <div class="split">
+   <section class="box"><div class="row panelHead"><h2>사용자 권한 매트릭스</h2><span class="legend"><span class="dot"></span>10 / 10 User</span></div><table class="data acct" id="users"></table></section>
+   <section class="box padded rules">
+    <h2>IDC 호스팅 · 보안 규격</h2><p class="explain mono">IDC FIREWALL ACTIVE · SINGLE SESSION (10 USER LICENSE)</p>
+    <ul class="ruleList">
+     <li><strong>전용 IDC 호스팅 및 방화벽</strong>교내 물리 서버 설치 없이 국내 인증 IDC(KT/Naver Cloud IDC)의 전용 방화벽 환경을 제공합니다.</li>
+     <li><strong>세션 접속 통제</strong>동일 PC의 다중 창 실행은 허용하고, 타 PC에서 동일 계정으로 중복 로그인하면 즉시 차단하고 세션을 만료합니다.</li>
+     <li><strong>자동 백업 및 시점 복구</strong>매일 새벽 03:00 DB와 첨부파일(명세서·통지서 PDF)의 암호화 스냅샷을 보관하고 장애 발생 시 해당 시점으로 복구합니다.</li>
+     <li><strong>초기 Excel/CSV 데이터 일괄 이관</strong>산학협력단이 보유한 IP 엑셀/CSV 사건 목록의 정합성을 검수한 후 무손실 일괄 등록을 지원합니다.</li>
+    </ul>
+   </section>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap row"><span>경일대학교 산학협력단　·　제작 시안 웹인스튜디오 (SW 1468)</span><span class="mono">R26BK01887609　/　SPEC PROTOTYPE　·　2026.12.14</span></div></footer>
+<dialog id="modal" aria-labelledby="modalTitle">
+ <div class="row dialogTop"><h2 id="modalTitle"></h2><button class="square" aria-label="닫기" data-action="close" data-icon="close"></button></div>
+ <div class="dialogBody" id="modalBody"></div>
+</dialog>
+<div id="toast" role="status" popover="manual"></div>
+<section id="printout"></section>
+<script>
 
-  <script>
-    const CASES = [
-      { no: "KIU-KR-2026-084", type: "kr", typeNm: "국내출원", title: "경량 복합소재 배터리 하우징 냉각 구조", author: "박준서 · 기계자동차학부", agent: "특허법인 한성", stage: "OA 대응중", stCls: "st-urgent", due: "2026-12-18" },
-      { no: "KIU-US-2025-019", type: "intl", typeNm: "해외출원(US)", title: "AI 기반 미세균열 비파괴 영상 판독 장치", author: "이서연 · 컴퓨터공학과", agent: "지명 국제특허", stage: "해외 OA 보정", stCls: "st-urgent", due: "2026-12-21" },
-      { no: "KIU-TR-2026-004", type: "trial", typeNm: "심판·소송", title: "의료용 광학 센서 무효심판 당사자계 대응", author: "정민호 · 의공학과", agent: "특허법인 한성", stage: "답변서 작성", stCls: "st-warn", due: "2026-12-28" },
-      { no: "KIU-ETC-2026-112", type: "etc", typeNm: "선행기술조사", title: "스마트팜 복합환경제어 IoT 게이트웨이", author: "최유진 · 스마트농업과", agent: "지명 국제특허", stage: "조사 진행", stCls: "st-info", due: "2027-01-09" },
-      { no: "KIU-KR-2026-091", type: "kr", typeNm: "국내출원", title: "산학협력단 AGORA 자율드론 항로 최적화 방법", author: "한상우 · 드론응용학과", agent: "특허법인 한성", stage: "출원 완료", stCls: "st-ok", due: "2027-02-15" }
-    ];
 
-    let role = "ip";
-    let caseFilter = "all";
+'use strict';
+const $=id=>document.getElementById(id), all=selector=>[...document.querySelectorAll(selector)];
+if(!('showPopover' in $('toast')))$('toast').hidden=true;
+const paths={
+ school:'m2 8 10-5 10 5v1H2zM3 18h18M2 21h20M5 12v4m5-4v4m4-4v4m5-4v4M12 6v.1',
+ bell:'M18.5 10a6.5 6.5 0 0 0-13 0c0 5-2.5 5-2.5 7h18c0-2-2.5-2-2.5-7M10 20q2 3 4 0M12 2v1',
+ plus:'M5 12h14M12 5v14',menu:'M3 5h18M3 12h18M3 19h18',arrow:'M3 12h17m-6-6 6 6-6 6',left:'m15 6-6 6 6 6',right:'m9 6 6 6-6 6',down:'m6 9 6 6 6-6',out:'M5 19 19 5M7 5h12v12',
+ check:'m4 12 5 5L20 6',close:'M6 6l12 12M6 18 18 6',play:'M6 4v16l14-8z',stop:'M6 6h12v12H6Z',
+ folder:'M3 18V6a2 2 0 0 1 2-2h5l2.5 3H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18',
+ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2',
+ wallet:'M19 8V5a1 1 0 0 0-1-1H6a3 3 0 0 0 0 6m-3-3v11a2 2 0 0 0 2 2h15V9H6a3 3 0 0 1-3-3M21 13h-5a1.5 1.5 0 1 0 0 3h5z',
+ users:'M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM2 20v-1a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v1M17 4a4 4 0 0 1 0 8m2 3q3 1 3 5',
+ calendar:'M3 6q0-1 2-1h14q2 0 2 2v13H3ZM7 3v4m10-4v4M3 10h18M7 14h1m3 0h1m3 0h1',
+ download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6',
+ reset:'M3 4v6h6M3 10a9 9 0 1 1 1 7',
+ calculator:'M5 2h14v20H5zM9 6h6M9 11h.5m2.5 0h.5m2.5 0h.5M9 14h.5m2.5 0h.5m2.5 0v4M9 18h3',
+ print:'M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6ZM17 11h1',
+ file:'M5 3h9l5 5v13H5zM14 3v6h5M8 13h8m-8 4h5',
+ send:'M3 10 21 3l-7 18-3-8zM11 13 21 3',
+ chat:'M4 4h16v13H9l-5 4zM8 9h8m-8 4h4',
+ medal:'M19 9a7 7 0 1 0-14 0 7 7 0 1 0 14 0ZM8 15l-1 7 5-3 5 3-1-7m-7-6 2 2 4-4'
+};
+const icon=name=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
+all('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+const motion=()=>!!(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches);
+// Orthographic projection of the illustrated assemblies. Each layer has its own depth.
+let slide=0;
+function blueprint(model){
+ const C=332,k=.425,pi=Math.PI,T=pi*2,cos=Math.cos,sin=Math.sin;
+ const range=(n,fn)=>Array.from({length:n},(_,i)=>fn(i,i*T/n)).join('');
+ const pt=(x,y)=>`${x.toFixed(2)},${y.toFixed(2)}`;
+ const polar=(x,y,r,a)=>pt(x+r*cos(a),y+r*k*sin(a));
+ const line=(a,b,w=.65,o=.6,d='')=>`<path d="M${a}L${b}" stroke-width="${w}" opacity="${o}" stroke-dasharray="${d||'none'}"/>`;
+ const ring=(x,y,r,f='none',w=1,o=1)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*k}" fill="${f}" stroke-width="${w}" opacity="${o}"/>`;
+ const poly=(p,f='none',w=.85,o=1)=>`<path d="M${p.join('L')}Z" fill="${f}" stroke-width="${w}" opacity="${o}"/>`;
+ const group=(depth,shapes)=>`<g data-z="${depth}">${shapes}</g>`;
+ const side='url(#metal)',top='url(#top)',dark='url(#hole)';
+ function tube(x,y,r,h,inner=0,grooves=0){
+  const base=`M${pt(x-r,y)}a${r} ${r*k} 0 0 0 ${r*2} 0v${h}a${r} ${r*k} 0 0 1 ${-2*r} 0Z`;
+  let s=`<path d="${base}" fill="${side}" stroke-width="1.15"/>`;
+  s+=range(grooves,i=>`<path d="M${pt(x-r,y+(i+1)*h/(grooves+1))}a${r} ${r*k} 0 0 0 ${2*r} 0" stroke-width=".54" opacity=".78"/>`);
+  if(r>32)s+=range(42,(i,a)=>line(polar(x,y,r,a/2),polar(x,y+h,r,a/2),.48,i%5?.25:.75));
+  s+=ring(x,y,r,top,1.35)+ring(x,y,r*.96,'none',.6);
+  if(inner){
+   s+=ring(x,y,inner+3,'none',.7)+ring(x,y,inner,dark,1.2);
+   s+=range(3,i=>`<path d="M${pt(x-inner+i*2,y)}Q${pt(x,y-2*inner*k+i*5)} ${pt(x+inner-i*2,y)}" opacity=".65" stroke-width=".65"/>`);
+  }
+  return s;
+ }
+ function teeth(y,r,n,h){
+  let p=[];
+  for(let i=0;i<n;i++)for(let [a,t] of [[0,.895],[.13,.9],[.23,1],[.63,1],[.78,.9]]){
+   const u=(i+a)*T/n;
+   p.push([C+r*t*cos(u),y+r*t*k*sin(u)]);
+  }
+  let s='';
+  for(let i=0;i<p.length;i++){
+   const [x,b]=p[i],[z,d]=p[(i+1)%p.length];
+   if(z<x)s+=poly([pt(x,b),pt(z,d),pt(z,d+h),pt(x,b+h)],['#2363d5','#3678ee','#1d58c6','#559afb','#265fc7'][i%5],.84);
+  }
+  return s+poly(p.map(([x,b])=>pt(x,b)),top,1.25)+ring(C,y,r*.86)+ring(C,y,r*.84,'none',.6);
+ }
+ function holes(y,r,n,size,offset=0){
+  return range(n,(i,a)=>{
+   const x=C+r*cos(a+offset),b=y+k*r*sin(a+offset);
+   return ring(x,b,size+2,'none',.7)+ring(x,b,size,dark,.9)+ring(x,b+1,size*.7,'none',.5,.7);
+  });
+ }
+ function plate(y,r,h){
+  let pts=Array.from({length:8},(_,i)=>{
+   const a=pi/4*i+pi/4;
+   const [x,z]=[[1,.82],[.82,1],[-.82,1],[-1,.82],[-1,-.82],[-.82,-1],[.82,-1],[1,-.82]][i];
+   return [C+r*(x*.84-z*.54),y+k*r*(x*.54+z*.84)];
+  });
+  let s='';
+  for(let i=0;i<8;i++){
+   const [x,b]=pts[i],[X,B]=pts[(i+1)%8];
+   if(x>X)s+=poly([pt(x,b),pt(X,B),pt(X,B+h),pt(x,b+h)],i==1?'#2764cc':'#4387ed')+line(pt(x,b+h-3),pt(X,B+h-3));
+  }
+  return s+poly(pts.map(p=>pt(...p)),top,1.2)+poly(pts.map(([a,b])=>pt(C+.966*(a-C),y+.966*(b-y))),'none',.65);
+ }
+ function bolt(x,y,r,h){
+  return line(pt(x,y-18),pt(x,y+h+65),.65,.82,'5 4')+tube(x,y+6,r*.5,h,0,11)+tube(x,y,r,12,0,1)+poly(Array.from({length:6},(_,i)=>polar(x,y,r*.52,i*T/6)),dark);
+ }
+ function leader(x,y,u,v,end,label){
+  return `<g stroke="#e3f4ff" stroke-width=".9"><circle cx="${x}" cy="${y}" r="3" fill="white"/><path d="M${x} ${y}L${u} ${v}H${end}"/><text x="${end}" y="${v-7}" text-anchor="${u<end?'end':'start'}" fill="#e3f3ff" stroke="none" font-size="11" letter-spacing="1" font-family="JetBrains Mono,monospace">${label}</text></g>`;
+ }
+ let s=`<defs>
+ <linearGradient id="metal"><stop stop-color="#729ff3"/><stop offset=".07" stop-color="#326ee1"/><stop offset=".32" stop-color="#2159c4"/><stop offset=".51" stop-color="#4d93f0"/><stop offset=".81" stop-color="#2458c8"/><stop offset="1" stop-color="#80b1fd"/></linearGradient>
+ <linearGradient id="top" x2=".7" y2="1"><stop stop-color="#3674da"/><stop offset=".54" stop-color="#619df6"/><stop offset="1" stop-color="#3375e1"/></linearGradient>
+ <linearGradient id="hole"><stop stop-color="#2966de"/><stop offset=".5" stop-color="#123f9b"/><stop offset="1" stop-color="#397ce7"/></linearGradient>
+ <radialGradient id="ball" cx=".35" cy=".25" r=".75"><stop stop-color="#e3faff"/><stop offset=".38" stop-color="#88baff"/><stop offset="1" stop-color="#1747aa"/></radialGradient></defs>`;
+ s+=`<g opacity=".62" stroke-width=".65">`+range(12,(i,a)=>line(polar(C,155,52,a+.155),polar(C,155,518,a+.155),.65,.58,'11 4 2 4'))+ring(C,155,278,'none',.75)+ring(C,155,266,'none',.5)+ring(C,155,222,'none',.6)+range(156,(i,a)=>line(polar(C,155,267,a),polar(C,155,i%4?272:278,a),.75,.85))+range(7,i=>line(pt(64+i*90,-10),pt(64+i*90,315),.6,.66,'10 5 2 5'))+`</g>`;
+ s+=range(12,i=>{
+  const x=34+i%4*189,y=29+Math.floor(i/4)*121;
+  return line(pt(x-5,y),pt(x+5,y),.9,.9)+line(pt(x,y-5),pt(x,y+5),.9,.9);
+ });
+ s+=line('93,35','93,257',.65,.8)+line('85,35','235,35')+line('85,257','240,257')+line('89,39','97,31',1)+line('89,261','97,253',1)+`<text fill="#d9ecff" stroke="none" transform="translate(85 159)rotate(-90)" font-size="11" font-family="monospace">124.00</text>`;
+ if(model===0){
+  s+=group(-2,plate(260,156,24)+ring(C,260,141,dark)+tube(C,246,136,14,97,2)+holes(246,116,16,7,.1)+holes(260,174,4,14,-.21));
+  s+=group(-1,tube(C,208,103,21,71,3)+holes(208,87,14,6)+tube(C,190,81,19,56,1));
+  s+=group(0,teeth(137,169,28,28)+holes(137,119,12,14,.11)+ring(C,137,93)+ring(C,137,89)+tube(C,120,84,17,57,2)+holes(120,71,12,4.5,.1));
+  let race=tube(C,72,113,18,53,3)+ring(C,72,101,dark)+ring(C,72,77,top);
+  race+=range(22,(i,a)=>`<circle cx="${C+89*cos(a)}" cy="${67+89*k*sin(a)}" r="11.5" fill="url(#ball)" stroke-width=".8"/>`);
+  race+=tube(C,47,76,25,47,2)+tube(C,20,62,27,45,2);
+  s+=group(1,race);
+  s+=group(2,tube(C,-16,98,17,55,2)+holes(-16,77,10,9));
+  s+=group(2,bolt(155,110,15,48)+bolt(506,66,15,41)+bolt(208,15,13,32));
+  s+=leader(169,119,127,77,25,'A – 01')+leader(433,69,475,27,565,'Ø 84.0')+leader(487,176,533,142,607,'Z = 28')+leader(217,218,163,271,53,'B – 04');
+ }else if(model===1){
+  s+=group(-2,plate(264,140,19)+holes(264,151,4,12,-.21)+tube(C,218,128,44,96,4));
+  s+=group(-1,tube(C,180,108,19,86,2)+ring(C,181,83,'url(#ball)')+ring(C,181,69));
+  s+=group(0,tube(C,120,139,40,105,2)+holes(120,120,18,6)+range(108,(i,a)=>i>54?'':line(polar(C,120,139,a),polar(C,160,139,a),1,.77)));
+  s+=group(1,tube(C,76,105,18,92,3)+ring(C,75,92,'url(#ball)')+ring(C,75,74));
+  s+=group(2,tube(C,-8,128,52,98,8)+holes(-8,112,20,7));
+  s+=leader(228,122,158,85,33,'L – 02')+leader(439,191,516,146,617,'Ø 72.0')+leader(430,69,495,40,564,'F 1.8');
+ }else{
+  s+=group(-2,plate(265,153,13)+holes(265,165,4,12,-.21));
+  s+=group(-1,range(12,i=>range(12,j=>`<circle cx="${C+18*((j-5.5)*.84-(i-5.5)*.54)}" cy="${198+18*k*((j-5.5)*.54+(i-5.5)*.84)}" r="6" fill="url(#ball)"/>`)));
+  s+=group(0,plate(141,149,18)+plate(129,116,12)+plate(121,72,8)+range(45,i=>line(pt(C-95+i*4,118+i*.19),pt(C-65+i*4,112+i*.19),.7,.65)));
+  s+=group(1,plate(65,121,17)+range(24,i=>poly([pt(171+i*8,46+i*1.75),pt(171+i*8,11+i*1.75),pt(296+i*8,-73+i*1.75),pt(296+i*8,-38+i*1.75)],side)));
+  s+=leader(219,163,145,111,31,'IC – 03')+leader(450,145,538,95,611,'BGA 144')+leader(170,242,134,276,34,'PCB');
+ }
+ return `<svg viewBox="0 0 660 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true" fill="none" stroke="#dbf1ff" stroke-linejoin="round">${s}</svg>`;
+}
+function drawPlate(animate=false){
+ $('art').innerHTML=blueprint(slide);
+ $('art').setAttribute('aria-label',['정밀 기어와 베어링 분해도','광학 렌즈 조립도','반도체 패키지 분해도'][slide]);
+ $('plate').textContent='0'+(slide+1);
+ if(animate&&motion())gsap.from('#art [data-z]',{y:(i,t)=>Number(t.dataset.z)*27,scale:.92,transformOrigin:'center',duration:.7,stagger:.045,ease:'power3.out',immediateRender:false});
+}
+drawPlate();
 
-    function renderCases() {
-      let rows = CASES.slice();
-      if (role === "agent") {
-        rows = rows.filter(r => r.agent === "특허법인 한성");
-        document.getElementById("roleHint").textContent = "국내대리인(특허법인 한성) 권한으로 자사에 위임된 사건만 격리 조회됩니다.";
-        document.getElementById("kpiTotal").textContent = "38건";
-      } else {
-        document.getElementById("roleHint").textContent = "IP팀 관리자 권한으로 국내출원·해외출원·심판소송·기타조사 전체 사건을 조회합니다.";
-        document.getElementById("kpiTotal").textContent = "142건";
-      }
-      if (caseFilter !== "all") rows = rows.filter(r => r.type === caseFilter);
-      document.getElementById("caseTbody").innerHTML = rows.map(r => `
-        <tr>
-          <td class="mono" style="font-weight:600; color:var(--navy);">${r.no}</td>
-          <td>${r.typeNm}</td>
-          <td style="font-weight:600;">${r.title}</td>
-          <td>${r.author}</td>
-          <td>${r.agent}</td>
-          <td><span class="st-tag ${r.stCls}">${r.stage}</span></td>
-          <td class="mono">${r.due}</td>
-        </tr>
-      `).join("");
-    }
 
-    document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => {
-      document.querySelectorAll(".nav-btn").forEach(x => x.classList.remove("active"));
-      b.classList.add("active");
-      document.querySelectorAll(".view-sec").forEach(s => s.classList.remove("active"));
-      document.getElementById("view-" + b.dataset.view).classList.add("active");
-    }));
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=n=>Number(n).toLocaleString('ko-KR'), krw=n=>'₩'+num(n), pad=n=>String(n).padStart(2,'0');
+const baseline='2026-12-14',day=d=>Math.round((Date.parse(d)-Date.parse(baseline))/86400000),dateAt=n=>new Date(Date.parse(baseline)+n*86400000).toISOString().slice(0,10);
+const han='특허법인 한성',ji='지명 국제특허',se='법무·특허 세움',ip='IP팀 평가중';
+const types={all:'전체 사건',kr:'국내출원',intl:'해외출원',trial:'심판·소송',etc:'선행기술·상표조사'};
+const kinds=['특허','실용신안','디자인','상표','SW'];
+const authors=['박준서 · 기계자동차학부','이서연 · 컴퓨터공학과','정민호 · 의공학과','최유진 · 스마트농업과','한상우 · 드론응용학과','김도현 교수 · 스마트모빌리티공학과','윤지현 · 전기전자공학과','오현우 · 디자인학부'];
+const cases=[];
+function add(no,type,typeNm,title,author,agent,stage,due,task,kind='특허',extra={}){
+ cases.push({no,type,typeNm,title,author:authors[author],agent,stage,due,task,kind,...extra});
+}
+add('KIU-KR-2026-084','kr','국내출원','경량 복합소재 배터리 하우징 냉각 구조',0,han,'OA 대응중','2026-12-18','의견제출통지서(OA)');
+add('KIU-US-2025-019','intl','해외출원(US)','AI 기반 미세균열 비파괴 영상 판독 장치',1,ji,'해외 OA 보정','2026-12-21','해외 OA 보정서');
+add('KIU-TR-2026-004','trial','심판·소송','의료용 광학 센서 무효심판 당사자계 대응',2,han,'답변서 작성','2026-12-28','심판 답변서 제출','특허',{dueAgent:se,dueTitle:'의료용 광학 센서 무효심판 대응'});
+add('KIU-ETC-2026-112','etc','선행기술조사','스마트팜 복합환경제어 IoT 게이트웨이',3,ji,'조사 진행','2027-01-09','선행기술조사 완료');
+add('KIU-KR-2026-091','kr','국내출원','산학협력단 AGORA 자율드론 항로 최적화 방법',4,han,'출원 완료','2027-02-15','우선권 주장');
+add('KIU-KR-2022-031','kr','국내출원','고효율 태양광 인버터 전력 제어 방법',6,han,'등록 완료','2026-12-25','4년차 연차료 납부');
+add('KIU-KR-2026-071','kr','국내출원','전기차 배터리 셀 간 열전달 차단 모듈',0,han,'OA 대응중','2026-12-27','의견제출통지서(OA)');
+add('KIU-KR-2023-017','kr','국내출원','수경재배용 양액 순환 카트리지',3,ji,'등록 완료','2026-12-28','3년차 연차료 납부','실용신안');
+add('KIU-INV-2026-023','kr','직무발명(신규)','근전도 신호 기반 손목 재활 보조기',2,ip,'신고 접수','2026-12-30','IP팀 평가 기한','특허',{grant:'KIU-AGORA-2026-038'});
+add('KIU-INV-2026-022','kr','직무발명(신규)','모바일 자율주행 데이터 검증 프로그램',5,ip,'IP팀 평가중','2026-12-30','IP팀 평가 기한','SW');
+add('KIU-INV-2026-021','intl','직무발명(신규)','급속 충전기 부하 분산 제어 시스템',6,ip,'IP팀 평가중','2026-12-30','IP팀 평가 기한');
+add('KIU-ETC-2026-109','etc','상표조사','KIU AGORA 산학협력 교육 브랜드',7,ji,'조사 진행','2027-01-12','상표조사 완료','상표');
+const samples=[
+ ['전기차 배터리','하우징 밀폐 구조','냉각 채널 제어 방법','과열 감지 센서','단자 연결 장치','충전 상태 예측 모델'],
+ ['자율주행 차량','라이다 데이터 정합 장치','보행자 경로 예측 방법','다중 센서 동기화 모듈','차선 인식 알고리즘','주행 환경 분석 시스템'],
+ ['웨어러블 심박계','광학 신호 보정 회로','전극 배치 구조','데이터 압축 방법','착용 상태 인식 장치','금속 접점 보호 구조'],
+ ['스마트 온실','환기량 제어 장치','양액 농도 측정 모듈','작물 생육 분석 방법','토양 수분 센서','자동 급수 노즐'],
+ ['산업용 드론','영상 흔들림 보정 장치','착륙 지점 탐색 방법','고도 제어 모듈','배터리 교환 구조','비행 기록 분석 시스템'],
+ ['물류 로봇','다중 경로 최적화 방법','장애물 인식 센서','모터 구동 회로','무선 충전 장치','이송 경로 제어 시스템'],
+ ['태양광 발전','인버터 제어 장치','전력 손실 추정 방법','발전량 예측 모델','현장 진단 모듈','패널 고정 장치'],
+ ['휴대용 측정기','외장 케이스','거치대','표시 패널','충전 도크','조작 버튼']
+];
+const modifiers=['고효율','차세대','저전력','소형','다기능'];
+for(let i=0;i<130;i++){
+ const a=i%8,j=Math.floor(i/8),s=samples[a],region=i%11===0?'US':i%13===0?'JP':'KR';
+ let kind=a===7?'디자인':i%17===0?'상표':i%7===0?'SW':i%5===0?'실용신안':'특허';
+ const reg=i%3===0,stage=reg?'등록 완료':i%4===0?'OA 대응중':i%4===1?'심사중':'출원 완료';
+ const title=kind==='상표'?`KIU ${['MOTION','SENSE','LAB','FARM','AERO','AUTO','SOLAR','FORM'][a]} ${j+1} 표장`:modifiers[Math.floor(j/5)]+' '+s[0]+' '+s[j%5+1]+(kind==='SW'?' 통합 관리 프로그램':'');
+ const intl=region!=='KR'&&kind==='특허',country=intl?region:'KR';
+ const stageName=kind==='SW'?(reg?'등록 완료':'등록 신청'):stage;
+ add(`KIU-${country}-${reg?2024:2026}-${130+i}`,intl?'intl':'kr',intl?`해외출원(${region})`:'국내출원',title,a,i%4===0?han:i%2?ji:se,stageName,dateAt(32+i*2),kind==='SW'?'등록 서류 검토':reg?(kind==='상표'?'갱신 검토':'연차료 납부'):stageName.includes('OA')?'의견제출통지서(OA)':intl?'우선권 주장':'심사 진행 확인',kind);
+}
+const invoices=[
+ ['1201',0,218000,1650000,false],['1202',1,940000,3200000,false],['1194',6,143000,1320000,true],['1188',3,0,949000,true]
+].map(([id,i,fee,service,done])=>({id:'INV-2026-'+id,no:cases[i].no,agent:cases[i].agent,fee,service,done}));
+const users=Array.from({length:10},(_,i)=>[i<6?'IP-'+pad(i+1):'AG-'+pad(i-5),i<6?'IP팀 관리자':'국내대리인',i<6?'전체':'위임 한정',i<6?'평가·승인':'조회',i<6?'승인·정산':'청구 조회',i<6?'전체':'위임 한정']);
+let role='ip',view='home',filter='all',page=1,duePage=1,dueFilter='all',step=0,seq=23,pipeFilter=null,simTimer,toastTimer;
+const admin=()=>role==='ip',scope=()=>cases.filter(r=>admin()||r.agent===han),bills=()=>invoices.filter(r=>admin()||r.agent===han),queue=()=>scope().filter(r=>r.agent===ip);
+const deadlines=()=>scope().filter(r=>admin()||!r.dueAgent||r.dueAgent===han).sort((a,b)=>day(a.due)-day(b.due));
+const sum=(rows,cb)=>rows.reduce((v,b)=>v+cb(b),0);
+const dueSoon=r=>day(r.due)<=14&&/OA|연차료/.test(r.task);
+const find=no=>scope().find(r=>r.no===no);
+const status=v=>`<span class="status ${/OA/.test(v)?'red':/답변|대기|평가중/.test(v)?'warn':/완료|승인/.test(v)?'ok':/조사|심사/.test(v)?'neutral':''}">${esc(v)}</span>`;
+const dd=r=>`<span class="dd ${day(r.due)<=7?'red':day(r.due)<=14?'warn':''}">D-${day(r.due)}</span>`;
+const subject=r=>`<button class="subject" data-case="${r.no}">${esc(r.title)}</button>`;
+const button=(action,label,primary=false,ref='')=>`<button type="button" class="btn${primary?' primary':''}" data-action="${action}" data-ref="${ref}">${label}</button>`;
+const options=(arr,defaultText)=>`<option value="">${defaultText}</option>`+arr.map(a=>`<option>${esc(a)}</option>`).join('');
+const dList=items=>`<dl class="detail">${items.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`;
+function toast(msg){
+ let el=$('toast');
+ el.innerHTML=icon('check')+esc(msg);
+ if(el.showPopover)el.showPopover();else el.hidden=false;
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.hidePopover?el.hidePopover():el.hidden=true,3200);
+}
+function animateRows(selector){
+ if(motion())gsap.from(selector,{x:10,stagger:.023,duration:.32,ease:'power3.out',immediateRender:false});
+}
+function table(id,heads,rows){
+ $(id).innerHTML=`<thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>`+
+ (rows.length?rows.map(({no,vals,cls=[]})=>`<tr ${no?`data-case="${no}"`:''}>${vals.map((v,i)=>`<td class="${cls[i]||''}" data-label="${heads[i]}">${v}</td>`).join('')}</tr>`).join(''):`<tr><td class="empty" colspan="${heads.length}">조건에 맞는 내역이 없습니다.</td></tr>`)+`</tbody>`;
+}
+function paginate(id,rows,n){
+ const max=Math.max(1,Math.ceil(rows.length/10)),start=Math.max(1,Math.min(max-4,n-2));
+ const pageBtn=(target,label,name)=>`<button class="square ${target===n?'active':''}" ${target===n?'aria-current="page"':''} aria-label="${name}" ${target<1||target>max?'disabled':''} data-page="${target}">${label}</button>`;
+ $(id).hidden=max===1;
+ $(id).innerHTML=pageBtn(n-1,icon('left'),'이전 페이지')+Array.from({length:Math.min(max,5)},(_,i)=>pageBtn(i+start,i+start,(i+start)+' 페이지')).join('')+pageBtn(n+1,icon('right'),'다음 페이지');
+ return rows.slice((n-1)*10,n*10);
+}
+function tabs(id,obj,selected,key){
+ $(id).innerHTML=Object.entries(obj).map(([k,v])=>`<button class="tab ${selected===k?'active':''}" aria-pressed="${selected===k}" data-${key}="${k}">${v}</button>`).join('');
+}
+function spark(i,color){
+ const lines=[
+ 'M0 33 9 29 16 30 25 22 33 24 41 17 50 19 60 10 69 14 78 11 85 13 99 3',
+ 'M0 30 9 30 17 21 25 27 36 23 43 24 52 10 60 18 69 16 77 20 85 7 93 11 99 5',
+ 'M0 35 12 28 19 29 28 18 38 23 47 20 57 23 68 11 77 14 88 6 99 4'];
+ return `<svg class="spark" viewBox="0 0 100 44" aria-hidden="true" preserveAspectRatio="none">${i===3?Array.from({length:10},(_,j)=>`<rect x="${j*10+1}" y="${7+[22,19,16,19,12,15,9,6,9,0][j]}" width="6" height="${35-[22,19,16,19,12,15,9,6,9,0][j]}" rx="2.4" fill="${color}" opacity="${.36+.07*j}"/>`).join(''):`<defs><linearGradient id="spark${i}" x2="0" y2="1"><stop stop-color="${color}" stop-opacity=".22"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><path d="${lines[i]}V44H0Z" fill="url(#spark${i})"/><path d="${lines[i]}" fill="none" stroke="${color}" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`}</svg>`;
+}
+function notices(rows){
+ return rows.map(r=>`<button class="notice" data-case="${r.no}">${dd(r)}<span><strong>${r.task}</strong><small>${esc(r.dueTitle||r.title)}</small></span><time datetime="${r.due}">${r.due.slice(5).replace('-','.')}</time></button>`).join('');
+}
+function home(){
+ const due=deadlines(),soon=due.filter(dueSoon),oa=soon.filter(r=>r.task.includes('OA')).length,inv=bills(),done=inv.filter(b=>b.done).length;
+ const stats=[
+ ['cases','folder','#235deb','#eaf1ff',admin()?'전체 관리 사건':'위임 관리 사건',scope().length,'건',admin()?'국내·해외출원, 심판·소송, 조사':'특허법인 한성 위임 사건'],
+ ['deadlines','clock','#ed8707','#fff3dd','14일 내 OA·연차료',soon.length,'건',`의견제출통지서(OA) ${oa} · 연차료 ${soon.length-oa}`],
+ ['billing','wallet','#059e83','#e3f8f1','금월 청구 금액',sum(inv,b=>b.fee+b.service),'원',`승인 대기 ${inv.length-done}건 · 정산 완료 ${done}건`],
+ ['security','users','#596fdc','#edf0ff','활성 계정',10,'<em>/ 10</em>','IP팀 6계정 · 국내대리인 4계정']
+ ];
+ $('metrics').innerHTML=stats.map(([target,ic,c,bg,label,val,unit,note],i)=>`<button class="kpi" style="--tone:${c};--tint:${bg}" data-view="${target}"><span class="label"><span class="tile">${icon(ic)}</span>${label}</span>${icon('out')}<span class="value"><b data-count="${val}" class="${i===2?'money'+(val>=10000000?' large':''):''}">${num(val)}</b>${unit}</span><small>${note}</small>${i===2&&val>=10000000?'':spark(i,c)}</button>`).join('');
+ $('recent').innerHTML=scope().slice(0,5).map(r=>`<tr data-case="${r.no}"><td class="mono">${r.no}</td><td>${subject(r)}</td><td>${status(r.stage)}</td><td><time>${r.due}</time></td></tr>`).join('');
+ $('notices').innerHTML=notices(due.slice(0,5));
+ $('nCount').textContent=Math.min(due.length,5);
+ $('newBtn').hidden=!admin();
+ pipe();
+}
+const stages=['직무발명 신고','IP팀 평가','출원','OA 대응','등록/연차료'];
+const info=['직무발명 신고서를 접수하고 연구과제와 연결합니다.','IP팀이 권리 유형과 출원 여부를 검토합니다.','위임 대리인이 출원서를 제출하고 심사 경과를 확인합니다.','의견제출통지서의 기한을 확인하고 보정서를 제출합니다.','권리 등록 후 연차료 납부 기일을 관리합니다.'];
+function stageOf(r){
+ if(r.kind!=='특허'||['trial','etc'].includes(r.type))return -1;
+ return r.stage==='신고 접수'?0:r.agent===ip?1:r.stage.includes('OA')?3:r.stage==='등록 완료'?4:2;
+}
+function pipe(){
+ $('nodes').innerHTML=stages.map((s,i)=>`<button class="node" data-node="${i}"><span class="tile">${icon(['file','search','send','chat','medal'][i])}</span>${s}<b>${scope().filter(r=>stageOf(r)===i).length}</b></button>`).join('');
+ selectStep(admin()?0:2);
+}
+function selectStep(i){
+ step=i;
+ all('.node').forEach((n,j)=>{n.classList.toggle('selected',i===j);n.setAttribute('aria-pressed',i===j)});
+ $('read').textContent=info[i];
+ $('readMore').hidden=!scope().some(r=>stageOf(r)===i);
+ if(motion()){
+  gsap.from(all('.node .tile')[i],{scale:.78,duration:.42,ease:'back.out(2)',immediateRender:false});
+  animateRows('#read');
+ }
+}
+function stopSimulation(){
+ clearInterval(simTimer);simTimer=null;
+ $('simulate').innerHTML=icon('play')+'절차 시연';
+}
+function simulate(){
+ if(simTimer){stopSimulation();return}
+ let i=0;selectStep(i);
+ $('simulate').innerHTML=icon('stop')+'시연 중지';
+ simTimer=setInterval(()=>{selectStep(++i);if(i===4)stopSimulation()},1800);
+}
 
-    document.querySelectorAll(".role-btn").forEach(b => b.addEventListener("click", () => {
-      document.querySelectorAll(".role-btn").forEach(x => x.classList.remove("active"));
-      b.classList.add("active");
-      role = b.dataset.role;
-      renderCases();
-    }));
 
-    document.querySelectorAll("#caseFilters .chip").forEach(c => c.addEventListener("click", () => {
-      document.querySelectorAll("#caseFilters .chip").forEach(x => x.classList.remove("active"));
-      c.classList.add("active");
-      caseFilter = c.dataset.type;
-      renderCases();
-    }));
+const caseHeaders=['관리번호','구분','권리 유형','발명·사건 명칭','발명자 / 학과','위임 대리인','진행 단계','차기 법정기일'];
+const dueHeaders=['잔여일','마감일자','사건번호','기일 구분','사건명','담당 대리인'];
+const billHeaders=['청구번호','사건번호','청구처(대리인)','관납료','대리인 수수료','합계 (VAT 포함)','상태'];
+const userHeaders=['계정','권한','사건 조회','직무발명','비용 정산','CSV'];
+const caseData=r=>[r.no,r.typeNm,r.kind,r.title,r.author,r.agent,r.stage,r.due];
+const dueData=r=>['D-'+day(r.due),r.due,r.no,r.task,r.dueTitle||r.title,r.dueAgent||r.agent];
+const billData=b=>[b.id,b.no,b.agent,b.fee,b.service,b.fee+b.service,b.done?'정산 완료':'승인 대기'];
+function reset(){
+ page=1;filter='all';pipeFilter=null;
+ $('query').value='';
+ $('kind').innerHTML=options(kinds,'권리 전체');
+ $('stage').innerHTML=options([...new Set(scope().map(r=>r.stage))],'상태 전체');
+}
+const norm=s=>s.toLowerCase().replace(/\s/g,'');
+function filtered(){
+ const q=norm($('query').value);
+ return scope().filter(r=>(filter==='all'||r.type===filter)&&(!$('kind').value||r.kind===$('kind').value)&&(!$('stage').value||r.stage===$('stage').value)&&(pipeFilter===null||stageOf(r)===pipeFilter)&&norm([...caseData(r),r.grant||''].join(' ')).includes(q));
+}
+function renderCases(animate=false){
+ const rows=filtered();
+ tabs('caseFilters',types,filter,'type');
+ $('roleHint').textContent=admin()?'IP팀 관리자 권한으로 국내출원·해외출원·심판소송·기타조사 전체 사건을 조회합니다.':'국내대리인(특허법인 한성) 권한으로 자사에 위임된 사건만 격리 조회됩니다.';
+ if(pipeFilter!==null)$('roleHint').innerHTML+=` <button class="blue strong" data-action="reset">특허 단계 · ${stages[pipeFilter]} 필터 해제</button>`;
+ $('total').innerHTML=`총 <b class="blue">${rows.length}</b>건`;
+ table('caseTable',caseHeaders,paginate('pages',rows,page).map(r=>({no:r.no,vals:[r.no,r.typeNm,r.kind,subject(r),esc(r.author),r.agent,status(r.stage),`<time>${r.due}</time>`],cls:['mono']})));
+ if(animate)animateRows('#caseTable tr[data-case]');
+}
+const dueTypes={all:'전체 일정',soon:'14일 이내 OA·연차료',OA:'OA 제출',annual:'연차료',priority:'우선권',etc:'기타 관리'};
+function filteredDue(){
+ return deadlines().filter(r=>dueFilter==='all'||(dueFilter==='soon'?dueSoon(r):dueFilter==='OA'?r.task.includes('OA'):dueFilter==='annual'?r.task.includes('연차료'):dueFilter==='priority'?r.task.includes('우선권'):!/OA|연차료|우선권/.test(r.task)));
+}
+function renderDue(){
+ const rows=filteredDue();
+ $('dueCount').textContent=rows.length;
+ tabs('dueTabs',dueTypes,dueFilter,'due');
+ table('dueTable',dueHeaders,paginate('duePages',rows,duePage).map(r=>({no:r.no,vals:[dd(r),r.due,r.no,r.task,subject({...r,title:r.dueTitle||r.title}),r.dueAgent||r.agent],cls:['','mono','mono']})));
+ animateRows('#dueTable tr[data-case]');
+}
+function renderQueue(){
+ const rows=queue();
+ $('qCount').textContent=rows.length;
+ $('queue').innerHTML=rows.map(r=>`<button class="queueItem" data-case="${r.no}"><span class="row"><span class="id">${r.no}</span>${status(r.stage)}</span><strong>${esc(r.title)}</strong><small>${r.kind}　·　${esc(r.author)}</small>${r.meeting?`<time>평가 예약　${esc(r.meeting)}</time>`:''}</button>`).join('')||'<p class="empty">대기 중인 신고서가 없습니다.</p>';
+ animateRows('.queueItem');
+}
+function renderBills(){
+ const rows=bills(),wait=rows.filter(b=>!b.done);
+ $('billStats').innerHTML=[['총 청구 금액',sum(rows,b=>b.fee+b.service)],['관납료',sum(rows,b=>b.fee)],['대리인 수수료',sum(rows,b=>b.service)],['승인 대기 '+wait.length+'건',sum(wait,b=>b.fee+b.service)]].map(([key,v],i)=>`<div><small>${key}</small><b class="${i===0?'blue':''}">${krw(v)}</b></div>`).join('');
+ table('billTable',billHeaders,rows.map(b=>({vals:[`<button class="subject blue mono" data-action="calc" data-ref="${b.id}">${b.id}</button>`,`<button class="subject mono" data-case="${b.no}">${b.no}</button>`,b.agent,krw(b.fee),krw(b.service),krw(b.fee+b.service),b.done?status('정산 완료'):admin()?`<span class="inline">${status('승인 대기')}${button('approve','승인',false,b.id)}</span>`:status('승인 대기')],cls:['','','','amount','amount','amount strong']})));
+}
+function renderUsers(){
+ table('users',userHeaders,users.map(row=>({vals:row,cls:['mono']})));
+}
+function openDialog(title,html,side=false){
+ const m=$('modal'),opened=m.open;
+ m.classList.toggle('side',side);$('modalTitle').textContent=title;$('modalBody').innerHTML=html;
+ if(!opened)m.showModal();
+ m.scrollTop=0;
+ if(opened)m.querySelector('button').focus();
+ if(motion())gsap.from(opened?'#modalBody':m,{x:side?52:0,y:side?0:20,duration:.4,ease:'power3.out',immediateRender:false,clearProps:'transform'});
+}
+const closeDialog=()=>{$('modal').close()};
+function detail(no){
+ const r=find(no);if(!r)return;
+ const canEval=admin()&&r.agent===ip;
+ const data=[['구분',r.typeNm],['권리 유형',r.application||r.kind],['발명자 / 학과',r.author],['위임 대리인',r.agent],['차기 기일',r.due+'　D-'+day(r.due)],['기일 구분',r.task]];
+ if(r.dueAgent&&admin())data.push(['기일 담당',r.dueAgent]);
+ if(r.grant)data.push(['AGORA 연계 번호',r.grant]);
+ if(r.meeting)data.push(['IP팀 평가 예약',r.meeting]);
+ if(r.log)data.push(['처리 이력',r.log.join(' → ')]);
+ const invoice=bills().find(b=>b.no===no);
+ if(invoice)data.push(['청구 합계',krw(invoice.fee+invoice.service)+' · '+(invoice.done?'정산 완료':'승인 대기')]);
+ const action=canEval?(r.stage==='신고 접수'?button('evaluate','IP팀 평가 시작',true,no):button('pass','평가 승인 · 출원 준비',true,no))+button('book',r.meeting?'평가 예약 변경':'평가 일정 예약',false,no):r.stage==='출원 준비'&&admin()?button('file','출원 완료 처리',true,no):'';
+ openDialog('사건 상세',`<div class="row"><span class="id">${r.no}</span>${status(r.stage)}</div><h3>${esc(r.title)}</h3>${dList(data)}${r.stage==='출원 준비'&&admin()?'<label class="row" style="margin-bottom:20px">위임 대리인 지정<select id="assign"><option>특허법인 한성</option><option>지명 국제특허</option><option>법무·특허 세움</option></select></label>':''}<div class="tool">${action}${invoice?button('calc','청구 내역',false,invoice.id):''}${button('close','닫기')}</div>`,true);
+}
+function transition(no,action){
+ const r=find(no);
+ if(!r||!admin())return;
+ r.log??=[r.stage];
+ if(action==='evaluate'&&r.stage==='신고 접수')r.stage='IP팀 평가중';
+ else if(action==='pass'&&r.stage==='IP팀 평가중'){
+  r.stage='출원 준비';r.agent='미지정';r.task='대리인 지정 및 출원 준비';r.due=dateAt(30);r.typeNm=r.type==='intl'?'해외출원(PCT)':'국내출원';
+ }else if(action==='file'&&r.stage==='출원 준비'){
+  r.stage=r.kind==='SW'?'등록 신청':'출원 완료';r.agent=$('assign').value;r.task='접수 결과 확인';r.due=dateAt(38);
+ }else return;
+ r.log.push(r.stage);refresh();detail(no);toast(`${no} · ${r.stage}`);
+}
+function reserve(no){
+ const r=find(no);if(!admin()||r?.agent!==ip)return;
+ openDialog('IP팀 평가 일정 예약',`<strong>${esc(r.title)}</strong><form class="form" id="reservation"><label>평가일<input type="date" name="date" value="${r.meeting?.slice(0,10)||'2026-12-16'}" min="${baseline}" max="${r.due}" required></label><label>시간<select name="time">${['10:00','11:00','14:00','15:00','16:00'].map(t=>`<option ${r.meeting?.endsWith(t)?'selected':''}>${t}</option>`).join('')}</select></label><button class="btn primary full">예약 확정</button></form>`);
+ $('reservation').onsubmit=e=>{
+  e.preventDefault();const f=e.currentTarget.elements,t=f.date.value+' '+f.time.value;
+  if(queue().some(a=>a.no!==no&&a.meeting===t)){toast('이미 예약된 시간입니다. 다른 시간을 선택해 주세요.');return}
+  r.meeting=t;
+  refresh();detail(no);toast(`IP팀 평가 예약 확정 · ${t}`);
+ };
+}
+$('invForm').onsubmit=e=>{
+ e.preventDefault();if(!admin())return;
+ const title=$('invTitle').value.trim(),author=$('invAuthor').value.trim(),grant=$('invGrant').value.trim(),s=$('invKind').selectedIndex;
+ if(!title||!author){toast('발명 명칭과 주발명자를 입력해 주세요.');return}
+ const no='KIU-INV-2026-'+String(++seq).padStart(3,'0');
+ cases.unshift({no,title,author,grant,application:$('invKind').value,type:s===1?'intl':'kr',typeNm:'직무발명(신규)',kind:['특허','특허','SW','실용신안','디자인','상표'][s],agent:ip,stage:'신고 접수',due:'2026-12-30',task:'IP팀 평가 기한',log:['신고 접수']});
+ $('invMsg').textContent=`${no} 신고서가 정상 접수되어 사건 통합 관리 최상단과 IP팀 평가 대기열에 반영되었습니다.`;
+ $('invTitle').value='';renderQueue();toast('신고 접수 완료 · IP팀 평가 대기');
+ if(innerWidth<961)$('queue').parentElement.scrollIntoView({block:'center',behavior:motion()?'smooth':'instant'});
+};
 
-    document.getElementById("invForm").addEventListener("submit", e => {
-      e.preventDefault();
-      CASES.unshift({
-        no: "KIU-INV-2026-NEW",
-        type: "kr",
-        typeNm: "직무발명(신규)",
-        title: document.getElementById("invTitle").value,
-        author: document.getElementById("invAuthor").value,
-        agent: "IP팀 평가중",
-        stage: "신고 접수",
-        stCls: "st-info",
-        due: "2026-12-30"
-      });
-      renderCases();
-      document.getElementById("invMsg").textContent = "직무발명 신고서가 정상 접수되어 [사건 통합 관리] 최상단에 반영되었습니다.";
-    });
 
-    renderCases();
-  </script>
+function calc(id,draft){
+ const items=bills(),b=items.find(x=>x.id===id)||items[0];
+ openDialog('관납료·대리인 수수료 정산 계산기',`<form class="form" id="calcForm" style="margin-top:0">
+ <label class="full">청구번호 / 사건번호<select id="invoice">${items.map(x=>`<option value="${x.id}" ${x===b?'selected':''}>${x.id}　·　${x.no}</option>`).join('')}</select></label>
+ <p class="full muted" id="calcInfo"></p>
+ <label>특허청 관납료 (원)<input type="number" id="fee" min="0" max="999999999" step="1" required></label>
+ <label>대리인 수수료 (원)<input type="number" id="service" min="0" max="999999999" step="1" required></label>
+ <label class="full">수수료 부가세 처리<select id="vat"><option value="0">VAT 포함 금액</option><option value="1">VAT 별도 · 수수료의 10% 가산</option></select></label>
+ <div class="row full"><span>추가 부가세</span><output id="tax" class="amount"></output></div>
+ <div class="row full totalRow"><strong>정산 합계</strong><b id="calcTotal" aria-live="polite"></b></div>
+ <div class="tool full">${button('estimate',icon('print')+' 견적서 / PDF')}<button class="btn primary" type="submit" id="apply">금액 반영</button></div>
+ <small class="full" id="calcHint"></small></form>`);
+ const selected=()=>items.find(x=>x.id===$('invoice').value);
+ function update(){
+  const fee=Number($('fee').value),amount=Number($('service').value),tax=$('vat').value==='1'?Math.round(amount*.1):0,service=amount+tax;
+  const ok=$('calcForm').checkValidity();
+  $('tax').textContent=ok?krw(tax):'—';$('calcTotal').textContent=ok?krw(fee+service):'—';
+  return {fee,service,tax,amount};
+ }
+ function loadInvoice(){
+  const a=selected();
+  $('fee').value=draft?.fee??a.fee;$('service').value=draft?.amount??a.service;$('vat').value=draft?.vat??'0';draft=null;
+  $('calcInfo').textContent=a.agent+' · '+find(a.no).title;
+  $('apply').hidden=a.done||!admin();
+  $('calcHint').textContent=a.done||!admin()?'모의 계산 및 견적서 출력만 가능합니다.':'금액 반영 시 승인 대기 청구 건과 금월 합계가 갱신됩니다.';
+  update();
+ }
+ $('invoice').onchange=loadInvoice;$('calcForm').oninput=update;loadInvoice();
+ $('calcForm').onsubmit=e=>{
+  e.preventDefault();const a=selected();if(a.done||!admin())return;
+  const {fee,service}=update();Object.assign(a,{fee,service});closeDialog();refresh();toast('금월 청구 내역에 반영했습니다.');
+ };
+ $('calcForm').querySelector('[data-action="estimate"]').onclick=()=>{
+  if(!$('calcForm').reportValidity())return;
+  const a=selected(),v=update();printSheet([{...a,...v,vat:$('vat').value}],true);
+ };
+}
+function printSheet(rows,quote=false){
+ function render(en){
+  const title=quote?(en?'Fee estimate':'비용 견적서'):(en?'Settlement statement':'월간 정산서');
+  const html=`<strong>${en?'Kyungil University · IPMS':'경일대학교 산학협력단 · IPMS'}</strong><h3>${title}</h3><small>2026.12.14　·　KRW</small>`+rows.map(b=>dList([
+   [en?'Invoice':'청구번호',b.id],[en?'Case':'사건번호',b.no],[en?'Agency':'청구처',b.agent],
+   [en?'Official fee':'관납료',krw(b.fee)],[en?'Agency fee':'수수료',krw(b.amount??b.service)],
+   quote?[en?'Added VAT':'추가 부가세',krw(b.tax)]:[en?'Status':'상태',b.done?(en?'Paid':'정산 완료'):(en?'Pending':'승인 대기')],
+   [en?'Total incl. VAT':'합계 (VAT 포함)',krw(b.fee+b.service)]
+  ])).join('')+`<div class="row totalRow">${en?'Grand total':'총 합계'}<b>${krw(sum(rows,b=>b.fee+b.service))}</b></div>`;
+  $('printout').innerHTML=html;
+  openDialog(title,`<div class="row" style="margin-bottom:20px"><button class="btn" id="lang">${en?'한국어':'English'}</button><button class="btn primary" id="doPrint">${icon('print')}${en?'Print / PDF':'인쇄 / PDF 저장'}</button></div>${html}${quote?`<div style="margin-top:16px">${button('backCalc',en?'Calculator':'계산기')}</div>`:''}`);
+  if(quote)document.querySelector('[data-action=backCalc]').onclick=()=>calc(rows[0].id,rows[0]);
+  $('lang').onclick=()=>render(!en);
+  $('doPrint').onclick=()=>window.print();
+ }
+ render(false);
+}
+function download(which){
+ let rows;
+ if(which==='cases')rows=[caseHeaders.concat('연구과제 연계 번호'),...filtered().map(r=>caseData(r).concat(r.grant||''))];
+ if(which==='deadlines')rows=[dueHeaders,...filteredDue().map(dueData)];
+ if(which==='billing')rows=[billHeaders,...bills().map(billData)];
+ if(which==='users'&&admin())rows=[userHeaders,...users];
+ if(!rows||rows.length<2){toast('내보낼 데이터가 없습니다.');return}
+ const cell=v=>{let s=String(v);if(/^\s*[=+\-@]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+ const blob=new Blob(['\uFEFF'+rows.map(row=>row.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`KIU-IPMS_${which}_${baseline}.csv`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ toast(`${rows.length-1}건을 CSV로 내보냈습니다.`);
+}
+
+
+function counts(){
+ if(!motion())return;
+ all('[data-count]').forEach((el,i)=>{
+  const state={n:0};
+  gsap.to(state,{duration:1,delay:.055*i,n:+el.dataset.count,ease:'power3.out',onUpdate:()=>el.textContent=num(Math.round(state.n))});
+ });
+}
+let timeline;
+function choreography(){
+ if(!motion())return;
+ gsap.registerPlugin(ScrollTrigger);
+ timeline=gsap.timeline({scrollTrigger:{trigger:'.pipe',start:'top 96%',end:'bottom 94%',scrub:.55,invalidateOnRefresh:true}})
+ .from('#trace',{strokeDashoffset:100,ease:'none',immediateRender:false,duration:1})
+ .from('.node .tile',{y:7,scale:.83,stagger:.16,ease:'power1.inOut',immediateRender:false,duration:.32},0);
+ counts();
+}
+function refresh(){
+ switch(view){
+  case 'home':timeline?.scrollTrigger?.kill();timeline?.kill();home();choreography();break;
+  case 'cases':renderCases();break;
+  case 'deadlines':renderDue();break;
+  case 'billing':renderBills();break;
+  case 'invention':renderQueue();break;
+  case 'security':renderUsers();break;
+ }
+}
+function menus(nav=false,roles=false){
+ $('nav').classList.toggle('open',nav);$('menuBtn').setAttribute('aria-expanded',nav);
+ $('roles').hidden=!roles;$('profile').setAttribute('aria-expanded',roles);
+}
+function navigate(target,option){
+ menus();stopSimulation();closeDialog();
+ if(!admin()&&['invention','security'].includes(target)){
+  openDialog('접근 권한 안내',`<p>이 메뉴는 IP팀 관리자 전용입니다. 국내대리인은 위임 사건과 해당 기일, 청구 내역을 조회할 수 있습니다.</p><div class="tool" style="margin-top:22px"><button class="btn primary" data-role="ip" data-go="${target}">IP팀 관리자로 전환</button>${button('close','닫기')}</div>`);
+  return;
+ }
+ if(view==='home'){timeline?.scrollTrigger?.kill();timeline?.kill()}
+ view=target;
+ all('main>section').forEach(s=>s.hidden=s.id!==view);
+ all('#nav button').forEach(b=>{b.classList.toggle('current',b.dataset.view===view);if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ if(view==='cases'){reset();pipeFilter=option??null}
+ if(view==='deadlines'){duePage=1;dueFilter=option||'all';$('bell').classList.add('read')}
+ window.scrollTo(0,0);refresh();
+ if(motion())gsap.from(`#${view} > .box, #${view} > .heading, #${view} > .split, #${view} > .hero`,{y:14,stagger:.045,duration:.45,ease:'power3.out',clearProps:'transform',immediateRender:false});
+}
+function setRole(r,go){
+ role=r;const label=admin()?'IP팀 관리자':'국내대리인';
+ $('roleName').textContent=label;
+ document.querySelector('.avatar').textContent=admin()?'IP':'AG';
+ all('#roles [data-role]').forEach(b=>{
+  b.setAttribute('aria-pressed',b.dataset.role===r);b.querySelector('svg')?.remove();
+  if(b.dataset.role===r)b.insertAdjacentHTML('beforeend',icon('check'));
+ });
+ all('[data-admin]').forEach(b=>b.hidden=!admin());
+ $('bell').classList.remove('read');$('printout').replaceChildren();
+ navigate(go||(!admin()&&['invention','security'].includes(view)?'cases':view));
+ toast(`${label} · ${admin()?'전체 사건 조회':'특허법인 한성 위임 사건 한정'}`);
+}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button,[data-case]');
+ if(btn===$('profile'))return menus(false,$('roles').hidden);
+ if(btn===$('menuBtn'))return menus(!$('nav').classList.contains('open'));
+ menus();
+ if(!btn)return;
+ const d=btn.dataset;
+ if(d.role)return setRole(d.role,d.go);
+ if(d.view)return navigate(d.view,btn.classList.contains('kpi')&&d.view==='deadlines'?'soon':undefined);
+ if(d.csv)return download(d.csv);
+ if(d.case)return detail(d.case);
+ if(d.slide){slide=(slide+3+Number(d.slide))%3;drawPlate(true);return}
+ if(d.node){stopSimulation();selectStep(+d.node);return}
+ if(d.type){filter=d.type;page=1;pipeFilter=null;renderCases(true);return}
+ if(d.due){dueFilter=d.due;duePage=1;renderDue();return}
+ if(d.page){
+  if(view==='cases'){page=+d.page;renderCases(true)}else{duePage=+d.page;renderDue()}
+  window.scrollTo({top:0,behavior:motion()?'smooth':'instant'});return
+ }
+ if(btn===$('bell')){
+  $('bell').classList.add('read');
+  openDialog('법정기일 알림',`<small>2026년 12월 14일 기준 · 다가오는 일정</small>${notices(deadlines().slice(0,7))}<button class="btn primary" data-view="deadlines" style="margin-top:18px">전체 기일 보기 ${icon('arrow')}</button>`,true);
+ }
+ if(btn===$('readMore'))return navigate('cases',step);
+ if(btn===$('simulate'))return simulate();
+ switch(d.action){
+  case 'reset':reset();renderCases(true);break;
+  case 'close':closeDialog();break;
+  case 'evaluate':case 'pass':case 'file':transition(d.ref,d.action);break;
+  case 'book':reserve(d.ref);break;
+  case 'calc':calc(d.ref);break;
+  case 'print':printSheet(bills());break;
+  case 'approve':if(admin()){
+   const b=bills().find(a=>a.id===d.ref);b.done=true;renderBills();toast(`${b.id} 승인 · 정산 완료`);
+  }break;
+ }
+});
+$('modal').addEventListener('click',e=>{
+ if(e.target!==$('modal'))return;
+ const r=$('modal').getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){menus();if($('modal').open){e.preventDefault();closeDialog()}}});
+$('query').oninput=()=>{page=1;renderCases()};
+for(const id of ['stage','kind'])$(id).onchange=()=>{page=1;renderCases(true)};
+$('roles').querySelector('button').setAttribute('aria-pressed',true);
+$('nav').querySelector('button').setAttribute('aria-current','page');
+home();
+window.addEventListener('DOMContentLoaded',()=>{
+ if(!motion())return;
+ if(view==='home'){
+  choreography();
+  gsap.timeline().from('.hero h1 span',{clipPath:'inset(0 0 100% 0)',y:20,duration:.8,stagger:.11,ease:'power4.out',immediateRender:false,clearProps:'clipPath,transform'})
+  .from('#art [data-z]',{y:(i,t)=>Number(t.dataset.z)*25,stagger:.045,duration:1.1,ease:'expo.out',immediateRender:false},0)
+  .from('.spark',{clipPath:'inset(0 100% 0 0)',stagger:.08,ease:'power2.inOut',duration:.8,immediateRender:false,clearProps:'clipPath'},.12);
+ }
+ gsap.matchMedia().add('(min-width: 961px) and (pointer:fine) and (prefers-reduced-motion:no-preference)',()=>{
+  const hero=document.querySelector('.hero');
+  function move(e){
+   const r=hero.getBoundingClientRect(),x=e?(e.clientX-r.left)/r.width-.5:0,y=e?(e.clientY-r.top)/r.height-.5:0;
+   gsap.to('#art [data-z]',{x:(i,t)=>x*(+t.dataset.z+2)*6,y:(i,t)=>y*(+t.dataset.z)*10,duration:.85,ease:'power3.out',overwrite:'auto'});
+   gsap.to('#art',{rotationY:x*7,rotationX:-y*5,transformPerspective:1000,duration:.8,ease:'power3.out',overwrite:'auto'});
+  }
+  const resetMotion=()=>move(null);
+  hero.addEventListener('pointermove',move);hero.addEventListener('pointerleave',resetMotion);
+  return ()=>{hero.removeEventListener('pointermove',move);hero.removeEventListener('pointerleave',resetMotion)};
+ });
+});
+
+</script>
 </body>
 </html>
