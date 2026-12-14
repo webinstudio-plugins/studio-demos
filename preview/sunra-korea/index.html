@@ -1,393 +1,1368 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>선라코리아 SUNRA KOREA | 전기오토바이 플래그십 쇼룸</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #0B0D11;
-      --surface: #131720;
-      --surface-hi: #1A202C;
-      --ink: #F2F5FA;
-      --muted: #A1AEBE;
-      --accent: #E85D2A;
-      --accent-soft: rgba(232, 93, 42, 0.16);
-      --line: rgba(242, 245, 250, 0.11);
-      --font-sans: 'Pretendard Variable', -apple-system, sans-serif;
-      --font-display: 'Space Grotesk', 'Pretendard Variable', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; background: var(--bg); color: var(--ink);
-      font-family: var(--font-sans); font-size: 16px; line-height: 1.72;
-      letter-spacing: 0.005em; word-break: keep-all; overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-    ::selection { background: var(--accent); color: #fff; }
-    a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; cursor: pointer; }
-    .container { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
-    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>선라코리아 SUNRA KOREA | 전기오토바이 쇼룸 · 2026 보조금 계산</title>
+<meta name="description" content="선라코리아 RS-7000, ROBO-S, HAWK-LI의 주행 성능을 비교하고 2026 전기이륜차 보조금과 예상 실구매가를 계산하세요. 전기자전거 라인업부터 시승 및 전국 대리점 상담까지 만나보세요.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@800;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root{--bg:#0e1116;--surface:#181d25;--ink:#f3f5f8;--muted:#acb2bb;--line:#ffffff29;--yellow:#ffc400;--amber:#eab308;--green:#22c55e;--sans:'Pretendard Variable','Malgun Gothic',Arial,sans-serif;--display:'Space Grotesk',var(--sans);--mono:'JetBrains Mono',Consolas,monospace;--head:80px;--pad:5.55vw;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--head)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);letter-spacing:-.022em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+::selection{color:#080a0c;background:var(--yellow)}
+[hidden]{display:none!important}
+a,button{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button,select,input{font:inherit;letter-spacing:inherit}
+button{background:none;padding:0;border:0}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:4px}
+p,h1,h2,h3,h4,dl,dd,figure{margin:0}
+svg{display:block}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(calc(100% - var(--pad)*2),1520px);margin:auto}
+.row{display:flex;align-items:center;gap:12px}
+.split{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.mono,output,.price dd{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+.racer{font-family:Barlow,Arial,sans-serif;font-weight:900}
+.yellow{color:var(--yellow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:20px;padding:0 24px;min-height:54px;color:#090b0d;background:var(--yellow);border:1px solid var(--yellow);border-radius:4px;font-weight:750;line-height:1.3;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:#ffda49;border-color:#ffda49}
+.btn .ico,.link .ico{transition:transform .24s}
+.btn:hover .ico,.link:hover .ico{transform:translateX(3px)}
+.outline{color:var(--ink);background:#0b0e1229;border-color:#ffffff59}
+.outline:hover{background:#ffffff12;border-color:var(--ink)}
+.link{display:inline-flex;gap:9px;align-items:center;font-size:15px;font-weight:620}
+.link:hover{color:var(--yellow)}
+header{position:sticky;top:0;z-index:20;background:#0b0d11f7;border-bottom:1px solid #ffffff20}
+.navbar{height:calc(var(--head) - 1px)}
+.brand{display:flex;align-items:center;gap:9px;flex:none}
+.brand svg{width:151px;height:31px}
+nav{height:100%;display:flex;align-items:stretch;gap:clamp(24px,3.25vw,62px)}
+nav a{display:flex;align-items:center;position:relative;font-weight:600;font-size:15px;color:#ced1d7}
+nav a[aria-current],nav a:hover{color:white}
+nav a:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--yellow);transform:scaleX(0);transition:transform .3s}
+nav a[aria-current]:after,nav a:hover:after{transform:scaleX(1)}
+.tools{gap:26px}
+.tools .btn{min-height:42px;padding:0 18px;font-size:14px;gap:17px}
+#lang{font:600 14px var(--display);gap:7px}
+#lang .ico{width:18px}
+#menu{display:none}
+#flagship{--stripe:#ffc400;--paintHi:#f3f4f6;--paint:#a7b0ba;--paintMid:#505760;background:#0a0c0f;isolation:isolate;position:relative}
+#flagship[data-model=robos]{--paintHi:white;--paint:#e3e5e7;--paintMid:#959da5;--stripe:#e6edf4}
+#flagship[data-model=hawk]{--paintHi:#9ea3aa;--paint:#51575e;--paintMid:#26292d;--stripe:#90ce9c}
+[data-model=robos] :is(#tail,#tagBracket){transform:translate(30px,21px) scale(.93)}
+[data-model=hawk] :is(#tail,#tagBracket){transform:translate(63px,41px) scale(.83)}
+[data-model=hawk] #aero{transform:translate(-10px,20px) scale(.96)}
+.streetFront,.tourScreen,[data-model=hawk] :is(.sportScreen,.sportNose),[data-model=robos] .sportScreen{display:none}
+[data-model=hawk] .streetFront,[data-model=robos] .tourScreen{display:block}
+[data-model=hawk] #flash stop:first-child{stop-color:#cbffdf}
+[data-model=hawk] #flash stop:last-child{stop-color:#416652}
+[data-model=robos] #flash stop:first-child{stop-color:white}
+[data-model=robos] #flash stop:last-child{stop-color:#7e8996}
+.stage{position:relative;overflow:hidden;background:radial-gradient(ellipse 50% 68% at 73% 51%,#535962 0%,#353b43 32%,#1c2128 58%,#101319 84%,transparent 100%),linear-gradient(116deg,#0b0d10,#12161b 55%,#0e1115)}
+.stage:before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 41%,#ffffff05 48%,transparent 55%),linear-gradient(90deg,#090b0e 0%,transparent 47%);pointer-events:none}
+.mesh,.floor,.floor:after,.grain{position:absolute;inset:0;pointer-events:none}
+.mesh{background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 50% 88% at 72% 30%,#000,transparent)}
+.floor{top:69%;background:radial-gradient(ellipse 43% 55% at 70% 25%,#626871aa,transparent),linear-gradient(0deg,#0b0d10 0%,#1b1e24 46%,#363c42 100%);mask-image:linear-gradient(90deg,transparent 16%,black 58%),linear-gradient(transparent,#000 26%);mask-composite:intersect;perspective:240px}
+.floor:after{content:'';inset:-20% -40% -100%;transform:rotateX(73deg);transform-origin:50% 20%;background-image:linear-gradient(#ffffff26 1px,transparent 1px),linear-gradient(90deg,#fff2 1px,transparent 1px);background-size:104px 64px;mask-image:linear-gradient(#000,transparent 68%)}
+.grain{background:url("data:image/svg+xml,%3Csvg viewBox='0 0 166 166' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.46'/%3E%3C/svg%3E");background-size:166px;opacity:.095;mix-blend-mode:screen}
+.scene{height:clamp(485px,calc(100svh - var(--head) - var(--band)),min(57vw,855px));position:relative;display:flex;align-items:center;--band:clamp(132px,17.5vh,184px)}
+.intro{position:relative;z-index:3;width:42%;pointer-events:none}
+.intro a,.intro button{pointer-events:auto}
+.classline{font:600 13px/1.25 var(--mono);letter-spacing:.145em;color:var(--yellow);gap:14px}
+.slashes{display:inline-block;transform:skew(-26deg);width:28px;height:14px;margin-left:4px;background:repeating-linear-gradient(90deg,var(--yellow) 0 6px,transparent 6px 10px)}
+h1{line-height:1;letter-spacing:-.018em;font-size:clamp(80px,8.85vw,151px);transform:skew(-10deg);width:max-content;margin:12px 0 16px -.04em;white-space:nowrap;color:#f8f9fa}
+h1 span{display:block}
+#tagline{font-weight:530;font-size:clamp(19px,1.6vw,28px);letter-spacing:-.038em;line-height:1.45;color:#e0e2e6}
+.actions{margin-top:36px;gap:12px}
+.actions .outline{gap:14px}
+.models{display:flex;gap:0;width:min(100%,414px);margin-top:clamp(46px,7.7vh,90px)}
+.models button{flex:1;position:relative;color:#a8afb9;font:650 17px var(--display);padding:12px 7px 17px;border-bottom:2px solid #ffffff30;transition:color .25s}
+.models button:after{content:'';background:var(--yellow);height:3px;position:absolute;inset:auto 0 -2px;transform:scaleX(0);transition:transform .35s}
+.models [aria-pressed=true]{color:var(--yellow)}
+.models [aria-pressed=true]:after{transform:scaleX(1)}
+.models button:hover{color:white}
+.visual{position:absolute;right:-4.3%;width:68%;height:100%;top:0;display:grid;place-items:center;perspective:1400px}
+.rig{position:relative;width:100%;max-width:min(103vh,1040px);aspect-ratio:1000/565;transform-style:preserve-3d;margin-top:-3%}
+#dial{position:absolute;inset:-20% -1% auto;width:102%;height:147%;opacity:.51;pointer-events:none}
+#moto{position:relative;width:100%;overflow:visible}
+.shadow{position:absolute;inset:88% -3% -7%;background:radial-gradient(ellipse,#0009 7%,transparent 66%),radial-gradient(ellipse 16% 16% at 19.5% 52%,#000 7%,transparent),radial-gradient(ellipse 16% 16% at 80.5% 52%,#000 7%,transparent)}
+.reflection{position:absolute;width:100%;top:95.7%;transform:scaleY(-1);mask-image:linear-gradient(transparent 78%,#000);opacity:.22;filter:blur(3px);pointer-events:none}
+#xray{display:none}
+.blueprint #machine,.blueprint #wheel,.blueprint #rotor,.blueprint #spoke,.blueprint #fork,.blueprint #brake{fill:none;stroke:#c3cad4;stroke-width:1.1}
+.blueprint :is(#machine,#wheel,#rotor,#spoke,#fork,#brake) :is(path,circle,rect){fill:#0e141a99;stroke:#c3cad4;stroke-width:1.1;filter:none}
+.blueprint #xray{display:block}
+.blueprint #dial{opacity:.88}
+.blueprint .mesh{background-size:32px 32px}
+.visualTools{position:absolute;bottom:6.6%;right:0;display:flex;gap:20px;align-items:center;color:#ced3da;z-index:3}
+.finish{font:500 11px var(--mono);letter-spacing:.07em;gap:9px}
+.finish:before{content:'';width:15px;height:15px;border-radius:50%;background:linear-gradient(135deg,var(--paintHi),var(--paintMid) 55%,#050607 56%);border:1px solid #ffffff70}
+#blue{font-size:13px;font-weight:550;gap:10px;padding-left:20px;border-left:1px solid #ffffff4d}
+#blue:hover,#blue[aria-pressed=true]{color:var(--yellow)}
+#blue i{width:32px;height:17px;border:1px solid #b4bbc6;border-radius:10px;padding:3px}
+#blue i:before{content:'';display:block;background:#fff;height:9px;width:9px;border-radius:50%;transition:transform .25s}
+#blue[aria-pressed=true] i{border-color:var(--yellow)}
+#blue[aria-pressed=true] i:before{transform:translateX(15px);background:var(--yellow)}
+.point{position:absolute;display:grid;place-items:center;width:44px;height:44px;transform:translate(-50%,-50%) translateZ(10px);border-radius:50%;z-index:2}
+.point:before,.point:after{content:'';position:absolute;border-radius:50%;width:33px;height:33px;border:1px solid #fffe}
+.point:before{animation:pulse 3s ease-out infinite}
+.point:after{background:#0a0c1099;backdrop-filter:blur(3px)}
+.point .ico{position:relative;z-index:1;width:17px;height:17px}
+.point:hover:after,.point.open:after{background:var(--yellow);border-color:var(--yellow)}
+.point:hover,.point.open{color:black}
+#batteryPoint{left:53%;top:39%}
+#motorPoint{left:24%;top:71%}
+#drivePoint{left:81%;top:54%}
+@keyframes pulse{0%{transform:scale(.8)}65%,100%{transform:scale(1.75);opacity:0}}
+#popover{position:absolute;z-index:4;bottom:12%;left:30%;width:min(310px,80%);padding:19px 22px;color:#eee;background:#101419f7;border:1px solid #fff5;box-shadow:0 18px 55px #0009;border-radius:4px;font-size:14px}
+#popover strong{color:var(--yellow);font:600 18px var(--display)}
+#popover p{margin-top:5px}
+#popover button{position:absolute;right:12px;top:12px;padding:4px}
+.metrics{border-block:1px solid var(--line);background:linear-gradient(120deg,#14171d,#101318)}
+.metricGrid{display:grid;grid-template-columns:1fr 1.1fr 1.1fr 1.22fr 1fr 1.34fr;min-height:clamp(132px,17.5vh,184px);align-items:center}
+.metricGrid>div{padding-left:clamp(16px,2.2vw,42px);border-left:1px solid var(--line);min-width:0}
+.metricGrid>div:first-child{border-left:0;padding:0}
+.metricGrid dt{font-size:14px;color:#c4c9d0;gap:10px;line-height:1.2}
+.metricGrid dt svg{color:var(--yellow);width:23px;height:23px}
+.metricGrid dd{margin-top:13px;font:650 clamp(30px,2.65vw,46px)/1.1 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.055em}
+.metricGrid small{font:500 .48em var(--display);letter-spacing:-.02em;color:#c5c9d1;margin-left:6px}
+#spBat{font-size:clamp(24px,2.23vw,39px);line-height:1.3}
+#live dt{font:500 11px/1.4 var(--mono);letter-spacing:.08em;white-space:nowrap;color:#d3d9e0}
+#live dt:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--green)}
+#live button{margin-left:auto;color:var(--muted)}
+#live button svg{color:inherit;width:16px;height:16px}
+#live dd{margin-top:7px;position:relative}
+canvas{display:block;width:100%;height:56px;touch-action:pan-y}
+#readout{position:absolute;bottom:100%;left:0;background:#090b0e;border:1px solid var(--line);padding:7px 10px;font:12px var(--mono);pointer-events:none;white-space:pre}
+#live dd:not(:hover):not(:focus-within) #readout{display:none}
 
-    header {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(11, 13, 17, 0.88); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav-wrap {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 74px; gap: 20px;
-    }
-    .brand { display: flex; align-items: baseline; gap: 10px; }
-    .brand-en { font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: 0.06em; }
-    .brand-kr { font-size: 12.5px; color: var(--muted); font-weight: 600; }
-    nav { display: flex; gap: 28px; font-size: 14.5px; font-weight: 600; color: var(--muted); }
-    nav a:hover { color: #fff; }
-    .nav-btn {
-      background: var(--accent); color: #fff; border: none; border-radius: 6px;
-      padding: 10px 18px; font-size: 14px; font-weight: 600;
-    }
+.block{padding:clamp(82px,8vw,146px) 0;border-bottom:1px solid var(--line)}
+h2,h3{font-family:var(--display);line-height:1.18;letter-spacing:-.055em;font-weight:700}
+h2{font-size:clamp(40px,3.65vw,66px)}
+h3{font-size:32px}
+.lead{font-size:17px;line-height:1.72;color:#c0c5ce;margin-top:21px;max-width:760px}
+.heading{margin-bottom:52px;align-items:end}
+.columns{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:9%}
+.columns>*{min-width:0}
+.note{font-size:14px;color:var(--muted);margin-top:23px;line-height:1.65}
+table{width:100%;table-layout:fixed;border-collapse:collapse}
+th:first-child{width:21%;color:#b4bbc4;font-weight:500;text-align:left}
+th,td{padding:23px 2.3vw;border-bottom:1px solid var(--line);text-align:left;font-weight:500}
+th:first-child{padding-left:0}
+td{font:500 clamp(18px,1.55vw,26px) var(--display);letter-spacing:-.035em}
+th button{font:700 clamp(18px,1.8vw,32px) var(--display);display:flex;justify-content:space-between;align-items:center;width:100%;gap:3px}
+th button:hover,th .selected button,.selected button{color:var(--yellow)}
+th button:after{content:'';width:16px;height:16px;border-radius:50%;border:1px solid #818994}
+.selected button:after{background:var(--yellow);border-color:var(--yellow);box-shadow:inset 0 0 0 4px #202228}
+.selected{background:#ffffff09}
+.rail{display:block;height:3px;margin-top:11px;background:#34373e}
+.rail i,.bar i{display:block;height:100%;background:#828b98;transform-origin:left}
+.selected .rail i{background:var(--yellow)}
+#subsidy{background:linear-gradient(120deg,#191e26,#111419)}
+#subsidy .columns{margin-top:52px}
+label,legend{display:block;font-size:15px;font-weight:620;color:#d7dae0}
+fieldset{border:0;padding:0;min-width:0;margin:0}
+legend{padding:0}
+select,input:not([type=radio],[type=range]){color:var(--ink);font-size:16px;background:#0e1116;border:1px solid #ffffff36;border-radius:3px;width:100%;display:block;padding:0 16px;height:54px;margin:9px 0 24px;min-width:0}
+select{cursor:pointer;appearance:none;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m4 7 6 6 6-6' stroke='%23fff' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:18px;background-position:right 15px center}
+.choice{display:grid;grid-template-columns:repeat(4,1fr);margin:9px 0 12px}
+.choice label{position:relative}
+.choice input{position:absolute;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.choice span{display:grid;place-items:center;height:55px;border:1px solid #ffffff30;margin-right:-1px;text-align:center;font-size:15px;line-height:1.2}
+.choice :checked+span{background:var(--yellow);border-color:var(--yellow);color:#0e1116;font-weight:750}
+.choice :focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+#typeDesc{font-size:14px;color:#ffd54a}
+.controls .link{margin-top:15px}
+.price{background:#edf0f2;color:var(--bg);padding:clamp(26px,3.25vw,64px);border-radius:4px;overflow:hidden}
+.price>.split{border-bottom:2px solid #0e1116;padding-bottom:16px;font-size:15px;font-weight:650}
+#quoteModel{font-size:clamp(24px,2.5vw,42px);transform:skew(-10deg);line-height:1.2}
+.price dl{margin:20px 0;color:#454952}
+.price dl>div,#total{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0}
+.price dl .discount{font-weight:700;color:#086638}
+#total{border-top:1px solid #15171c44;font-weight:700;padding:22px 0 26px}
+#pNet{font:700 clamp(28px,2.85vw,52px)/1.25 var(--display);letter-spacing:-.055em}
+.price .btn,dialog .btn{width:100%}
+.export{justify-content:center;gap:34px;margin-top:20px}
+.export .link{font-size:14px}
+.export .link:hover{color:#555e69}
+#savings .lead,#inquiry .lead{max-width:465px;margin-bottom:36px}
+output{font-size:20px;font-weight:500}
+#kms{color:var(--yellow)}
+input[type=range]{width:100%;cursor:pointer;margin:18px 0 0;accent-color:var(--yellow)}
+#savings small{color:var(--muted)}
+details{margin-top:27px;color:var(--muted);font-size:15px}
+summary{cursor:pointer;width:fit-content}
+summary:hover{color:var(--ink)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#rates .fields{margin-top:20px}
+#saving{font:700 clamp(36px,3.6vw,60px) var(--display);letter-spacing:-.055em;color:var(--yellow);margin-bottom:25px}
+.bar{height:10px;background:#292d34;margin:13px 0 24px}
+.bar i{background:#858c96}
+.electric i{background:var(--yellow)}
+#ebike{background:#191d24}
+.ebTabs button{font:600 17px var(--display);padding:11px 20px;border-bottom:2px solid #fff3;color:var(--muted)}
+.ebTabs button[aria-pressed=true]{color:var(--yellow);border-color:var(--yellow)}
+.ebStage{grid-template-columns:1.28fr 1fr;gap:7%}
+.ebStage figure{background:linear-gradient(136deg,#f2f3f4,#a4abb2);padding:6% 4%;position:relative}
+.ebStage figure svg{width:100%}
+.tyre{stroke-width:26}
+.knob{stroke-width:22}
+[data-ebike=fat] .tyre{stroke-width:38}
+[data-ebike=fat] .knob{stroke-width:43}
+[data-ebike=urban] .fatBike,[data-ebike=fat] .folding{display:none}
+#bikeName{letter-spacing:-.022em;font-size:clamp(48px,5vw,90px);transform:skew(-10deg);margin:8px 0 21px}
+#bikeType{color:var(--yellow);font-weight:700}
+#bikeCopy{font-size:18px;max-width:405px;color:#d1d5db}
+#bikeSpec{margin:24px 0 35px;color:#bac2cf;font-size:14px}
+#inquiry{background:linear-gradient(120deg,#0d1014,#171b23)}
+.contact button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:21px 2px;border-bottom:1px solid #ffffff45;font-weight:620;font-size:clamp(19px,1.6vw,28px);transition:color .2s}
+.contact button:first-child{border-top:1px solid #ffffff45}
+.contact button:hover,.contact .ico{color:var(--yellow)}
+.contact .ico{width:25px;height:25px}
+footer{padding:48px 0;background:#090b0e;color:var(--muted);font-size:14px}
+footer .split+.split{margin-top:25px}
+footer .mono{font-size:12px;letter-spacing:.04em}
+footer details{font-size:13px}
+footer p{margin-top:10px;max-width:810px}
+dialog{position:fixed;transform:translateX(var(--slide,0%));margin:0 0 0 auto;inset:0;width:min(530px,100%);max-width:100%;height:100dvh;max-height:none;overflow:auto;background:var(--surface);color:var(--ink);padding:54px 38px 36px;border:0;border-left:1px solid var(--line);overscroll-behavior:contain}
+dialog::backdrop{background:rgba(2,4,8,.75)}
+body:has(dialog[open]){overflow:hidden}
+.close{position:absolute;top:16px;right:16px;padding:10px}
+.close svg{width:23px;height:23px}
+dialog h3{margin:0 0 30px}
+dialog .note{margin:4px 0 20px}
+dialog select,dialog input:not([type=radio],[type=range]){height:50px;margin:6px 0 17px}
+#confirmation>.ico{width:60px;height:60px;color:var(--yellow);margin:60px 0 20px}
+#confirmation strong{font-size:24px}
+#sunraToast{white-space:pre-line;margin:16px 0;overflow-wrap:anywhere}
+#steps{list-style:none;padding:0;margin:36px 0}
+#steps li{padding:18px 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:20px;color:var(--muted)}
+#steps b{font:500 19px var(--mono)}
+#steps strong{display:block;font-size:18px}
+#steps .active{color:var(--yellow)}
+#steps .complete{color:var(--ink)}
+#steps svg{margin-left:auto;color:var(--green)}
+#simulate:disabled{background:#535962;color:white;cursor:progress;border-color:transparent}
+#toast{position:fixed;z-index:25;bottom:24px;left:50%;transform:translateX(-50%);background:#ecf0f4;color:#0e1116;padding:14px 20px;box-shadow:0 14px 44px #0006;border-radius:4px;font-weight:600;font-size:15px;max-width:90vw;width:max-content}
+#sheet{display:none}
+@media(max-height:790px) and (min-width:1001px){
+ :root{--head:70px}
+ .models{margin-top:36px}
+ .rig{max-width:95vh}
+ .actions{margin-top:26px}
+ .visualTools{bottom:5%}
+ h1{margin:9px 0 12px}
+}
+@media(max-width:1180px){
+ :root{--pad:4vw}
+ nav{gap:22px}
+ .tools{gap:17px}
+ .brand svg{width:136px}
+ .actions .btn{padding:0 16px;gap:12px}
+ .metricGrid>div{padding-left:1.55vw}
+ .metricGrid dt{font-size:13px;gap:7px}
+ .metricGrid dt svg{width:19px}
+ #live dt{font-size:10px;letter-spacing:0}
+ .columns{gap:5%}
+ .models{max-width:350px}
+ .visual{right:-3%;width:66%}
+}
+@media(max-width:1000px){
+ :root{--head:66px}
+ nav{display:none;height:auto;position:absolute;top:100%;left:0;width:100%;background:#0e1116;padding:12px var(--pad) 25px;box-shadow:0 19px 28px #0006}
+ nav.open{display:block}
+ nav a{padding:12px 0}
+ #menu{display:block}
+ .scene{height:510px}
+ .visual{width:63%}
+ .intro{width:44%}
+ h1{font-size:9vw}
+ #tagline{font-size:17px}
+ .actions{gap:8px;margin-top:24px}
+ .actions .btn{min-height:48px;font-size:14px;gap:9px;padding:0 12px}
+ .models{margin-top:35px}
+ .models button{font-size:14px;padding:11px 2px}
+ .metricGrid{grid-template-columns:repeat(3,1fr);gap:26px 0;padding:34px 0}
+ .metricGrid>div:nth-child(4){padding-left:0;border-left:0}
+ .metricGrid>div{padding-left:4vw}
+ .metricGrid dd{margin-top:7px}
+ canvas{height:41px}
+ .columns{gap:42px;grid-template-columns:1fr}
+ #savings .lead,#inquiry .lead{max-width:100%}
+ .ebStage{grid-template-columns:1fr 1fr;gap:4%}
+ .block{padding:72px 0}
+ .lead{font-size:16px}
+ h2{font-size:38px}
+ #inquiry .lead{margin-bottom:0}
+}
+@media(max-width:740px){
+ :root{--pad:5.1vw;--head:62px}
+ .brand svg{width:115px;height:27px}
+ .tools{gap:16px}
+ #lang{font-size:12px}
+ #lang .ico{display:none}
+ .tools .btn{font-size:12px;min-height:34px;gap:8px;padding:0 10px}
+ .tools .btn svg{width:15px}
+ .stage{background:radial-gradient(ellipse 85% 39% at 53% 51%,#515861,#292f37 45%,transparent 96%),#0d1014}
+ .floor{top:58%;bottom:15%;mask-image:linear-gradient(transparent,#000 45%,transparent)}
+ .scene{height:auto;display:flex;flex-direction:column;padding:36px 0 26px}
+ .intro{display:contents}
+ .intro>*{z-index:2}
+ .classline{font-size:10px;gap:10px}
+ .slashes{height:11px;width:22px;background-size:8px;background-image:linear-gradient(90deg,var(--yellow) 0 5px,transparent 5px)}
+ h1{font-size:min(18.5vw,99px);margin:7px 0 8px;line-height:1.05}
+ #tagline{font-size:16px;text-align:center}
+ .visual{position:relative;width:108%;max-width:560px;height:auto;right:auto;order:1;margin:18px 0 10px}
+ .rig{margin:0;max-width:100%}
+ #dial{opacity:.36}
+ .point:before,.point:after{width:25px;height:25px}
+ .point svg{width:14px!important}
+ #popover{left:10%;bottom:0;padding:14px 18px;font-size:13px}
+ .visualTools{position:relative;order:2;bottom:auto;gap:13px;justify-content:center;margin:5px 0 12px}
+ .finish{font-size:10px}
+ #blue{font-size:12px;padding-left:12px}
+ .models{order:3;margin:0;width:100%;max-width:none}
+ .models button{font-size:15px;padding:12px 0}
+ .actions{order:4;width:100%;margin-top:22px}
+ .actions .btn{padding:0 7px;font-size:15px;flex:1}
+ .actions .btn:first-child{flex:1.3}
+ .metricGrid{padding:23px 0 26px;gap:21px 0;grid-template-columns:1fr 1.18fr 1fr}
+ .metricGrid>div{padding-left:3vw}
+ .metricGrid dt{font-size:11px;line-height:1.25;gap:5px}
+ .metricGrid dt svg{width:16px;height:18px}
+ .metricGrid dd{font-size:25px}
+ .metricGrid small{margin-left:3px}
+ #spBat{font-size:19px}
+ #live dt{font-size:9px;letter-spacing:0;gap:4px;line-height:1.4}
+ #live dt:before{width:5px;height:5px}
+ #live button{position:absolute;right:0;bottom:0;z-index:2}
+ #live{position:relative}
+ #live button svg{width:14px;height:14px}
+ #readout{left:auto;right:0}
+ canvas{height:32px;width:calc(100% - 12px)}
+ .block{padding:60px 0}
+ h2{font-size:clamp(27px,7.25vw,36px)}
+ .heading{align-items:start;flex-direction:column;gap:14px;margin-bottom:26px}
+ .heading .link{font-size:14px;color:var(--muted)}
+ .note{font-size:13px}
+ th,td{font-size:clamp(11px,3.2vw,15px);padding:15px 3px;text-align:center;letter-spacing:-.035em}
+ th:first-child{font-size:12px;width:24%}
+ th button{font-size:clamp(12px,3.3vw,16px);justify-content:center}
+ th button:after{display:none}
+ .rail{width:84%;margin:8px auto 0}
+ .lead{font-size:15px;margin-top:15px}
+ #subsidy .columns{margin-top:32px}
+ .choice span{font-size:13px;height:48px}
+ .price{padding:24px 18px}
+ .price dl>div,.price>.split{font-size:14px}
+ #total{flex-wrap:wrap}
+ #pNet{font-size:28px;margin-left:auto}
+ .columns{gap:32px}
+ .ebStage{grid-template-columns:1fr}
+ .ebTabs{width:100%;gap:0}
+ .ebTabs button{flex:1;font-size:15px}
+ #bikeName{font-size:46px;margin-bottom:10px}
+ #bikeCopy{font-size:16px}
+ #bikeSpec{margin:14px 0 22px;font-size:12px}
+ .contact button{font-size:17px;padding:17px 0}
+ footer .split+.split{align-items:start;flex-direction:column;gap:12px}
+ dialog{padding:48px 21px 24px}
+ dialog input:not([type=radio],[type=range]),dialog select{padding-left:10px}
+ .fields{gap:9px}
+ :lang(en) .metricGrid dt{font-size:10px}
+}
+@media(max-width:380px){
+ .tools{gap:9px}
+ .brand svg{width:98px}
+ .metricGrid dt svg{display:none}
+ #live dt{font-size:8px}
+ #live button svg{display:block}
+ .metricGrid dd{font-size:22px}
+ #spBat{font-size:17px}
+ .visualTools{gap:8px}
+ .price dl>div{font-size:12px}
+ .actions .btn{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:after,*:before{animation:none!important;transition:none!important}
+}
+@media print{
+ :root{color-scheme:light}
+ body{color:#101317;background:white}
+ body>*:not(#sheet){display:none!important}
+ #sheet{display:block;padding:8mm}
+ #sheet h2{font-size:30px;padding:24px 0;border-bottom:2px solid}
+ #sheet div{display:flex;justify-content:space-between;border-bottom:1px solid #aaa;padding:12px 0}
+ #sheet p{margin:24px 0;font-size:13px}
+}
 
-    /* Flagship Metallic Stage Hero */
-    .hero {
-      padding: 68px 0 60px; border-bottom: 1px solid var(--line);
-      background: radial-gradient(70% 60% at 75% 35%, rgba(232, 93, 42, 0.14) 0%, rgba(11, 13, 17, 0) 70%);
-    }
-    .hero-grid { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 44px; align-items: center; }
-    h1 {
-      font-family: var(--font-display); font-size: clamp(34px, 4.4vw, 54px);
-      line-height: 1.14; letter-spacing: -0.025em; margin: 0 0 18px; text-wrap: balance;
-    }
-    .hero-lead { color: var(--muted); font-size: 16.5px; max-width: 50ch; margin: 0 0 28px; }
-    .model-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
-    .m-tab {
-      background: var(--surface); color: var(--muted); border: 1px solid var(--line);
-      padding: 9px 16px; border-radius: 6px; font-family: var(--font-display);
-      font-size: 13.5px; font-weight: 600; transition: all .18s;
-    }
-    .m-tab.active { background: #fff; color: var(--bg); border-color: #fff; }
+@media(min-width:741px){
+ [data-model=hawk] h1{font-size:min(7.85vw,133px)}
+ [data-model=robos] h1{font-size:min(8.55vw,146px)}
+}
+@media(min-width:1001px) and (max-height:810px){
+ .block{padding:72px 0}
+ #subsidy{padding-top:55px}
+ #subsidy .columns{margin-top:30px}
+ #subsidy h2{font-size:38px}
+ #subsidy .lead{margin-top:12px}
+ .price{padding:32px}
+ .controls .note{margin-top:14px}
+ .controls select{margin-bottom:16px}
+}
+@media(min-width:1181px) and (min-height:811px){
+ #subsidy{padding-top:clamp(68px,5vw,94px)}
+ #subsidy .columns{margin-top:36px}
+}
 
-    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn-fire {
-      background: var(--accent); color: #fff; border: none; border-radius: 8px;
-      padding: 13px 24px; font-size: 15px; font-weight: 600;
-    }
-    .btn-wire {
-      background: transparent; color: #fff; border: 1px solid var(--line); border-radius: 8px;
-      padding: 13px 22px; font-size: 15px; font-weight: 600;
-    }
-    .btn-wire:hover { border-color: #fff; }
-
-    /* 3D Render Showcase Pedestal */
-    .stage-box {
-      background: linear-gradient(160deg, #171D28 0%, #0D1017 100%);
-      border: 1px solid var(--line); border-radius: 16px; padding: 28px;
-      position: relative; overflow: hidden;
-    }
-    .stage-top {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;
-    }
-    .stage-model { font-family: var(--font-display); font-size: 26px; font-weight: 700; }
-    .stage-class { font-family: var(--font-mono); font-size: 12px; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 4px; }
-    .stage-canvas {
-      height: 230px; border-radius: 12px;
-      background: radial-gradient(ellipse at 50% 78%, rgba(232,93,42,0.22) 0%, rgba(255,255,255,0.03) 48%, transparent 72%), #0A0C10;
-      border: 1px solid rgba(255,255,255,0.07);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      margin-bottom: 22px; padding: 16px;
-    }
-    .spec-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
-    }
-    .spec-box {
-      background: rgba(255,255,255,0.04); border: 1px solid var(--line);
-      border-radius: 10px; padding: 14px 12px;
-    }
-    .spec-num { font-family: var(--font-display); font-size: 21px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
-    .spec-lbl { font-size: 12px; color: var(--muted); margin-top: 3px; }
-
-    /* Sections */
-    section { padding: 72px 0; border-bottom: 1px solid var(--line); }
-    h2 {
-      font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 36px);
-      margin: 0 0 10px; letter-spacing: -0.02em; line-height: 1.25;
-    }
-    .sec-lead { color: var(--muted); max-width: 60ch; margin: 0 0 36px; font-size: 15.5px; }
-
-    /* Subsidy Calculator */
-    .calc-panel {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-      padding: 32px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center;
-    }
-    .calc-group { margin-bottom: 18px; }
-    .calc-group label { display: block; font-size: 13.5px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
-    .calc-group select {
-      width: 100%; background: var(--bg); color: #fff; border: 1px solid var(--line);
-      border-radius: 8px; padding: 12px 14px; font-size: 15px; font-family: inherit;
-    }
-    .price-summary {
-      background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 24px;
-    }
-    .p-line { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
-    .p-final { display: flex; justify-content: space-between; align-items: baseline; padding-top: 16px; }
-    .p-final strong { font-family: var(--font-display); font-size: 30px; color: var(--accent); font-variant-numeric: tabular-nums; }
-
-    /* Sub-Lineup: E-Bike Section */
-    .ebike-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-    .ebike-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-      padding: 26px; display: flex; justify-content: space-between; gap: 20px; align-items: center;
-    }
-    .ebike-spec { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); margin-top: 8px; }
-
-    /* Dealer & Test Ride Inquiry */
-    .inq-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 36px; align-items: start; }
-    .inq-form {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px;
-    }
-    .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .f-col { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-    .f-col label { font-size: 13.5px; font-weight: 600; color: var(--muted); }
-    .f-col input, .f-col select {
-      background: var(--bg); color: #fff; border: 1px solid var(--line);
-      border-radius: 8px; padding: 11px 13px; font-size: 15px; font-family: inherit;
-    }
-    .toast {
-      margin-top: 14px; padding: 13px 15px; border-radius: 8px;
-      background: var(--accent-soft); color: #FFB79D; font-size: 14px; font-weight: 600; display: none;
-    }
-
-    footer { padding: 38px 0; font-size: 13.5px; color: var(--muted); }
-    .foot-wrap { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
-
-    @media (max-width: 960px) {
-      .hero-grid, .calc-panel, .ebike-grid, .inq-grid { grid-template-columns: 1fr; }
-      nav { display: none; }
-    }
-    @media (max-width: 600px) {
-      .container { padding: 0 16px; }
-      .spec-grid { grid-template-columns: repeat(2, 1fr); }
-      .f-row { grid-template-columns: 1fr; }
-    }
-  </style>
+</style>
 </head>
 <body>
-  <header>
-    <div class="container nav-wrap">
-      <a href="#" class="brand">
-        <span class="brand-en">SUNRA</span>
-        <span class="brand-kr">주식회사 선라코리아</span>
-      </a>
-      <nav>
-        <a href="#flagship">전기오토바이</a>
-        <a href="#subsidy">정부보조금 계산</a>
-        <a href="#ebike">전기자전거</a>
-        <a href="#inquiry">시승 · 대리점 문의</a>
-      </nav>
-      <button class="nav-btn" onclick="document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})">시승 · 구매 상담</button>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <symbol id="word" viewBox="0 0 159 30">
+  <g fill="currentColor" fill-rule="evenodd">
+  <path d="M30 1H8Q1 1 1 8v4q0 6 7 6h13v4H1v7h22q7 0 7-7v-4q0-6-7-6H10V8h20Z"/>
+  <path d="M33 1h9v20h12V1h9v20q0 8-8 8H41q-8 0-8-8ZM66 29V1h10l13 16V1h8v28h-9L74 12v17ZM100 1h23q7 0 7 7v5q0 5-6 6l7 10h-11l-7-11v-5h8V8h-12v21h-9ZM130 29l11-28h11l7 28h-9l-1-5h-9l-2 5ZM142 18h6l-2-10Z"/>
+  </g>
+ </symbol>
+ <symbol id="logo" viewBox="0 0 206 40">
+  <path fill="#ffc400" d="M0 23L17 2h35L39 14H21L11 23Zm49-6L31 38H0l12-12h17l9-9Z"/>
+  <use href="#word" x="64" y="4" width="142" height="32" transform="skewX(-12)"/>
+ </symbol>
+ <symbol id="upRight" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+ <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></symbol>
+ <symbol id="bars" viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+ <symbol id="speed" viewBox="0 0 24 24"><path d="M2.9 19A10 10 0 1 1 21 19ZM12 4v2m7 1-2 2M5 7l2 2m-5 5h2m16 0h2m-9.2-.9L17 9"/><circle cx="12" cy="14" r="1.6"/></symbol>
+ <symbol id="range" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h9a3 3 0 1 1 0 6H6a3 3 0 1 0 0 6h9"/></symbol>
+ <symbol id="boltIcon" viewBox="0 0 24 24"><path d="M14 1 4 14h7l-1 9 10-14h-7Z"/></symbol>
+ <symbol id="battery" viewBox="0 0 24 24"><rect x="1" y="6" width="19" height="12" rx="2"/><path d="M23 10v4M5 10v4m4-4v4m4-4v4"/></symbol>
+ <symbol id="hill" viewBox="0 0 24 24"><path d="M2 20h20V9L2 20ZM3 13l15-9m-6 0h6v6"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 4 19 12 6 20Z"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+ <symbol id="print" viewBox="0 0 24 24"><path d="M6 7V2h12v5M6 17H2V7h20v10h-4M6 13h12v9H6zm11-3h1"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m3 12 6 6L21 6"/></symbol>
+ <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v5m10-5v5M3 11h18m-11 5 2 2 4-4"/></symbol>
+</defs></svg>
+<header>
+ <div class="wrap navbar split">
+  <a href="#flagship" class="brand" aria-label="SUNRA KOREA"><svg><use href="#logo"/></svg></a>
+  <nav id="navigation">
+   <a href="#flagship" aria-current="location" data-en="E-Moto">전기오토바이</a>
+   <a href="#performance" data-en="Compare">모델 비교</a>
+   <a href="#subsidy" data-en="Subsidies">정부보조금 계산</a>
+   <a href="#ebike" data-en="E-Bikes">전기자전거</a>
+   <a href="#inquiry" data-en="Dealers">대리점 문의</a>
+  </nav>
+  <div class="row tools">
+   <button id="lang" class="row" aria-label="Switch language"><i data-i="globe"></i><span>KR</span></button>
+   <button class="btn" data-inq="ride"><span data-en="Book a ride">시승 · 구매 상담</span><i data-i="upRight"></i></button>
+   <button id="menu" aria-label="메뉴" aria-expanded="false" aria-controls="navigation"><i data-i="bars"></i></button>
+  </div>
+ </div>
+</header>
+<main>
+<section id="flagship">
+ <div class="stage">
+  <div class="mesh"></div><div class="floor"></div><div class="grain"></div>
+  <div class="wrap scene">
+   <div class="intro">
+    <div class="classline row"><i class="slashes"></i><span id="stClass">HIGH-SPEED E-MOTO</span></div>
+    <h1 class="racer"><span id="stName">RS-7000</span></h1>
+    <p id="tagline">도심을 지배하는 차세대 전기오토바이</p>
+    <div class="row actions">
+     <a href="#subsidy" class="btn"><span data-en="Get a price">실구매가 계산하기</span><i data-i="arrow"></i></a>
+     <button class="btn outline" data-inq="ride"><i data-i="calendar"></i><span data-en="Test ride">시승 신청</span></button>
     </div>
-  </header>
-
-  <main>
-    <section class="hero" id="flagship">
-      <div class="container hero-grid">
-        <div>
-          <h1>도심을 지배하는 차세대 전기오토바이 플래그십</h1>
-          <p class="hero-lead">
-            주식회사 선라코리아의 전기오토바이 주력 전환을 위한 하이엔드 다크·메탈릭 쇼룸 시안입니다. 보유하신 3D 제품 렌더링 에셋을 전면에 배치하고 핵심 주행 스펙과 정부 보조금 실구매가를 즉각 전달합니다.
-          </p>
-          <div class="model-tabs" role="tablist">
-            <button class="m-tab active" onclick="pickModel('rs7000', this)">RS-7000 플래그십</button>
-            <button class="m-tab" onclick="pickModel('robos', this)">ROBO-S 퍼포먼스</button>
-            <button class="m-tab" onclick="pickModel('hawk', this)">HAWK-LI 도심형</button>
-          </div>
-          <div class="cta-row">
-            <a href="#subsidy" class="btn-fire">보조금 적용 실구매가 계산</a>
-            <a href="#inquiry" class="btn-wire">전국 대리점 · 시승 신청</a>
-          </div>
-        </div>
-
-        <div class="stage-box">
-          <div class="stage-top">
-            <div class="stage-model" id="stName">SUNRA RS-7000</div>
-            <div class="stage-class" id="stClass">HIGH-SPEED E-MOTO</div>
-          </div>
-          <div class="stage-canvas">
-            <svg width="260" height="124" viewBox="0 0 260 124" fill="none" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="3D 제품 렌더링 배치 슬롯">
-              <circle cx="58" cy="88" r="26" stroke="#94A3B8" stroke-width="3"/>
-              <circle cx="58" cy="88" r="10" stroke="#E85D2A" stroke-width="2"/>
-              <circle cx="202" cy="88" r="26" stroke="#94A3B8" stroke-width="3"/>
-              <circle cx="202" cy="88" r="10" stroke="#E85D2A" stroke-width="2"/>
-              <path d="M58 88 L108 54 L168 54 L202 88"/>
-              <path d="M96 44 L146 44 L178 28 L194 34" stroke="#E85D2A" stroke-width="2.6"/>
-              <path d="M108 54 L126 88 L168 54"/>
-              <path d="M174 28 L188 88"/>
-            </svg>
-            <div class="mono" style="font-size:12px; color:var(--muted); margin-top:8px;" id="stHint">3D RENDERING ASSET STAGE · RS-7000 METALLIC GRAPHITE</div>
-          </div>
-          <div class="spec-grid">
-            <div class="spec-box"><div class="spec-num" id="spTop">95 km/h</div><div class="spec-lbl">최고속도</div></div>
-            <div class="spec-box"><div class="spec-num" id="spRange">135 km</div><div class="spec-lbl">1회 충전 주행</div></div>
-            <div class="spec-box"><div class="spec-num" id="spMotor">5,000 W</div><div class="spec-lbl">정격·피크 출력</div></div>
-            <div class="spec-box"><div class="spec-num" id="spBat">Dual 72V</div><div class="spec-lbl">탈착식 리튬팩</div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="subsidy">
-      <div class="container">
-        <h2>2026 전기이륜차 정부보조금 실구매가 시뮬레이터</h2>
-        <p class="sec-lead">모델과 구매 유형(일반·배달·소상공인)을 선택하면 예상 보조금 차감 후 자부담 금액을 즉시 산출합니다.</p>
-        <div class="calc-panel">
-          <div>
-            <div class="calc-group">
-              <label for="calcModel">주력 전기오토바이 모델</label>
-              <select id="calcModel" onchange="calcSubsidy()">
-                <option value="4490000|1950000">RS-7000 플래그십 (권장소비자가 449만 원)</option>
-                <option value="3790000|1750000">ROBO-S 퍼포먼스 (권장소비자가 379만 원)</option>
-                <option value="2890000|1400000">HAWK-LI 도심형 (권장소비자가 289만 원)</option>
-              </select>
-            </div>
-            <div class="calc-group">
-              <label for="calcType">구매자 보조금 우대 유형</label>
-              <select id="calcType" onchange="calcSubsidy()">
-                <option value="1.0">일반 개인 구매 (국비+지방비 기본 지원)</option>
-                <option value="1.1">배달용 · 소상공인 추가 지원 (+10% 국비 가산)</option>
-                <option value="1.2">기존 내연기관 이륜차 폐차 전환 (+20만 원 추가)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="price-summary">
-            <div class="p-line"><span>차량 권장소비자가</span><span class="mono" id="pMsrp">4,490,000원</span></div>
-            <div class="p-line"><span>예상 정부·지자체 보조금</span><span class="mono" style="color:#7DD3A8;" id="pSub">-1,950,000원</span></div>
-            <div class="p-final">
-              <span style="font-weight:700;">예상 실구매가</span>
-              <strong id="pNet">2,540,000원</strong>
-            </div>
-            <p style="font-size:12px; color:var(--muted); margin:10px 0 0;">* 지자체별 공고 단가에 따라 최종 보조금은 달라질 수 있으며, 상담 시 대리점이 서류 대행을 지원합니다.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="ebike">
-      <div class="container">
-        <h2>전기자전거 서브 라인업 (E-Bike Collection)</h2>
-        <p class="sec-lead">전기오토바이 주력 포지셔닝을 유지하면서, 출퇴근·레저 수요를 위한 전기자전거 라인업을 정돈된 서브 섹션으로 연결합니다.</p>
-        <div class="ebike-grid">
-          <article class="ebike-card">
-            <div>
-              <h3 style="margin:0 0 6px; font-size:20px;">SUNRA URBAN-F20 폴딩 E-Bike</h3>
-              <p style="margin:0; font-size:14.5px; color:var(--muted);">차량 트렁크 적재가 가능한 경량 알루미늄 폴딩 프레임과 PAS 5단계 주행 지원</p>
-              <div class="ebike-spec">350W BRUSHLESS · 48V 15Ah · MAX 90km PAS</div>
-            </div>
-            <a href="#inquiry" class="btn-wire" style="flex-shrink:0; padding:10px 16px; font-size:13.5px;">상세 문의</a>
-          </article>
-          <article class="ebike-card">
-            <div>
-              <h3 style="margin:0 0 6px; font-size:20px;">SUNRA FAT-X 올터레인 E-Bike</h3>
-              <p style="margin:0; font-size:14.5px; color:var(--muted);">20×4.0 광폭 팻타이어와 유압 디스크 브레이크로 도심·비포장 겸용 안정 주행</p>
-              <div class="ebike-spec">500W HIGH-TORQUE · 48V 20Ah · DUAL SUSPENSION</div>
-            </div>
-            <a href="#inquiry" class="btn-wire" style="flex-shrink:0; padding:10px 16px; font-size:13.5px;">상세 문의</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="inquiry" style="border-bottom:none;">
-      <div class="container inq-grid">
-        <div>
-          <h2>시승 예약 및 전국 대리점 개설 문의</h2>
-          <p class="sec-lead">개인 구매·보조금 대행 상담부터 법인 B2B 납품·지역 대리점 파트너십까지 담당 팀이 신속히 안내합니다.</p>
-          <div style="border-top:1px solid var(--line); padding-top:18px; font-size:14.5px; color:var(--muted);">
-            <div style="margin-bottom:8px;"><strong style="color:#fff;">3D 렌더링 최적화</strong> — 고해상도 WebP·지연 로딩으로 모바일에서도 즉시 렌더링</div>
-            <div><strong style="color:#fff;">보조금 서류 원스톱</strong> — 신청서·전입 확인·출고 등록까지 대리점 연동 UX</div>
-          </div>
-        </div>
-
-        <form class="inq-form" id="sunraForm">
-          <div class="f-row">
-            <div class="f-col"><label for="sName">성함 / 업체명</label><input id="sName" type="text" placeholder="홍길동" required /></div>
-            <div class="f-col"><label for="sTel">연락처</label><input id="sTel" type="tel" placeholder="010-0000-0000" required /></div>
-          </div>
-          <div class="f-row">
-            <div class="f-col">
-              <label for="sType">문의 구분</label>
-              <select id="sType">
-                <option>전기오토바이 구매 · 보조금 상담</option>
-                <option>시승 체험 예약</option>
-                <option>법인 B2B / 배달 대량 도입</option>
-                <option>지역 대리점 개설 문의</option>
-              </select>
-            </div>
-            <div class="f-col">
-              <label for="sModel">관심 모델</label>
-              <select id="sModel">
-                <option>RS-7000 플래그십</option>
-                <option>ROBO-S 퍼포먼스</option>
-                <option>HAWK-LI 도심형</option>
-                <option>전기자전거 (URBAN-F20 / FAT-X)</option>
-              </select>
-            </div>
-          </div>
-          <button type="submit" class="btn-fire" style="width:100%;">시승 · 구매 상담 접수하기</button>
-          <div class="toast" id="sunraToast"></div>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container foot-wrap">
-      <div><strong style="color:#fff;">주식회사 선라코리아 (SUNRA KOREA)</strong> · 전기오토바이 주력 전환 메인 리뉴얼 전용 시안</div>
-      <div class="mono" style="font-size:12.5px;">CRAFTED BY WEBINSTUDIO · IMWEB READY</div>
+    <div class="models" role="group" aria-label="SUNRA">
+     <button data-key="rs7000" aria-pressed="true">RS-7000</button><button data-key="robos" aria-pressed="false">ROBO-S</button><button data-key="hawk" aria-pressed="false">HAWK-LI</button>
     </div>
-  </footer>
+   </div>
+   <div class="visual">
+    <div class="rig">
+     <svg id="dial" viewBox="0 0 1020 830" aria-hidden="true" fill="none" stroke="#d8e0ea">
+      <g transform="translate(519 424)" opacity=".52">
+       <circle r="342" stroke-width=".8" stroke-dasharray="1 6"/><circle r="310" stroke-width=".8" stroke-dasharray="420 13 276 16"/>
+       <circle r="297" stroke-width="8" stroke-dasharray="1 9.37"/><circle r="297" stroke-width="18" stroke-dasharray="1 50.84"/>
+       <circle r="250" stroke-width=".7" opacity=".6"/><path d="M-470 0H470M0-403V390" stroke-width=".7" stroke-dasharray="5 6"/>
+       <path d="M-372-210h16m-8-8v16M374-210h16m-8-8v16M-465 65h16m-8-8v16M411-63h16m-8-8v16"/>
+      </g>
+     </svg>
+     <div class="shadow"></div>
+     <svg class="reflection" viewBox="0 0 1000 565" aria-hidden="true"><use href="#machine"/></svg>
+     <svg viewBox="0 0 1000 565" id="moto" role="img" aria-label="SUNRA" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="titan" x2=".24" y2="1">
+  <stop stop-color="#f5f7fc"/><stop offset=".05" stop-color="#969ea6"/><stop offset=".24" stop-color="#4c535c"/><stop offset=".55" stop-color="#22272d"/><stop offset=".85" stop-color="#090c0f"/><stop offset="1" stop-color="#353a40"/>
+ </linearGradient>
+ <linearGradient id="edge" x2=".12" y2=".96"><stop stop-color="#f6f8ff"/><stop offset=".15" stop-color="#555b63"/><stop offset=".5" stop-color="#1b1e23"/><stop offset=".9" stop-color="#070809"/><stop offset="1" stop-color="#60666b"/></linearGradient>
+ <linearGradient id="rim" x2=".7" y2=".9"><stop stop-color="#a3a9b0"/><stop offset=".26" stop-color="#282c31"/><stop offset=".52" stop-color="#07080a"/><stop offset=".82" stop-color="#42464a"/><stop offset="1" stop-color="#101215"/></linearGradient>
+ <linearGradient id="steel" x2="1" y2=".32"><stop stop-color="#20232a"/><stop offset=".26" stop-color="#d0d4dd"/><stop offset=".45" stop-color="#4c4f53"/><stop offset=".64" stop-color="#292c30"/><stop offset=".85" stop-color="#9a9da1"/><stop offset="1" stop-color="#33363b"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="0"><stop stop-color="#39270a"/><stop offset=".25" stop-color="#b57815"/><stop offset=".42" stop-color="#fee192"/><stop offset=".56" stop-color="#bf8215"/><stop offset=".84" stop-color="#6d4108"/><stop offset="1" stop-color="#eeaf2e"/></linearGradient>
+ <linearGradient id="paint" x1=".2" y1="0" x2=".6" y2=".96"><stop stop-color="var(--paintHi)"/><stop offset=".1" stop-color="var(--paint)"/><stop offset=".36" stop-color="var(--paintMid)"/><stop offset=".65" stop-color="#242931"/><stop offset=".97" stop-color="#0c0f14"/><stop offset="1" stop-color="#353a41"/></linearGradient>
+ <linearGradient id="flash" x1=".75" x2=".28" y2="1"><stop stop-color="#fff28d"/><stop offset=".25" stop-color="var(--stripe)"/><stop offset=".7" stop-color="var(--stripe)"/><stop offset="1" stop-color="#b77c00"/></linearGradient>
+ <linearGradient id="seat" x2="0" y2="1"><stop stop-color="#595c60"/><stop offset=".14" stop-color="#25272c"/><stop offset=".35" stop-color="#14151a"/><stop offset="1" stop-color="#030405"/></linearGradient>
+ <radialGradient id="rubber"><stop offset=".71" stop-color="#050607"/><stop offset=".75" stop-color="#323437"/><stop offset=".78" stop-color="#0e0e0e"/><stop offset=".89" stop-color="#101113"/><stop offset=".95" stop-color="#212327"/><stop offset=".99" stop-color="#08090a"/><stop offset="1" stop-color="#161819"/></radialGradient>
+ <linearGradient id="tyreLight" x1=".3" x2=".6" y2=".86"><stop stop-color="#c6ccd3" stop-opacity=".46"/><stop offset=".12" stop-color="#71777d" stop-opacity=".25"/><stop offset=".5" stop-color="#151619" stop-opacity="0"/><stop offset="1" stop-color="#010101" stop-opacity=".89"/></linearGradient>
+ <pattern id="carbon" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path fill="#fff" opacity=".085" d="M0 0h3v4H0zM3 4h4v3H3z"/></pattern>
+ <pattern id="mesh" width="7" height="6" patternUnits="userSpaceOnUse"><path fill="#080b0f" stroke="#33363a" stroke-width=".8" d="M0 0h7L3 6H0Z"/></pattern>
+ <filter id="glint" x="-40%" y="-100%" width="180%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+ <g id="bolt"><circle r="5" fill="#050607"/><path fill="url(#steel)" d="M-4 0l2-3.5h4L4 0 2 3.5h-4Z"/><circle r="1.8" fill="#121316"/></g>
+ <g id="spoke">
+  <path d="M-13 8L-12-25 -4-66Q-2-86-26-95L-15-100Q-3-95 3-80L24-100 33-94Q7-79 6-60L9 0Z" fill="url(#rim)" stroke="#070808" stroke-width="2"/>
+  <path d="M-9-15L-1-61Q0-77 23-96M-20-95Q-6-89-1-76" stroke="#9299a1" stroke-width="1.3" opacity=".63" fill="none"/>
+ </g>
+ <g id="tread"><path d="M-14-124Q-12-136 4-140M-8-121Q-4-130 13-136" fill="none" stroke="#060707" stroke-width="2.8"/><path d="M-12-126Q-8-135 4-139" stroke="#55585a" fill="none" stroke-width=".9"/></g>
+ <g id="wheel">
+  <circle r="119" stroke="url(#rubber)" stroke-width="42" fill="none"/>
+  <path fill="url(#rubber)" fill-rule="evenodd" d="M140 0a140 140 0 1 0-280 0 140 140 0 1 0 280 0M98 0a98 98 0 1 0-196 0 98 98 0 1 0 196 0"/>
+  <circle r="119" stroke="url(#tyreLight)" stroke-width="42" fill="none"/>
+  <g id="treads"></g>
+  <g fill="none">
+   <circle r="138" stroke="url(#tyreLight)" stroke-width="3"/><circle r="119" stroke="#5e6267" opacity=".3" stroke-dasharray="1 2" stroke-width="4"/>
+   <circle r="114" stroke="#0b0c0c" stroke-width="2"/><circle r="105" stroke="url(#rim)" stroke-width="18"/>
+   <circle r="108" stroke="#030406" stroke-width="6"/><circle r="108" stroke="var(--stripe)" stroke-width="2.5" stroke-dasharray="180 7 8 4 8 4 9 119.3"/>
+   <circle r="101" stroke="#17191b" stroke-width="6"/><circle r="97" stroke="#7a8189" stroke-width="1"/>
+  </g>
+  <g id="spokes"></g>
+  <circle r="25" fill="url(#steel)"/><circle r="22" fill="#0a0c0e"/>
+ </g>
+ <g id="rotor">
+  <circle r="60" fill="none" stroke="#08090b" stroke-width="24"/><circle r="61" fill="none" stroke="url(#steel)" stroke-width="19"/>
+  <circle r="68" fill="none" stroke="#a7abb1" stroke-width="1.5"/><circle r="58" stroke="#3f4245" fill="none" stroke-width="1"/>
+  <g id="rotorArms"></g><g id="holes"></g>
+  <circle r="23" fill="url(#titan)"/><circle r="17" fill="#050609" stroke="#3a3d40" stroke-width="3"/><circle r="9" fill="url(#steel)"/>
+ </g>
+ <g id="hole"><circle cx="62" r="2.6"/><circle cx="66" cy="5" r="2.1"/><circle cx="57" cy="-4" r="2.1"/></g>
+ <g id="brake"><path d="M15-6L53-18 56-6 43-4 30 6 50 16 46 24 17 14Z" fill="#17191b" stroke="#4b4e54"/><use href="#bolt" x="50" y="-12"/></g>
+ <g id="spring"><path d="M-14 0L14 4" stroke="#050504" stroke-width="8"/><path d="M-14 0L14 4" stroke="url(#flash)" stroke-width="5"/></g>
+ <g id="fork">
+  <rect width="20" height="237" x="-10" y="-244" fill="url(#steel)"/>
+  <rect x="-13" y="-245" width="26" height="126" fill="url(#gold)"/>
+  <path d="M-15-138h30v17h-30zM-16-207h32v21h-32zM-14-250h28v7h-28z" fill="url(#rim)"/>
+  <path d="M-15-83h30L20 0 7 16h-17l-8-12-8-36h10Z" fill="url(#rim)" stroke="#050607" stroke-width="2"/>
+  <path d="M-9-75H9L11-19H-4Z" fill="#111419"/><circle r="14" fill="#0c0e10" stroke="url(#steel)" stroke-width="3"/><use href="#bolt" transform="scale(2)"/>
+ </g>
+</defs>
+<g id="machine" stroke-linejoin="round" stroke-linecap="round">
+ <!-- wheels, brake hardware and rear cradle -->
+ <use href="#wheel" x="188" y="414"/><use href="#wheel" x="832" y="414"/>
+ <use href="#rotor" transform="translate(832 414) scale(1.08)"/>
+ <use href="#rotor" transform="translate(188 414) scale(.81)"/>
+ <path fill="#0a0c0e" d="M83 285Q211 217 312 320L375 457 351 456Q303 209 83 285Z"/>
+ <path fill="url(#titan)" d="M124 262Q232 218 316 297L369 371 344 365Q291 234 124 268Z"/>
+ <path d="M112 270Q215 219 301 304L270 266Q205 228 112 270" fill="url(#carbon)"/>
+ <g id="tagBracket"><path d="M72 155L119 178 84 228 45 247 31 282 12 284 31 231 78 210Z" fill="url(#rim)" stroke="#080a0c" stroke-width="4"/>
+ <path d="M28 222l36-4 5 9-39 6Z" fill="#301413"/><path d="M32 222l22 1" stroke="#e65435" stroke-width="3"/></g>
+ <path fill="url(#rim)" d="M79 146L372 207 467 324 344 325 255 244 157 208Z"/>
+ <path d="M143 184L276 232 326 299 229 229Z" fill="#080a0d" stroke="#44474a"/>
+ <g transform="translate(301 251) rotate(-34)"><rect x="-9" width="18" height="135" fill="url(#steel)"/><g id="coil"></g></g>
+ <path d="M183 393L408 344 429 406 191 435Q142 430 183 393" stroke="#06080a" stroke-width="8" fill="url(#titan)"/>
+ <path d="M178 404L332 367 363 387 325 406 189 429Z" fill="#030406" stroke="url(#steel)" stroke-width="2"/>
+ <path d="M213 402L319 379 341 389 213 416Z" fill="url(#rim)"/>
+ <path d="M190 435L393 413" stroke="#0b0c0d" stroke-width="11"/><path d="M190 434L393 412" stroke="#626366" stroke-width="5" stroke-dasharray="4 4"/>
+ <circle cx="188" cy="414" r="17" fill="url(#steel)"/><circle cx="188" cy="414" r="13" fill="#090b0d"/><use href="#bolt" transform="translate(188 414) scale(2.2)"/>
+ <path d="M230 393l45-10-13 8-43 9Z" fill="var(--stripe)"/>
+ <!-- head stock, steering, mudguard -->
+ <path d="M678 155L724 221Q697 243 672 359L598 347 591 176Z" fill="#080b0e"/>
+ <path d="M646 209L701 238 667 347 610 340Z" fill="url(#mesh)" stroke="#424449" stroke-width="3"/>
+ <g fill="none" stroke="#0a0c0e" stroke-width="6">
+  <path d="M640 125C751 135 715 355 778 382Q817 418 784 450"/>
+  <path d="M698 181C754 241 694 360 781 393"/>
+ </g>
+ <use href="#fork" transform="translate(832 414) rotate(-26)"/>
+ <path d="M689 370Q707 291 761 273L809 262Q896 252 953 322L895 303Q837 284 791 310L762 320 727 364Z" fill="url(#paint)" stroke="#0a0b0b" stroke-width="3"/>
+ <path d="M751 290Q857 227 951 320L874 283 803 284Z" fill="url(#titan)"/>
+ <path d="M758 298Q819 274 887 293L819 288 787 302Z" fill="var(--stripe)"/>
+ <path d="M694 353L745 304 781 299 756 320 725 361 689 371Z" fill="url(#carbon)"/>
+ <path d="M750 330L792 310 818 390 799 385 784 342 754 350Z" fill="url(#rim)" stroke="#151618" stroke-width="3"/>
+ <use href="#bolt" x="778" y="327"/>
+ <path d="M758 387L779 383 796 409 789 444 766 457 751 446 746 415Z" fill="url(#edge)" stroke="#08090a" stroke-width="3"/>
+ <path d="M760 397l11-2 4 43-14 4Z" fill="#101317"/><use href="#bolt" x="758" y="394"/><use href="#bolt" x="775" y="441"/>
+ <!-- motor, skid plate, battery and footrests -->
+ <path d="M319 219L572 142 706 198 673 326 612 451 467 473 371 450 336 395 382 342Z" fill="#06080a" stroke="#17191d" stroke-width="5"/>
+ <path d="M349 262L448 270 498 363 461 450 378 424Z" fill="url(#rim)"/>
+ <circle cx="413" cy="373" r="67" fill="url(#edge)" stroke="#050607" stroke-width="6"/>
+ <circle cx="413" cy="373" r="55" fill="url(#carbon)" stroke="#474c50" stroke-width="3"/>
+ <circle cx="413" cy="373" r="44" fill="url(#seat)" stroke="#090a0c" stroke-width="4"/>
+ <circle cx="413" cy="373" r="32" fill="#080a0c" stroke="#373c42" stroke-width="2"/>
+ <g id="motorBolts" transform="translate(413 373)"></g>
+ <path d="M399 376L423 359 413 371H430L400 390 411 376Z" fill="var(--stripe)"/>
+ <path d="M365 428L519 441 655 367 618 466 439 486 380 463Z" fill="url(#paint)" stroke="#06080a" stroke-width="3"/>
+ <path d="M397 459L619 431 642 407 615 468 440 486Z" fill="url(#carbon)"/>
+ <path d="M417 465L629 433 607 459 445 477Z" fill="url(#flash)"/>
+ <path d="M449 474L571 455 557 469 462 481Z" fill="#0d1013"/>
+ <path d="M280 238L337 237 425 305 382 330 350 375 320 357 341 307Z" fill="url(#titan)" stroke="#0b0c0f" stroke-width="4"/>
+ <path d="M322 277L400 306 367 317Z" fill="#080b0c"/>
+ <path d="M339 330L357 343 335 392 280 386 305 370 323 367Z" fill="url(#steel)" stroke="#101112" stroke-width="3"/>
+ <path d="M337 348L331 376 320 376Z" fill="#0e0f11"/>
+ <use href="#bolt" x="341" y="340"/><use href="#bolt" x="350" y="364"/>
+ <path d="M270 383L322 383 319 396H272Z" fill="url(#titan)" stroke="#070808" stroke-width="3"/>
+ <path d="M276 387h35" stroke="#9a9e9f" stroke-width="5" stroke-dasharray="2 3"/>
+ <path d="M258 232l17 6-49 56-25-5Z" fill="url(#rim)" stroke="#090b0b" stroke-width="3"/>
+ <path d="M222 258l14 2-20 25-36-6 1-6 26-1Z" fill="url(#titan)"/>
+ <!-- split saddle and floating tail -->
+ <g id="tail">
+ <path d="M52 130L141 121 184 135 249 173 355 197 403 178 386 225 237 219 106 169Z" fill="url(#seat)" stroke="#090a0b" stroke-width="3"/>
+ <path d="M48 130Q113 111 153 124L210 151 188 158 84 140Z" fill="url(#seat)"/>
+ <path d="M210 161Q262 192 304 191L391 184 410 191 377 209 264 208Z" fill="url(#seat)" stroke="#0a0b0b" stroke-width="3"/>
+ <path d="M229 182Q287 210 376 191" stroke="#7a7a7b" fill="none" stroke-width="1.3" stroke-dasharray="3 3"/>
+ <path d="M29 127L158 145 262 198 376 211 419 265 292 250 154 199 50 158Z" fill="url(#paint)" stroke="#070909" stroke-width="3"/>
+ <path d="M30 127L167 144 268 201 128 159Z" fill="url(#titan)"/>
+ <path d="M42 139L181 170 254 208 176 190Z" fill="url(#flash)"/>
+ <path d="M44 149L117 173 66 167Z" stroke="#fa4935" stroke-width="4" fill="#a8130c"/>
+ <path d="M131 177L279 219 366 224 399 256 260 241Z" fill="url(#carbon)"/>
+ <path d="M237 215L280 229 329 232 344 245 274 236Z" fill="#070808"/>
+ <path d="M275 213L363 223 390 251 349 233Z" fill="url(#edge)"/>
+ <text class="racer" id="tailName" fill="#e9edef" font-size="13" transform="translate(155 165) rotate(20) skewX(-13)">RS-7000</text>
+ </g>
+ <!-- bars, mirrors and laminated screen -->
+ <path d="M635 162L604 104 617 96 663 140 709 156 691 201Z" fill="url(#rim)" stroke="#090a0c" stroke-width="5"/>
+ <path d="M681 157L735 61 749 50" stroke="#090b0e" stroke-width="7" fill="none"/>
+ <path d="M735 64L741 38 794 35 801 45 766 61Z" fill="url(#rim)" stroke="#121415" stroke-width="2"/>
+ <g class="sportScreen"><path d="M657 146L696 55Q706 48 721 60Q769 88 842 169L766 169Z" fill="url(#rim)" fill-opacity=".81" stroke="url(#titan)" stroke-width="3"/>
+ <path d="M696 56Q740 62 840 171L800 139Z" fill="#bec6ca" opacity=".36"/>
+ <path d="M681 93L717 120 735 148 695 139Z" fill="#07090c"/>
+ </g><path d="M689 129L653 62 621 48" fill="none" stroke="#060809" stroke-width="9"/>
+ <path d="M683 116L654 61 624 47" fill="none" stroke="#8a8e91" stroke-width="1.8"/>
+ <path d="M654 61Q640 24 582 33L576 40 603 68 641 70Z" fill="url(#paint)" stroke="#101114" stroke-width="3"/>
+ <path d="M582 36Q626 31 645 51L600 44Z" fill="url(#titan)"/>
+ <path d="M548 108L628 104 665 118 652 132 593 120 554 122Z" fill="url(#titan)" stroke="#090b0d" stroke-width="3"/>
+ <path d="M552 115L607 112" stroke="#0a0a0b" stroke-width="11" stroke-dasharray="2 2"/>
+ <path d="M579 98L623 91 654 112" fill="none" stroke="#212329" stroke-width="6"/>
+ <path d="M620 97L630 90 644 103 633 115Z" fill="#090b0c"/><path d="M625 98l6-4 4 4" stroke="#c14224" stroke-width="3"/>
+ <!-- satin tank and lower aero vanes -->
+ <path d="M353 210L398 159Q425 124 487 116L543 115Q572 119 602 145L659 196 539 264 425 251Z" fill="url(#paint)" stroke="#07090b" stroke-width="3"/>
+ <path d="M367 197Q425 114 502 116L555 119 589 138 525 128 446 143Z" fill="url(#titan)"/>
+ <path d="M380 194L441 154 525 137 596 148 451 172 418 205Z" fill="url(#rim)" opacity=".86"/>
+ <path d="M395 188L452 165 571 145 476 166 426 198Z" fill="#d6dde5" opacity=".35"/>
+ <path d="M369 201L425 217 509 264 443 310 370 257 288 231 356 232Z" fill="url(#edge)" stroke="#090a0c" stroke-width="3"/>
+ <path d="M376 218L450 249 479 276 443 295Z" fill="url(#mesh)"/>
+ <path d="M369 217L440 249 466 284 431 261Z" fill="url(#steel)"/>
+ <path d="M396 211L478 192 555 182 474 207 453 224Z" fill="url(#flash)"/>
+ <path d="M460 231L539 191 623 203 671 306 631 422 473 443 437 411 487 364Z" fill="url(#edge)" stroke="#050608" stroke-width="4"/>
+ <path d="M450 414L504 387 644 307 617 417 483 448Z" fill="url(#mesh)"/>
+ <g id="aero">
+  <path d="M473 354L675 276 632 403 487 442 537 376Z" fill="url(#paint)" stroke="#08090b" stroke-width="3"/>
+  <path d="M494 429L612 346 677 293 652 355 606 403Z" fill="url(#flash)"/>
+  <path d="M521 421L662 341 637 380 596 408Z" fill="url(#rim)"/>
+  <path d="M510 406L653 289 640 330 577 383Z" fill="#060809"/>
+  <path d="M471 403L549 328 661 284 611 304 543 372Z" fill="url(#titan)"/>
+ </g>
+ <!-- nose, fairing, racing livery and LED -->
+ <g class="sportNose"><path d="M558 191L685 125Q767 130 829 164L887 205 872 232 803 273 736 254 688 267 627 290Z" fill="url(#paint)" stroke="#090b0e" stroke-width="3"/>
+ <path d="M655 162L698 116 798 150 883 200 790 175 718 175Z" fill="url(#titan)"/>
+ <path d="M696 119L809 156 870 195 756 145Z" fill="url(#flash)"/>
+ <path d="M665 161L711 131 821 176 748 163Z" fill="url(#rim)"/>
+ </g><path d="M504 211L620 164 717 151 767 187 720 224 685 289 543 354 450 374 487 318 427 246Z" fill="url(#paint)" stroke="#0a0b0e" stroke-width="3"/>
+ <path d="M431 246L615 162 718 150 638 181 491 246Z" fill="url(#titan)"/>
+ <path d="M436 245L541 201 639 177 499 240Z" fill="#d5dbe1" opacity=".32"/>
+ <path d="M481 254L607 191 702 162 635 195 511 256Z" fill="url(#flash)"/>
+ <path d="M713 154L768 186 704 210 626 227Z" fill="url(#rim)"/>
+ <path d="M472 279L486 315 453 369 535 344 681 287 690 250 624 299 538 320Z" fill="url(#carbon)"/>
+ <path d="M447 377L533 322 702 253 674 302 583 330Z" fill="url(#flash)"/>
+ <path d="M466 371L684 284 670 304 553 347Z" fill="#090b0e"/>
+ <path d="M438 390L551 351 670 309 646 330 526 362Z" fill="url(#titan)"/>
+ <path d="M655 218L707 202 683 246 640 262Z" fill="#07090a" stroke="#42464a" stroke-width="1.4"/>
+ <path d="M661 222L692 212 687 219 658 231ZM654 237L685 226 681 232 651 244Z" fill="url(#rim)"/>
+ <g transform="translate(500 299) rotate(-20) skewX(-14) scale(.93)"><use href="#word" width="159" height="30" color="#f2f3f4"/></g>
+ <g class="sportNose"><path d="M698 251L750 193 839 207 878 219 811 259 759 256Z" fill="#030405" stroke="#272a2e" stroke-width="3"/>
+ <path d="M693 249L745 216 799 252 780 271Z" fill="url(#paint)"/>
+ <path d="M738 198L813 204 873 216 812 239 788 225Z" fill="url(#steel)"/>
+ <path d="M739 198L811 213 875 215 813 234Z" fill="#171a1e"/>
+ <path id="led" d="M748 200L812 214 878 212 848 223 807 225Z" fill="#fff"/>
+ <use href="#led" filter="url(#glint)"/>
+ <path d="M761 191L812 189 890 207 867 214 806 211Z" fill="url(#paint)"/>
+ <path d="M819 245L881 221 870 236 810 267 778 265Z" fill="url(#edge)"/>
+ <path d="M686 255L787 266 719 269Z" fill="var(--stripe)"/>
+ <use href="#bolt" x="469" y="256"/><use href="#bolt" x="625" y="198"/><use href="#bolt" x="559" y="327"/><use href="#bolt" x="610" y="436"/><use href="#bolt" x="744" y="243"/></g>
+<g class="streetFront">
+  <path d="M673 154L722 117 788 162 804 216 762 259 697 246 666 196Z" fill="url(#rim)" stroke="#06080b" stroke-width="3"/>
+  <path d="M687 157L733 122 794 161 741 171Z" fill="url(#titan)"/>
+  <path d="M638 189L692 141 744 165 702 268 666 291 692 214Z" fill="url(#paint)" stroke="#101317" stroke-width="3"/>
+  <path d="M655 190L698 156 740 166 727 176 699 168Z" fill="var(--stripe)"/>
+  <path d="M737 245L759 260 800 229 791 213Z" fill="url(#paint)" stroke="#0e1116" stroke-width="4"/>
+  <path d="M701 191L726 179 702 237 682 254Z" fill="url(#mesh)"/>
+  <g transform="translate(792 201) rotate(-24)">
+   <ellipse rx="41" ry="50" fill="url(#edge)" stroke="#090c10" stroke-width="4"/>
+   <ellipse cx="14" rx="30" ry="48" fill="url(#rim)"/>
+   <ellipse cx="20" rx="23" ry="43" fill="#101215" stroke="#a4abb2" stroke-width="3"/>
+   <ellipse cx="21" rx="16" ry="35" stroke="white" fill="none" stroke-width="5"/>
+   <ellipse cx="21" rx="16" ry="35" stroke="white" fill="none" stroke-width="5" filter="url(#glint)"/>
+   <path d="M3-3H39V3H3Z" fill="#f3f5f8"/>
+  </g>
+ </g>
+ <g class="tourScreen">
+  <path d="M677 137L666 16Q680 0 710 20L822 164 767 145Z" fill="url(#rim)" stroke="url(#steel)" stroke-width="2.5" opacity=".89"/>
+  <path d="M670 18Q693 8 706 22L788 127 705 49Z" fill="#d2d7dc" opacity=".3"/>
+  <path d="M670 148L705 98 822 163 879 202 758 159Z" fill="url(#paint)" stroke="#131518" stroke-width="2"/>
+  <path d="M697 117L701 103 840 181Z" fill="#1a1c22"/>
+  <path d="M466 343L640 290 672 271 632 348 580 379 534 406 482 427 550 354Z" fill="url(#paint)" stroke="#0d1013" stroke-width="3"/>
+  <path d="M557 349L667 282 657 309 543 372Z" fill="#101215"/>
+  <path d="M639 310L564 357 576 340Z" fill="#ffc400"/>
+ </g>
+</g>
+<g id="xray" fill="none" stroke="var(--yellow)" stroke-width="1.8">
+ <rect x="472" y="222" width="153" height="166" rx="12" transform="rotate(-12 550 300)"/>
+ <path id="cells" transform="rotate(-12 550 300)"/>
+ <path d="M480 320H423L411 334M380 373L188 414M587 220L622 134 669 111" stroke-dasharray="6 5" stroke-width="3"/>
+ <circle cx="413" cy="373" r="36"/><circle cx="188" cy="414" r="27"/>
+ <path d="M188 445v109m644-109v109M188 528H832M180 535l16-14m628 14 16-14M409 373V75h84M832 414h153M790 35h195M976 35v379" stroke-width="1"/>
+</g>
+</svg>
+     <button class="point" id="batteryPoint" data-tip="battery" aria-label="배터리"><i data-i="plus"></i></button>
+     <button class="point" id="motorPoint" data-tip="motor" aria-label="모터"><i data-i="plus"></i></button>
+     <button class="point" id="drivePoint" data-tip="drive" aria-label="주행 성능"><i data-i="plus"></i></button>
+    </div>
+    <aside id="popover" hidden><button aria-label="닫기"><i data-i="close"></i></button><strong></strong><p></p></aside>
+   </div>
+   <div class="visualTools">
+    <span class="finish row" id="stHint">METALLIC GRAPHITE</span>
+    <button id="blue" class="row" aria-pressed="false"><span data-en="Blueprint">설계도 보기</span><i></i></button>
+   </div>
+  </div>
+ </div>
+ <div class="metrics">
+  <dl class="wrap metricGrid">
+   <div><dt class="row"><i data-i="speed"></i><span data-en="Top speed">최고속도</span></dt><dd><span id="spTop">95</span><small>km/h</small></dd></div>
+   <div><dt class="row"><i data-i="range"></i><span data-en="Range per charge">1회 충전 주행거리</span></dt><dd><span id="spRange">135</span><small>km</small></dd></div>
+   <div><dt class="row"><i data-i="boltIcon"></i><span data-en="Rated / peak power">정격·피크 출력</span></dt><dd><span id="spMotor">5,000</span><small>W</small></dd></div>
+   <div><dt class="row"><i data-i="battery"></i><span data-en="Lithium pack">탈착식 리튬팩</span></dt><dd id="spBat">Dual 72V</dd></div>
+   <div><dt class="row"><i data-i="hill"></i><span data-en="Gradeability*">등판능력*</span></dt><dd><span id="spHill">30</span><small>%</small></dd></div>
+   <div id="live"><dt class="row">LIVE TELEMETRY<button aria-label="일시 정지" id="pauseBtn"><i data-i="pause"></i></button></dt>
+    <dd><canvas id="trace" tabindex="0" aria-label="모의 주행 데이터"></canvas><span id="readout"></span></dd>
+   </div>
+  </dl>
+ </div>
+</section>
+<section id="performance" class="block">
+ <div class="wrap">
+  <div class="heading split">
+   <h2 data-en="Compare models">모델별 성능 비교</h2>
+   <a class="link" href="#subsidy"><span data-en="Estimate price">보조금 적용 실구매가 계산</span><i data-i="arrow"></i></a>
+  </div>
+  <table id="compare" aria-label="모델별 성능 비교"></table>
+  <p class="note" data-en="* Gradeability and live telemetry are illustrative. Range varies with riding conditions and load.">* 등판능력과 실시간 주행 데이터는 시연용 예시입니다. 실제 주행거리는 주행 환경과 적재량에 따라 달라집니다.</p>
+ </div>
+</section>
+<section class="block" id="subsidy">
+ <div class="wrap">
+  <h2><span class="yellow">2026</span> <span data-en="Electric motorcycle subsidies">전기이륜차 정부보조금</span><br><span data-en="Price simulator">실구매가 시뮬레이터</span></h2>
+  <p class="lead" data-en="Choose a model, region and buyer type to see your estimated out-of-pocket price.">모델과 거주 지역, 구매 유형을 선택하면 예상 보조금을 뺀 자부담 금액을 확인할 수 있습니다.</p>
+  <div class="columns">
+   <div class="controls">
+    <label for="calcModel" data-en="Motorcycle">전기오토바이 모델</label>
+    <select id="calcModel"></select>
+    <label for="region" data-en="Registration area">등록 지역</label>
+    <select id="region"></select>
+    <fieldset id="calcType">
+     <legend data-en="Buyer incentive">구매자 보조금 우대 유형</legend>
+     <div class="choice">
+      <label><input type="radio" name="type" value="normal" checked><span data-en="Individual">일반 개인</span></label>
+      <label><input type="radio" name="type" value="delivery"><span data-en="Delivery">배달용</span></label>
+      <label><input type="radio" name="type" value="owner"><span data-en="Small business">소상공인</span></label>
+      <label><input type="radio" name="type" value="scrap"><span data-en="Scrappage">폐차 전환</span></label>
+     </div>
+    </fieldset>
+    <p id="typeDesc"></p>
+    <p class="note" data-en="Proposal demo using sample regional amounts, not official rates. Check the local notice for actual eligibility and amounts. Dealers can help with paperwork.">제안 시연용 예시 단가로 계산합니다. 지역별 금액은 실제 공고와 다를 수 있으며, 지원 자격과 최종 금액은 지자체 공고를 확인해 주세요. 대리점에서 서류 대행을 지원합니다.</p>
+    <button class="link" id="documents"><span data-en="Preview the application process">보조금 서류 대행 절차 보기</span><i data-i="upRight"></i></button>
+   </div>
+   <div class="price">
+    <div class="split"><strong class="racer" id="quoteModel"></strong><span id="quoteArea"></span></div>
+    <dl>
+     <div><dt data-en="Retail price">차량 권장소비자가</dt><dd id="pMsrp"></dd></div>
+     <div><dt data-en="National + local base">국비 + 지방비 기본 지원</dt><dd id="base"></dd></div>
+     <div><dt data-en="Additional incentive">우대 유형 추가 지원</dt><dd id="extra"></dd></div>
+     <div class="discount"><dt data-en="Total subsidy">예상 정부·지자체 보조금</dt><dd id="pSub"></dd></div>
+    </dl>
+    <div id="total" aria-live="polite"><span data-en="Estimated price">예상 실구매가</span><strong id="pNet"></strong></div>
+    <button class="btn" data-inq="buy"><span data-en="Ask about this quote">이 견적으로 구매 상담</span><i data-i="upRight"></i></button>
+    <div class="export row"><button class="link" id="printBtn"><i data-i="print"></i><span data-en="Print / PDF">견적서 인쇄 / PDF</span></button><button id="csvBtn" class="link"><i data-i="down"></i>CSV</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="block" id="savings">
+ <div class="wrap columns">
+  <div>
+   <h2 data-en="Annual fuel savings">연간 연료비 절감액</h2>
+   <p class="lead" data-en="Compare energy costs for the same distance on a petrol scooter and your selected SUNRA.">같은 거리를 달릴 때 가솔린 스쿠터와 전기오토바이에 드는 비용을 비교해 보세요.</p>
+   <div class="split"><label for="distance" data-en="Monthly distance">월 주행거리</label><output for="distance" id="kms"></output></div>
+   <input type="range" id="distance" min="100" max="4000" value="1000" step="50">
+   <div class="split mono"><small>100 km</small><small>4,000 km</small></div>
+   <details id="rates">
+    <summary data-en="Adjust energy cost assumptions">연료비 계산 기준 변경</summary>
+    <div class="fields">
+     <label><span data-en="Petrol (KRW/L)">휘발유 단가 (원/L)</span><input type="number" min="1" max="9999" value="1700" id="gas" required></label>
+     <label><span data-en="Fuel economy (km/L)">스쿠터 연비 (km/L)</span><input type="number" min="1" max="200" value="35" id="economy" required></label>
+     <label><span data-en="Electricity (KRW/kWh)">충전 단가 (원/kWh)</span><input type="number" min="1" max="9999" value="300" id="electric" required></label>
+     <label><span data-en="Efficiency (km/kWh)">전비 (km/kWh)</span><input type="number" min="1" max="200" value="25" id="efficiency" required></label>
+    </div>
+    <button class="link" id="resetCost" data-en="Restore example rates">예시 단가로 초기화</button>
+   </details>
+  </div>
+  <div class="savingResult">
+   <div id="saving" aria-live="polite"></div>
+   <div class="split"><span data-en="Petrol scooter">가솔린 스쿠터</span><output id="gasCost"></output></div>
+   <div class="bar"><i></i></div>
+   <div class="split"><span id="savingModel"></span><output id="evCost"></output></div>
+   <div class="bar electric"><i></i></div>
+   <p class="note" id="formula"></p>
+  </div>
+ </div>
+</section>
+<section id="ebike" class="block">
+ <div class="wrap">
+  <div class="heading split"><h2 data-en="E-Bike Collection">전기자전거 라인업</h2>
+   <div class="row ebTabs"><button data-eb="urban" aria-pressed="true">URBAN-F20</button><button data-eb="fat" aria-pressed="false">FAT-X</button></div>
+  </div>
+  <div class="ebStage columns" data-ebike="urban">
+   <figure>
+    <svg viewBox="0 0 740 460" role="img" aria-label="SUNRA E-Bike">
+     <defs>
+      <g id="bikeRim">
+       <g id="wires"></g>
+       <circle r="113" fill="none" stroke="#141619" class="tyre"/>
+       <circle r="113" fill="none" stroke="#090a0b" class="knob" stroke-dasharray="5 3"/>
+       <circle r="100" fill="none" stroke="url(#rim)" stroke-width="10"/><circle r="95" fill="none" stroke="#080a0d" stroke-width="3"/>
+       <circle r="22" fill="url(#steel)" stroke="#171719" stroke-width="7"/>
+      </g>
+      <path id="wire" d="M0 0 30-93M0 0-30-93" stroke="#252629" stroke-width="1.2"/>
+     </defs>
+     <ellipse cx="370" cy="421" rx="346" ry="12" fill="#101218" opacity=".19" filter="url(#glint)"/>
+     <use href="#bikeRim" x="157" y="294"/><use href="#bikeRim" x="585" y="294"/>
+     <path d="M157 294L278 169 335 318Z" stroke="#111417" stroke-width="15" fill="none" stroke-linejoin="round"/>
+     <path d="M151 273L341 280Q389 311 339 352L151 315Q118 295 151 273Z" fill="none" stroke="#17191b" stroke-width="4"/>
+     <path d="M343 315L270 79M505 156L480 47H441" stroke="#17191a" stroke-width="15" fill="none"/>
+     <path d="M217 70Q240 54 272 65L326 76Q327 86 303 84L246 93Q215 92 217 70Z" fill="url(#seat)"/>
+     <path d="M284 133L338 315 515 179 502 139" stroke="#101317" stroke-width="30" fill="none" stroke-linejoin="round"/>
+     <path d="M508 148L585 294" stroke="url(#rim)" stroke-width="17"/>
+     <path d="M555 239L516 164" stroke="url(#steel)" stroke-width="15"/>
+     <g class="folding">
+      <path d="M276 147L323 296 513 158" stroke="#f5f5f4" stroke-width="37" fill="none" stroke-linejoin="round"/>
+      <path d="M285 156L327 292" stroke="#252627" stroke-width="28"/>
+      <path d="M399 220L422 253" stroke="#26282c" stroke-width="13"/>
+      <use href="#word" x="346" y="266" width="53" height="12" transform="rotate(-36 346 266)" color="#111"/>
+      <path d="M63 139H238L158 294 109 139M239 139L284 134" fill="none" stroke="#171a1c" stroke-width="7"/>
+     </g>
+     <g class="fatBike">
+      <path d="M287 143L504 137 340 312" fill="none" stroke="#111315" stroke-width="36" stroke-linejoin="round"/>
+      <path d="M336 309L505 144" stroke="#373c42" stroke-width="32"/>
+      <path d="M317 188L389 171" stroke="#121317" stroke-width="18"/><path d="M320 188L388 171" stroke="#ffbf00" stroke-width="20" stroke-dasharray="4 5"/>
+      <use href="#word" x="371" y="257" width="100" height="21" transform="rotate(-45 371 257)" color="#ffbf00"/>
+     </g>
+     <circle cx="339" cy="316" r="36" fill="url(#rim)" stroke="#17191b" stroke-width="6"/><circle cx="339" cy="316" r="24" fill="#101217" stroke="#777" stroke-width="3"/>
+     <path d="M338 316L372 376H395M370 376H354" stroke="#121317" stroke-width="11" fill="none"/>
+     <path d="M451 48Q550 33 516 147M447 59Q509 79 489 140" fill="none" stroke="#18191a" stroke-width="3"/>
+     <path d="M417 48H470" stroke="#0a0c0d" stroke-width="18"/><path d="M456 58L426 73" stroke="#1a1c1e" stroke-width="6"/>
+     <path d="M516 151L549 132H570V157H549Z" fill="#101114"/>
+    </svg>
+   </figure>
+   <article>
+    <div id="bikeType"></div>
+    <h3 id="bikeName" class="racer">URBAN-F20</h3>
+    <p id="bikeCopy"></p><p class="mono" id="bikeSpec"></p>
+    <button class="btn" data-inq="bike"><span data-en="Ask about this bike">상세 문의</span><i data-i="upRight"></i></button>
+   </article>
+  </div>
+ </div>
+</section>
+<section id="inquiry" class="block">
+ <div class="wrap columns">
+  <div><h2 data-en="Test rides &amp; nationwide dealer inquiries">시승 예약 및<br>전국 대리점 개설 문의</h2>
+  <p class="lead" data-en="Contact our team about a personal purchase, subsidy paperwork, fleet orders or a regional partnership.">개인 구매와 보조금 서류 대행부터 법인 B2B 납품과 지역 대리점 파트너십까지 담당 팀이 안내합니다.</p></div>
+  <div class="contact">
+   <button data-inq="ride"><span data-en="Book a test ride">시승 체험 예약</span><i data-i="upRight"></i></button>
+   <button data-inq="buy"><span data-en="Purchase &amp; subsidies">전기오토바이 구매 · 보조금 상담</span><i data-i="upRight"></i></button>
+   <button data-inq="b2b"><span data-en="Business &amp; delivery fleets">법인 B2B / 배달 대량 도입</span><i data-i="upRight"></i></button>
+   <button data-inq="dealer"><span data-en="Open a dealership">지역 대리점 개설 문의</span><i data-i="upRight"></i></button>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap">
+  <div class="split"><a href="#flagship" class="brand" aria-label="SUNRA"><svg><use href="#logo"/></svg></a><a class="link" href="#flagship">TOP <i data-i="upRight"></i></a></div>
+  <div class="split"><span data-en="SUNRA KOREA Co., Ltd. · Electric motorcycle showroom proposal">주식회사 선라코리아 (SUNRA KOREA) · 전기오토바이 주력 전환 메인 리뉴얼 전용 시안</span><span class="mono">CRAFTED BY WEBINSTUDIO · IMWEB READY</span></div>
+  <details><summary data-en="About this proposal">쇼룸 리뉴얼 제안 안내</summary>
+   <p data-en="This concept puts flagship motorcycles first, connecting specifications to estimated prices. Vector studies stand in for client 3D renders. High-resolution WebP and lazy loading are planned for mobile.">전기오토바이를 중심으로 핵심 주행 스펙과 보조금 적용 실구매가를 연결한 다크 메탈릭 쇼룸 시안입니다. 고객사 보유 3D 제품 렌더링 대신 시연용 벡터 이미지를 사용했습니다. 실제 렌더링은 고해상도 WebP와 지연 로딩으로 모바일에 최적화할 수 있습니다.</p>
+   <p data-en="A secondary e-bike collection serves commuting and leisure. The proposed dealer workflow covers application, residency checks and registration.">출퇴근·레저 수요를 위한 전기자전거 서브 라인업과 신청서 작성부터 전입 확인, 출고 등록까지 대리점에서 한 번에 지원하는 보조금 서류 대행 절차를 담았습니다.</p>
+  </details>
+ </div>
+</footer>
+<dialog id="inquiryModal" aria-labelledby="inqTitle">
+ <button class="close" aria-label="닫기"><i data-i="close"></i></button>
+ <h3 id="inqTitle" data-en="Contact SUNRA">시승 · 구매 상담</h3>
+ <form id="sunraForm">
+  <label for="sType" data-en="Inquiry type">문의 구분</label><select id="sType"></select>
+  <div class="fields">
+   <label><span data-en="Name / Business">성함 / 업체명</span><input id="sName" autocomplete="name" maxlength="48" required></label>
+   <label><span data-en="Phone">연락처</span><input id="sTel" type="tel" autocomplete="tel" maxlength="18" placeholder="010-0000-0000" required></label>
+  </div>
+  <label for="sModel" data-en="Model of interest">관심 모델</label><select id="sModel"></select>
+  <label for="sArea" data-en="City or district">희망 지역</label><input type="search" id="sArea" list="areas" maxlength="40" required>
+  <datalist id="areas"></datalist>
+  <div class="fields" id="booking">
+   <label><span data-en="Preferred date">시승 희망일</span><input type="date" id="sDate"></label>
+   <label><span data-en="Preferred time">희망 시간</span><select id="sTime"><option>10:00</option><option>12:00</option><option>14:00</option><option>16:00</option></select></label>
+  </div>
+  <p class="note" data-en="Demo only. Nothing is sent to a dealer and no actual booking will be made.">시연용 양식입니다. 입력 정보는 외부로 전송되지 않으며 실제 예약은 이루어지지 않습니다.</p>
+  <button class="btn" type="submit"><span data-en="Submit inquiry">시승 · 구매 상담 접수하기</span><i data-i="arrow"></i></button>
+ </form>
+ <div id="confirmation" hidden>
+  <i data-i="check"></i><strong data-en="Demo inquiry complete">상담 접수 완료 · 시연</strong><p id="sunraToast"></p><p class="note" data-en="In the live service, your nearest dealer would contact you to confirm. This demo sends no request.">실제 서비스에서는 가까운 공식 대리점에서 순차 연락드립니다. 이번 시연에서는 요청이 전송되지 않습니다.</p>
+  <button class="btn closeDone" data-en="Done">확인</button>
+ </div>
+</dialog>
+<dialog id="process" aria-labelledby="processTitle">
+ <button class="close" aria-label="닫기"><i data-i="close"></i></button>
+ <h3 id="processTitle" data-en="Dealer paperwork service">보조금 서류 원스톱</h3>
+ <p class="note" data-en="Preview the dealer-assisted workflow for this estimate.">현재 견적을 바탕으로 대리점의 서류 대행 과정을 시연합니다.</p>
+ <ol id="steps"></ol>
+ <button class="btn" id="simulate"><span data-en="Run simulation">절차 시뮬레이션 시작</span><i data-i="play"></i></button>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<article id="sheet"></article>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const icon=id=>'<svg class="ico" aria-hidden="true"><use href="#'+id+'"/></svg>';
+$$('[data-i]').forEach(el=>el.outerHTML=icon(el.dataset.i));
+function repeat(group,part,count,step='r',x=0){
+ let out='';
+ for(let n=0;n<count;n++){
+  const transform=step==='r'?'rotate('+360*n/count+') translate('+x+' 0)':'translate(0 '+(n*step)+')';
+  out+='<use href="#'+part+'" transform="'+transform+'"/>';
+ }
+ $(group).innerHTML=out;
+}
+repeat('#spokes','spoke',7);
+repeat('#treads','tread',44);
+repeat('#rotorArms','brake',8);
+repeat('#holes','hole',32);
+repeat('#motorBolts','bolt',8,'r',49);
+repeat('#coil','spring',11,9);
+$('#cells').setAttribute('d',Array.from({length:10},(_,i)=>'M482 '+(232+i*15)+'h133v11H482z').join(' '));
+repeat('#wires','wire',16);
+const MODELS={
+ rs7000:{name:'RS-7000',category:['플래그십','Flagship'],cls:'HIGH-SPEED E-MOTO',hint:'METALLIC GRAPHITE',tag:['도심을 지배하는 차세대 전기오토바이','Next-generation power for city streets.'],top:95,rng:135,mot:5000,bat:'Dual 72V',hill:30,msrp:4490000,base:1950000,eff:25},
+ robos:{name:'ROBO-S',category:['퍼포먼스','Performance'],cls:'URBAN PERFORMANCE',hint:'TITANIUM SILVER',tag:['일상의 속도를 바꾸는 도심형 퍼포먼스','Urban performance for everyday rides.'],top:80,rng:115,mot:3000,bat:'Dual 72V',hill:25,msrp:3790000,base:1750000,eff:30},
+ hawk:{name:'HAWK-LI',category:['도심형','Commuter'],cls:'COMMUTER COMPACT',hint:'MATTE OBSIDIAN',tag:['가볍게 출발하는 매일의 도심 주행','A compact ride for daily commutes.'],top:55,rng:85,mot:1800,bat:'60V 20Ah',hill:20,msrp:2890000,base:1400000,eff:35}
+};
+const bikes={
+ urban:{name:'URBAN-F20',category:['폴딩 E-Bike','Folding E-Bike'],desc:['차량 트렁크에 실을 수 있는 경량 알루미늄 폴딩 프레임과 PAS 5단계 주행 지원으로 출퇴근이 가벼워집니다.','A lightweight folding aluminum frame fits in the trunk. Five levels of pedal assist make commuting easier.'],spec:'350W BRUSHLESS · 48V 15Ah · MAX 90km PAS'},
+ fat:{name:'FAT-X',category:['올터레인 E-Bike','All-terrain E-Bike'],desc:['20×4.0 광폭 팻타이어와 유압 디스크 브레이크로 도심과 비포장도로에서 안정적으로 달립니다.','Wide 20×4.0 tires and hydraulic disc brakes give you control on city streets and unpaved roads.'],spec:'500W HIGH-TORQUE · 48V 20Ah · DUAL SUSPENSION'}
+};
+// Illustrative regional differences from the proposal baseline, in KRW.
+const regions={seoul:['서울','Seoul',0],busan:['부산','Busan',50000],gyeonggi:['경기','Gyeonggi',100000],gimhae:['김해·경남','Gimhae / Gyeongnam',150000],daegu:['대구','Daegu',-50000]};
+const buyer={
+ normal:['일반 개인 구매 · 국비와 지방비 기본 지원','Individual · national and local base subsidy'],
+ delivery:['배달용 · 국비 가산 시연 (기본 보조금의 10% 추가)','Delivery · 10% added to base subsidy'],
+ owner:['소상공인 · 국비 가산 시연 (기본 보조금의 10% 추가)','Small business · 10% added to base subsidy'],
+ scrap:['기존 내연기관 이륜차 폐차 전환 · 20만 원 추가 지원','Scrap a combustion motorcycle · extra KRW 200,000']
+};
+const inquiries={buy:['전기오토바이 구매 · 보조금 상담','Motorcycle purchase & subsidies'],ride:['시승 체험 예약','Test ride'],b2b:['법인 B2B / 배달 대량 도입','Business / delivery fleet'],dealer:['지역 대리점 개설 문의','Regional dealership'],bike:['전기자전거 상세 문의','E-bike inquiry']};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let lang=0,key='rs7000',eb='urban',motion=false,toastTimer,quote={},costs={},telemetryPaused=reduce.matches;
+const tr=(ko,en)=>lang?en:ko;
+const put=(id,str)=>$(id).textContent=str;
+const num=n=>Number(n).toLocaleString('ko-KR');
+const krw=n=>lang?'₩'+num(n):num(n)+'원';
+const modelName=m=>m.name+' '+m.category[lang];
+const model=()=>MODELS[key];
+const area=()=>regions[$('#region').value];
+const selectedType=()=>$('input[name=type]:checked').value;
+function toast(str){
+ clearTimeout(toastTimer);
+ const t=$('#toast');t.hidden=false;t.textContent=str;
+ if(motion)gsap.fromTo(t,{y:10},{y:0,duration:.25,overwrite:true});
+ toastTimer=setTimeout(()=>t.hidden=true,2400);
+}
+function animateState(target,offset=12){
+ if(!motion)return;
+ gsap.fromTo(target,{y:offset,clipPath:'inset(0 0 35% 0)'},{y:0,clipPath:'inset(0 0 0% 0)',duration:.42,ease:'power3.out',overwrite:true,clearProps:'clipPath,transform'});
+}
+function buildOptions(selector,dict,formatter){
+ const input=$(selector),previous=input.value;
+ input.replaceChildren(...Object.entries(dict).map(([k,v])=>new Option(formatter(v),k)));
+ if(previous in dict)input.value=previous;
+}
+function makeTable(){
+ const specs=[
+  ['최고속도','Top speed','top','km/h'],['1회 충전 주행거리','Range','rng','km'],
+  ['정격·피크 출력','Power','mot','W'],['탈착식 리튬팩','Battery','bat',''],
+  ['등판능력*','Gradeability*','hill','%'],['권장소비자가','Retail price','msrp','']
+ ];
+ const models=Object.values(MODELS);
+ let html='<thead><tr><th scope="col">'+tr('모델 선택','Choose')+'</th>';
+ for(const [id,m] of Object.entries(MODELS))html+='<th scope="col"><button data-key="'+id+'">'+m.name+'</button></th>';
+ html+='</tr></thead><tbody>';
+ for(const [ko,en,prop,unit] of specs){
+  html+='<tr><th scope="row">'+tr(ko,en)+'</th>';
+  for(const m of models){
+   const value=m[prop],max=unit?Math.max(...models.map(v=>v[prop])):0;
+   const text=unit?num(value)+' '+unit:prop==='bat'?value:krw(value);
+   html+='<td>'+text+(unit?'<span class="rail"><i style="width:'+value/max*100+'%"></i></span>':'')+'</td>';
+  }
+  html+='</tr>';
+ }
+ $('#compare').innerHTML=html+'</tbody>';
+}
+function pickModel(id,animate=true){
+ const changed=key!==id;
+ key=id;
+ const m=model();
+ $('#flagship').dataset.model=key;
+ $('#calcModel').value=key;
+ $('#moto').setAttribute('aria-label','SUNRA '+m.name+' · '+m.hint);
+ put('#stName',m.name);put('#stClass',m.cls);put('#stHint',m.hint);put('#tagline',m.tag[lang]);put('#tailName',m.name);
+ put('#spTop',m.top);put('#spMotor',num(m.mot));put('#spRange',m.rng);put('#spBat',m.bat);put('#spHill',m.hill);
+ $$('[data-key]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===key));
+ const col=Object.keys(MODELS).indexOf(key)+1;
+ $$('#compare tr').forEach(row=>[...row.cells].forEach((c,i)=>c.classList.toggle('selected',i===col)));
+ if(changed)$('#efficiency').value=m.eff;
+ closeTip();calcSubsidy(animate);calcSavings();drawTrace();
+ if(animate&&changed&&motion){
+  animateState('#stName,#tagline,.metricGrid>div:not(#live) dd');
+  gsap.fromTo('#moto',{xPercent:5,scale:.96},{xPercent:0,scale:1,duration:.65,ease:'power3.out',overwrite:true,clearProps:'transform'});
+  gsap.fromTo('.selected .rail i',{scaleX:.3},{scaleX:1,duration:.55,stagger:.05,overwrite:'auto'});
+ }
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-key]');
+ if(b)pickModel(b.dataset.key);
+ if(!e.target.closest('#popover,.point'))closeTip();
+ if(!e.composedPath().includes($('#menu'))&&$('#navigation').classList.contains('open'))menu(false);
+});
+$('#calcModel').onchange=e=>pickModel(e.target.value);
+function closeTip(){
+ $('#popover').hidden=true;
+ $$('.point').forEach(b=>{b.classList.remove('open');b.setAttribute('aria-expanded','false')});
+}
+$$('.point').forEach(b=>b.onclick=()=>{
+ const wasOpen=b.classList.contains('open');closeTip();
+ if(wasOpen)return;
+ const m=model();
+ const info={
+  battery:[m.bat,tr('탈착식 리튬팩으로 한 번 충전하면 최대 '+m.rng+'km까지 주행할 수 있습니다.','Removable lithium battery with up to '+m.rng+' km per charge.')],
+  motor:[num(m.mot)+' W',tr('모터 출력 기준입니다. 시연용 최대 등판능력은 '+m.hill+'%입니다.','Motor output with simulated gradeability of '+m.hill+'%.')],
+  drive:[m.top+' km/h',tr(m.name+'의 최고속도입니다. 도로와 적재 조건에 따라 실제 속도는 달라집니다.','Top speed for the '+m.name+'. Actual speed depends on the terrain and load.')]
+ }[b.dataset.tip];
+ put('#popover strong',info[0]);put('#popover p',info[1]);
+ b.classList.add('open');b.setAttribute('aria-expanded','true');$('#popover').hidden=false;
+ animateState('#popover');
+});
+$('#popover button').onclick=closeTip;
+$('#blue').onclick=()=>{
+ const on=$('#flagship').classList.toggle('blueprint');
+ $('#blue').setAttribute('aria-pressed',on);
+ if(motion)gsap.fromTo('#xray path',{strokeDashoffset:180},{strokeDashoffset:0,duration:.8,overwrite:true});
+};
+function calcSubsidy(animate=true){
+ const {msrp,base}=model(),type=selectedType(),regional=base+area()[2];
+ const sub=type==='scrap'?regional+200000:type==='normal'?regional:Math.round(regional*1.1);
+ const extra=sub-regional,net=Math.max(0,msrp-sub);
+ quote={msrp,regional,extra,sub,net};
+ put('#typeDesc',buyer[type][lang]);put('#quoteModel',model().name);put('#quoteArea',area()[lang]);
+ put('#pMsrp',krw(msrp));put('#base',krw(regional));put('#extra',krw(extra));put('#pSub','−'+krw(sub));put('#pNet',krw(net));
+ if(animate)animateState('#pNet',9);
+}
+$('#region').onchange=$('#calcType').onchange=()=>calcSubsidy();
+function calcSavings(){
+ const inputs=$$('#rates input');
+ put('#kms',num($('#distance').value)+' km');put('#savingModel','SUNRA '+model().name);
+ if(inputs.some(i=>!i.validity.valid)){
+  costs=null;
+  put('#saving',tr('단가와 효율을 확인하세요','Check your inputs'));
+  put('#formula',tr('단가는 1~9,999원, 연비와 전비는 1~200 사이 정수로 입력해 주세요.','Use whole numbers, 1–9,999 for prices and 1–200 for efficiency.'));
+  put('#gasCost','—');put('#evCost','—');
+  $$('.bar i').forEach(b=>b.style.width='0%');
+  return;
+ }
+ const [gas,economy,electric,eff]=inputs.map(el=>Number(el.value));
+ const distance=+$('#distance').value;
+ const gasCost=Math.round(distance*12*gas/economy),evCost=Math.round(distance*12*electric/eff);
+ const diff=gasCost-evCost,limit=Math.max(gasCost,evCost,1);
+ costs={gasCost,evCost,distance,diff};
+ put('#gasCost',krw(gasCost));put('#evCost',krw(evCost));
+ put('#saving',krw(Math.abs(diff))+tr(diff>=0?' 절감':' 추가',diff>=0?' saved':' extra'));
+ put('#formula',tr('시연 기준 · 연간 ','Example · ')+num(distance*12)+' km  /  '+krw(gas)+'/L · '+economy+' km/L  /  '+krw(electric)+'/kWh · '+eff+' km/kWh');
+ $$('.bar i').forEach((el,i)=>{
+  const width=(i?evCost:gasCost)*100/limit+'%';
+  if(motion)gsap.to(el,{width,duration:.35,ease:'power2.out',overwrite:true});else el.style.width=width;
+ });
+}
+$('#savings').oninput=calcSavings;
+$('#resetCost').onclick=()=>{
+ $$('#rates input').forEach(el=>el.value=el.defaultValue);
+ $('#efficiency').value=model().eff;calcSavings();
+};
+function quoteRows(){
+ const rows=[
+  [tr('모델','Model'),modelName(model())],[tr('등록 지역','Area'),area()[lang]],
+  [tr('구매 유형','Incentive'),buyer[selectedType()][lang]],
+  [tr('차량 권장소비자가','Retail price'),quote.msrp],[tr('기본 지원','Base subsidy'),quote.regional],
+  [tr('추가 지원','Extra support'),quote.extra],[tr('총 예상 보조금','Total subsidy'),quote.sub],
+  [tr('예상 실구매가','Estimated price'),quote.net]
+ ];
+ if(costs)rows.push([tr('월 주행거리','Monthly distance'),costs.distance+' km'],[tr('연간 가솔린 비용','Annual petrol'),costs.gasCost],[tr('연간 충전 비용','Annual charging'),costs.evCost],[tr('연간 절감액','Annual savings'),costs.diff]);
+ return rows;
+}
+function buildSheet(){
+ $('#sheet').innerHTML='<h2>SUNRA KOREA · '+tr('2026 예상 견적서','2026 Estimate')+'</h2>'+quoteRows().map(([k,v])=>'<div>'+k+'<strong>'+(typeof v==='number'?krw(v):v)+'</strong></div>').join('')+'<p>'+$('.controls .note').textContent+'</p><p>'+$('#formula').textContent+'</p>';
+}
+window.addEventListener('beforeprint',buildSheet);
+$('#printBtn').onclick=()=>{buildSheet();window.print()};
+$('#csvBtn').onclick=()=>{
+ const rows=[[tr('항목','Item'),tr('예시 금액(원) / 조건','Demo amount (KRW) / terms')],...quoteRows(),[tr('계산 기준','Assumptions'),$('#formula').textContent],[tr('안내','Note'),$('.controls .note').textContent]];
+ const csv=rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8;'}));
+ const a=document.createElement('a');a.href=url;a.download='SUNRA-'+model().name+'-2026.csv';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),3000);toast(tr('견적서 CSV 파일을 만들었습니다.','Quote CSV created.'));
+};
+function setBike(id,animate=true){
+ eb=id;const bike=bikes[id];
+ $('.ebStage').dataset.ebike=eb;
+ $$('[data-eb]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.eb===id));
+ put('#bikeName',bike.name);put('#bikeType','SUNRA '+bike.category[lang]);put('#bikeSpec',bike.spec);put('#bikeCopy',bike.desc[lang]);
+ if(animate&&motion){
+  animateState('.ebStage article');
+  gsap.fromTo('.ebStage figure svg',{xPercent:-6},{xPercent:0,duration:.55,ease:'power3.out',overwrite:true});
+ }
+}
+$$('[data-eb]').forEach(b=>b.onclick=()=>setBike(b.dataset.eb));
 
-  <script>
-    const MODELS = {
-      rs7000: { name:'SUNRA RS-7000', cls:'HIGH-SPEED E-MOTO', hint:'3D RENDERING ASSET STAGE · RS-7000 METALLIC GRAPHITE', top:'95 km/h', rng:'135 km', mot:'5,000 W', bat:'Dual 72V' },
-      robos:  { name:'SUNRA ROBO-S',  cls:'URBAN PERFORMANCE', hint:'3D RENDERING ASSET STAGE · ROBO-S TITANIUM SILVER',  top:'80 km/h', rng:'115 km', mot:'3,000 W', bat:'Dual 72V' },
-      hawk:   { name:'SUNRA HAWK-LI', cls:'COMMUTER COMPACT',  hint:'3D RENDERING ASSET STAGE · HAWK-LI MATTE OBSIDIAN', top:'55 km/h', rng:'85 km',  mot:'1,800 W', bat:'60V 20Ah' }
-    };
-    function pickModel(k, btn) {
-      document.querySelectorAll('.m-tab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const m = MODELS[k];
-      document.getElementById('stName').textContent = m.name;
-      document.getElementById('stClass').textContent = m.cls;
-      document.getElementById('stHint').textContent = m.hint;
-      document.getElementById('spTop').textContent = m.top;
-      document.getElementById('spRange').textContent = m.rng;
-      document.getElementById('spMotor').textContent = m.mot;
-      document.getElementById('spBat').textContent = m.bat;
-    }
-    function calcSubsidy() {
-      const [msrp, baseSub] = document.getElementById('calcModel').value.split('|').map(Number);
-      const mult = Number(document.getElementById('calcType').value);
-      const sub = mult === 1.2 ? baseSub + 200000 : Math.round(baseSub * mult);
-      const net = Math.max(0, msrp - sub);
-      document.getElementById('pMsrp').textContent = msrp.toLocaleString() + '원';
-      document.getElementById('pSub').textContent = '-' + sub.toLocaleString() + '원';
-      document.getElementById('pNet').textContent = net.toLocaleString() + '원';
-    }
-    calcSubsidy();
-    document.getElementById('sunraForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const nm = document.getElementById('sName').value.trim();
-      const mdl = document.getElementById('sModel').value;
-      const t = document.getElementById('sunraToast');
-      t.style.display = 'block';
-      t.textContent = `[접수 완료] ${nm}님의 ${mdl} 상담 요청이 접수되었습니다. 가까운 공식 대리점에서 순차 연락드립니다.`;
-    });
-  </script>
+const inquiry=$('#inquiryModal'),form=$('#sunraForm'),processDialog=$('#process');
+function openDrawer(d){
+ d.showModal();d.scrollTop=0;
+ if(motion)gsap.fromTo(d,{'--slide':'100%'},{'--slide':'0%',duration:.45,ease:'power3.out',overwrite:true});
+}
+$$('dialog').forEach(d=>{
+ d.querySelector('.close').onclick=()=>d.close();
+ d.onclick=e=>{if(e.target===d&&e.clientX<d.getBoundingClientRect().left)d.close()};
+});
+function bookingState(){
+ const ride=$('#sType').value==='ride';
+ $('#booking').hidden=!ride;$('#sDate').required=ride;
+ if($('#sType').value==='bike'&&!bikes[$('#sModel').value])$('#sModel').value=eb;
+ if($('#sType').value==='buy'&&bikes[$('#sModel').value])$('#sModel').value=key;
+}
+$('#sType').onchange=bookingState;
+$('#sModel').onchange=()=>{
+ const isBike=!!bikes[$('#sModel').value];
+ if(['buy','bike'].includes($('#sType').value))$('#sType').value=isBike?'bike':'buy';
+};
+function showInquiry(type){
+ form.reset();
+ form.hidden=false;$('#confirmation').hidden=true;
+ $('#sType').value=type;$('#sModel').value=type==='bike'?eb:key;
+ $('#sArea').value=area()[lang];
+ const now=new Date();
+ $('#sDate').min=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+ form.querySelectorAll('input').forEach(el=>el.setCustomValidity(''));
+ bookingState();openDrawer(inquiry);
+}
+$$('[data-inq]').forEach(btn=>btn.onclick=()=>showInquiry(btn.dataset.inq));
+form.oninput=e=>e.target.setCustomValidity('');
+form.onsubmit=e=>{
+ e.preventDefault();
+ const name=$('#sName').value.trim(),tel=$('#sTel').value.trim(),region=$('#sArea').value.trim();
+ if(!name)$('#sName').setCustomValidity(tr('성함 또는 업체명을 입력해 주세요.','Enter a name.'));
+ if(!/^[+0-9() -]+$/.test(tel)||!/^\d{8,15}$/.test(tel.replace(/\D/g,'')))$('#sTel').setCustomValidity(tr('연락처를 확인해 주세요.','Check your phone number.'));
+ if(!region)$('#sArea').setCustomValidity(tr('지역을 입력해 주세요.','Enter your area.'));
+ if(!form.reportValidity())return;
+ const type=$('#sType').value,m=$('#sModel').selectedOptions[0].text;
+ const date=type==='ride'?'\n'+tr('희망 일정 ','Requested time ')+$('#sDate').value+' · '+$('#sTime').value:'';
+ put('#sunraToast',tr(name+'님의 '+m+' 상담 요청을 확인했습니다.',name+', your '+m+' inquiry is ready.')+'\n'+inquiries[type][lang]+' · '+region+date);
+ form.hidden=true;$('#confirmation').hidden=false;inquiry.scrollTop=0;
+ $('.closeDone').focus();animateState('#confirmation');
+};
+$('.closeDone').onclick=()=>inquiry.close();
+inquiry.onclose=()=>{form.reset();put('#sunraToast','')};
+let stepTimer;
+function showSteps(){
+ const stages=[
+  [tr('신청서 작성','Prepare application'),model().name+' · '+krw(quote.msrp)],
+  [tr('전입 확인','Check residency'),area()[lang]+' · '+tr('등록 지역 확인','Registration area')],
+  [tr('지원 유형 검토','Check eligibility'),buyer[selectedType()][lang]],
+  [tr('예상 보조금 산정','Estimate subsidy'),krw(quote.sub)],
+  [tr('출고 등록','Register vehicle'),tr('예상 실구매가 ','Estimated price ')+krw(quote.net)]
+ ];
+ $('#steps').innerHTML=stages.map(([k,v],i)=>'<li><b>0'+(i+1)+'</b><div><strong>'+k+'</strong>'+v+'</div></li>').join('');
+ $('#simulate').disabled=false;
+ put('#simulate span',tr('절차 시뮬레이션 시작','Run simulation'));
+}
+$('#documents').onclick=()=>{showSteps();openDrawer(processDialog)};
+$('#simulate').onclick=()=>{
+ showSteps();const steps=$$('#steps li');
+ $('#simulate').disabled=true;put('#simulate span',tr('단계별 확인 중','Checking steps'));
+ const schedule=[[0],[1,2],[3],[4]];
+ let cursor=0;
+ function next(){
+  if(cursor>0)for(const id of schedule[cursor-1]){
+   steps[id].className='complete';steps[id].insertAdjacentHTML('beforeend',icon('check'));
+  }
+  if(cursor===schedule.length){
+   $('#simulate').disabled=false;put('#simulate span',tr('시연 완료 · 다시 실행','Complete · Replay'));return;
+  }
+  for(const id of schedule[cursor++]){steps[id].className='active';animateState(steps[id],5)}
+  stepTimer=setTimeout(next,850);
+ }
+ next();
+};
+processDialog.onclose=()=>clearTimeout(stepTimer);
+function menu(open){
+ $('#navigation').classList.toggle('open',open);
+ $('#menu').setAttribute('aria-expanded',open);
+ $('#menu').innerHTML=icon(open?'close':'bars');
+}
+$('#menu').onclick=()=>menu(!$('#navigation').classList.contains('open'));
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  const open=$('dialog[open]');
+  if(open){e.preventDefault();open.close();return}
+  menu(false);closeTip();
+ }
+});
+const links=$$('nav a'),sections=$$('main section');
+function markSection(){
+ const active=sections.filter(el=>el.getBoundingClientRect().top<innerHeight*.39).pop()||sections[0];
+ let id=active.id==='savings'?'subsidy':active.id;
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-5)id='inquiry';
+ for(const a of links){
+  if(a.hash==='#'+id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+ }
+}
+window.addEventListener('scroll',markSection,{passive:true});
+
+// Canvas HUD. The same normalized drive cycle determines torque, battery and range.
+const canvas=$('#trace'),ctx=canvas.getContext('2d');
+let tick=0,lastFrame=0,sample=.82,hover=false,visible=true;
+function driveCycle(t){
+ const x=t%1;
+ return .18+.42*Math.pow(Math.sin(3.14*x),2)+.09*Math.sin(29*x)+.1*Math.sin(61*x)+.057*Math.sin(126*x)+.036*Math.sin(212*x)+.17*Math.exp(-Math.pow((x-.54)*34,2));
+}
+function drawTrace(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio,2);
+ if(!w||!h)return;
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
+  canvas.width=w*dpr;canvas.height=h*dpr;
+ }
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ ctx.lineWidth=1;ctx.strokeStyle='#ffffff18';ctx.beginPath();
+ for(let x=.5;x<w;x+=w/12){ctx.moveTo(x,0);ctx.lineTo(x,h)}
+ for(let y=.5;y<=h;y+=(h-1)/4){ctx.moveTo(0,y);ctx.lineTo(w,y)}
+ ctx.stroke();
+ const phase=tick*.04,amp=.75+.25*model().mot/5000;
+ const signal=x=>driveCycle(phase+x*.97)*amp;
+ const yAt=x=>h*(.96-.96*signal(x));
+ const fill=ctx.createLinearGradient(0,0,0,h);fill.addColorStop(0,'#ffc40061');fill.addColorStop(1,'#ffc40002');
+ ctx.beginPath();
+ for(let x=0;x<=w;x++)ctx.lineTo(x,yAt(x/w));
+ ctx.lineWidth=1.65;ctx.strokeStyle='#ffc400';ctx.stroke();
+ ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();ctx.fillStyle=fill;ctx.fill();
+ const cursor=hover?sample:.98,tx=cursor*w;
+ ctx.fillStyle='#ffda32';ctx.beginPath();ctx.arc(tx,yAt(cursor),2.7,0,Math.PI*2);ctx.fill();
+ if(hover){
+  ctx.beginPath();ctx.moveTo(tx,0);ctx.lineTo(tx,h);ctx.strokeStyle='#ffffff88';ctx.lineWidth=1;ctx.stroke();
+ }
+ const battery=Math.round(100-(tick*.32+cursor*8)%75);
+ const range=Math.round(battery*model().rng/100);
+ put('#readout',tr('모의 배터리 ','SIM BAT ')+battery+'% · '+range+' km\n'+tr('상대 토크 ','TORQUE ')+Math.round(signal(cursor)*100)+'%');
+}
+function frames(time){
+ if(visible&&!telemetryPaused&&!hover&&time-lastFrame>40){
+  tick+=Math.min(.1,(time-lastFrame)/1000);lastFrame=time;drawTrace();
+ }
+ requestAnimationFrame(frames);
+}
+new IntersectionObserver(([entry])=>visible=entry.isIntersecting).observe(canvas);
+new ResizeObserver(drawTrace).observe(canvas);
+canvas.onpointermove=e=>{hover=true;sample=Math.max(0,Math.min(1,(e.clientX-canvas.getBoundingClientRect().left)/canvas.clientWidth));drawTrace()};
+canvas.onfocus=()=>{hover=true;drawTrace()};
+canvas.onpointerleave=canvas.onblur=()=>{hover=false;drawTrace()};
+canvas.onkeydown=e=>{
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault();sample=Math.max(0,Math.min(1,sample+(e.key==='ArrowRight'?.04:-.04)));hover=true;drawTrace();
+ }
+};
+function pauseLabel(){
+ $('#pauseBtn').innerHTML=icon(telemetryPaused?'play':'pause');
+ $('#pauseBtn').setAttribute('aria-label',telemetryPaused?tr('재생','Play'):tr('일시 정지','Pause'));
+}
+$('#pauseBtn').onclick=()=>{telemetryPaused=!telemetryPaused;pauseLabel()};
+function translate(){
+ document.documentElement.lang=lang?'en':'ko';
+ put('#lang span',lang?'EN':'KR');
+ $$('[data-en]').forEach(el=>{
+  if(!el.dataset.ko)el.dataset.ko=el.innerHTML;
+  if(lang)el.textContent=el.dataset.en;else el.innerHTML=el.dataset.ko;
+ });
+ $$('.close,#popover button').forEach(el=>el.setAttribute('aria-label',tr('닫기','Close')));
+ $$('.point').forEach((el,i)=>el.setAttribute('aria-label',[tr('배터리','Battery'),tr('모터','Motor'),tr('주행 성능','Performance')][i]));
+ $('#menu').setAttribute('aria-label',tr('메뉴','Menu'));
+ $('#compare').setAttribute('aria-label',tr('모델별 성능 비교','Compare models'));
+ canvas.setAttribute('aria-label',tr('모의 주행 데이터. 방향키로 확인','Simulated telemetry. Use arrow keys.'));
+ buildOptions('#calcModel',MODELS,m=>modelName(m)+' · '+krw(m.msrp));
+ buildOptions('#region',regions,r=>r[lang]);
+ buildOptions('#sType',inquiries,r=>r[lang]);
+ buildOptions('#sModel',{...MODELS,...bikes},modelName);
+ const other=tr('인천 광주 대전 울산 세종 강원 충북 충남 전북 전남 경북 제주','Incheon Gwangju Daejeon Ulsan Sejong Gangwon Chungbuk Chungnam Jeonbuk Jeonnam Gyeongbuk Jeju');
+ $('#areas').replaceChildren(...[...Object.values(regions).map(r=>r[lang]),...other.split(' ')].map(v=>new Option(v,v)));
+ makeTable();pickModel(key,false);setBike(eb,false);pauseLabel();
+}
+$('#lang').onclick=()=>{lang=1-lang;translate();if(motion)ScrollTrigger.refresh()};
+translate();markSection();requestAnimationFrame(frames);
+
+function startMotion(){
+ if(!(window.gsap&&window.ScrollTrigger))return;
+ gsap.registerPlugin(ScrollTrigger);
+ const mm=gsap.matchMedia();
+ mm.add('(prefers-reduced-motion: no-preference)',()=>{
+  motion=true;
+  if(window.scrollY<50){
+   const open=gsap.timeline({defaults:{ease:'power3.out'}});
+   open.from('#stName',{yPercent:24,clipPath:'inset(0 100% 0 0)',duration:.85,immediateRender:false,clearProps:'clipPath,transform'})
+    .from('.classline .slashes',{scaleX:.15,transformOrigin:'left',duration:.48,immediateRender:false,clearProps:'transform'},0)
+    .from('#moto',{scale:.95,xPercent:5,duration:1.15,immediateRender:false,clearProps:'transform'},0)
+    .from('#dial',{rotation:-17,transformOrigin:'center',duration:1.4,immediateRender:false},0)
+    .from('.metricGrid dd',{y:12,duration:.5,stagger:.06,immediateRender:false,clearProps:'transform'},.22);
+  }
+  const reveal=gsap.timeline({scrollTrigger:{trigger:'#performance',start:'top 85%',end:'65% 67%',scrub:.65,invalidateOnRefresh:true}});
+  reveal.from('#performance h2',{x:30,letterSpacing:'-.025em',immediateRender:false},0)
+   .from('#compare',{y:23,immediateRender:false},0);
+  gsap.from('.rail i',{scaleX:.08,duration:1,ease:'power2.out',stagger:.045,immediateRender:false,scrollTrigger:{trigger:'#compare',start:'top 83%',toggleActions:'play none none reverse'}});
+  gsap.from('.ebStage figure svg',{xPercent:-9,rotation:-2,immediateRender:false,scrollTrigger:{trigger:'#ebike',start:'top 85%',end:'center 50%',scrub:.7}});
+  gsap.from('.price',{y:40,rotation:1.25,immediateRender:false,scrollTrigger:{trigger:'#subsidy',start:'top 80%',end:'center 62%',scrub:.6}});
+  return ()=>motion=false;
+ });
+ mm.add('(min-width: 1001px) and (pointer: fine) and (prefers-reduced-motion: no-preference)',()=>{
+  const scene=$('.scene'),rig=$('.rig');
+  function tilt(e){
+   const rect=scene.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width-.5,y=(e.clientY-rect.top)/rect.height-.5;
+   gsap.to(rig,{rotationY:x*6,rotationX:-y*5,x:x*13,y:y*8,duration:.85,overwrite:'auto',ease:'power2.out'});
+  }
+  function reset(){gsap.to(rig,{rotationX:0,rotationY:0,x:0,y:0,duration:.85,overwrite:true})}
+  scene.addEventListener('pointermove',tilt);scene.addEventListener('pointerleave',reset);
+  return ()=>{scene.removeEventListener('pointermove',tilt);scene.removeEventListener('pointerleave',reset);gsap.killTweensOf(rig);gsap.set(rig,{clearProps:'transform'})};
+ });
+ document.fonts.ready.then(()=>ScrollTrigger.refresh());
+}
+window.addEventListener('DOMContentLoaded',startMotion);
+
+</script>
 </body>
 </html>
+

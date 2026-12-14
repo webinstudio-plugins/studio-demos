@@ -1,475 +1,982 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>yejjiSHOP | Original Illustration Goods &amp; Zine Gallery (KR / EN)</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #FBF8F3;
-      --surface: #FFFFFF;
-      --paper: #F2ECE1;
-      --ink: #1B1A18;
-      --muted: #5F5A52;
-      --vermilion: #C43B2B;
-      --cobalt: #294B84;
-      --line: #E2DACD;
-      --font-sans: 'Pretendard Variable', -apple-system, sans-serif;
-      --font-serif: 'Cormorant Garamond', Georgia, serif;
-      --font-grotesk: 'Space Grotesk', 'Pretendard Variable', sans-serif;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; background: var(--bg); color: var(--ink);
-      font-family: var(--font-sans); font-size: 15.5px; line-height: 1.65;
-      word-break: keep-all; overflow-x: hidden; -webkit-font-smoothing: antialiased;
-    }
-    ::selection { background: var(--vermilion); color: #fff; }
-    a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; cursor: pointer; }
-    .container { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
-    .num { font-family: var(--font-grotesk); font-variant-numeric: tabular-nums; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>yejjiSHOP — 오리지널 일러스트 굿즈와 아트북 | Original Goods &amp; Artbooks</title>
+<meta name="description" content="예찌샵 오리지널 캐릭터 아크릴 굿즈, 리소그래프 포스터, 스티커, 회지와 한정판 일러스트북을 만나보세요. yejjiSHOP bilingual illustration store &amp; zine gallery.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root{--paper:#FBF8F1;--ink:#1A1918;--blue:#2447C8;--red:#E04F3E;--gold:#D99B1E;--muted:#58574f;--rule:#cbc7bc;--sans:"Pretendard Variable","Malgun Gothic",Arial,sans-serif;--grotesk:"Space Grotesk",var(--sans);--serif:"Instrument Serif","Times New Roman",serif;--mono:"JetBrains Mono",monospace;--nav:82px;--gutter:6.1vw}
+*{box-sizing:border-box}
+html{scroll-padding-top:var(--nav)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);word-break:keep-all;-webkit-font-smoothing:antialiased}
+body:after,.grain:after{content:"";position:absolute;inset:0;background-image:var(--noise);pointer-events:none;mix-blend-mode:multiply;opacity:.083}
+body:after{position:fixed;z-index:25;opacity:.046}
+::selection{background:#ffda77;color:#121110}
+a,button,input,select{color:inherit;font:inherit}
+a{text-decoration:none}
+button,select{cursor:pointer}
+button,input{border:0;padding:0;background:none}
+button,a,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.43;cursor:default}
+:focus-visible{outline:3px solid #b5351a;outline-offset:4px}
+[hidden]{display:none!important}
+h1,h2,h3,p,figure{margin:0}
+svg{display:block;width:100%;height:100%;overflow:visible}
+.icon{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(100% - var(--gutter) * 2,1400px);margin:auto}
+.flex,.row,.actions,.pill,.round,.lang,.wordmark,nav,.bag,.pager,.links{display:flex;align-items:center}
+.row{justify-content:space-between;gap:18px}
+.actions{gap:12px;flex-wrap:wrap}
+.num,.mono{font:500 14px/1.45 var(--mono);font-variant-numeric:tabular-nums}
+.mono{font-size:12px;letter-spacing:.04em}
+.round{width:41px;height:41px;border-radius:100%;border:1px solid;justify-content:center;flex:none;transition:color .25s,background .25s}
+.round:hover:not(:disabled){background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pill{border-radius:50px;border:1.2px solid;min-height:52px;padding:0 24px;justify-content:center;gap:11px;font:650 15px/1.25 var(--grotesk);letter-spacing:-.02em;transition:background .24s,color .24s,transform .24s,border-color .24s}
+.blue{background:var(--blue);border-color:var(--blue);color:white}
+.pill:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:white;transform:translateY(-2px)}
+.pill .icon{transition:transform .3s}
+.pill:hover .go{transform:translateX(4px)}
+.small{min-height:41px;padding-inline:17px;font-size:14px;gap:7px}
+.small .icon{width:18px;height:18px}
+header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--ink);background:var(--paper)}
+.head{height:calc(var(--nav) - 1px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.wordmark{gap:8px;width:fit-content;font:700 33px/.96 var(--grotesk);letter-spacing:-.055em;transform:skew(-6deg);-webkit-text-stroke:1.25px}
+.wordmark svg{width:46px;height:42px;transform:skew(6deg)}
+.wordmark span{padding-bottom:2px}
+nav{gap:clamp(22px,3.1vw,54px)}
+nav a,.bag{font:650 15px/1.4 var(--grotesk);letter-spacing:-.025em}
+nav a:hover,.bag:hover,.lang button[aria-pressed=true],.lang button:hover,.textbtn:hover{color:var(--blue)}
+.tools{justify-self:end;gap:24px}
+.lang{font:700 14px var(--grotesk);gap:6px}
+.lang button{min-height:40px;padding:0 2px;color:#66635c}
+.lang i{color:#89847a;font-style:normal;font-weight:400}
+.bag{gap:8px;border-left:1px solid var(--rule);padding-left:24px}
+.bag .icon{width:23px;height:24px}
+#bagCount{color:white;background:var(--blue);min-width:23px;padding:0 5px;border-radius:50px;font:500 12px/23px var(--mono)}
+.menu{display:none}
+.hero{overflow:clip}
+.lead{position:relative;display:grid;grid-template-columns:46% 54%;align-items:center;padding-top:clamp(24px,2.6vw,45px)}
+.copy{z-index:2;pointer-events:none}
+.copy a{pointer-events:auto}
+h1{font:400 min(8.25vw,132px)/.98 var(--serif);letter-spacing:-.048em;margin-left:-.035em}
+.line{display:block;width:max-content;white-space:nowrap}
+@media(min-width:761px){h1{transform-origin:left center;transform:scaleX(var(--fit,1))}}
+.line em{color:var(--blue);font-weight:400;letter-spacing:-.04em}
+.line:last-child{position:relative}
+.swoosh{position:absolute;height:14%;width:73%;left:22%;bottom:-9%;transform:rotate(-1deg)}
+.bloom{display:inline-block;width:.61em;height:.61em;margin:0 0 .125em .16em;vertical-align:baseline;transform:rotate(12deg);color:var(--red)}
+.copy p{margin:clamp(30px,3vw,53px) 0 28px;color:#393733;font-size:clamp(16px,1.22vw,19px);line-height:1.72;font-weight:500;letter-spacing:-.022em;max-width:28em}
+.copy .actions{gap:14px}
+.copy .pill{min-height:54px;padding:0 26px;font-size:16px}
+.copy .blue{gap:20px}
+.stage{position:relative;width:110%;margin-left:-5%;aspect-ratio:730/580;perspective:1400px}
+.assemblage{position:absolute;inset:0;transform-style:preserve-3d}
+.cover,.die,.seal,.inkmarks{position:absolute}
+.cover{width:46%;top:8.2%;left:40%;aspect-ratio:360/508;transform:rotate(10deg);border-radius:2px 4px 3px 2px;box-shadow:0 1px 1px #433320,1px 3px #ede9d7,1px 4px #999486,1px 6px #f2eee3,1px 7px #827763,2px 10px 6px #21190845,4px 21px 22px #40240738,7px 34px 45px #462a091c;background:#f5f2de;transition:filter .3s}
+.cover:hover{filter:brightness(1.045)}
+.back{transform:rotate(-14deg);width:42%;left:11%;top:16.5%}
+.print{position:relative;display:block;width:100%;height:100%;overflow:hidden;border-radius:inherit;isolation:isolate}
+.print:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#100e0830,transparent 1%,#fffbf229 1.7%,#24190225 2.7%,#0000 3.6%,#fff1 5%,transparent 11%);z-index:1;pointer-events:none}
+.grain:after{opacity:.18;mix-blend-mode:overlay}
+.print.grain:after{opacity:.32}
+@media(min-width:1101px) and (max-height:780px){
+ :root{--nav:72px}
+ .hero .lead{padding-top:18px}
+ .hero .stage{width:min(110%,86vh);margin-inline:auto}
+ .hero .hero-foot{padding:12px 0 17px}
+ .hero+.ribbon>div{padding-block:13px}
+ #books{padding-block:42px}
+ #books .shelfHead{margin-bottom:26px}
+ #books .miniBook{width:min(55%,34vh)}
+}
+.die{height:auto;width:28%;left:1%;bottom:6%;transform:translateZ(30px) rotate(-10deg);filter:drop-shadow(1px 3px 1px #36231138) drop-shadow(2px 6px 5px #38281438);pointer-events:none}
+.seal{height:auto;width:17.8%;left:81%;top:2.6%;transform:translateZ(25px) rotate(14deg);filter:drop-shadow(1px 3px 2px #39271542);pointer-events:none}
+.inkmarks{inset:0;pointer-events:none}
+.hero-foot{padding:clamp(10px,1.5vw,24px) 0 clamp(23px,2.05vw,37px);position:relative}
+.down{gap:10px;font-size:11px;letter-spacing:.075em}
+.down .icon{width:16px;height:21px}
+.down:hover{color:var(--blue)}
+.pager{gap:14px}
+.pager .mono{font-size:13px;letter-spacing:0}
+#featureName{font:550 14px/1.5 var(--grotesk);letter-spacing:-.015em;margin-right:8px}
+.track{height:1px;width:82px;background:#b6b5af;position:relative}
+.track span{display:block;height:2px;background:var(--blue);position:absolute;top:-.5px;width:33.33%;transition:width .4s}
+.pager .round{width:38px;height:38px}
+.pager .round:last-child{margin-left:-6px}
+.cur{color:var(--blue)}
+.ribbon{background:var(--blue);color:var(--paper);overflow:hidden;display:flex;position:relative}
+.ribbon>div{display:flex;align-items:center;gap:3vw;flex:none;padding:16px 3vw 16px 0;font:500 clamp(20px,1.95vw,34px)/1.35 var(--grotesk);letter-spacing:-.035em;animation:scroll 42s linear infinite}
+.ribbon svg{width:1.25em;height:1.25em}
+.ribbon:hover>div{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-100%)}}
+.section{padding-block:clamp(65px,6.5vw,110px)}
+h2{font:400 clamp(58px,5.65vw,96px)/1.06 var(--serif);letter-spacing:-.04em}
+h2 em{color:var(--blue);font-weight:400}
+.sub{color:var(--muted);margin-top:14px;letter-spacing:-.015em;max-width:46em}
+.search{align-self:flex-end;gap:10px;border-bottom:1px solid;padding:7px 1px;max-width:100%;width:272px}
+.search input{width:100%;min-width:0;outline:0}
+.search:focus-within{border-color:var(--blue);box-shadow:0 1px var(--blue)}
+.search input::placeholder{color:#6a675f}
+.filters{margin:35px 0 24px;padding:18px 0;border-block:1px solid}
+.filter{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.filter+.filter{margin-top:11px}
+.filter b{font:650 15px var(--grotesk);width:100px}
+.chip{font:550 14px/1.3 var(--grotesk);padding:9px 16px;border-radius:40px;border:1px solid var(--rule);transition:all .2s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.filter:first-child .chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+.textbtn{display:inline-flex;align-items:center;gap:6px;font:600 14px var(--grotesk);min-height:36px}
+.textbtn .icon{width:17px;height:17px}
+#goodsGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 1.65vw;margin-top:14px}
+.tile{display:flex;flex-direction:column}
+.thumb{position:relative;display:grid;place-items:center;aspect-ratio:1;overflow:hidden;width:100%;isolation:isolate}
+.thumb>svg{width:100%;height:auto;transition:transform .55s cubic-bezier(.17,.88,.3,1)}
+.thumb:hover>svg{transform:scale(1.07) rotate(3deg)}
+.productArt{filter:drop-shadow(1px 2px 1px #34261044) drop-shadow(5px 10px 7px #25180130)}
+.tile h3{font:650 17px/1.43 var(--grotesk);letter-spacing:-.025em;margin:18px 0 5px}
+.tile p,.spec{font-size:14px;color:var(--muted)}
+.tile .row{margin-top:auto;padding-top:14px;gap:4px}
+.price{font:600 16px var(--mono)}
+.empty{grid-column:1/-1;padding:74px 0;display:grid;justify-items:center;gap:18px;text-align:center}
+.empty svg{width:68px;height:58px}
+#books{background:#eeeade;overflow:clip}
+.shelfHead{align-items:end;margin-bottom:38px}
+.rail{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.shelf{display:flex;gap:4vw;width:max-content;padding:0 max(var(--gutter), (100vw - 1400px) / 2)}
+.exhibit{display:grid;grid-template-columns:46% 1fr;gap:4vw;width:min(76vw,1180px);align-items:center;scroll-snap-align:center}
+.plate{position:relative;display:grid;place-items:center;isolation:isolate;padding:8% 0;background:#c3cee7}
+.exhibit+.exhibit .plate{background:#efc6b5}
+.miniBook{display:block;position:relative;width:55%;aspect-ratio:360/508;transform:rotate(-7deg);transition:transform .45s;box-shadow:0 2px #fff,0 4px #b8ad9a,0 5px #fff,1px 6px 3px #0004,6px 20px 18px #29231233}
+.exhibit+.exhibit .miniBook{transform:rotate(7deg)}
+.plate:hover .miniBook{transform:rotate(0) scale(1.05)}
+.exhibit h3{font:400 clamp(40px,4.3vw,72px)/1 var(--serif);letter-spacing:-.035em;margin:12px 0 16px}
+.exhibit h4{margin:0;font:650 18px var(--grotesk)}
+.exhibit p{margin:8px 0;color:#47443d;font-size:15px}
+.specs{margin:16px 0 20px;border-block:1px solid #c5bfad;display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:14px 0;font:500 13px/1.45 var(--grotesk)}
+.buy{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.buy .price{margin-right:auto}
+#series .row{border-bottom:1px solid;padding:22px 0;transition:color .3s}
+#series h2{margin-bottom:34px}
+.story span:nth-of-type(2){flex:1;font:500 clamp(26px,3.2vw,54px) var(--grotesk);letter-spacing:-.05em}
+.story{width:100%;text-align:left}
+.story svg:first-of-type{width:100px;height:86px;margin:0 2vw;transition:transform .35s}
+.story:hover svg:first-of-type{transform:rotate(-10deg) scale(1.16)}
+.story:hover{color:var(--blue)}
+.story .icon{width:32px;height:32px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8%}
+#studio{background:#f2e8d9}
+.studioPic{position:relative;isolation:isolate;background:#efd09b;overflow:hidden}
+.studioPic svg{height:auto}
+#studio .split{align-items:center}
+#studio p,#global p{margin:22px 0;line-height:1.85;max-width:34em}
+#global{color:var(--paper);background:var(--blue)}
+#global .pill:hover{border-color:white;background:white;color:var(--blue)}
+details{border-block:1px solid #ffffff77}
+details+details{border-top:0}
+summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:18px 0;list-style:none;font:550 20px var(--grotesk)}
+summary::-webkit-details-marker{display:none}
+details[open] svg{rotate:45deg}
+#global details p{margin:0 0 20px}
+footer{padding:40px 0 32px}
+footer .row+.row{margin-top:22px;color:var(--muted);font-size:14px;flex-wrap:wrap}
+footer .mono{font-size:11px}
 
-    /* Header with live KR/EN switcher */
-    header {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(251, 248, 243, 0.94); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 74px; gap: 16px;
-    }
-    .brand {
-      font-family: var(--font-serif); font-size: 28px; font-weight: 700;
-      letter-spacing: -0.01em; display: flex; align-items: baseline; gap: 8px;
-    }
-    .brand span { font-family: var(--font-grotesk); font-size: 11px; letter-spacing: 0.08em; color: var(--vermilion); font-weight: 600; }
-    nav { display: flex; gap: 28px; font-size: 14.5px; font-weight: 600; }
-    nav a:hover { color: var(--vermilion); }
-    .nav-tools { display: flex; align-items: center; gap: 10px; }
-    .lang-switch {
-      display: inline-flex; border: 1px solid var(--line); border-radius: 999px;
-      background: var(--surface); padding: 3px;
-    }
-    .lang-btn {
-      border: none; background: transparent; padding: 5px 12px; border-radius: 999px;
-      font-family: var(--font-grotesk); font-size: 12.5px; font-weight: 700; color: var(--muted);
-    }
-    .lang-btn.active { background: var(--ink); color: #fff; }
-    .bag-btn {
-      background: var(--vermilion); color: #fff; border: none; border-radius: 999px;
-      padding: 8px 16px; font-size: 13.5px; font-weight: 600;
-      display: inline-flex; align-items: center; gap: 7px;
-    }
-
-    /* Editorial Hero */
-    .hero { padding: 58px 0 54px; border-bottom: 1px solid var(--line); }
-    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: center; }
-    h1 {
-      font-family: var(--font-serif); font-size: clamp(38px, 5vw, 60px);
-      line-height: 1.08; letter-spacing: -0.015em; margin: 0 0 18px;
-      font-weight: 600; text-wrap: balance;
-    }
-    .hero-ko {
-      font-size: clamp(19px, 2.2vw, 24px); font-weight: 700; letter-spacing: -0.02em;
-      margin: 0 0 16px; color: var(--ink);
-    }
-    .hero-desc { color: var(--muted); max-width: 54ch; margin: 0 0 28px; font-size: 15.5px; }
-    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn-dark {
-      background: var(--ink); color: #fff; border: 1px solid var(--ink);
-      padding: 12px 22px; border-radius: 8px; font-size: 14.5px; font-weight: 600;
-    }
-    .btn-dark:hover { background: var(--vermilion); border-color: var(--vermilion); }
-    .btn-line {
-      background: var(--surface); color: var(--ink); border: 1px solid var(--line);
-      padding: 12px 22px; border-radius: 8px; font-size: 14.5px; font-weight: 600;
-    }
-
-    /* Zine Spread Preview Plate */
-    .edition-plate {
-      background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
-      padding: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
-    }
-    .print-sheet {
-      aspect-ratio: 3 / 4; border-radius: 8px; padding: 18px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      border: 1px solid rgba(27,26,24,0.12);
-    }
-    .sheet-a { background: linear-gradient(155deg, #273D6B 0%, #17233E 100%); color: #F7F2E8; }
-    .sheet-b { background: linear-gradient(155deg, #EFE5D3 0%, #DFD0B5 100%); color: #1B1A18; }
-    .sheet-title { font-family: var(--font-serif); font-size: 23px; font-weight: 600; line-height: 1.15; }
-    .sheet-meta { font-family: var(--font-grotesk); font-size: 11.5px; opacity: 0.85; }
-
-    /* Dual-Axis Filter Catalog */
-    section { padding: 66px 0; border-bottom: 1px solid var(--line); }
-    h2 {
-      font-family: var(--font-serif); font-size: clamp(28px, 3.6vw, 40px);
-      margin: 0 0 8px; line-height: 1.15; font-weight: 600;
-    }
-    .sec-sub { color: var(--muted); margin: 0 0 28px; font-size: 15px; }
-
-    .dual-filter {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-      padding: 20px 22px; margin-bottom: 28px; display: flex; flex-direction: column; gap: 14px;
-    }
-    .filter-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .filter-label {
-      font-size: 13px; font-weight: 700; color: var(--muted); min-width: 96px;
-    }
-    .chip {
-      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
-      padding: 6px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
-      transition: all .15s;
-    }
-    .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .chip.char.active { background: var(--cobalt); border-color: var(--cobalt); }
-
-    .goods-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .goods-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-      overflow: hidden; display: flex; flex-direction: column; transition: transform .2s;
-    }
-    .goods-card:hover { transform: translateY(-3px); }
-    .goods-art {
-      height: 200px; padding: 18px; display: flex; flex-direction: column;
-      justify-content: space-between; position: relative;
-    }
-    .goods-badge {
-      align-self: flex-start; font-family: var(--font-grotesk); font-size: 11px;
-      font-weight: 700; padding: 4px 9px; border-radius: 4px;
-      background: rgba(255,255,255,0.9); color: var(--ink);
-    }
-    .goods-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .goods-title { font-size: 16.5px; font-weight: 700; margin: 0; }
-    .goods-spec { font-size: 13px; color: var(--muted); }
-    .goods-foot {
-      margin-top: auto; padding-top: 12px; border-top: 1px solid var(--paper);
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .goods-price { font-size: 17px; font-weight: 700; }
-    .add-btn {
-      border: 1px solid var(--ink); background: transparent; color: var(--ink);
-      padding: 6px 13px; border-radius: 6px; font-size: 13px; font-weight: 600;
-    }
-    .add-btn:hover { background: var(--ink); color: #fff; }
-
-    /* Dedicated Zine / Artbook Gallery */
-    .book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-    .book-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-      padding: 26px; display: grid; grid-template-columns: 148px 1fr; gap: 22px; align-items: center;
-    }
-    .book-cover {
-      aspect-ratio: 3 / 4.2; border-radius: 6px; padding: 14px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      box-shadow: 6px 8px 18px rgba(27,26,24,0.16);
-    }
-    .book-meta-list {
-      margin: 12px 0 16px; padding: 10px 0; border-top: 1px solid var(--paper);
-      border-bottom: 1px solid var(--paper); font-size: 13px; color: var(--muted);
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-    }
-
-    /* Cart Drawer */
-    .cart-panel {
-      position: fixed; right: 20px; bottom: 20px; z-index: 50;
-      width: 340px; max-width: calc(100vw - 32px);
-      background: var(--surface); border: 1px solid var(--ink); border-radius: 12px;
-      padding: 18px 20px; box-shadow: 0 18px 40px rgba(27,26,24,0.18); display: none;
-    }
-    .cart-panel.open { display: block; }
-
-    footer { padding: 38px 0; font-size: 13.5px; color: var(--muted); }
-    .foot-wrap { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
-
-    @media (max-width: 960px) {
-      .hero-grid, .book-grid { grid-template-columns: 1fr; }
-      .goods-grid { grid-template-columns: repeat(2, 1fr); }
-      nav { display: none; }
-    }
-    @media (max-width: 600px) {
-      .container { padding: 0 16px; }
-      .brand { font-size: 22px; gap: 4px; }
-      .brand span { display: none; }
-      .nav-tools { gap: 6px; }
-      .lang-btn { padding: 4px 9px; font-size: 11.5px; }
-      .bag-btn { padding: 7px 12px; font-size: 12.5px; white-space: nowrap; }
-      .goods-grid { grid-template-columns: 1fr; }
-      .book-card { grid-template-columns: 1fr; }
-      .book-cover { max-width: 180px; }
-    }
-  </style>
+dialog{border:0;background:var(--paper);color:var(--ink);padding:0;width:min(900px,94vw);max-width:none;max-height:94dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#17161073}
+html:has(dialog[open]){overflow:hidden}
+.panelHead{padding:19px 26px;border-bottom:1px solid var(--rule);background:var(--paper);position:sticky;top:0;z-index:2}
+.panelHead h3{font:650 22px var(--grotesk);letter-spacing:-.04em}
+.panelHead .round{width:36px;height:36px}
+.panelBody{padding:26px}
+#cartPanel{margin:0 0 0 auto;width:min(100%,490px);height:100dvh;max-height:100dvh}
+#cartPanel .panelHead h3{flex:auto}
+#cartItems .item{display:grid;grid-template-columns:83px 1fr;gap:15px;border-bottom:1px solid var(--rule);padding:18px 0}
+#cartItems .item:first-child{padding-top:0}
+.item b{font:600 15px/1.45 var(--grotesk)}
+.item .row{gap:12px;align-items:start}
+.item .row:last-child{margin-top:10px;align-items:center}
+.qty{border:1px solid var(--rule);gap:8px}
+.qty button{width:32px;height:32px;display:grid;place-items:center}
+.qty svg,.remove svg{width:16px;height:16px}
+.remove{padding:4px}
+.qty button:hover,.remove:hover{color:var(--blue)}
+.shipping{padding:23px 0;display:grid;gap:14px}
+.shipping label{font-weight:600;font-size:14px}
+select{width:100%;margin-top:7px;display:block;background:transparent;border:1px solid #979388;border-radius:3px;padding:10px;font-size:15px}
+.totals{border-top:1px solid var(--rule);padding:16px 0}
+.totals .row{margin:6px 0}
+.totals .row:last-child{font-size:19px;font-weight:700;margin-top:17px}
+.totals .price{font-size:21px}
+.full{width:100%}
+#cartPanel .spec{font-size:13px}
+.center{text-align:center}
+#preview .panelBody{padding:22px 32px 30px}
+.spread{width:min(100%,80vh);margin:auto;position:relative;overflow:hidden;box-shadow:0 8px 14px #29221030;isolation:isolate}
+.spread svg{height:auto}
+.spread:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 43%,#180a0729 49.6%,#10080475 50%,#180a0733 50.4%,transparent 56%);z-index:1;pointer-events:none}
+#preview .pager{justify-content:center;margin:22px auto 0}
+#preview .buy{margin-top:18px;border-top:1px solid var(--rule);padding-top:16px}
+#detail{width:min(850px,94vw)}
+.detailGrid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px}
+.detailGrid h3{font:650 24px/1.35 var(--grotesk);margin:12px 0}
+.detailGrid p{margin:12px 0}
+.detailGrid .buy{margin-top:26px}
+#notice{position:fixed;inset:auto 16px 26px;margin:auto;max-width:calc(100% - 32px);width:fit-content;color:white;border:none;border-radius:6px;background:var(--ink);font-weight:550;padding:14px 24px;pointer-events:none;z-index:50;text-align:center}
+@media(max-width:1100px){
+:root{--gutter:4.6vw;--nav:74px}
+.tools{gap:14px}.bag{padding-left:14px}.head{grid-template-columns:auto 1fr auto}nav{justify-self:center}.copy .pill{font-size:15px;padding:0 18px;min-height:48px;gap:10px}
+.copy p{font-size:15px;margin:30px 0 22px}.exhibit{width:85vw;grid-template-columns:43% 1fr}.specs{grid-template-columns:auto auto}.filter b{width:80px}.chip{padding:8px 12px}
+#goodsGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:900px){
+.menu{display:block}.head{display:flex;justify-content:space-between}nav{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--paper);padding:12px var(--gutter);border-block:1px solid}
+nav.open{display:grid;gap:0}nav a{padding:16px 0}.menu svg{width:25px;height:25px}
+.copy .actions{gap:8px}.copy .pill{font-size:14px;padding-inline:14px}.lead{padding:45px 0 30px}
+.copy p br{display:none}.tools{gap:18px}.filter{gap:6px}.filter b{width:100%}.split{gap:5%}.exhibit{width:88vw;gap:3vw}
+}
+@media(max-width:760px){
+:root{--nav:65px;--gutter:5.15vw}
+.wordmark{font-size:24px;gap:5px;-webkit-text-stroke:1px}.wordmark svg{width:34px;height:33px}
+.bag span:first-of-type{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bag{gap:4px;padding-left:0;border:none}.tools{gap:14px}.lang{font-size:13px;gap:3px}#bagCount{font-size:11px;line-height:20px;min-width:20px}
+.lead{display:flex;flex-direction:column;padding:37px 0 0}
+.copy{align-self:center;text-align:center;width:100%}
+h1{font-size:min(15.45vw,85px);line-height:.99;margin:0}.line{margin:auto}.copy p{font-size:15px;margin:23px auto 19px;max-width:340px;line-height:1.58}.copy p br{display:block}
+.copy .actions{justify-content:center;gap:10px}.copy .pill{min-height:45px;padding-inline:17px;gap:8px;font-size:14px}.pill .icon{width:18px}
+.stage{width:min(109%,510px);margin:18px 0 0}
+.down{display:none}.hero-foot{justify-content:center;padding:15px 0 23px}
+.pager{gap:10px}.track{width:48px}#featureName{font-size:12px;margin:0 auto 0 0}.pager .mono{font-size:12px}.hero-foot .pager{width:min(100%,460px)}
+.ribbon>div{gap:24px;padding:13px 24px 13px 0;font-size:20px}
+.section{padding-block:54px}h2{font-size:clamp(46px,11.8vw,64px)}.sub{font-size:15px}
+.archiveHead{flex-direction:column;align-items:start}.search{width:100%}.filters{margin:24px 0 12px}.chip{font-size:13px;padding:8px 11px}.filter+.filter{margin-top:18px}
+#goodsGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}.tile h3{font-size:15px;margin:12px 0 3px}.tile p{font-size:13px}.tile .row{flex-wrap:wrap;padding-top:10px}
+.price{font-size:14px}.tile .pill{padding:0 9px;gap:3px;min-height:34px;font-size:13px}.tile .icon{width:14px}
+.shelfHead{margin-bottom:22px;display:block}.shelfHead .actions{justify-content:end;margin-top:15px}.shelf{gap:5vw}.exhibit{width:84vw;display:flex;flex-direction:column;gap:22px;align-items:stretch}.plate{padding:7% 0}.miniBook{width:min(50%,220px)}
+.exhibit h3{margin:8px 0 12px}.exhibit p{min-height:3.2em}.specs{font-size:12px}.buy .pill{padding:0 13px}
+#series .row{gap:10px}.story span:nth-of-type(2){font-size:clamp(19px,5vw,32px)}.story svg:first-of-type{width:58px;height:58px;margin:0}.story .icon{width:22px;height:22px}
+.split,.detailGrid{grid-template-columns:1fr;gap:24px}.studioPic{order:2}#global .split{gap:40px}
+footer .row+.row{gap:10px}.panelHead{padding:15px 18px}.panelBody,#preview .panelBody{padding:18px}.detailGrid .thumb{max-width:300px;margin:auto}
+}
+@media(max-width:380px){
+:root{--gutter:4vw}.tools{gap:9px}.wordmark{font-size:22px}.wordmark svg{width:30px}
+.track{width:26px}.copy .pill{padding-inline:11px;font-size:13px}.copy p{font-size:14px}.pager{gap:7px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{header,main,footer,body:after,dialog:not([open]),dialog button,#notice{display:none!important}html:has(dialog[open]),body,dialog[open],#cartPanel[open]{height:auto!important;max-height:none;overflow:visible;position:static;width:100%;margin:0}dialog::backdrop{background:white}.item{break-inside:avoid}#cartItems .item{display:block;padding:7px 0}#cartItems .item>.thumb{display:none}#cartItems .item>div:last-child{display:flex;justify-content:space-between;align-items:center}#cartItems .item .row{margin:0}#cartPanel .panelHead{position:static}}
+</style>
 </head>
-<body>
-  <header>
-    <div class="container nav-bar">
-      <a href="#" class="brand">yejjiSHOP <span>ORIGINAL</span></a>
-      <nav>
-        <a href="#goods" data-i18n="nav_goods">굿즈 스토어</a>
-        <a href="#books" data-i18n="nav_books">회지·일러스트북</a>
-        <a href="#global" data-i18n="nav_global">해외배송 안내</a>
-      </nav>
-      <div class="nav-tools">
-        <div class="lang-switch" role="group" aria-label="Language switcher">
-          <button class="lang-btn active" id="btnKR" onclick="setLang('ko')">KR</button>
-          <button class="lang-btn" id="btnEN" onclick="setLang('en')">EN</button>
-        </div>
-        <button class="bag-btn" onclick="toggleCart()">
-          <span data-i18n="bag">장바구니</span>
-          <span class="num" id="bagCount">0</span>
-        </button>
-      </div>
-    </div>
-  </header>
+<body id="top">
+<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
+<defs>
+<path id="arrow" d="M3 12h18m-7-7 7 7-7 7"/>
+<path id="plus" d="M4 12h16M12 4v16"/>
+<path id="minus" d="M4 12h16"/>
+<path id="close" d="m5 5 14 14M5 19 19 5"/>
+<path id="menu" d="M2 6h20M2 12h20M2 18h20"/>
+<path id="tote" d="M4.5 7H20l1.2 14H2.8L4 7h.5ZM8 9V6a4 4 0 0 1 8 0v3"/>
+<path id="book" d="M12 6C9.5 4 5 4 2 4v15q7-.7 10 1 3-1.7 10-1V4q-7 0-10 2v14"/>
+<path id="reset" d="M4 11a8 8 0 1 1 1 6M4 5v6h6"/>
+<g id="search"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 5.5 5.5"/></g>
+<path id="spark" fill="currentColor" d="M0-25Q3-4 19 0Q3 3 0 25Q-4 3-19 0Q-3-4 0-25Z"/>
+<path id="star" fill="currentColor" d="M0-44Q4-44 14-16L41-14Q48-13 42-6L21 10L28 37Q29 44 21 40L0 26L-25 40Q-31 42-29 34L-22 9L-44-8Q-49-14-39-15L-14-16Q-5-44 0-44Z"/>
+<g id="flower" fill="currentColor">
+<path d="M-7-8C-24-58 23-57 8-9C48-39 57 6 11 2C57 18 26 51 5 11C12 58-33 43-9 8C-44 35-59-10-11-2C-56-20-21-49-7-8Z"/>
+<circle r="8.2" fill="#ffdd64"/>
+</g>
+<g id="aster" stroke="currentColor" stroke-linecap="round" stroke-width="12">
+<path d="M-2-34 1 33M-33-1 33 1M-23-25 24 25M-24 23 24-24"/>
+</g>
+<g id="head">
+<path fill="currentColor" d="M-42-9Q-41-40-36-42Q-33-44-15-29Q-1-32 14-29Q35-45 37-42Q40-40 41-10C61 42-63 45-42-9Z"/>
+<g fill="#fffdf3"><ellipse cx="-15" cy="-5" rx="10" ry="13"/><ellipse cx="14" cy="-5" rx="10" ry="13"/></g>
+<g fill="#171716"><ellipse cx="-12" cy="-5" rx="4.8" ry="8.7"/><ellipse cx="17" cy="-5" rx="4.8" ry="8.7"/></g>
+<path d="M-3 7Q0 4 4 7L0 11Z" fill="#fff"/>
+<path d="M-37 5-57 1M-36 11-56 15M37 5 56 2M36 11 55 16" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+</g>
+<symbol id="mascot" viewBox="-60 -50 120 90"><use href="#head"/></symbol>
+<pattern id="dot" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><circle cx="2" cy="2" r="1.25" fill="#172269"/></pattern>
+<pattern id="lightdot" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><circle cx="1" cy="1" r=".85" fill="#fdf4d7"/></pattern>
+<pattern id="fleck" width="96" height="81" patternUnits="userSpaceOnUse"><path d="M4 7h1M25 51h.2M58 34h.4M83 66h1M10 28h.5M47 78h.4M71 10h.3" fill="none" stroke="#fff5cd" stroke-width="2.3" stroke-linecap="round"/></pattern>
+<g id="catEyes">
+<ellipse cx="-29" cy="-4" rx="10" ry="16" fill="#16191e"/><ellipse cx="28" cy="-4" rx="10" ry="16" fill="#16191e"/>
+<path d="M-5 6Q0 3 5 6L0 12Z" fill="#151716"/>
+<path d="M-11 14Q-4 22 0 12Q5 21 11 14" fill="none" stroke="#1a1918" stroke-width="3" stroke-linecap="round"/>
+<g fill="#ff8b78"><ellipse cx="-53" cy="13" rx="14" ry="8"/><ellipse cx="53" cy="13" rx="14" ry="8"/></g>
+</g>
+<g id="guardian">
+<!-- A flying guardian, printed in four passes -->
+<path d="M37 44Q87 79 139 35C169 10 198 55 167 66Q154 70 143 60Q85 116 26 82Z" fill="#fff9df"/>
+<path d="M-51-8C-111 14-133-64-177-38L-160-14L-180 2C-117-9-125 53-50 25Z" fill="#fa4936"/>
+<path d="M-149-39L-144-3M-129-32L-124 5M-104-16L-100 21" stroke="#ffcb75" stroke-width="5"/>
+<path d="M-36 12C-82 24-105 6-109 45L-82 39L-81 55Q-57 24-26 29Z" fill="#fa4936"/>
+<path fill="#fff9e9" d="M-73-35Q-88-65-66-116Q-57-127-21-93Q-4-99 25-94Q58-124 67-115Q77-103 75-61Q87-54 85-29Q94-24 85-19Q92-12 80-8Q80 10 54 22Q101 34 115 67Q137 73 128 94Q119 110 84 91Q73 120 40 117Q28 120 14 103Q-46 110-63 71Q-73 49-55 17Q-94 2-84-16L-93-24L-82-26L-90-38Z"/>
+<path d="M-66-75Q-66-100-62-103L-42-85ZM43-84L61-103L63-73Z" fill="#ff927c"/>
+<path d="M80 67Q109 118 81 92Q69 112 50 110L38 93Z" fill="url(#dot)" opacity=".48"/>
+<use href="#catEyes" transform="translate(-10 -38) scale(.94)"/>
+<path d="M-67-25L-100-30M-68-17L-99-8M58-26L94-35M61-16L96-11" fill="none" stroke="#191b21" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M-62 8Q3 24 59 9Q66 17 60 26Q-12 43-68 24Q-71 13-62 8Z" fill="#f54434"/>
+<path d="M-45 14L-49 28M-31 16L-36 31M32 17L36 30M46 14L49 28" stroke="#ffc375" stroke-width="5"/>
+<use href="#star" color="#ffc82f" transform="translate(-31 75) rotate(-13) scale(1.5)"/>
+<path d="M-57 27Q-107 46-79 72Q-59 89-47 69Q-42 57-59 53M39 34Q-28 49-12 74Q6 97 51 56" fill="#fff9e9"/>
+<path d="M-79 72Q-59 89-47 69M-11 74Q5 97 51 56" stroke="#dd9f43" stroke-width="2.2" fill="none"/>
+<path d="M-73 55l-6 8m12-5-4 8M-4 57l8 2m-9 5 7 2" stroke="#49342d" stroke-width="2" stroke-linecap="round"/>
+</g>
+<g id="blackCat">
+<path d="M14 42Q65 62 76 21T95 2Q99 80 18 70" fill="currentColor"/>
+<path d="M-51 24C-77 15-92 21-84 37Q-75 47-53 46Q-105 52-89 68Q-81 77-39 62Q-13 82 18 74Q38 96 55 91Q71 83 48 69Q79 94 86 76Q89 68 57 50Q32 19 6 20Z" fill="currentColor"/>
+<use href="#head" transform="translate(-18 9) rotate(5) scale(1.2)"/>
+<path d="M-48 25Q-43 29-38 26M-12 26Q-6 30-1 26" fill="none" stroke="#ff8b77" stroke-width="4" stroke-linecap="round"/>
+<path d="M-45 39Q-23 53 6 39L9 48Q-22 62-48 46Z" fill="#f85239"/>
+<circle cx="-27" cy="54" r="6" fill="#ffd143"/>
+</g>
+<symbol id="sticker" viewBox="-112 -87 230 199">
+<g stroke-linejoin="round" stroke-linecap="round">
+<path d="M-78-7L-70-47L-36-34L7-46L36-48L53 19L69 2Q89-39 104-6L93 47L88 80L51 101L-17 83L-92 77L-99 24Z" fill="#fffdf3"/>
+<use href="#blackCat" color="#fffdf3" stroke="#fffdf3" stroke-width="17"/>
+<use href="#blackCat" color="#191919"/>
+<path d="M34-39C-9-73 20-96 35-69C56-95 78-66 34-39Z" fill="#f34c36" stroke="#fffdf3" stroke-width="7"/>
+</g>
+</symbol>
+<path id="ring" d="M0-43a43 43 0 1 1-.01 0Z"/>
+<symbol id="seal" viewBox="-64 -64 128 128">
+<circle r="62" fill="#ffce3e"/><circle r="57" fill="none" stroke="#1a1918" stroke-width="1.3"/>
+<text font-family="Space Grotesk,Arial,sans-serif" font-weight="700" font-size="11.8" fill="#191919"><textPath href="#ring" textLength="269"> YEJJI SHOP  •  ORIGINAL SERIES  •  SEOUL  • </textPath></text>
+<use href="#star" color="#191919" transform="scale(.86)"/>
+<path d="M-9-3v7M7-3v7M-9 10q8 9 16 0" stroke="#ffce3e" stroke-width="3.3" stroke-linecap="round" fill="none"/>
+</symbol>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <h1>Original Characters, Paper &amp; Collectibles</h1>
-          <div class="hero-ko" data-i18n="hero_ko">캐릭터별·형식별 2중 탐색과 일러스트북 아카이브를 담은 공식 굿즈샵</div>
-          <p class="hero-desc" data-i18n="hero_desc">
-            오리지널 아크릴 스탠드·키링·포스터는 물론 한정판 회지와 일러스트북을 전용 갤러리로 감상하고, 우측 상단 KR/EN 버튼으로 해외 팬 결제(PayPal·Eximbay)까지 원스톱 지원합니다.
-          </p>
-          <div class="hero-btns">
-            <a href="#goods" class="btn-dark" data-i18n="cta_goods">굿즈 2중 필터 탐색</a>
-            <a href="#books" class="btn-line" data-i18n="cta_books">일러스트북 전용 갤러리</a>
-          </div>
-        </div>
+<symbol id="night" viewBox="0 0 360 508">
+<rect width="360" height="508" fill="#2448ce"/>
+<path d="M-20 174Q81 109 179 160T380 137V-10H-20Z" fill="url(#dot)" opacity=".48"/>
+<path d="M-10 345C86 341 230 427 377 241V508H-10Z" fill="#1737ab"/>
+<path d="M-10 326C83 300 261 423 377 192V508H-10Z" fill="url(#dot)" opacity=".7"/>
+<rect width="360" height="508" fill="url(#fleck)" opacity=".77"/>
+<g fill="#fff8df" text-anchor="middle">
+<g font-family="JetBrains Mono,monospace" font-size="9.5" letter-spacing="1">
+<text x="53" y="27">VOL. 04</text><text x="299" y="27">WINTER 2026</text>
+</g>
+<text x="180" y="44" font-family="Space Grotesk,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="5">NOCTURNE</text>
+<text x="180" y="132" font-family="Instrument Serif,Times New Roman,serif" font-style="italic" font-weight="400" font-size="106" letter-spacing="-4" textLength="290" lengthAdjust="spacingAndGlyphs">Starlight</text>
+</g>
+<g color="#ffd448">
+<use href="#spark" transform="translate(41 55) scale(.84)"/><use href="#spark" transform="translate(311 60) scale(.55)"/>
+<use href="#spark" transform="translate(136 178) scale(.72)"/><use href="#spark" transform="translate(26 310) scale(.43)"/>
+<use href="#star" transform="translate(291 186) rotate(16) scale(.36)"/>
+<use href="#star" transform="translate(64 368) rotate(-16) scale(.46)"/>
+<path d="M88 163C1 172 41 270 104 224C59 226 56 181 88 163Z" fill="currentColor"/>
+</g>
+<g color="#fdf8de"><use href="#spark" transform="translate(317 235) scale(.62)"/><use href="#spark" transform="translate(296 379) scale(.88)"/><use href="#spark" transform="translate(26 155) scale(.5)"/><use href="#spark" transform="translate(84 330) scale(.48)"/><use href="#spark" transform="translate(335 161) scale(.48)"/></g>
+<path d="M32 238L74 250L110 216L136 227M276 224L319 233L337 271M176 456L218 434L254 452L291 415" fill="none" stroke="#a6c2fc" stroke-width="1"/>
+<path d="M32 238h1M74 250h1M110 216h1M136 227h1M276 224h1M337 271h1M176 456h1M218 434h1M254 452h1M291 415h1" stroke="#fff2d5" stroke-width="5" stroke-linecap="round"/>
+<path d="M-9 379Q25 380 36 416Q84 391 106 440Q134 423 168 481L-9 500ZM381 343Q331 369 336 397Q307 388 292 431Q227 421 225 486L375 465Z" fill="url(#lightdot)"/>
+<use href="#guardian" transform="translate(188 295) rotate(-16) scale(.96)"/>
+<path d="M-5 399Q22 400 34 438Q68 415 95 464Q129 457 148 484Q201 468 238 482Q250 444 296 447Q310 400 335 414Q335 396 370 384V508H-5Z" fill="#fcf6dc"/>
+<path d="M-5 422Q22 421 23 467Q61 442 84 486Q104 469 124 509H-5ZM372 420Q337 432 340 451Q315 441 300 483Q278 461 250 508H370Z" fill="url(#dot)" opacity=".45"/>
+<text x="182" y="497" fill="#152973" font-family="Space Grotesk,Arial,sans-serif" text-anchor="middle" font-weight="700" font-size="10" letter-spacing="1.4">yejjiSHOP PRESS</text>
+</symbol>
+<g id="bookshelf">
+<path d="M0 0H290V83H0Z" fill="#332327"/>
+<path d="M7 81V16h22v65M57 81V7h18v74M129 80l-18-58 16-5 20 63M154 80V6h30v74M251 81V13h29v68" fill="#eb523b"/>
+<path d="M33 81V3h18v78M91 81V16h17v65M212 77l15-65 17 5-14 64" fill="#fff0ce"/>
+<path d="M76 81V23h12v58M189 81V12h18v69M233 81V29h15v52" fill="#eba732"/>
+<path d="M8 26h19M8 32h19M59 13h13M59 62h13M158 24h21M158 27h21M158 62h21M255 21h23M255 66h23" stroke="#ffdd8c" stroke-width="2.5"/>
+<path d="M0 82h290" stroke="#241c20" stroke-width="6"/>
+</g>
+<symbol id="sunset" viewBox="0 0 360 508">
+<rect width="360" height="508" fill="#f45a40"/>
+<rect width="360" height="508" fill="url(#dot)" opacity=".32"/>
+<g fill="#fff4d6" text-anchor="middle">
+<text x="180" y="32" font-family="Space Grotesk,Arial,sans-serif" font-size="11" font-weight="600" letter-spacing="3">ARCHIVE EDITION</text>
+<g font-family="Instrument Serif,Times New Roman,serif" letter-spacing="-3">
+<text x="177" y="116" font-size="100" textLength="246" lengthAdjust="spacingAndGlyphs">Sunset</text>
+<text x="180" y="181" font-style="italic" font-size="84" textLength="274" lengthAdjust="spacingAndGlyphs">Bookshop</text>
+</g></g>
+<use href="#spark" color="#ffdd6a" transform="translate(39 75) scale(.72)"/>
+<use href="#spark" color="#ffdd6a" transform="translate(314 64) scale(.5)"/>
+<path d="M28 462V283C30 190 325 161 332 283V462Z" fill="#ffce67" stroke="#482521" stroke-width="6"/>
+<path d="M49 275Q178 137 308 275Z" fill="url(#lightdot)"/>
+<circle cx="177" cy="272" r="57" fill="#fff2d5"/>
+<use href="#bookshelf" x="35" y="277"/><use href="#bookshelf" x="35" y="367"/>
+<path d="M19 455H342V467H19Z" fill="#302124"/>
+<use href="#head" transform="translate(181 349) scale(1.6)" color="#17191b"/>
+<path d="M75 385Q147 384 182 413Q219 381 280 386L272 453Q221 453 181 465Q135 449 86 455Z" fill="#fff3d0" stroke="#17191b" stroke-width="4"/>
+<path d="M181 417V465" stroke="#e45b41" stroke-width="3"/>
+<g fill="#1a1918"><ellipse cx="85" cy="416" rx="19" ry="14"/><ellipse cx="273" cy="416" rx="19" ry="14"/></g>
+<use href="#star" transform="translate(227 422) scale(.37)" color="#e35039"/>
+<text x="180" y="494" font-family="Space Grotesk,Arial,sans-serif" fill="#fff7de" font-weight="700" text-anchor="middle" font-size="12" letter-spacing="2">yejjiSHOP · RISO PRINT</text>
+</symbol>
+<g id="leaf">
+<path d="M-4 2Q-59-7-50-81Q1-61-4 2ZM6-18Q1-75 52-95Q58-40 6-18ZM-8-63Q-43-111-16-142Q12-110-8-63Z" fill="currentColor"/>
+<path d="M-16-116 2 30M-38-59 2 11 38-75" fill="none" stroke="currentColor" stroke-width="5"/>
+</g>
+<symbol id="summer" viewBox="0 0 360 508">
+<rect width="360" height="508" fill="#ffefca"/>
+<rect x="21" y="21" width="318" height="416" fill="#80c7c2"/>
+<circle cx="240" cy="122" r="63" fill="#ff5c40"/>
+<path d="M21 225Q60 172 162 223T339 211V437H21Z" fill="#224bbf"/>
+<path d="M21 260Q60 220 162 251T339 218V437H21Z" fill="url(#lightdot)"/>
+<path d="M21 157H339M128 21V417M300 21V417M20 420H340" stroke="#fff0d4" stroke-width="12"/>
+<g color="#16523e"><use href="#leaf" transform="translate(70 339) scale(.92)"/><use href="#leaf" transform="translate(303 325) rotate(15) scale(.65)"/></g>
+<path fill="#f45438" d="M26 330h91l-10 87H36Zm240-12h64l-7 94h-51Z"/>
+<use href="#blackCat" transform="translate(188 325) scale(1.16)" color="#191919"/>
+<text x="180" y="483" font-family="Instrument Serif,Times New Roman,serif" font-size="46" text-anchor="middle" font-style="italic">Summer Window</text>
+</symbol>
+</defs>
+</svg>
+<header>
+<div class="wrap head">
+<a href="#top" class="wordmark"><svg aria-hidden="true"><use href="#mascot"/></svg><span>yejjiSHOP</span></a>
+<nav id="nav">
+<a href="#goods" data-t="goods"></a><a href="#books" data-t="books"></a><a href="#global" data-t="global"></a>
+</nav>
+<div class="tools flex">
+<div class="lang" role="group" aria-label="Language"><button id="btnKR" data-lang="ko" lang="ko">KR</button><i>/</i><button id="btnEN" data-lang="en" lang="en">EN</button></div>
+<button class="bag" data-cart><svg class="icon" viewBox="0 0 24 24"><use href="#tote"/></svg><span data-t="bag"></span><span id="bagCount">0</span></button>
+<button class="menu" aria-controls="nav" aria-expanded="false" data-label="menu"><svg class="icon" viewBox="0 0 24 24"><use href="#menu"/></svg></button>
+</div>
+</div>
+</header>
+<main>
+<section class="hero" aria-labelledby="heroTitle">
+<div class="wrap lead">
+<div class="copy">
+<h1 id="heroTitle" lang="en"><span class="line">Original Goods</span> <span class="line"><em>&amp; Artbooks</em><svg class="bloom" viewBox="-42 -42 84 84" aria-hidden="true"><use href="#aster"/></svg>
+<svg class="swoosh" viewBox="0 0 365 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15C67 3 283-6 361 11Q366 13 361 15C255 2 84 9 6 19Q-2 20 3 15Z" fill="#2447c8"/><path d="M19 19Q175 3 323 15" fill="none" stroke="#2447c8" stroke-width="1.3"/></svg></span></h1>
+<p data-t="intro"></p>
+<div class="actions"><a href="#goods" class="pill blue"><span data-t="explore"></span><svg class="icon go" viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
+<a class="pill" href="#books" data-label="ctaBooks"><svg class="icon" viewBox="0 0 24 24"><use href="#book"/></svg><span data-t="gallery"></span></a></div>
+</div>
+<div class="stage">
+<div class="assemblage">
+<svg class="inkmarks" viewBox="0 0 730 580" aria-hidden="true">
+<g stroke="#1a1918" stroke-linecap="round" fill="none" stroke-width="5.5"><path d="M48 121 20 111M63 103 44 75M86 93 82 72"/><path d="M643 414q38 18 54-12t-11-15q-16 14 11 32" stroke-width="4"/></g>
+<use href="#spark" color="#e04f3e" transform="translate(259 45) rotate(8) scale(.85)"/>
+<use href="#spark" color="#2447c8" transform="translate(657 307) rotate(12) scale(1.3)"/>
+<use href="#spark" color="#2447c8" transform="translate(683 280) scale(.56)"/>
+<use href="#spark" color="#D99B1E" transform="translate(42 330) rotate(-10) scale(.89)"/>
+</svg>
+<button class="cover back" data-preview="8" aria-label="Sunset Bookshop"><span class="print grain"><svg><use href="#sunset"/></svg></span></button>
+<button class="cover front" data-preview="7" aria-label="Nocturne Starlight"><span class="print grain"><svg><use href="#night"/></svg></span></button>
+<svg class="die" viewBox="-112 -87 230 199" aria-hidden="true"><use href="#sticker" x="-112" y="-87" width="230" height="199"/></svg>
+<svg class="seal" viewBox="0 0 128 128" aria-hidden="true"><use href="#seal"/></svg>
+</div></div>
+</div>
+<div class="wrap row hero-foot">
+<a href="#goods" class="flex down mono"><svg class="icon" viewBox="0 0 24 24" style="transform:rotate(90deg)"><use href="#arrow"/></svg>SCROLL DOWN</a>
+<div class="pager">
+<span id="featureName" aria-live="polite">Nocturne Starlight</span><span class="cur mono">01</span><div class="track"><span></span></div><span class="mono">03</span>
+<button class="round" data-slide="-1" data-label="prev"><svg class="icon" viewBox="0 0 24 24" style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+<button class="round" data-slide="1" data-label="next"><svg class="icon" viewBox="0 0 24 24"><use href="#arrow"/></svg></button>
+</div></div>
+</section>
+<div class="ribbon" aria-hidden="true"></div>
+<section id="goods" class="section wrap">
+<div class="row archiveHead"><div><h2>Goods <em>Archive</em></h2><p class="sub" data-t="filterHelp"></p></div>
+<label class="flex search"><svg class="icon" viewBox="0 0 24 24"><use href="#search"/></svg><input type="search" id="query" data-label="search"></label></div>
+<div class="filters" role="group" data-label="axesLabel"></div>
+<div class="row"><span class="mono" id="found" aria-live="polite"></span><button class="textbtn" data-reset><svg class="icon" viewBox="0 0 24 24"><use href="#reset"/></svg><span data-t="reset"></span></button></div>
+<div id="goodsGrid"></div>
+</section>
+<section id="books" class="section">
+<div class="wrap row shelfHead"><div><h2>Zine &amp; <em>Artbook</em> Gallery</h2><p class="sub" data-t="bookHelp"></p></div>
+<div class="actions"><button class="round" data-shelf="0" data-label="prev"><svg class="icon" viewBox="0 0 24 24" style="transform:rotate(180deg)"><use href="#arrow"/></svg></button><button class="round" data-shelf="1" data-label="next"><svg class="icon" viewBox="0 0 24 24"><use href="#arrow"/></svg></button></div></div>
+<div class="rail"><div class="shelf"></div></div>
+</section>
+<section id="series" class="wrap section"><h2>Character <em>Series</em></h2><div class="stories"></div></section>
+<section id="studio" class="section">
+<div class="split wrap">
+<figure class="studioPic grain"><svg viewBox="0 0 600 375" aria-hidden="true">
+<path d="M0 220H600V375H0Z" fill="#e85942"/>
+<path d="M0 220H600V375H0Z" fill="url(#dot)" opacity=".5"/>
+<g class="productArt"><use href="#summer" x="60" y="33" width="200" height="280" transform="rotate(-10 160 173)"/>
+<use href="#sunset" x="311" y="37" width="211" height="297" transform="rotate(7 416 185)"/>
+<use href="#sticker" x="152" y="157" width="212" height="186" transform="rotate(-9 258 250)"/>
+<use href="#seal" x="470" y="218" width="100" height="100"/></g>
+</svg></figure>
+<div><h2>Original Characters,<br><em>Paper &amp; Collectibles</em></h2><p data-t="studio"></p><a href="#goods" class="textbtn"><span data-t="dual"></span><svg class="icon" viewBox="0 0 24 24"><use href="#arrow"/></svg></a></div>
+</div>
+</section>
+<section id="global" class="section">
+<div class="wrap split">
+<div><h2>Global <em style="color:inherit">Shipping</em></h2><p data-t="international"></p><button class="pill" data-switch><span data-t="switch"></span><svg class="icon" viewBox="0 0 24 24"><use href="#arrow"/></svg></button></div>
+<div id="faq"></div>
+</div></section>
+</main>
+<footer class="wrap">
+<div class="row"><a class="wordmark" href="#top"><svg aria-hidden="true"><use href="#mascot"/></svg><span>yejjiSHOP</span></a><a class="round" href="#top" data-label="top"><svg class="icon" viewBox="0 0 24 24" style="transform:rotate(-90deg)"><use href="#arrow"/></svg></a></div>
+<div class="row"><span data-t="credits"></span><span class="mono">DESIGNED BY WEBINSTUDIO · IMWEB GLOBAL READY</span></div>
+</footer>
+<dialog id="detail" aria-labelledby="detailTitle"></dialog>
+<dialog id="preview" aria-labelledby="previewTitle"></dialog>
+<dialog id="cartPanel" aria-labelledby="cartPanelTitle"></dialog>
+<div id="notice" popover="manual" role="status" aria-live="polite" hidden></div>
+<script>
+'use strict';
+const $ = s=>document.querySelector(s), $$ = s=>[...document.querySelectorAll(s)];
+const art = (id,cls='')=>`<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+const icon = (id,angle=0)=>`<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" style="transform:rotate(${angle}deg)"><use href="#${id}"/></svg>`;
+const paper=document.createElement('canvas');
+paper.width=paper.height=220;
+const ctx=paper.getContext('2d'), pixels=ctx.createImageData(220,220);
+for(let i=0;i<pixels.data.length;i+=4){
+  const n=Math.random()*255;
+  pixels.data.set([n,n,n,255],i);
+}
+ctx.putImageData(pixels,0,0);
+document.documentElement.style.setProperty('--noise','url('+paper.toDataURL()+')');
+const strip=['Illustration Goods','Art Prints','Stickers','Zines & Artbooks','Stationery','Original Characters'];
+$('.ribbon').innerHTML=('<div>'+strip.map((s,i)=>`<svg viewBox="-48 -48 96 96" style="color:${['#ffda57','#fff9e5','#ff9279'][i%3]}"><use href="#${['aster','spark','flower'][i%3]}"/></svg>`+s).join('')+'</div>').repeat(3);
 
-        <div class="edition-plate" aria-label="회지·아트북 에디션 미리보기">
-          <div class="print-sheet sheet-a">
-            <div class="sheet-meta">VOL. 04 · 2026 WINTER</div>
-            <div>
-              <div class="sheet-title">Nocturne<br/>Starlight</div>
-              <div class="sheet-meta" style="margin-top:8px;">B5 · 64p · RISO + FOIL</div>
-            </div>
-          </div>
-          <div class="print-sheet sheet-b">
-            <div class="sheet-meta">ARCHIVE EDITION</div>
-            <div>
-              <div class="sheet-title">Sunset<br/>Bookshop</div>
-              <div class="sheet-meta" style="margin-top:8px;">A5 · 48p · COTTON 150g</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+const PRODUCTS = [
+      { id:1, type:'acrylic', char:'starlight', ko:'별빛 수호자 홀로그램 아크릴 스탠드', en:'Starlight Guardian Hologram Acrylic Stand', specKo:'140mm · 양면 에폭시 코팅', specEn:'140mm · Double-sided Epoxy', krw:18000, tag:'STARLIGHT' },
+      { id:2, type:'keyring', char:'bookshop', ko:'노을 서점 황동 참 아크릴 키링', en:'Sunset Bookshop Brass Charm Keyring', specKo:'65mm · 군번줄·황동 별 참', specEn:'65mm · Brass Star Charm', krw:11000, tag:'BOOKSHOP' },
+      { id:3, type:'print', char:'short', ko:'여름 창가 리소그래프 A3 아트포스터', en:'Summer Window Risograph A3 Art Poster', specKo:'A3 · 문켄 퓨어 240g 3도 인쇄', specEn:'A3 · Munken Pure 240g 3-Color', krw:15000, tag:'SHORT STORY' },
+      { id:4, type:'acrylic', char:'bookshop', ko:'서점 고양이 디오라마 미니 아크릴', en:'Bookshop Cat Diorama Mini Acrylic', specKo:'85mm · 3단 배경 레이어', specEn:'85mm · 3-Layer Diorama', krw:16500, tag:'BOOKSHOP' },
+      { id:5, type:'keyring', char:'starlight', ko:'성좌 에나멜 핀 뱃지 2종 세트', en:'Constellation Enamel Pin Badge Set', specKo:'32mm · 흑니켈 도금 칠보', specEn:'32mm · Black Nickel Enamel', krw:14000, tag:'STARLIGHT' },
+      { id:6, type:'print', char:'short', ko:'오리지널 단편 사계절 엽서팩 (8매)', en:'Original Shorts Four-Season Postcard Pack', specKo:'100×150mm · 코튼지 300g', specEn:'100×150mm · Cotton 300g (8pcs)', krw:12000, tag:'SHORT STORY' },
+      {id:7,type:'zine',char:'starlight',ko:'별빛 수호자 공식 화보집 Vol.04',en:'Starlight Guardian Artbook Vol.04',specKo:'B5 · 64p · 은박 양장 · 300부 한정',specEn:'B5 · 64p · Riso + Foil · Limited 300',krw:24000,tag:'STARLIGHT',cover:'night',title:'Nocturne Starlight',edition:'VOL. 04 · 2026 WINTER · LIMITED 300',specs:['B5 (182×257mm)','64p Full Color','Montblanc 130g','PUR Open-Flat']},
+      {id:8,type:'zine',char:'bookshop',ko:'노을 서점 단편 회지 & 엽서 세트',en:'Sunset Bookshop Zine & Riso Pack',specKo:'A5 · 48p · 리소 엽서 2종',specEn:'A5 · 48p · 2 Riso Cards',krw:16000,tag:'BOOKSHOP',cover:'sunset',title:'Sunset Bookshop',edition:'ARCHIVE EDITION · RISO PRINT',specs:['A5 (148×210mm)','48p 2-Tone','Cotton 150g','2 Riso Cards']},
+      {id:9,type:'sticker',char:'bookshop',ko:'노을 서점 고양이 스티커팩',en:'Bookshop Cat Sticker Pack',specKo:'60mm · 무광 도무송 5종',specEn:'60mm · 5 matte die-cuts',krw:5500,tag:'BOOKSHOP'},
+      {id:10,type:'apparel',char:'starlight',ko:'별빛 수호자 코튼 티셔츠',en:'Starlight Guardian Cotton Tee',specKo:'면 100% · 프리 사이즈',specEn:'100% Cotton · One size',krw:32000,tag:'STARLIGHT'},
+      {id:11,type:'sticker',char:'short',ko:'여름 창가 투명 스티커',en:'Summer Window Clear Stickers',specKo:'100×150mm · 투명 PET',specEn:'100×150mm · Clear PET',krw:4500,tag:'SHORT STORY'},
+      {id:12,type:'apparel',char:'bookshop',ko:'노을 서점 자수 볼캡',en:'Sunset Bookshop Embroidered Cap',specKo:'코튼 트윌 · 사이즈 조절형',specEn:'Cotton Twill · Adjustable',krw:28000,tag:'BOOKSHOP'}
+];
+const descriptions=[
+ ['별을 품고 날아오르는 수호자. 빛을 받는 각도에 따라 홀로그램이 반짝이고, 앞뒷면을 에폭시로 마감했어요.','The guardian takes flight with a star. Tilt the stand to catch the holographic finish under its double-sided epoxy coating.'],
+ ['노을 서점의 고양이와 작은 황동 별을 군번줄 하나에 달았어요.','The bookshop cat and a tiny brass star share a ball chain.'],
+ ['낮잠을 깨우는 여름 햇살을 세 가지 잉크로 겹쳐 찍은 A3 포스터입니다.','Three layers of risograph ink catch the warmth of a sunlit windowsill.'],
+ ['책장과 고양이, 펼쳐진 책을 세 겹의 아크릴로 포개 작은 서점을 만들었어요.','Three acrylic layers turn a bookshelf, a cat and an open book into a miniature shop.'],
+ ['밤하늘을 밝히는 별과 달을 흑니켈 테두리에 담은 칠보 뱃지 두 개입니다.','A star and a moon in enamel with black nickel edges, made to wear together.'],
+ ['계절마다 두 장씩, 여덟 장의 작은 풍경을 두툼한 코튼지에 담았습니다.','Eight small scenes on heavyweight cotton stock, two for each season.'],
+ ['미공개 콘셉트 원화 32점과 캐릭터 설정 스케치, 은박 양장 표지 사양의 정규 일러스트북입니다.','64-page official collection featuring 32 unreleased concept pieces, character sketches and a silver-foil hardcover.'],
+ ['가을 골목 서점의 세 인물을 그린 48페이지 만화 회지와 리소그래프 특전 엽서 2종이 동봉됩니다.','A 48-page comic about three characters in an autumn alley bookshop, bundled with two risograph cards.'],
+ ['서점 고양이와 친구들을 한 장씩 떼어 붙일 수 있는 무광 스티커 다섯 장이에요.','Five individually cut matte stickers featuring the bookshop cat and friends.'],
+ ['별빛 수호자를 앞면에 크게 찍은 여유로운 핏의 아이보리 반소매 티셔츠입니다.','A relaxed ivory short-sleeve tee with a large guardian print on the front.'],
+ ['식물과 창가의 고양이를 투명한 바탕에 담아 다이어리 위에 겹쳐 붙이기 좋아요.','Layer the plants and the windowsill cat over a journal page with these clear stickers.'],
+ ['서점 고양이 얼굴을 자수로 새긴 코랄색 볼캡이에요. 뒤쪽 스트랩으로 둘레를 조절할 수 있어요.','A coral cap with an embroidered bookshop cat and an adjustable back strap.']
+];
+const words={
+ goods:['굿즈 스토어','Goods Shop'],books:['회지·일러스트북','Zines & Artbooks'],global:['해외배송 안내','Global Shipping'],bag:['장바구니','Bag'],
+ intro:['예찌샵의 오리지널 캐릭터가 담긴 일러스트 굿즈와<br>한정판 회지, 아트북을 한곳에서 만나보세요.','Meet the original characters of yejjiSHOP in illustrated goods, limited-edition zines and artbooks.'],
+ explore:['굿즈 둘러보기','Shop goods'],ctaBooks:['일러스트북 전용 갤러리','View Artbook Gallery'],gallery:['아트북 갤러리','Artbook gallery'],
+ axesLabel:['캐릭터별·형식별 2중 탐색과 일러스트북 아카이브를 담은 공식 굿즈샵','Dual-axis filtering by format & character, plus a dedicated Artbook Gallery'],
+ filterHelp:['굿즈 형식과 캐릭터 세계관을 동시에 교차 선택해 원하는 컬렉션만 즉시 모아보세요.','Combine format and character filters to find your favorite editions.'],
+ character:['캐릭터별','Character'],type:['굿즈 형식','Format'],allChar:['전 캐릭터','All Universes'],allType:['전체','All Formats'],
+ starlight:['별빛 수호자','Starlight'],bookshop:['노을 서점','Sunset Bookshop'],short:['오리지널 단편','Original Shorts'],
+ acrylic:['아크릴 스탠드','Acrylic Stands'],keyring:['키링·뱃지','Keyrings & Pins'],print:['포스터·엽서','Prints & Cards'],sticker:['스티커','Stickers'],zine:['회지·아트북','Zines & Artbooks'],apparel:['의류','Apparel'],
+ search:['상품 검색','Search goods'],reset:['필터 초기화','Reset filters'],none:['선택한 조합에 해당하는 상품이 없습니다.','No items match these filters.'],
+ bookHelp:['회지와 일러스트북의 판형, 지류, 제본과 페이지 구성을 살펴보고 내지를 펼쳐보세요.','Browse the paper, binding and page layouts of each zine and artbook.'],
+ studio:['캐릭터별·형식별 2중 탐색과 일러스트북 아카이브를 담은 공식 굿즈샵입니다. 오리지널 아크릴 스탠드·키링·포스터는 물론 한정판 회지와 일러스트북을 전용 갤러리로 감상하고, 우측 상단 KR/EN 버튼으로 해외 팬 결제(PayPal·Eximbay)까지 원스톱 지원합니다.','Browse original acrylic stands, charms, risograph prints, and limited artbooks by character and format. Visit the dedicated Artbook Gallery, or switch between KR and EN for international checkout with PayPal and Eximbay.'],
+ dual:['굿즈 2중 필터 탐색','Explore goods by character & format'],
+ international:['아임웹 글로벌 멀티사이트 연동으로 국내(네이버페이·카카오페이·신용카드)와 해외 팬(PayPal·Eximbay·EMS/DHL 배송비 자동 산정)을 단일 관리자에서 동시에 운영합니다.','A unified Imweb Global store manages Korean payments (Naver Pay, Kakao Pay and cards) and international orders (PayPal, Eximbay and EMS/DHL estimates) from one dashboard.'],
+ switch:['영문(EN) 스토어 즉시 전환','Switch back to Korean (KR)'],credits:['일러스트·서브컬처 오리지널 굿즈 & 일러스트북 스토어 전용 시안','Illustration goods & artbook store concept'],
+ domestic:['국내 배송','Domestic shipping'],overseas:['해외 배송','International shipping'],payment:['결제 및 환율','Payments & currency'],
+ localInfo:['시안의 국내 택배비는 3,000원이며 상품 합계 50,000원 이상은 무료입니다.','Demo delivery within Korea costs ₩3,000 and is free on merchandise orders of ₩50,000 or more.'],
+ worldInfo:['장바구니에서 배송 지역과 EMS 또는 DHL을 선택하세요. 지역과 상품 총중량에 따라 500g 단위로 예상 요금이 계산됩니다. 관세와 세금은 포함되지 않습니다.','Choose a region and either EMS or DHL in your bag. Demo rates use the region and total weight in 500 g increments. Duties and taxes are excluded.'],
+ payInfo:['한국 배송은 네이버페이·카카오페이·신용카드, 해외 배송은 PayPal·Eximbay를 선택할 수 있어요. 영문 가격은 1 USD = 1,350 KRW 기준이며 시안에서는 실제 결제가 발생하지 않습니다.','Choose Naver Pay, Kakao Pay or a credit card for Korea, and PayPal or Eximbay for international delivery. The English store uses 1 USD = 1,350 KRW. Demo checkout does not charge you.'],
+ details:['상품 상세','Product details'],see:['내지 보기','Preview'],add:['담기','Add'],addBag:['장바구니 담기','Add to bag'],added:['장바구니에 담았습니다.','Added to your bag.'],
+ empty:['담긴 상품이 없습니다.','Your bag is empty.'],total:['합계','Total'],subtotal:['상품 금액','Subtotal'],freight:['예상 배송비','Estimated shipping'],free:['무료','Free'],shipTo:['배송 지역','Destination'],service:['배송 방법','Shipping method'],demo:['시안용 예상 요금 · 실제 결제는 진행되지 않습니다.','Demo rates only · No payment will be taken.'],
+ review:['주문 확인','Order review'],checkout:['결제 진행','Proceed to checkout'],method:['결제 수단','Payment method'],confirm:['데모 주문 확정','Confirm demo order'],edit:['장바구니로 돌아가기','Back to bag'],done:['데모 주문이 완료되었습니다.','Demo order complete.'],fake:['실제 결제 및 배송은 이루어지지 않습니다.','No payment or shipment has been made.'],
+ printOrder:['주문서 인쇄 / PDF','Print order / PDF'],continue:['쇼핑 계속하기','Continue shopping'],plus:['수량 늘리기','Increase quantity'],minus:['수량 줄이기','Decrease quantity'],remove:['삭제','Remove'],
+ close:['닫기','Close'],prev:['이전','Previous'],next:['다음','Next'],top:['맨 위로','Back to top'],menu:['메뉴','Menu']
+};
+let lang='ko', filters={type:'allType',char:'allChar'}, slide=0, spreadIndex=0;
+const pick=pair=>pair[lang==='ko'?0:1],t=key=>pick(words[key]),product=id=>PRODUCTS[Number(id)-1];
+const spec=p=>lang==='ko'?p.specKo:p.specEn;
+const desc=p=>pick(descriptions[p.id-1]);
+const money=n=>lang==='ko'?'₩'+n.toLocaleString('en-US'):'$'+(n/1350).toFixed(2);
+const tag=n=>String(n).padStart(2,'0');
+let gs=false, shelfTrigger=null;
+const motion=()=>gs&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function enter(target,props){
+ if(motion())gsap.from(target,{duration:.48,ease:'power3.out',immediateRender:false,...props});
+}
+const paint=['#c5d4eb','#eaccad','#ddded0','#f3d7c4','#abb8df','#b6cfc6','#d7d9ec','#f5c6ac','#f2d891','#e4c5b3','#e3d8c1','#c6d5e6'];
+const motif=(id,transform,color='#191919')=>`<use href="#${id}" transform="${transform}" color="${color}"/>`;
+const pageArt=(id,x,y,w,angle=0)=>`<use href="#${id}" x="${x}" y="${y}" width="${w}" height="${w*508/360}" transform="rotate(${angle} ${x+w/2} ${y+w*.705})"/>`;
+function object(id){
+ switch(id){
+ case 1:return `<ellipse cx="152" cy="245" rx="88" ry="22" fill="#f3fcff" stroke="#91a0a5" stroke-width="3"/><ellipse cx="152" cy="240" rx="87" ry="22" fill="#a7cbec" stroke="white" stroke-width="2"/><path d="M115 241V166H181V241Z" fill="#e6ffffaa" stroke="#fff" stroke-width="2"/><path d="M91 87Q100 24 126 40L158 50L198 26Q222 15 225 78L233 121L284 137V185L225 221H99L7 152L20 89Z" fill="#9bbfee" stroke="#fff" stroke-width="4"/>`+motif('guardian','translate(151 132) rotate(-10) scale(.73)')+motif('spark','translate(83 62)','#fff');
+ case 2:return `<path d="M120 160L86 90Q58 41 126 34T218 58L233 112" stroke="#614725" stroke-width="9" stroke-linecap="round" stroke-dasharray=".1 10" fill="none"/><path d="M120 158L86 89Q58 39 126 32T218 56L233 110" stroke="#f8d57c" stroke-width="6" stroke-linecap="round" stroke-dasharray=".1 10" fill="none"/>`+motif('star','translate(228 122) rotate(16) scale(.72)','#bb801e')+motif('star','translate(228 120) rotate(16) scale(.63)','#ffdd7f')+'<use href="#sticker" x="27" y="87" width="213" height="185" transform="rotate(11 133 180)"/>';
+ case 3:return pageArt('summer',63,27,175,7);
+ case 4:return `<ellipse cx="150" cy="242" rx="123" ry="22" fill="#fef7ef" stroke="#d9d7be" stroke-width="4"/><path d="M49 215V48H251V215Z" fill="#e76642" stroke="#fff" stroke-width="6"/>`+[56,106,156].map(y=>motif('bookshelf','translate(56 '+y+') scale(.65 .56)')).join('')+motif('head','translate(150 188) scale(1.28)')+'<path d="M76 201Q110 198 150 220Q193 198 224 201L213 245H88Z" fill="#fff6c9" stroke="#1a1918" stroke-width="3"/>'+motif('star','translate(190 225) scale(.29)','#e44b30');
+ case 5:return `<g transform="rotate(-9 150 150)"><rect x="39" width="220" y="55" height="190" fill="#fbf5de"/><text x="150" y="88" font-size="18" font-family="Georgia" text-anchor="middle">Nocturne Starlight</text>
+ <g stroke="#252126" stroke-width="5"><path d="M111 119C48 124 51 210 124 194Q156 180 153 151Q94 191 111 119Z" fill="#2447c8"/>`+motif('star','translate(204 152) rotate(14) scale(.94)','#ffca44')+'</g></g>';
+ case 6:return pageArt('summer',29,55,133,-13)+pageArt('night',131,48,138,12)+pageArt('sunset',78,53,137,-4);
+ case 7:case 8:return pageArt(product(id).cover,67,33,166,id===7?-8:9);
+ case 9:return `<use href="#sticker" x="31" y="42" width="163" height="141" transform="rotate(-15 108 104)"/><use href="#seal" x="162" y="145" width="107" height="107"/>`+motif('flower','translate(228 82) rotate(13) scale(.85)','#ec4934')+motif('star','translate(119 225) rotate(-20) scale(.88)','#2447c8')+motif('spark','translate(45 194)','#fff');
+ case 10:return `<path d="M110 38Q150 48 190 38L242 60L282 137L229 160L220 129V265H80V129L71 160L18 137L58 60Z" fill="#fffaef"/><path d="M110 39Q150 98 190 39Z" fill="#ded9ca"/><path d="M80 140V94M220 140V94M81 252H219M108 43Q150 106 192 43" fill="none" stroke="#ddd8c9" stroke-width="2"/><circle cx="150" cy="143" r="52" fill="#2447c8"/>`+motif('guardian','translate(150 141) rotate(-11) scale(.34)')+'<text x="150" y="216" font-size="20" font-family="Georgia" text-anchor="middle" font-style="italic">Starlight</text>';
+ case 11:return '<g transform="rotate(-9 150 150)"><rect x="67" y="27" width="166" height="246" fill="#fffbedda"/>'+motif('leaf','translate(123 132) scale(.6)','#187052')+motif('flower','translate(189 87) scale(.73)','#f74638')+motif('blackCat','translate(150 190) scale(.73)')+motif('spark','translate(201 152) scale(.73)','#e7a722')+'</g>';
+ case 12:return `<path d="M40 182Q28 51 166 54Q267 61 262 194L248 213Z" fill="#e64c36"/><path d="M166 56Q75 94 90 189M166 56Q237 108 198 183" stroke="#ae3b28" stroke-width="2" fill="none"/><ellipse cx="166" cy="54" rx="11" ry="6" fill="#ba3727"/><path d="M54 172Q217 161 251 204Q194 189 159 228Q83 270 13 224Z" fill="#c73b2a"/>`+motif('head','translate(139 133) scale(.76)');
+ }
+}
+function thumb(p,interactive=true){
+ const el=interactive?'button':'div';
+ return `<${el} class="thumb grain" style="background:${paint[p.id-1]}" ${interactive?'data-detail="'+p.id+'" aria-label="'+p[lang]+'"':''}><svg viewBox="0 0 300 300" aria-hidden="true"><g class="productArt">${object(p.id)}</g></svg></${el}>`;
+}
 
-    <section id="goods">
-      <div class="container">
-        <h2 data-i18n="sec_goods_h">Goods Archive — Dual Filter</h2>
-        <p class="sec-sub" data-i18n="sec_goods_p">굿즈 형식과 캐릭터 세계관을 동시에 교차 선택해 원하는 컬렉션만 즉시 모아보세요.</p>
+const axes={char:['allChar','starlight','bookshop','short'],type:['allType','acrylic','keyring','print','sticker','zine','apparel']};
+const addButton=p=>`<button class="pill small blue" data-add="${p.id}" aria-label="${t('add')} · ${p[lang]}">${icon('plus')}${t('add')}</button>`;
+const openBook=p=>`<button class="pill small" data-preview="${p.id}">${icon('book')}${t('see')}</button>`;
+function buildFilters(){
+ $('.filters').innerHTML=Object.entries(axes).map(([key,values])=>`<div class="filter" role="group" aria-label="${t(key==='char'?'character':'type')}"><b>${t(key==='char'?'character':'type')}</b>${values.map(val=>`<button data-axis="${key}" data-val="${val}" class="chip">${t(val)}</button>`).join('')}</div>`).join('');
+}
+function renderGoods(animate=true){
+ $$('[data-axis]').forEach(b=>b.setAttribute('aria-pressed',filters[b.dataset.axis]===b.dataset.val));
+ const query=$('#query').value.toLowerCase().trim().split(/\s+/);
+ const items=PRODUCTS.filter(p=>{
+   const keywords=[p.ko,p.en,p.specKo,p.specEn,p.title,p.tag,...words[p.char],...words[p.type]].join(' ').toLowerCase();
+   return (filters.char==='allChar'||p.char===filters.char)&&(filters.type==='allType'||p.type===filters.type)&&query.every(q=>keywords.includes(q));
+ });
+ $('#found').textContent=lang==='ko'?'총 '+items.length+'개 상품':items.length+' '+(items.length===1?'item':'items');
+ $('#goodsGrid').innerHTML=items.map(p=>`<article class="tile">${thumb(p)}<h3><button style="text-align:left" data-detail="${p.id}">${p[lang]}</button></h3><p>${spec(p)}</p><div class="row"><span class="price">${money(p.krw)}</span>${addButton(p)}</div></article>`).join('')||`<div class="empty">${art('mascot')}${t('none')}<button class="pill small" data-reset>${t('reset')}</button></div>`;
+ if(animate&&items.length)enter('.tile',{y:12,scale:.963,rotation:-1.4,stagger:.026,clearProps:'transform'});
+ if(gs)ScrollTrigger.refresh();
+}
+function renderBooks(){
+ $('.shelf').innerHTML=PRODUCTS.filter(p=>p.cover).map(p=>`<article class="exhibit">
+ <button class="plate grain" data-preview="${p.id}" aria-label="${p.title} · ${t('see')}"><span class="miniBook"><span class="print grain">${art(p.cover)}</span></span></button>
+ <div><span class="mono">${p.edition}</span><h3>${p.title}</h3><h4>${p[lang]}</h4><p>${desc(p)}</p>
+ <div class="specs">${p.specs.map(s=>'<span>'+s+'</span>').join('')}</div>
+ <div class="buy"><span class="price">${money(p.krw)}</span>${openBook(p)}${addButton(p)}</div></div></article>`).join('');
+}
+function renderSeries(){
+ $('.stories').innerHTML=axes.char.slice(1).map((name,i)=>`<button class="story row" data-story="${name}"><span class="mono">0${i+1}</span><svg viewBox="-210 -150 420 300" aria-hidden="true">${[motif('guardian','rotate(-9)'),motif('blackCat','translate(0 -50) scale(1.8)'),motif('flower','scale(3.2)','#e04f3e')][i]}</svg><span>${t(name)}</span>${icon('arrow',-45)}</button>`).join('');
+ $('#faq').innerHTML=[['domestic','localInfo'],['overseas','worldInfo'],['payment','payInfo']].map(([title,body],i)=>`<details ${i?'':'open'}><summary>${t(title)}${icon('plus')}</summary><p>${t(body)}</p></details>`).join('');
+}
+function setLang(value,initial=false){
+ lang=value;
+ document.documentElement.lang=value;
+ document.title=lang==='ko'?'yejjiSHOP — 오리지널 일러스트 굿즈와 아트북':'yejjiSHOP — Original Illustration Goods & Artbooks';
+ $$('[data-t]').forEach(el=>el.innerHTML=t(el.dataset.t));
+ $$('[data-label]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.label)));
+ $('#query').placeholder=t('search');
+ $$('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.lang===lang));
+ buildFilters();renderBooks();renderSeries();renderGoods(false);
+ if($('#cartPanel').open)renderCart();
+ if(!$('#notice').hidden)$('#notice').textContent=t('added');
+ if(!initial)enter('.copy p,.copy .actions',{x:-8,stagger:.045,clearProps:'transform'});
+}
+const featured=[7,8,3];
+function showSlide(delta){
+ slide=(slide+delta+featured.length)%featured.length;
+ ['.front','.back'].forEach((cls,i)=>{
+   const el=$(cls),p=product(featured[(slide+i)%3]);
+   el.querySelector('.print').innerHTML=art(p.cover||'summer');
+   delete el.dataset.preview;delete el.dataset.detail;
+   el.dataset[p.cover?'preview':'detail']=p.id;
+   el.setAttribute('aria-label',p.title||'Summer Window');
+   if(motion())gsap.fromTo(el,{x:(i?-54:68)*delta,y:i?-14:22,rotation:i?-24:22},{x:0,y:0,rotation:i?-14:10,duration:.65,ease:'power3.out',overwrite:true});
+ });
+ $('#featureName').textContent=product(featured[slide]).title||'Summer Window';
+ $('.cur').textContent=tag(slide+1);$('.track span').style.width=(slide+1)*100/3+'%';
+ enter('#featureName',{y:6});enter('.seal',{rotation:44,overwrite:'auto'});
+}
+function heading(id,title,langButton=false){
+ return `<div class="row panelHead"><h3 id="${id}Title">${title}</h3>${langButton?'<button class="textbtn" data-switch>'+pick(['EN','KR'])+'</button>':''}<button class="round" aria-label="${t('close')}" data-close>${icon('close')}</button></div>`;
+}
+// Keep native dialogs in the top layer while tweening the slide distance.
+function moveDialog(el,closing){
+ const finish=()=>{el.style.transform='';if(closing)el.close()};
+ if(!motion())return finish();
+ const state=el.slideState??={progress:1};
+ gsap.killTweensOf(state);
+ if(!closing){
+  state.progress=1;
+  el.style.transform=el===panel?'translateX(102%)':'translateY(26px) scale(.95)';
+ }
+ gsap.to(state,{progress:closing?1:0,ease:closing?'power2.in':'power3.out',duration:closing ? .22 : .46,
+  onUpdate(){
+   el.style.transform=el===panel?'translateX('+state.progress*102+'%)':'translateY('+state.progress*26+'px) scale('+(1-state.progress*.05)+')';
+  },onComplete:finish});
+}
+function showDialog(el){
+ const other=$('dialog[open]');
+ if(other&&other!==el)other.close();
+ if(!el.open){
+   el.showModal();el.scrollTop=0;
+   moveDialog(el,false);
+ }
+}
+function closePanel(el){
+ if(!el)return;
+ moveDialog(el,true);
+}
+function details(id){
+ const p=product(id),el=$('#detail');
+ el.innerHTML=heading('detail',t('details'))+`<div class="detailGrid panelBody">${thumb(p,false)}
+ <div><span class="mono">${p.tag}</span><h3>${p[lang]}</h3><p>${desc(p)}</p><p class="spec">${spec(p)}</p>
+ <div class="buy"><span class="price">${money(p.krw)}</span>${p.cover?openBook(p):''}${addButton(p)}</div></div></div>`;
+ showDialog(el);
+}
+// Three selected openings per edition, in page coordinates.
+function spreadArt(p,i){
+ const night=p.id===7,light='#fff3d4',dark=night?'#203db7':'#342329',accent=night?'#ffcf43':'#e4563a';
+ const fill=night?dark:light;
+ const sky=Array.from({length:28},(_,j)=>motif('spark',`translate(${28+(71*j)%660} ${38+(j*53)%430}) scale(${.18+(j%4)*.12})`,j%3?light:accent)).join('');
+ const cat=motif('head','translate(542 266) scale(2.36)',dark);
+ const flight=motif('guardian','translate(536 258) rotate(-14) scale(.89)');
+ const shelves=[142,225,308].map(y=>motif('bookshelf','translate(390 '+y+')')).join('');
+ const title=(x,y,s,c,size=50)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Instrument Serif,Times New Roman,serif" font-size="${size}" font-style="italic" fill="${c}">${s}</text>`;
+ const rect=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+ const base=rect(0,0,720,508,fill);
+ let content='';
+ if(i===0)content=rect(360,0,360,508,night?dark:accent)+(night?sky:rect(388,137,299,270,light)+shelves)+title(180,231,night?'A little star':'An autumn',night?light:dark,58)+title(180,300,night?'takes flight':'afternoon',night?light:dark,58)+(night?flight:cat)+motif('spark','translate(180 120) scale(1.4)',accent);
+ if(i===1)content=night?
+ sky+'<circle cx="188" cy="191" r="111" fill="#ffda69"/><circle cx="235" cy="153" r="112" fill="#203db7"/><path d="M0 360Q57 331 121 413Q211 369 280 454Q358 432 393 467Q490 395 569 412Q612 361 720 343V508H0Z" fill="url(#lightdot)"/>'+motif('guardian','translate(466 231) rotate(-16) scale(1.45)'):
+ rect(22,28,307,199,accent)+rect(22,239,307,239,dark)+motif('bookshelf','translate(31 87)')+motif('blackCat','translate(170 351) scale(1.32)',light)+rect(387,28,307,450,accent)+cat+title(540,389,'Meow?',light,52);
+ if(i===2)content=rect(0,0,720,508,light)+title(180,86,night?'Character notes':'At the shop',dark,42)+
+ (night?motif('guardian','translate(183 242) scale(.8)')+motif('star','translate(177 401) scale(.62)',accent)+rect(360,0,360,508,dark)+sky+motif('star','translate(540 245) scale(2.4)',accent)+title(540,412,'Good night',light):
+ motif('blackCat','translate(175 209) rotate(12) scale(1.15)',dark)+motif('bookshelf','translate(40 360)')+rect(360,0,360,508,accent)+motif('leaf','translate(550 341) scale(1.8)',dark)+title(540,416,'Closing time',light));
+ return `<svg viewBox="0 0 720 508" aria-hidden="true">${base+content}</svg>`;
+}
+const pages={7:[2,18,42],8:[2,12,30]};
+function turnPage(n){
+ const p=product($('#preview').dataset.id),i=spreadIndex=(spreadIndex+n+3)%3;
+ const page=pages[p.id][i];
+ $('.spread').innerHTML=spreadArt(p,i);
+ $('#folio').textContent='P. '+tag(page)+' – '+tag(page+1)+'  /  '+(p.id===7?64:48);
+ if(n)enter('.spread svg',{rotationY:n*32,transformOrigin:'center',transformPerspective:800,ease:'power2.out'});
+}
+function preview(id){
+ const p=product(id),el=$('#preview');el.dataset.id=p.id;spreadIndex=0;
+ el.innerHTML=heading('preview',p.title)+`<div class="panelBody"><div class="spread grain"></div>
+ <div class="pager"><button class="round" data-turn="-1" aria-label="${t('prev')}">${icon('arrow',180)}</button><span id="folio" class="num" aria-live="polite"></span><button class="round" data-turn="1" aria-label="${t('next')}">${icon('arrow')}</button></div>
+ <div class="buy"><span class="price">${money(p.krw)}</span>${addButton(p)}</div></div>`;
+ turnPage(0);showDialog(el);
+}
+let noticeTimer;
+function toast(message){
+ const el=$('#notice');el.textContent=message;el.hidden=false;
+ if(el.showPopover&&!el.matches(':popover-open'))el.showPopover();
+ else if(!el.showPopover)($('dialog[open]')||document.body).append(el);
+ if(motion())el.animate([{translate:'0 15px'},{translate:'0 0'}],{duration:250,easing:'ease-out'});
+ clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>{el.hidePopover?.();el.hidden=true},2100);
+}
+const zones=[
+ ['대한민국','South Korea',3000,0],
+ ['일본','Japan',15000,23000,3500,4500],
+ ['아시아 (일본 제외)','Asia (except Japan)',19000,28000,4500,6000],
+ ['미국·캐나다','US & Canada',29000,39000,7000,9000],
+ ['유럽','Europe',31000,42000,8000,10000],
+ ['기타 지역','Other destinations',35000,49000,9500,12000]
+];
+const grams=[180,55,210,140,70,75,480,235,30,270,20,130];
+const cart=new Map();
+let zone=0,carrier=0,payIndex=0,step=0,receipt=null;
+const panel=$('#cartPanel');
+const cartSize=()=>[...cart.values()].reduce((a,b)=>a+b,0);
+function updateCount(){$('#bagCount').textContent=cartSize()}
+function calculate(){
+ let subtotal=0,weight=0;
+ const lines=[...cart].map(([id,qty])=>{
+   const p=product(id);subtotal+=qty*p.krw;weight+=qty*grams[id-1];
+   return {p,qty};
+ });
+ const cost=zones[zone];
+ const fee=!lines.length?0:!zone?(subtotal>=50000?0:3000):cost[2+carrier]+(Math.ceil(weight/500)-1)*cost[4+carrier];
+ return {lines,weight,subtotal,fee};
+}
+function optionList(values,index){return values.map((s,i)=>`<option value="${i}" ${i===index?'selected':''}>${s}</option>`).join('')}
+function renderCart(){
+ const {lines,weight,subtotal,fee}=step===2?receipt:calculate();
+ const methods=zone?['PayPal','Eximbay']:[pick(['네이버페이','Naver Pay']),pick(['카카오페이','Kakao Pay']),pick(['신용카드','Credit card'])];
+ const ship=zone?['EMS','DHL'][carrier]:t('domestic');
+ let body='';
+ if(!lines.length)body=`<div class="empty">${art('mascot')}<p>${t('empty')}</p><button class="pill blue" data-shopping>${t('explore')}${icon('arrow')}</button></div>`;
+ else{
+  if(step===2)body=`<div class="center"><b>yejjiSHOP</b><p class="spec">${t('fake')}</p></div>`;
+  body+='<div id="cartItems">'+lines.map(({p,qty})=>`<div class="item">${thumb(p,false)}
+  <div><div class="row"><b>${p[lang]}</b>${step?'':`<button class="remove" data-remove="${p.id}" aria-label="${t('remove')} · ${p[lang]}">${icon('close')}</button>`}</div>
+  <div class="row">${step?'<span class="num">× '+qty+'</span>':`<div class="qty flex"><button aria-label="${t('minus')}" data-change="-1" data-id="${p.id}" ${qty===1?'disabled':''}>${icon('minus')}</button><span class="num">${qty}</span><button aria-label="${t('plus')}" data-change="1" data-id="${p.id}">${icon('plus')}</button></div>`}
+  <span class="num">${money(qty*p.krw)}</span></div></div></div>`).join('')+'</div>';
+  body+='<div class="shipping">';
+  if(!step){
+   body+=`<label>${t('shipTo')}<select id="zone">${optionList(zones.map(pick),zone)}</select></label>`;
+   if(zone)body+=`<label>${t('service')}<select id="carrier">${optionList(['EMS','DHL'],carrier)}</select></label>`;
+   body+=`<p class="spec">${zone?t('worldInfo'):t('localInfo')}</p>`;
+  }else{
+   body+=`<p>${pick(zones[zone])} · ${ship}</p>`+(step===1?`<label>${t('method')}<select id="pay">${optionList(methods,payIndex)}</select></label>`:`<p>${t('method')} · ${methods[payIndex]}</p>`);
+  }
+  body+=`</div><div class="totals" aria-live="polite">
+  <div class="row"><span>${t('subtotal')}</span><span class="num">${money(subtotal)}</span></div>
+  <div class="row"><span>${t('freight')} · ${weight}g</span><span class="num">${fee?money(fee):t('free')}</span></div>
+  <div class="row"><span>${t('total')}</span><span class="price" id="cartTotal">${money(subtotal+fee)}</span></div></div>`;
+  body+=step===2?`<button class="pill full blue" data-print>${t('printOrder')}</button><button class="pill full" style="margin-top:10px" data-export>${pick(['주문서 CSV 저장','Save order as CSV'])}</button><button class="pill full" style="margin-top:10px" data-close>${t('continue')}</button>`:
+  `<button class="pill blue full" data-check>${t(step?'confirm':'checkout')}${icon('arrow')}</button><div class="center" style="margin-top:12px"><p class="spec">${t('demo')}</p><button class="textbtn" ${step?'data-edit':'data-close'}>${t(step?'edit':'continue')}</button></div>`;
+ }
+ panel.innerHTML=heading('cartPanel',t(['bag','review','done'][step]),true)+'<div class="panelBody">'+body+'</div>';
+ updateCount();
+}
+function showCart(id){
+ step=0;
+ if(id)cart.set(+id,(cart.get(+id)||0)+1);
+ renderCart();showDialog(panel);
+ if(id)toast(t('added'));
+}
+function stepTo(next){
+ step=next;
+ if(step===2){receipt=calculate();cart.clear()}
+ renderCart();panel.scrollTop=0;enter('#cartPanel .panelBody',{x:24});
+}
 
-        <div class="dual-filter">
-          <div class="filter-row">
-            <span class="filter-label" data-i18n="lbl_type">굿즈 형식</span>
-            <button class="chip active" onclick="setType('all', this)" data-i18n="t_all">전체</button>
-            <button class="chip" onclick="setType('acrylic', this)" data-i18n="t_acrylic">아크릴 스탠드</button>
-            <button class="chip" onclick="setType('keyring', this)" data-i18n="t_keyring">키링·뱃지</button>
-            <button class="chip" onclick="setType('print', this)" data-i18n="t_print">포스터·엽서</button>
-          </div>
-          <div class="filter-row">
-            <span class="filter-label" data-i18n="lbl_char">캐릭터별</span>
-            <button class="chip char active" onclick="setChar('all', this)" data-i18n="c_all">전 캐릭터</button>
-            <button class="chip char" onclick="setChar('starlight', this)" data-i18n="c_star">별빛 수호자</button>
-            <button class="chip char" onclick="setChar('bookshop', this)" data-i18n="c_book">노을 서점</button>
-            <button class="chip char" onclick="setChar('short', this)" data-i18n="c_short">오리지널 단편</button>
-          </div>
-        </div>
-
-        <div class="goods-grid" id="goodsGrid"></div>
-      </div>
-    </section>
-
-    <section id="books">
-      <div class="container">
-        <h2 data-i18n="sec_books_h">Zine &amp; Artbook Gallery</h2>
-        <p class="sec-sub" data-i18n="sec_books_p">일반 소품 굿즈와 분리하여 회지·일러스트북만 책등 사양, 지류, 페이지 구성과 함께 독립 전시합니다.</p>
-
-        <div class="book-grid">
-          <article class="book-card">
-            <div class="book-cover sheet-a">
-              <span class="sheet-meta">LIMITED 300</span>
-              <div class="sheet-title" style="font-size:20px;">Nocturne<br/>Starlight</div>
-            </div>
-            <div>
-              <h3 style="margin:0 0 6px; font-size:19px;" data-i18n="b1_t">별빛 수호자 공식 화보집 Vol.04</h3>
-              <p style="margin:0; font-size:14px; color:var(--muted);" data-i18n="b1_d">미공개 콘셉트 원화 32점과 캐릭터 설정 스케치, 은박 양장 표지 사양의 정규 일러스트북입니다.</p>
-              <div class="book-meta-list num">
-                <span>Size: B5 (182×257mm)</span><span>Pages: 64p Full Color</span>
-                <span>Paper: Montblanc 130g</span><span>Binding: PUR Open-Flat</span>
-              </div>
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <strong class="num" style="font-size:18px;" id="b1Price">₩24,000</strong>
-                <button class="btn-dark" style="padding:8px 16px; font-size:13.5px;" onclick="addToCart('Nocturne Starlight Vol.04', 24000)" data-i18n="add">담기</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="book-card">
-            <div class="book-cover sheet-b">
-              <span class="sheet-meta">RISO PRINT</span>
-              <div class="sheet-title" style="font-size:20px;">Sunset<br/>Bookshop</div>
-            </div>
-            <div>
-              <h3 style="margin:0 0 6px; font-size:19px;" data-i18n="b2_t">노을 서점 단편 회지 &amp; 엽서 세트</h3>
-              <p style="margin:0; font-size:14px; color:var(--muted);" data-i18n="b2_d">가을 골목 서점의 세 인물을 그린 48페이지 만화 회지와 리소그래프 특전 엽서 2종이 동봉됩니다.</p>
-              <div class="book-meta-list num">
-                <span>Size: A5 (148×210mm)</span><span>Pages: 48p 2-Tone</span>
-                <span>Paper: Cotton 150g</span><span>Bonus: 2 Riso Cards</span>
-              </div>
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <strong class="num" style="font-size:18px;" id="b2Price">₩16,000</strong>
-                <button class="btn-dark" style="padding:8px 16px; font-size:13.5px;" onclick="addToCart('Sunset Bookshop Zine', 16000)" data-i18n="add">담기</button>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="global" style="border-bottom:none;">
-      <div class="container">
-        <div style="background:var(--ink); color:#F7F3EC; border-radius:14px; padding:32px; display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;">
-          <div style="max-width:60ch;">
-            <h3 style="font-family:var(--font-serif); font-size:28px; margin:0 0 8px; color:#fff;" data-i18n="gl_h">Global KR / EN Checkout Ready</h3>
-            <p style="margin:0; font-size:14.5px; color:#CFC8BC;" data-i18n="gl_p">아임웹 글로벌 멀티사이트 연동으로 국내(네이버페이·카카오페이·신용카드)와 해외 팬(PayPal·Eximbay·EMS/DHL 배송비 자동 산정)을 단일 관리자에서 동시에 운영합니다.</p>
-          </div>
-          <button class="bag-btn" style="padding:12px 22px; font-size:14.5px;" onclick="setLang(lang === 'ko' ? 'en' : 'ko')" data-i18n="gl_btn">영문(EN) 스토어 즉시 전환</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <div class="cart-panel" id="cartPanel" aria-label="장바구니">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <strong data-i18n="bag">장바구니</strong>
-      <button onclick="toggleCart()" style="background:none; border:none; font-size:18px;">&times;</button>
-    </div>
-    <div id="cartItems" style="font-size:13.5px; color:var(--muted); margin-bottom:12px;"></div>
-    <div style="display:flex; justify-content:space-between; font-weight:700; padding-top:10px; border-top:1px solid var(--line); margin-bottom:12px;">
-      <span data-i18n="total">합계</span><span class="num" id="cartTotal">₩0</span>
-    </div>
-    <button class="btn-dark" style="width:100%;" onclick="alert(lang==='ko'?'국내 PG(네이버페이·카카오페이) 결제 화면으로 연결됩니다.':'Redirecting to PayPal / Eximbay Global Checkout.')" data-i18n="checkout">결제 진행</button>
-  </div>
-
-  <footer>
-    <div class="container foot-wrap">
-      <div><strong style="color:var(--ink);">yejjiSHOP</strong> · 일러스트·서브컬처 오리지널 굿즈 &amp; 일러스트북 스토어 전용 시안</div>
-      <div class="num" style="font-size:12.5px;">DESIGNED BY WEBINSTUDIO · IMWEB GLOBAL READY</div>
-    </div>
-  </footer>
-
-  <script>
-    const PRODUCTS = [
-      { id:1, type:'acrylic', char:'starlight', ko:'별빛 수호자 홀로그램 아크릴 스탠드', en:'Starlight Guardian Hologram Acrylic Stand', specKo:'140mm · 양면 에폭시 코팅', specEn:'140mm · Double-sided Epoxy', krw:18000, bg:'linear-gradient(135deg,#1E355E,#3F5E96)', fg:'#FFF', tag:'STARLIGHT' },
-      { id:2, type:'keyring', char:'bookshop', ko:'노을 서점 황동 참 아크릴 키링', en:'Sunset Bookshop Brass Charm Keyring', specKo:'65mm · 군번줄·황동 별 참', specEn:'65mm · Brass Star Charm', krw:11000, bg:'linear-gradient(135deg,#D8B994,#A9744F)', fg:'#1B1A18', tag:'BOOKSHOP' },
-      { id:3, type:'print', char:'short', ko:'여름 창가 리소그래프 A3 아트포스터', en:'Summer Window Risograph A3 Art Poster', specKo:'A3 · 문켄 퓨어 240g 3도 인쇄', specEn:'A3 · Munken Pure 240g 3-Color', krw:15000, bg:'linear-gradient(135deg,#2F5B4E,#578A78)', fg:'#FFF', tag:'SHORT STORY' },
-      { id:4, type:'acrylic', char:'bookshop', ko:'서점 고양이 디오라마 미니 아크릴', en:'Bookshop Cat Diorama Mini Acrylic', specKo:'85mm · 3단 배경 레이어', specEn:'85mm · 3-Layer Diorama', krw:16500, bg:'linear-gradient(135deg,#EDE0CC,#C9AE86)', fg:'#1B1A18', tag:'BOOKSHOP' },
-      { id:5, type:'keyring', char:'starlight', ko:'성좌 에나멜 핀 뱃지 2종 세트', en:'Constellation Enamel Pin Badge Set', specKo:'32mm · 흑니켈 도금 칠보', specEn:'32mm · Black Nickel Enamel', krw:14000, bg:'linear-gradient(135deg,#26243D,#4A3E6D)', fg:'#FFF', tag:'STARLIGHT' },
-      { id:6, type:'print', char:'short', ko:'오리지널 단편 사계절 엽서팩 (8매)', en:'Original Shorts Four-Season Postcard Pack', specKo:'100×150mm · 코튼지 300g', specEn:'100×150mm · Cotton 300g (8pcs)', krw:12000, bg:'linear-gradient(135deg,#B84A39,#DF826C)', fg:'#FFF', tag:'SHORT STORY' }
-    ];
-    const I18N = {
-      ko: {
-        nav_goods:'굿즈 스토어', nav_books:'회지·일러스트북', nav_global:'해외배송 안내', bag:'장바구니',
-        hero_ko:'캐릭터별·형식별 2중 탐색과 일러스트북 아카이브를 담은 공식 굿즈샵',
-        hero_desc:'오리지널 아크릴 스탠드·키링·포스터는 물론 한정판 회지와 일러스트북을 전용 갤러리로 감상하고, 우측 상단 KR/EN 버튼으로 해외 팬 결제(PayPal·Eximbay)까지 원스톱 지원합니다.',
-        cta_goods:'굿즈 2중 필터 탐색', cta_books:'일러스트북 전용 갤러리',
-        sec_goods_h:'Goods Archive — Dual Filter', sec_goods_p:'굿즈 형식과 캐릭터 세계관을 동시에 교차 선택해 원하는 컬렉션만 즉시 모아보세요.',
-        lbl_type:'굿즈 형식', lbl_char:'캐릭터별', t_all:'전체', t_acrylic:'아크릴 스탠드', t_keyring:'키링·뱃지', t_print:'포스터·엽서',
-        c_all:'전 캐릭터', c_star:'별빛 수호자', c_book:'노을 서점', c_short:'오리지널 단편',
-        sec_books_h:'Zine & Artbook Gallery', sec_books_p:'일반 소품 굿즈와 분리하여 회지·일러스트북만 책등 사양, 지류, 페이지 구성과 함께 독립 전시합니다.',
-        b1_t:'별빛 수호자 공식 화보집 Vol.04', b1_d:'미공개 콘셉트 원화 32점과 캐릭터 설정 스케치, 은박 양장 표지 사양의 정규 일러스트북입니다.',
-        b2_t:'노을 서점 단편 회지 & 엽서 세트', b2_d:'가을 골목 서점의 세 인물을 그린 48페이지 만화 회지와 리소그래프 특전 엽서 2종이 동봉됩니다.',
-        gl_h:'Global KR / EN Checkout Ready', gl_p:'아임웹 글로벌 멀티사이트 연동으로 국내(네이버페이·카카오페이·신용카드)와 해외 팬(PayPal·Eximbay·EMS/DHL 배송비 자동 산정)을 단일 관리자에서 동시에 운영합니다.',
-        gl_btn:'영문(EN) 스토어 즉시 전환', add:'담기', total:'합계', checkout:'결제 진행'
-      },
-      en: {
-        nav_goods:'Goods Shop', nav_books:'Zines & Artbooks', nav_global:'Global Shipping', bag:'Bag',
-        hero_ko:'Dual-axis filtering by format & character, plus a dedicated Artbook Gallery',
-        hero_desc:'Browse original acrylic stands, charms, risograph prints, and limited artbooks with instant KR/EN bilingual switching and PayPal / Eximbay international checkout.',
-        cta_goods:'Explore Goods Catalog', cta_books:'View Artbook Gallery',
-        sec_goods_h:'Goods Archive — Dual Filter', sec_goods_p:'Combine goods format and character universe filters simultaneously to find exact editions.',
-        lbl_type:'Format', lbl_char:'Character', t_all:'All Formats', t_acrylic:'Acrylic Stands', t_keyring:'Keyrings & Pins', t_print:'Prints & Cards',
-        c_all:'All Universes', c_star:'Starlight', c_book:'Sunset Bookshop', c_short:'Original Shorts',
-        sec_books_h:'Zine & Artbook Gallery', sec_books_p:'Dedicated exhibition space for doujinshi zines and artbooks with paper stock and binding specs.',
-        b1_t:'Starlight Guardian Artbook Vol.04', b1_d:'64-page official collection featuring 32 unreleased concept pieces and silver-foil cover finish.',
-        b2_t:'Sunset Bookshop Zine & Riso Pack', b2_d:'48-page original comic zine set in an autumn alley bookshop, bundled with two risograph cards.',
-        gl_h:'Global KR / EN Checkout Ready', gl_p:'Unified Imweb Global store managing Korean payments (Naver Pay, Kakao Pay) and international orders (PayPal, Eximbay, EMS/DHL rates) from one dashboard.',
-        gl_btn:'Switch Back to Korean (KR)', add:'Add', total:'Total', checkout:'Proceed to Checkout'
-      }
-    };
-    let lang = 'ko', curType = 'all', curChar = 'all', cart = [];
-    function fmtPrice(krw) {
-      return lang === 'ko' ? `₩${krw.toLocaleString()}` : `$${(krw / 1350).toFixed(2)}`;
-    }
-    function renderGoods() {
-      const list = PRODUCTS.filter(p => (curType==='all' || p.type===curType) && (curChar==='all' || p.char===curChar));
-      document.getElementById('goodsGrid').innerHTML = list.map(p => `
-        <article class="goods-card">
-          <div class="goods-art" style="background:${p.bg}; color:${p.fg};">
-            <span class="goods-badge">${p.tag}</span>
-            <div style="font-family:var(--font-serif); font-size:24px; font-weight:600; line-height:1.15;">${p.en.split(' ').slice(0,2).join('<br/>')}</div>
-          </div>
-          <div class="goods-body">
-            <h3 class="goods-title">${lang==='ko' ? p.ko : p.en}</h3>
-            <div class="goods-spec">${lang==='ko' ? p.specKo : p.specEn}</div>
-            <div class="goods-foot">
-              <span class="goods-price num">${fmtPrice(p.krw)}</span>
-              <button class="add-btn" onclick="addToCart('${p.ko}', ${p.krw})">${I18N[lang].add}</button>
-            </div>
-          </div>
-        </article>`).join('') || `<p style="color:var(--muted);">선택한 조합에 해당하는 상품이 없습니다.</p>`;
-      document.getElementById('b1Price').textContent = fmtPrice(24000);
-      document.getElementById('b2Price').textContent = fmtPrice(16000);
-      renderCart();
-    }
-    function setLang(l) {
-      lang = l;
-      document.getElementById('btnKR').classList.toggle('active', l==='ko');
-      document.getElementById('btnEN').classList.toggle('active', l==='en');
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const k = el.dataset.i18n;
-        if (I18N[l][k]) el.textContent = I18N[l][k];
-      });
-      renderGoods();
-    }
-    function setType(t, btn) {
-      curType = t;
-      btn.parentElement.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderGoods();
-    }
-    function setChar(c, btn) {
-      curChar = c;
-      btn.parentElement.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderGoods();
-    }
-    function addToCart(name, krw) {
-      cart.push({name, krw});
-      document.getElementById('bagCount').textContent = cart.length;
-      document.getElementById('cartPanel').classList.add('open');
-      renderCart();
-    }
-    function renderCart() {
-      const box = document.getElementById('cartItems');
-      if (!cart.length) {
-        box.textContent = lang==='ko' ? '담긴 상품이 없습니다.' : 'Your bag is empty.';
-      } else {
-        box.innerHTML = cart.map(i => `<div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>${i.name}</span><span class="num">${fmtPrice(i.krw)}</span></div>`).join('');
-      }
-      const sum = cart.reduce((a,b)=>a+b.krw, 0);
-      document.getElementById('cartTotal').textContent = fmtPrice(sum);
-    }
-    function toggleCart() { document.getElementById('cartPanel').classList.toggle('open'); }
-    renderGoods();
-  </script>
+function navigateTo(target){
+ $(target).scrollIntoView({behavior:motion()?'smooth':'instant'});
+}
+function downloadOrder(){
+ const fmt=value=>lang==='ko'?value:(value/1350).toFixed(2);
+ const currency=pick(['KRW','USD']);
+ const {lines,subtotal,fee}=receipt;
+ const rows=[[pick(['상품명','Item']),pick(['수량','Quantity']),pick(['단가','Unit price']),currency],
+ ...lines.map(({p,qty})=>[p[lang],qty,fmt(p.krw),fmt(p.krw*qty)]),
+ [t('subtotal'),'','',fmt(subtotal)],
+ [t('freight'),pick(zones[zone]),zone?['EMS','DHL'][carrier]:'',fmt(fee)],
+ [t('total'),'','',fmt(subtotal+fee)],[t('fake')]];
+ const csv=rows.map(row=>row.map(cell=>'"'+String(cell).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+ link.download='yejjiSHOP-demo-'+currency+'.csv';link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+}
+function menu(open){
+ $('#nav').classList.toggle('open',open);
+ $('.menu').setAttribute('aria-expanded',open);
+ if($('.menu use')?.getAttribute('href')!==(open?'#close':'#menu'))$('.menu').innerHTML=icon(open?'close':'menu');
+}
+function shelfButtons(){
+ const r=$('.rail'),pos=shelfTrigger?shelfTrigger.progress:r.scrollLeft/Math.max(1,r.scrollWidth-r.clientWidth);
+ $('[data-shelf="0"]').disabled=pos<.005;
+ $('[data-shelf="1"]').disabled=pos>.995;
+}
+function shiftShelf(index){
+ const behavior=motion()?'smooth':'instant',r=$('.rail');
+ if(shelfTrigger)window.scrollTo({top:index?shelfTrigger.end+1:shelfTrigger.start-1,behavior});
+ else r.scrollTo({left:index?r.scrollWidth:0,behavior});
+}
+$('.rail').addEventListener('scroll',shelfButtons,{passive:true});
+$('#query').addEventListener('input',()=>renderGoods());
+panel.addEventListener('change',e=>{
+ const id=e.target.id,val=Number(e.target.value);
+ if(id==='zone'){zone=val;carrier=payIndex=0}
+ if(id==='carrier')carrier=val;
+ if(id==='pay'){payIndex=val;return}
+ renderCart();$('#'+id)?.focus({preventScroll:true});enter('#cartTotal',{scale:1.1,color:'#2447C8'});
+});
+function setFilters(axis,val){
+ filters[axis]=val;
+ renderGoods();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,a');
+ if(!e.target.closest('nav,.menu')||e.target.closest('nav a'))menu(false);
+ if(!b)return;
+ const d=b.dataset;
+ if(b.matches('a[href^="#"]')){
+  e.preventDefault();navigateTo(b.getAttribute('href'));return;
+ }
+ if(b.matches('.menu'))menu(!$('#nav').classList.contains('open'));
+ if(d.lang)setLang(d.lang);
+ if('switch' in d)setLang(lang==='ko'?'en':'ko');
+ if(d.slide)showSlide(+d.slide);
+ if(d.axis)setFilters(d.axis,d.val);
+ if('reset' in d||d.story){
+  $('#query').value='';filters.type='allType';setFilters('char',d.story||'allChar');
+  if(d.story)navigateTo('#goods');
+ }
+ if(d.detail)details(d.detail);
+ if(d.preview)preview(d.preview);
+ if(d.turn)turnPage(+d.turn);
+ if(d.shelf)shiftShelf(+d.shelf);
+ if(d.add||'cart' in d)showCart(d.add);
+ if('close' in d)closePanel(b.closest('dialog'));
+ if('shopping' in d){panel.close();navigateTo('#goods')}
+ if(d.change||d.remove){
+  if(d.remove)cart.delete(+d.remove);
+  else cart.set(+d.id,Math.max(1,cart.get(+d.id)+Number(d.change)));
+  renderCart();
+  if(d.change)$(`[data-change="${d.change}"][data-id="${d.id}"]`)?.focus({preventScroll:true});
+  if($('#cartTotal'))enter('#cartTotal',{scale:1.1,duration:.3});
+ }
+ if('check' in d&&cart.size)stepTo(step+1);
+ if('edit' in d)stepTo(0);
+ if('print' in d)window.print();
+ if('export' in d&&receipt)downloadOrder();
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')menu(false);
+ if($('#preview').open&&['ArrowRight','ArrowLeft'].includes(e.key))turnPage(e.key==='ArrowRight'?1:-1);
+});
+$$('dialog').forEach(el=>{
+ el.addEventListener('click',e=>{
+  if(e.target!==el)return;
+  const r=el.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePanel(el);
+ });
+ el.addEventListener('close',()=>{if(!el.open&&el.slideState){gsap.killTweensOf(el.slideState);el.style.transform=''}});
+ el.addEventListener('cancel',e=>{e.preventDefault();closePanel(el)});
+});
+setLang('ko',true);
+function fitHeading(){
+ const h=$('#heroTitle'),w=h.querySelector('.line').offsetWidth;
+ h.style.setProperty('--fit',Math.min(1,h.clientWidth*.95/w));
+}
+fitHeading();
+new ResizeObserver(fitHeading).observe($('.line'));
+window.addEventListener('resize',fitHeading);
+shelfButtons();
+function choreography(){
+ if(!(window.gsap&&window.ScrollTrigger))return;
+ gsap.registerPlugin(ScrollTrigger);gs=true;
+ const mm=gsap.matchMedia();
+ mm.add('(prefers-reduced-motion: no-preference)',()=>{
+  const tl=gsap.timeline({defaults:{ease:'power3.out',immediateRender:false}});
+  tl.from('.line',{clipPath:'inset(0% -10% 105% -10%)',y:38,rotation:2,stagger:.13,duration:.84})
+    .from('.back',{rotation:0,y:44,x:78,duration:.89},0)
+    .from('.front',{rotation:-5,y:65,x:-35,duration:1},.03)
+    .from('.die,.seal',{scale:.56,rotation:-23,duration:.75,stagger:.1,ease:'back.out(2)'},.19)
+    .from('.swoosh',{scaleX:0,transformOrigin:'left',duration:.56},.5)
+    .from('.bloom',{scale:.2,rotation:-85,duration:.66,ease:'back.out(2)'},.34)
+    .from('.copy p,.copy .actions',{y:16,stagger:.07,duration:.65},.22);
+  gsap.from('.studioPic use',{y:55,rotation:-8,transformOrigin:'50% 50%',stagger:.08,immediateRender:false,scrollTrigger:{trigger:'#studio',start:'top 93%',end:'center 55%',scrub:.5}});
+ });
+ mm.add('(min-width: 901px) and (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference)',()=>{
+  const stage=$('.stage'),frame=$('.assemblage');
+  function tilt(e){
+   const box=stage.getBoundingClientRect(),x=(e.clientX-box.left)/box.width-.5,y=(e.clientY-box.top)/box.height-.5;
+   gsap.to(frame,{rotationY:x*15,rotationX:-y*14,x:x*8,y:y*8,duration:.65,ease:'power3.out',overwrite:'auto'});
+   gsap.to('.inkmarks',{x:-x*20,y:-y*14,duration:.7,overwrite:'auto'});
+  }
+  function reset(){gsap.to([frame,'.inkmarks'],{x:0,y:0,rotationX:0,rotationY:0,duration:1,overwrite:'auto',ease:'elastic.out(1,.65)'})}
+  stage.addEventListener('pointermove',tilt);stage.addEventListener('pointerleave',reset);
+  return ()=>{stage.removeEventListener('pointermove',tilt);stage.removeEventListener('pointerleave',reset);gsap.set([frame,'.inkmarks'],{clearProps:'transform'})};
+ });
+ mm.add('(min-width: 901px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)',()=>{
+  const rail=$('.rail'),shelf=$('.shelf');
+  rail.scrollLeft=0;
+  gsap.set(rail,{overflowX:'clip',scrollSnapType:'none'});
+  const distance=()=>shelf.offsetWidth-rail.clientWidth;
+  const tl=gsap.timeline({scrollTrigger:{trigger:'#books',start:()=> 'top '+Math.min($('header').offsetHeight,innerHeight-$('#books').offsetHeight+44),end:()=>'+='+distance(),scrub:.45,pin:true,invalidateOnRefresh:true,anticipatePin:1,onUpdate:shelfButtons}});
+  tl.to(shelf,{x:()=>-distance(),ease:'none',duration:1,immediateRender:false});
+  shelfTrigger=tl.scrollTrigger;
+  const follow=e=>{
+   if(!e.target.matches(':focus-visible'))return;
+   const r=e.target.getBoundingClientRect();
+   if(r.left<0||r.right>innerWidth)shiftShelf(Number(e.target.closest('.exhibit')===$('.exhibit:last-child')));
+  };
+  rail.addEventListener('focusin',follow);
+  return ()=>{shelfTrigger=null;rail.removeEventListener('focusin',follow);requestAnimationFrame(shelfButtons)};
+ });
+ document.fonts.ready.then(()=>ScrollTrigger.refresh());
+}
+window.addEventListener('DOMContentLoaded',choreography);
+</script>
 </body>
 </html>

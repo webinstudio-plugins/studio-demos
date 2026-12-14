@@ -1,508 +1,725 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow, noarchive" />
-  <title>아임웹→카페24 국·영·일 멀티몰 이전·품절자동화 기능 시연 (제안 평가 전용)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #FFFFFF;
-      --sub: #F7F7F7;
-      --ink: #111111;
-      --ink-2: #4A4A4A;
-      --muted: #767676;
-      --line: #E5E5E5;
-      --line-dark: #111111;
-      --accent: #111111;
-      --danger: #B91C1C;
-      --ok: #15803D;
-      --max: 1200px;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: 'Pretendard Variable', -apple-system, sans-serif;
-      font-size: 14.5px;
-      line-height: 1.6;
-      word-break: keep-all;
-      -webkit-font-smoothing: antialiased;
-    }
-    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
-    .serif { font-family: 'Cormorant Garamond', Georgia, serif; letter-spacing: 0.04em; }
-    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noarchive">
+<title>MallSync — 아임웹 → 카페24 국·영·일 멀티몰 이전 및 품절 자동화 시연</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root{--bg:#f4f6f9;--ink:#0f172a;--sub:#485970;--muted:#596a82;--blue:#1d4ed8;--action:#2055e8;--line:#dce3ed;--green:#047350;--emerald:#059669;--amber:#d97706;--mono:'JetBrains Mono',Consolas,monospace;--display:'Space Grotesk',Arial,sans-serif;--header:76px}
+*{box-sizing:border-box}
+html{scroll-padding-top:var(--header);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.6 'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased;letter-spacing:-.022em}
+h1,h2,h3,p,dl,dd,figure{margin:0}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{color:inherit;font:inherit;letter-spacing:inherit}
+button,a,select{touch-action:manipulation}
+button{cursor:pointer;background:none;padding:0;border:0}
+button:disabled{cursor:wait}
+button,a{transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s}
+:focus-visible{outline:3px solid #739eff;outline-offset:3px}
+[hidden]{display:none!important}
+::selection{background:#d3e3ff;color:#102978}
+.ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mono,code,time{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.wrap{width:min(87.5%,1320px);margin:auto}
+.row,.btn,.brand,nav,.head,.head-end,.notice,.titlebar,.switch,.section-title,.actions,.metric,.stat-name,.search,.tags,.status,.tool,.stage-tools,.console-head,.inline{display:flex;align-items:center;gap:10px}
+.head,.titlebar,.console-head,.row{justify-content:space-between}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.head{height:calc(var(--header) - 1px)}
+.brand{font:700 26px/1 var(--display);letter-spacing:-1.45px;gap:9px}
+.brand svg{width:37px;height:38px}
+nav{height:100%;gap:clamp(22px,2.7vw,46px);margin-left:3%}
+nav a{height:100%;display:grid;place-items:center;color:#39465c;position:relative;font-weight:600;font-size:15px}
+nav a.active,nav a:hover{color:var(--blue)}
+nav a:after{content:"";position:absolute;bottom:-1px;background:var(--blue);height:3px;width:100%;transform:scaleX(0);transition:transform .22s}
+nav a.active:after{transform:scaleX(1)}
+.head-end{gap:22px}
+.notice{font-size:13px;font-weight:550;color:var(--muted);gap:6px}
+.notice .ico{height:15px;width:15px}
+.btn{justify-content:center;background:white;border:1px solid #cfd8e6;border-radius:9px;min-height:44px;padding:0 17px;font-weight:650;font-size:15px;gap:9px;line-height:1.3}
+.btn:hover,.tool:hover{border-color:#94afeb;color:var(--blue);background:#f5f8ff}
+.btn .ico{width:18px;height:18px}
+.btn.ink{background:var(--ink);color:white;border-color:var(--ink)}
+.btn.ink:hover{background:#273655}
+.head .btn{font-size:14px;min-height:40px;padding:0 16px;border-radius:8px;gap:12px}
+.btn.primary{background:var(--action);border-color:var(--action);color:#fff;box-shadow:0 4px 9px #1d4ed819}
+.btn.primary:hover{background:#163fc5;box-shadow:0 5px 14px #1d4ed829}
+#menu{display:none}
+.hero{position:relative;isolation:isolate;background:linear-gradient(110deg,#fafbfd,#f3f7fd 66%,#f6f9fd);overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(27.47deg,transparent 49%,#aebfe350 50%,transparent 51%),linear-gradient(-27.47deg,transparent 49%,#aebfe350 50%,transparent 51%);background-size:96px 50px;mask-image:linear-gradient(90deg,transparent 16%,#0006 54%,#0009)}
+.intro{position:relative;display:flex;align-items:center;min-height:clamp(552px,43vw,664px)}
+.hero-text{position:relative;z-index:2;padding:52px 0;pointer-events:none}
+.hero-text>*{pointer-events:auto}
+.strap{display:flex;align-items:center;gap:12px;font:600 13px var(--mono);letter-spacing:.095em;color:var(--blue);margin-bottom:21px;width:fit-content}
+.strap:before{content:"";width:31px;height:2px;background:currentColor}
+h1{font-size:clamp(76px,6.35vw,96px);line-height:1.105;letter-spacing:-.055em;font-weight:800;margin-left:-.05em}
+h1 span{display:block;width:fit-content;padding-right:.1em}
+h1 span+span{color:var(--action)}
+.lead{font-size:clamp(17px,1.32vw,20px);color:#40506a;letter-spacing:-.025em;line-height:1.65;margin:23px 0 32px;font-weight:500}
+.actions{gap:12px}
+.actions .btn{min-height:54px;font-size:16px;padding:0 22px;border-radius:10px}
+.actions .primary{gap:11px}
+.actions .btn .ico{width:19px;height:19px}
+#architecture{width:66%;position:absolute;right:-3%;top:50%;transform:translateY(-50%);user-select:none}
+#map{display:block;width:100%;overflow:visible}
+#map text{font-family:inherit}
+#map .caption{font-size:15px;fill:#344662;font-weight:650;letter-spacing:-.03em}
+#map .country{font:700 17px var(--display);fill:#1b3051}
+#map .node{cursor:pointer;outline:none;touch-action:manipulation}
+#map .node:hover .lift,#map .node:focus-visible .lift{transform:translateY(-6px)}
+#map .node:focus-visible .lift{filter:drop-shadow(0 0 4px #1d4ed8)}
+.lift{transition:transform .3s}
+.stage-tools{position:absolute;bottom:22px;right:0;gap:8px}
+.tool{height:35px;width:35px;display:grid;place-items:center;border:1px solid #d6deeb;background:#ffffffcf;color:#495f7b;border-radius:8px}
+.tool .ico{width:17px;height:17px}.tool{flex:none}
+#runState{color:var(--blue);font-size:13px;font-weight:650;padding-right:6px}
+.status{font-weight:600;color:var(--green);gap:8px}
+.dot{width:8px;height:8px;display:inline-block;background:var(--emerald);border-radius:50%;box-shadow:0 0 0 4px #05966915;flex:none}
+.stats{background:white;border-block:1px solid var(--line)}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);padding:34px 0}
+.metric{gap:18px;position:relative;justify-content:center}
+.metric+.metric{border-left:1px solid var(--line)}
+.metric-icon{display:grid;place-items:center;width:52px;height:52px;background:#edf3ff;border-radius:15px;color:var(--action)}
+.metric-icon .ico{width:27px;height:27px;stroke-width:1.65}
+.stat-name{font-size:14px;font-weight:550;letter-spacing:-.02em;color:var(--sub);line-height:1.5}
+.value{display:flex;align-items:baseline;gap:6px;font-size:17px;line-height:1.2;font-weight:600;margin-top:3px}
+.value b{font:700 35px/1.12 var(--display);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.metric:last-child .metric-icon{background:#e5f8f1;color:#00865e}
+.metric:last-child .value{font-size:25px;letter-spacing:-.04em;color:var(--green);height:39px;align-items:center;gap:11px;font-weight:720}
+.block{padding:82px 0 94px;border-bottom:1px solid var(--line)}
+.fog{background:var(--bg)}
+.titlebar{margin-bottom:32px;align-items:flex-end;gap:22px}
+.section-title{gap:16px}
+.number{font:600 16px var(--mono);color:var(--blue);align-self:flex-start;padding-top:6px}
+h2{font-size:clamp(30px,2.8vw,42px);line-height:1.25;letter-spacing:-.05em;font-weight:750}
+h3{font-size:20px;letter-spacing:-.035em;line-height:1.4}
+.desc{color:var(--sub);margin-top:12px;font-size:16px;max-width:830px}
+.titlebar>.btn{flex:none}
+.small{font-size:14px;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:16px;background:white;overflow:hidden}
+.workbench{padding:26px 28px;margin-bottom:30px}
+label,.label{display:block;line-height:1.45;font-weight:650;font-size:14px}
+input,select,textarea{border:1px solid #cdd7e5;background:#fff;padding:11px 13px;width:100%;min-width:0;border-radius:8px;font-size:15px;line-height:1.45}
+select{cursor:pointer}
+input::placeholder,textarea::placeholder{color:#68798f}
+input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px #2055e815;border-color:var(--blue)}
+.rawline{display:flex;gap:10px;margin:10px 0 24px}
+.rawline .btn{flex:none}
+#raw{font-weight:500;background:#f8fafd}
+.link{font-size:14px;color:var(--blue);font-weight:650;display:inline-flex;align-items:center;gap:5px}
+.link .ico{width:16px;height:16px}
+.link:hover{text-decoration:underline;text-underline-offset:4px}
+.fields{display:grid;grid-template-columns:1.15fr 1.25fr 1fr .85fr 1.3fr;gap:10px;padding:23px 0 0;border-top:1px dashed #c5d0e2}
+.fields dt{color:var(--muted);font-size:14px}
+.fields dd{font-size:17px;color:var(--blue);font-weight:680;margin-top:5px;overflow-wrap:anywhere}
+#validation{margin-top:19px;font-size:14px}
+.warning,.fields .warning{color:#9c4a02}
+.badge{display:inline-flex;gap:5px;align-items:center;background:#e5f7ef;color:var(--green);font-weight:650;font-size:13px;padding:3px 9px;white-space:nowrap;border-radius:5px}
+.badge.warn{color:#994906;background:#fff2db}
+.badge .ico,#validation .ico{width:16px;height:16px}
+.toolbar{margin-bottom:14px}
+.toolbar h3 span{font-size:15px;color:var(--blue);margin-left:6px}
+.search{position:relative;gap:0}
+.search .ico{position:absolute;left:13px;color:var(--muted);width:18px;height:18px}
+.search input{padding-left:39px}
+.toolbar .search{width:min(100%,310px)}
+.table-scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+th{background:#f2f5fa;font-size:13px;font-weight:600;color:#42516a}
+th,td{padding:16px 18px;border-bottom:1px solid #e4eaf2}
+tbody tr:last-child td{border:0}
+.data{min-width:965px;table-layout:fixed}.data th:first-child{width:29%}.data th:nth-child(2),.data th:nth-child(3),.data th:nth-child(6){width:14%}.data td{overflow-wrap:anywhere}.data th:last-child{width:11%}.data th,.data td{padding-inline:12px}
+.data td:first-child{width:29%}
+.data tr:has(button):hover{background:#f7faff}
+.sample{text-align:left;font-weight:550;overflow-wrap:anywhere}
+.sample:hover{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.empty{padding:40px;text-align:center;color:var(--muted);grid-column:1/-1}
+.note{margin-top:15px;font-size:14px;color:var(--muted)}
+.switch{padding:4px;border-radius:10px;background:#edf1f7;gap:3px;flex:none}
+.switch button{display:flex;align-items:center;justify-content:center;gap:8px;font:600 14px var(--mono);padding:9px 17px;color:var(--sub);border-radius:7px;min-height:40px}
+.switch button[aria-pressed=true]{color:var(--blue);background:#fff;box-shadow:0 1px 5px #14224c18}
+.flag{width:23px;height:16px;box-shadow:0 0 0 1px #b2bdd370;border-radius:2px}
+.mall-tools{padding:16px 0;border-block:1px solid var(--line);margin:0 0 23px}
+.route{font-size:14px;gap:8px;color:var(--sub);overflow-wrap:anywhere;min-width:0}
+.route .ico{color:var(--green);width:17px}
+.toggle{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;min-height:34px;flex:none}
+.toggle:after{content:"";display:block;width:36px;height:21px;border-radius:15px;background:radial-gradient(circle at 10.5px,#fff 7px,transparent 8px) #8590a1}
+.toggle[aria-pressed=true]:after{background:radial-gradient(circle at 25.5px,#fff 7px,transparent 8px) var(--action)}
+.filters{display:grid;grid-template-columns:1.45fr 1fr 1.1fr .85fr;gap:14px;margin-bottom:25px}
+.filters.short{grid-template-columns:1.5fr 1fr 1fr}
+.filters>div{min-width:0}
+.filters label,.sync label{margin-bottom:7px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{text-align:left;display:flex;flex-direction:column;min-width:0}
+.thumb,.zoom{position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(135deg,#f4f5f7,#e6e9ee)}
+.thumb{aspect-ratio:1.13;width:100%;margin-bottom:16px}
+.jewel{display:block;width:100%;height:100%;transition:transform .5s}
+.card:hover .jewel,.card:focus-visible .jewel{transform:scale(1.1)}
+.grade{position:absolute;left:12px;top:12px;background:white;border-radius:4px;padding:3px 7px;font-size:11px}
+.sold{position:absolute;inset:0;display:grid;place-items:center;color:white;letter-spacing:.13em;background:#0f172a85;font:700 16px var(--display);pointer-events:none}
+.code{overflow-wrap:anywhere;color:var(--muted);font-size:13px}
+.card strong{font-size:17px;line-height:1.4;margin:4px 0;overflow-wrap:anywhere}
+.price{margin-top:auto;padding-top:10px;display:block;font-size:17px;font-weight:700}
+.price.out{color:var(--muted);font-size:14px;font-weight:500}
 
-    /* Evaluation Notice Bar */
-    .eval-bar {
-      background: #111;
-      color: #D4D4D4;
-      font-size: 12px;
-      padding: 9px 0;
-    }
-    .eval-inner {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .eval-inner strong { color: #fff; }
-
-    /* Minimal Rinkan-tone Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(255,255,255,0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-    }
-    .head-row {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 24px;
-      height: 66px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .logo { font-size: 20px; font-weight: 600; letter-spacing: 0.14em; white-space: nowrap; }
-    .nav-links { display: flex; gap: 22px; font-size: 13px; color: var(--ink-2); }
-    .nav-links a { text-decoration: none; color: inherit; white-space: nowrap; }
-    .nav-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-    .lang-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
-    .lang-btn {
-      border: none;
-      background: #fff;
-      color: var(--muted);
-      padding: 6px 11px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .lang-btn.active { background: #111; color: #fff; }
-
-    /* Interactive Admin Control Strip */
-    .sim-bar {
-      background: var(--sub);
-      border-bottom: 1px solid var(--line);
-      padding: 14px 0;
-    }
-    .sim-grid {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .sim-title { font-size: 12.5px; font-weight: 700; color: var(--ink); }
-    .sim-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .ctrl-btn {
-      border: 1px solid #111;
-      background: #fff;
-      color: #111;
-      padding: 7px 13px;
-      font-size: 12.5px;
-      font-weight: 600;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: all .15s;
-    }
-    .ctrl-btn:hover, .ctrl-btn.on { background: #111; color: #fff; }
-    .ctrl-btn.danger-on { background: var(--danger); border-color: var(--danger); color: #fff; }
-
-    /* Search & Filter Bar */
-    .catalog-sec { padding: 36px 0 56px; border-bottom: 1px solid var(--line); }
-    .filter-panel {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr 1fr;
-      gap: 12px;
-      padding: 16px;
-      border: 1px solid var(--line);
-      background: #fff;
-      margin-bottom: 26px;
-    }
-    .filter-panel.no-size { grid-template-columns: 1.5fr 1fr 1fr; }
-    .f-group label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 5px; letter-spacing: 0.04em; text-transform: uppercase; }
-    .f-group input, .f-group select {
-      width: 100%;
-      padding: 9px 10px;
-      border: 1px solid var(--line);
-      font-family: inherit;
-      font-size: 13.5px;
-      background: #fff;
-      color: var(--ink);
-    }
-
-    /* Product Grid (Minimal White Studio) */
-    .prod-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-    .card {
-      border: 1px solid var(--line);
-      background: #fff;
-      cursor: pointer;
-      transition: border-color .15s;
-      display: flex;
-      flex-direction: column;
-    }
-    .card:hover { border-color: #111; }
-    .thumb {
-      aspect-ratio: 1 / 1;
-      background: #F4F4F2;
-      position: relative;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-    }
-    .silver-ring {
-      width: 56%;
-      height: 56%;
-      border-radius: 50%;
-      border: 14px solid #C8CDD3;
-      box-shadow: inset 0 2px 6px rgba(0,0,0,0.22), 0 8px 18px rgba(0,0,0,0.08);
-      background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #F4F4F2 62%, #E2E5E9 100%);
-      display: grid;
-      place-items: center;
-      font-size: 11px;
-      color: #6B7280;
-    }
-    .silver-pendant {
-      width: 44%;
-      height: 56%;
-      border: 3px solid #9AA3AE;
-      background: linear-gradient(145deg, #EAECEF 0%, #B8C0C9 52%, #F8F9FA 100%);
-      clip-path: polygon(50% 0%, 100% 30%, 82% 100%, 18% 100%, 0% 30%);
-      box-shadow: 0 10px 18px rgba(0,0,0,0.08);
-    }
-    .sold-badge {
-      position: absolute;
-      inset: 0;
-      background: rgba(17,17,17,0.58);
-      color: #FFFFFF;
-      display: grid;
-      place-items: center;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-    }
-    .grade-pill {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: #fff;
-      border: 1px solid var(--line);
-      padding: 2px 7px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .card-body { padding: 14px 14px 16px; flex: 1; display: flex; flex-direction: column; }
-    .model-code { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
-    .card-title { font-size: 14px; font-weight: 600; margin: 4px 0 8px; line-height: 1.4; }
-    .meta-mini { font-size: 12px; color: var(--ink-2); margin-bottom: 10px; }
-    .card-price { margin-top: auto; font-size: 15px; font-weight: 700; }
-    .price-hidden-note { margin-top: auto; font-size: 12px; color: var(--muted); font-style: italic; }
-
-    /* Detail Modal with Hover Zoom + 5 Fixed Extra Fields */
-    .modal-bg {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(0,0,0,0.55);
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .modal-bg.open { display: flex; }
-    .modal {
-      background: #fff;
-      max-width: 900px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      border: 1px solid #111;
-      padding: 28px;
-      position: relative;
-    }
-    .modal-close {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      border: 1px solid var(--line);
-      background: #fff;
-      padding: 5px 11px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
-    .zoom-stage {
-      aspect-ratio: 1 / 1;
-      background: #F4F4F2;
-      border: 1px solid var(--line);
-      position: relative;
-      overflow: hidden;
-      cursor: zoom-in;
-      display: grid;
-      place-items: center;
-    }
-    .zoom-target {
-      transition: transform 0.12s ease-out;
-      width: 100%;
-      height: 100%;
-      display: grid;
-      place-items: center;
-    }
-    .zoom-hint {
-      position: absolute;
-      bottom: 10px;
-      right: 10px;
-      background: rgba(255,255,255,0.9);
-      border: 1px solid var(--line);
-      padding: 3px 8px;
-      font-size: 11px;
-      color: var(--ink-2);
-    }
-    table.spec-tbl { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 13px; }
-    table.spec-tbl th, table.spec-tbl td { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 9px 10px; text-align: left; }
-    table.spec-tbl th { width: 34%; color: var(--muted); background: #FAFAFA; font-weight: 600; }
-    .inquiry-cta {
-      display: block;
-      width: 100%;
-      text-align: center;
-      padding: 13px 16px;
-      background: #111;
-      color: #fff;
-      font-weight: 600;
-      font-size: 13.5px;
-      border: none;
-      cursor: pointer;
-      margin-top: 10px;
-    }
-
-    /* Migration Parser & Quote Breakdown Section */
-    .tech-sec { padding: 52px 0; border-bottom: 1px solid var(--line); background: #FAFAFA; }
-    .sec-h { font-size: 21px; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.02em; }
-    .sec-p { font-size: 14px; color: var(--ink-2); margin: 0 0 22px; }
-    .table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); }
-    table.data-tbl { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 680px; }
-    table.data-tbl th, table.data-tbl td { border-bottom: 1px solid var(--line); padding: 11px 13px; text-align: left; }
-    table.data-tbl th { background: #F3F4F6; font-weight: 700; font-size: 12px; color: var(--ink-2); }
-    .quote-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; }
-    .q-box { background: #fff; border: 1px solid var(--line); padding: 20px; }
-    .q-box h3 { margin: 0 0 6px; font-size: 15.5px; }
-    .q-num { font-size: 22px; font-weight: 700; margin: 6px 0 10px; }
-    .q-box ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); }
-
-    footer { padding: 28px 0; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); }
-
-    @media (max-width: 960px) {
-      .nav-links { display: none; }
-      .prod-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-      .filter-panel, .filter-panel.no-size { grid-template-columns: 1fr 1fr; }
-      .detail-grid, .quote-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 560px) {
-      .wrap, .head-row, .eval-inner { padding: 0 16px; }
-      .filter-panel, .filter-panel.no-size { grid-template-columns: 1fr; }
-      .prod-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-    }
-  </style>
+.store-links{border-top:1px solid var(--line);margin-top:24px;padding-top:20px;display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;font:600 13px var(--display);color:var(--sub)}
+.store-links a:hover{color:var(--blue)}
+.sync{display:grid;grid-template-columns:1fr 1.12fr;gap:28px}
+.stock-ctrl{padding:26px}
+.stock-ctrl .row{margin-top:20px}
+.stock-ctrl .btn{min-height:48px}
+.qty{font-size:16px;font-weight:650}
+.qty b{font:700 28px var(--mono);color:var(--blue)}
+.matrix{border-top:1px solid var(--line)}
+.matrix td:first-child{font-weight:650}
+.matrix td{padding:15px 12px}
+.matrix td:first-child,.matrix th:first-child{padding-left:26px}
+.matrix .flag{vertical-align:middle;margin-right:8px}
+.console{background:#101a30;color:#e7eefc;border-radius:16px;min-width:0;overflow:hidden}
+.console-head{padding:18px 22px;border-bottom:1px solid #344056;font-size:14px}
+.console-head .ico{width:18px}
+.console-head button{color:#c6d1e5;font-size:13px}
+#log{padding:19px 22px;font:13px/1.85 var(--mono);height:286px;overflow:auto;scrollbar-color:#475976 transparent;overflow-wrap:anywhere}
+#log time{color:#a6b4d1;margin-right:12px}
+#log b{color:#86acff}
+#log .ok{color:#5ce6b6}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:4%;padding-top:4px}
+.timeline:before,.progress{position:absolute;content:"";height:2px;width:100%;background:#d8e0ed;top:33px;left:0}
+.progress{background:var(--action);transform-origin:left}
+.phase{position:relative}
+.phase span{font:600 15px var(--mono);color:var(--blue);border:1px solid #b7cbff;background:white;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 7px white}
+.phase h3{margin:23px 0 10px}
+.phase p{font-size:15px;color:var(--sub)}
+.quote{padding:0 34px}
+.line-item{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;padding:32px 0;border-bottom:1px solid var(--line)}
+.line-item h3{font-size:18px}
+.amount{display:block;font:700 27px var(--mono);letter-spacing:-.055em;margin:9px 0}
+.line-item ul{margin:0;padding-left:20px;color:var(--sub);font-size:15px;line-height:1.9}
+.line-item li::marker{color:var(--blue)}
+.total{padding:27px 0}
+.total strong{color:var(--blue);font-size:32px;line-height:1.4;letter-spacing:-.04em}
+footer{font-size:14px;color:var(--sub);padding:35px 0}
+footer b{font:700 15px var(--display);color:var(--ink)}
+footer small{display:block}
+dialog{padding:0;border:none;color:inherit;border-radius:20px;width:min(900px,92vw);max-height:90dvh;box-shadow:0 30px 100px #14254933}
+dialog::backdrop{background:#0f172a88}
+body:has(dialog[open]){overflow:hidden}
+.dialog-head{padding:17px 24px;border-bottom:1px solid var(--line)}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:26px}
+.zoom{aspect-ratio:1;cursor:zoom-in;touch-action:none}
+.zoom .jewel{transition:transform .13s}
+.hint{position:absolute;bottom:10px;right:10px;border-radius:4px;background:#fff;padding:4px 8px;font-size:12px;pointer-events:none}
+.detail h2{font-size:23px;margin:7px 0}
+.detail .price{font-size:20px;padding:0}
+.detail th,.detail td{padding:8px 12px}
+.detail th{width:34%}
+.detail table{margin:16px 0}
+.detail .btn{width:100%}
+.detail .note{font-size:13px}
+#chat{margin-top:15px}
+#chat textarea{resize:vertical;margin-bottom:6px}
+#toast{position:fixed;z-index:50;left:50%;bottom:28px;transform:translate(-50%,14px);background:#111d34;color:white;padding:14px 22px;border-radius:10px;box-shadow:0 8px 28px #16213d22;display:flex;gap:10px;align-items:center;visibility:hidden;max-width:92vw;width:max-content;font-size:15px;transition:transform .25s}
+#toast.visible{transform:translate(-50%,0);visibility:visible}
+#toast .ico{color:#62e5ba}
+@media(min-width:1100px) and (max-height:760px){
+.intro{min-height:518px}
+h1{font-size:76px}
+.hero-text{padding:43px 0}
+.stat-grid{padding:26px 0}
+#architecture{width:63%;right:-1%}
+}
+@media(max-width:1160px){
+.wrap{width:91%}
+.head-end{gap:12px}
+nav{margin:0;gap:22px}
+.intro{min-height:505px}
+h1{font-size:68px}
+.lead{font-size:16px}
+.actions .btn{min-height:49px;font-size:15px;padding:0 16px}
+.metric{gap:12px}
+.matrix{font-size:13px}
+.matrix td{padding-inline:8px}
+}
+@media(max-width:980px){
+:root{--header:66px}
+nav{position:absolute;display:none;top:100%;right:0;left:0;background:white;height:auto;padding:8px 5% 20px;box-shadow:0 20px 35px #17244812}
+nav.open{display:block}
+nav a{height:44px;display:flex}
+nav a:after{display:none}
+#menu{display:grid;border:none}
+.brand{font-size:23px}
+.brand svg{width:32px}
+.intro{min-height:444px}
+h1{font-size:6.95vw}
+.lead{font-size:15px;margin:19px 0 24px}
+.strap{font-size:11px;margin-bottom:14px}
+#architecture{width:63%;right:-4%}
+.actions{gap:8px}
+.actions .btn{padding:0 13px;font-size:14px;min-height:46px;gap:6px}
+.metric-icon{width:41px;height:41px;border-radius:12px}
+.metric-icon .ico{width:22px}
+.stat-name{font-size:13px}
+.value b{font-size:29px}
+.value{font-size:15px}
+.metric:last-child .value{font-size:21px;height:33px}
+.block{padding:64px 0}
+.titlebar{align-items:flex-start;flex-direction:column;gap:18px}
+.filters,.filters.short,.products{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sync,.line-item{grid-template-columns:1fr;gap:15px}
+.timeline{gap:3%}
+.phase h3{font-size:17px}
+footer .row{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:760px){
+:root{--header:62px}
+.wrap{width:90%}
+.notice{display:none}
+nav.open:after{content:"제안 평가 전용  ·  가상 샘플 데이터";font-size:13px;color:var(--muted);display:block;border-top:1px solid var(--line);padding-top:12px;margin-top:8px}
+.table-scroll{background:transparent;overflow:visible;border:none}
+.data,.data tbody{display:block;min-width:0}
+.data thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+.data tr{padding:16px;display:grid;grid-template-columns:1fr 1fr;background:white;border:1px solid var(--line);border-radius:12px;gap:10px 15px;align-items:center;margin-top:12px}
+.data td{display:block;padding:0;border:0;overflow-wrap:anywhere}
+.data td:first-child{grid-column:1/-1;width:100%;border-bottom:1px solid var(--line);padding-bottom:10px}
+.sample{font-size:15px;font-weight:650;overflow-wrap:anywhere}
+.data td[data-label]:before{content:attr(data-label);display:block;font:12px/1.7 'Pretendard Variable',sans-serif;color:var(--muted)}
+.data td:last-child{justify-self:start}
+.head-end{gap:6px}
+.head .btn{min-height:35px;padding:0 11px;font-size:13px;gap:6px}
+.brand{font-size:22px;gap:6px}
+.brand svg{width:29px}
+.intro{display:block}
+.hero:before{mask-image:linear-gradient(transparent 25%,#000b)}
+.hero-text{padding:45px 0 0}
+h1{font-size:clamp(52px,13.9vw,69px);line-height:1.09}
+.strap{font-size:11px;gap:9px;margin-bottom:17px}
+.strap:before{width:23px}
+.lead{margin:17px 0 22px;font-size:16px}
+.actions .btn{font-size:15px;padding-inline:15px;min-height:48px}
+#architecture{position:relative;top:auto;right:auto;width:min(111%,530px);left:51.5%;transform:translateX(-50%);margin:1px 0 0}
+#map .country{font-size:23px}
+#map .caption{font-size:23px}
+.stage-tools{bottom:10px;right:-4px}
+#runState{font-size:12px;padding:3px;background:#f6f9fc}
+.stat-grid{grid-template-columns:1fr 1fr;padding:24px 0;row-gap:25px}
+.metric{gap:11px;justify-content:flex-start;padding-left:5%}
+.metric:nth-child(3){border:0}
+.metric:nth-child(even){padding-left:12%}
+.metric:last-child .value{font-size:19px;gap:8px}
+.metric-icon{width:38px;height:38px}
+.metric-icon .ico{width:21px}
+.value b{font-size:27px}
+.block{padding:51px 0}
+.section-title{gap:10px}
+.number{font-size:14px;padding-top:4px}
+h2{font-size:28px}
+.titlebar{margin-bottom:22px}
+.desc{font-size:15px}
+.workbench,.stock-ctrl{padding:19px 16px}
+.rawline,.toolbar,.mall-tools,.total{align-items:stretch;flex-direction:column}
+.toolbar,.mall-tools{gap:14px}
+.toolbar .search{width:100%}
+.fields{grid-template-columns:1fr 1fr;row-gap:18px}
+.fields dd{font-size:15px}
+#validation{align-items:flex-start}
+#validation .ico{margin-top:3px}
+.switch{width:100%}
+.switch button{flex:1;padding:8px 2px}
+.route{font-size:12px}
+.filters,.filters.short{grid-template-columns:1fr 1fr;gap:12px}
+.filters>div:first-child,.filters>div:last-child{grid-column:1/-1}
+.filters select{font-size:14px}
+.products{gap:24px 12px}
+.card strong,.price{font-size:15px}
+.card .small,.code{font-size:12px}
+.grade{font-size:10px;left:7px;top:7px}
+.thumb{margin-bottom:10px;aspect-ratio:1}
+.stock-ctrl .btn{font-size:14px;padding-inline:12px}
+.matrix td:first-child,.matrix th:first-child{padding-left:14px}
+.matrix th,.matrix td{padding:12px 5px;font-size:12px}
+.matrix .badge{font-size:11px;padding:3px 5px}
+.matrix .flag{width:19px;height:14px;margin-right:5px}
+#log{font-size:12px;padding:15px;height:265px}
+.timeline{display:block;padding:0}
+.phase{padding-left:65px;min-height:90px}
+.phase+.phase{margin-top:25px}
+.phase span{position:absolute;left:0;width:46px;height:46px}
+.phase h3{margin:0 0 6px;font-size:19px}
+.timeline:before,.progress{top:0;left:22px;height:100%;width:2px;transform-origin:top}
+.quote{padding:0 18px}
+.line-item{padding:24px 0;gap:6px}
+.line-item h3{font-size:17px}
+.line-item ul{font-size:14px}
+.total strong,.amount{font-size:24px}
+.detail{grid-template-columns:1fr;padding:16px;gap:16px}
+.zoom{aspect-ratio:1.25}
+.dialog-head{position:sticky;top:0;z-index:3;background:white;padding:10px 16px}
+}
+@media(max-width:370px){
+.actions .btn{font-size:13px;padding-inline:9px}
+.lead{font-size:14px}
+.metric{padding-left:0}
+.metric:nth-child(even){padding-left:7%}
+h2{font-size:25px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+@media print{
+@page{size:A4;margin:16mm}
+body{font-size:11pt}
+header,main>section:not(#quote),#quote button,#toast,dialog{display:none!important}
+.wrap{width:100%}
+#quote{background:white;padding:10px 0}
+#quote:before{content:'WEBINSTUDIO   /   아임웹 → 카페24 국·영·일 멀티몰 이전    ·    제안 평가 전용';display:block;margin-bottom:30px}
+.quote{padding:0 20px}
+.line-item{display:block;padding:20px 0}
+.line-item li{font-size:10pt}
+.total strong,.amount{font-size:18pt}
+.total{flex-direction:row}
+footer{padding:14px 0;font-size:10pt}
+}
+</style>
 </head>
 <body>
-  <div class="eval-bar">
-    <div class="eval-inner">
-      <span><strong>제안 평가 전용 시연</strong> · 아임웹→카페24 국·영·일 멀티몰 이전·품절 가격숨김·추가항목 파싱 검증 (가상 샘플 데이터 · 공개 포트폴리오 미등록)</span>
-      <span class="mono">WEBINSTUDIO · CAFE24 &amp; IMWEB PARTNER</span>
-    </div>
-  </div>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="logo" viewBox="0 0 40 40"><path fill="#2057ed" d="m20 1 19 10-19 10L1 11Z"/><path fill="#1541bf" d="m1 20 6-3.2 13 7 13-7 6 3.2-19 10z"/><path fill="#2057ed" d="m1 29 6-3.2 13 7 13-7 6 3.2-19 10z"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+<symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4.5Q6 3 7.5 3.8L20 11q1.6 1 0 2L7.5 20.2Q6 21 6 19.5Z" fill="currentColor" stroke-width="1.3"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+<symbol id="menuIcon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="m3 6.8 9-5 9 5v10.4l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+<symbol id="split" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12M3 15h18"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol>
+<symbol id="pulse" viewBox="0 0 24 24"><path d="M1 12h5l4-9 4 18 4-9h5"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="cycle" viewBox="0 0 24 24"><path d="M20 9a8.5 8.5 0 0 0-15-2L3 10m0-6v6h6M4 15a8.5 8.5 0 0 0 15 2l2-3m0 6v-6h-6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11" stroke-width="2.4"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
+<symbol id="printer" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6Zm11-3h1"/></symbol>
+<symbol id="warn" viewBox="0 0 24 24"><path d="M12 3 1.5 21h21ZM12 10v4m0 3v.2"/></symbol>
+</defs></svg>
+<header>
+<div class="wrap head">
+<a class="brand" href="#overview"><svg aria-hidden="true"><use href="#logo"/></svg>MallSync</a>
+<nav id="navLinks" aria-label="주요 메뉴">
+<a class="active" href="#overview">개요</a><a href="#migration">상품명 정제</a><a href="#catalog">멀티몰</a><a href="#stock">품절 자동화</a><a href="#process">이전 절차</a>
+</nav>
+<div class="head-end"><span class="notice"><svg class="ico"><use href="#lock"/></svg>제안 평가 전용</span>
+<a class="btn ink" href="#quote">견적 보기 <svg class="ico"><use href="#ne"/></svg></a>
+<button class="tool" id="menu" aria-controls="navLinks" aria-expanded="false" aria-label="메뉴"><svg class="ico"><use href="#menuIcon"/></svg></button></div>
+</div>
+</header>
+<main>
+<section id="overview" aria-label="이전 시뮬레이터">
+<div class="hero">
+<div class="intro wrap">
+<div class="hero-text">
+<div class="strap">MULTI-MALL MIGRATION</div>
+<h1><span>아임웹에서</span><span>카페24로.</span></h1>
+<p class="lead">상품명 정제부터 국·영·일 멀티몰 동기화,<br>실시간 품절 자동화까지 직접 테스트해 보세요.</p>
+<div class="actions">
+<button class="btn primary" id="simulate"><svg class="ico"><use href="#play"/></svg><span>시뮬레이션 실행</span></button>
+<a class="btn" href="#process">이전 절차 보기 <svg class="ico"><use href="#down"/></svg></a>
+</div>
+</div>
+<figure id="architecture" aria-label="아임웹 상품을 정제하고 카페24 국문·영문·일문몰과 재고를 동기화하는 흐름도">
+<svg id="map" viewBox="0 0 800 590" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="단계를 선택하면 해당 기능으로 이동합니다"></svg>
+</figure>
+<div class="stage-tools"><span id="runState" role="status"></span><button id="pauseMap" class="tool" aria-label="데이터 흐름 일시정지"><svg class="ico"><use href="#pause"/></svg></button></div>
+</div>
+</div>
+<div class="stats"><div class="wrap stat-grid">
+<div class="metric"><span class="metric-icon"><svg class="ico"><use href="#box"/></svg></span><div><div class="stat-name">이전 대상 상품</div><div class="value"><b id="itemCount">445</b>개</div></div></div>
+<div class="metric"><span class="metric-icon"><svg class="ico"><use href="#split"/></svg></span><div><div class="stat-name">고정 추가항목</div><div class="value"><b>5</b>개</div></div></div>
+<div class="metric"><span class="metric-icon"><svg class="ico"><use href="#globe"/></svg></span><div><div class="stat-name">연동 멀티몰</div><div class="value"><b>3</b>개국</div></div></div>
+<div class="metric"><span class="metric-icon"><svg class="ico"><use href="#pulse"/></svg></span><div><div class="stat-name">동기화 상태</div><div class="value"><span class="dot"></span><span id="syncState" aria-live="polite">정상</span></div></div></div>
+</div></div>
+</section>
+<section class="block fog" id="migration">
+<div class="wrap">
+<div class="titlebar">
+<div><div class="section-title"><span class="number">01</span><h2>상품명 자동 정제</h2></div>
+<p class="desc">아임웹 상품명을 입력하면 카페24 대량등록용 5대 고정 추가항목으로 분리합니다.</p></div>
+<button class="btn" id="export"><svg class="ico"><use href="#download"/></svg>CSV 내보내기</button>
+</div>
+<div class="workbench panel">
+<div class="row"><label for="raw">아임웹 원본 상품명</label><button class="link" id="nextSample"><svg class="ico"><use href="#cycle"/></svg>다음 예시</button></div>
+<div class="rawline"><input id="raw" maxlength="240" autocomplete="off" placeholder="등급, 모델명, 소재, 사이즈, 부속품을 입력하세요"><button class="primary btn" id="addSample">검수표에 추가</button></div>
+<dl class="fields" id="fields"></dl><p id="validation" class="status" aria-live="polite"></p>
+</div>
+<div class="row toolbar"><h3>정제 검수표<span class="mono" id="numRows"></span></h3><div class="search"><svg class="ico"><use href="#search"/></svg><input type="search" id="sampleSearch" aria-label="정제 검수표 검색" placeholder="원본 상품명, 모델명, 항목 검색"></div></div>
+<div class="panel table-scroll" tabindex="0" aria-label="정제 결과 가로 스크롤">
+<table class="data"><thead><tr><th>아임웹 원본 상품명</th><th>모델명</th><th>소재</th><th>사이즈</th><th>상태등급</th><th>부속품</th><th>검증</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+<p class="note">원본 상품명을 선택하면 다시 정제할 수 있습니다. 실제 이전 시에는 445개 상품 전체를 파이썬 정규식으로 분리하고, 복합 사이즈와 누락 표기는 검수 후 엑셀에 반영합니다.</p>
+</div>
+</section>
+<section class="block" id="catalog">
+<div class="wrap">
+<div class="titlebar"><div><div class="section-title"><span class="number">02</span><h2>국·영·일 멀티몰</h2></div>
+<p class="desc">같은 재고를 공유하는 3개 몰에서 상품명과 통화, 상세 페이지 주소를 확인하세요.</p></div>
+<div class="switch" id="languages" role="group" aria-label="언어 및 통화 전환"></div></div>
+<div class="row mall-tools">
+<div class="inline route"><svg class="ico"><use href="#globe"/></svg><span id="mallPath" class="mono"></span></div>
+<button class="toggle" id="btnSizeToggle" aria-pressed="true">관리자 사이즈 필터 ON</button></div>
+<div class="filters" id="filterPanel">
+<div><label id="lblSearch" for="qSearch">영문 모델명 / 상품 검색</label><div class="search"><svg class="ico"><use href="#search"/></svg><input type="search" id="qSearch" placeholder="CH-FLR-18, GOROS, HERMES"></div></div>
+<div><label id="lblPrice" for="fPrice">가격대</label><select id="fPrice"></select></div>
+<div><label id="lblGrade" for="fGrade">상태등급</label><select id="fGrade"></select></div>
+<div id="sizeGroup"><label id="lblSize" for="fSize">사이즈</label><select id="fSize"></select></div>
+</div>
+<div class="products" id="prodGrid" aria-live="polite"></div>
+<div class="row note"><span id="rate"></span><button class="link" id="clearFilters">필터 초기화</button></div>
+<div class="store-links" role="navigation" aria-label="쇼핑몰 시연 메뉴">
+<a href="#catalog">SHOP</a><a href="#migration">ABOUT / STORE</a><a href="#migration">BUY &amp; CONSIGN</a><a href="#quote">GUIDE / FAQ</a></div>
+</div>
+</section>
+<section class="block fog" id="stock">
+<div class="wrap">
+<div class="titlebar"><div><div class="section-title"><span class="number">03</span><h2>실시간 품절 자동화</h2></div>
+<p class="desc">오프라인 판매로 재고가 0이 되면 세 몰의 목록과 상세에 SOLD OUT을 표시하고 판매가를 숨깁니다.</p></div>
+<a href="#catalog" class="link">멀티몰에서 확인 <svg class="ico"><use href="#ne"/></svg></a></div>
+<div class="sync">
+<div class="panel">
+<div class="stock-ctrl">
+<label for="sku">공유 재고 상품</label><select id="sku"></select>
+<div class="row"><div class="qty">재고 <b id="qty">1</b> 개</div><button class="btn primary" id="btnSoldOut">오프라인 판매 · 재고 0</button></div>
+<div class="row"><button id="hideSold" class="toggle" aria-pressed="false">품절 시 진열 숨김</button><span class="small">관리자 설정</span></div>
+</div>
+<table class="matrix"><thead><tr><th>몰</th><th>상태</th><th>판매가</th><th>진열</th></tr></thead><tbody id="matrix"></tbody></table>
+</div>
+<div class="console"><div class="console-head"><span class="inline"><svg class="ico"><use href="#terminal"/></svg><b class="mono">Webhook / Cafe24 Admin API</b></span><button id="clearLog">지우기</button></div>
+<div id="log" role="log" aria-label="모의 API 호출 기록"></div></div>
+</div>
+<p class="note">가상 데이터로 실행되는 Webhook 시뮬레이션입니다. 실제 카페24 관리자에 연결하거나 재고를 변경하지 않습니다.</p>
+</div>
+</section>
+<section class="block" id="process">
+<div class="wrap">
+<div class="titlebar"><div><div class="section-title"><span class="number">04</span><h2>무중단 이전 절차</h2></div>
+<p class="desc">기존 아임웹에서 판매를 유지한 채 새 몰을 검증하고, 전환 직전 발생한 변경분까지 대조합니다.</p></div></div>
+<div class="timeline">
+<div class="progress"></div>
+<article class="phase"><span>01</span><h3>원본 백업과 분석</h3><p>상품 445개와 회원 정보를 백업하고 상품명 패턴, 재고, 기존 URL을 목록화합니다.</p></article>
+<article class="phase"><span>02</span><h3>정제와 사전 이관</h3><p>5대 항목을 분리하고 예외를 검수합니다. 비밀번호를 제외한 회원 데이터와 상품을 시험 이관합니다.</p></article>
+<article class="phase"><span>03</span><h3>멀티몰 병행 검증</h3><p>국문·영문·일문몰의 통화와 결제, 검색 필터, 오프라인 판매 시 품절 처리를 함께 점검합니다.</p></article>
+<article class="phase"><span>04</span><h3>도메인 전환과 안정화</h3><p>최종 주문과 재고 차이를 반영한 뒤 도메인을 전환합니다. 회원 재설정을 안내하고 30일간 무상 보수합니다.</p></article>
+</div></div>
+</section>
+<section class="block fog" id="quote">
+<div class="wrap">
+<div class="titlebar"><div><div class="section-title"><span class="number">05</span><h2>구축 범위와 견적</h2></div>
+<p class="desc">기본 구축과 데이터 이전 대행을 구분한 제안 견적입니다. 모든 금액은 VAT 별도입니다.</p></div>
+<button id="print" class="btn ink"><svg class="ico"><use href="#printer"/></svg>인쇄 / PDF 저장</button></div>
+<div class="panel quote">
+<div class="line-item"><div><h3>기본 구축·퍼블리싱·기능 개발</h3><strong class="amount">4,100,000원</strong><span class="small">데이터 이전 제외</span></div>
+<ul><li>국·영·일(KRW/USD/JPY) 3개 멀티몰 세팅 및 통합 재고 공유</li><li>Figma 기반 7종 PC/모바일 스킨 퍼블리싱 및 주문/회원 톤 통일</li><li>5대 추가항목 고정, 사이즈 필터 ON/OFF, 영문 모델명 검색</li><li>재고 0 자동 SOLD OUT·가격 숨김, PC/모바일 확대 줌, 3개국 1:1 문의</li><li>국내 PG·글로벌 PG(Eximbay/PayPal) 연동, 도메인·SEO·30일 무상보수</li></ul></div>
+<div class="line-item"><div><h3>아임웹 상품 정제 및 회원 이전 대행</h3><strong class="amount">700,000원</strong><span class="small">상품 445개 전수 파싱</span></div>
+<ul><li>카페24 무료 이전센터 기본 이관 및 아임웹 상품 445개 전수 파싱</li><li>상품명 내 사이즈·상태등급·부속품 추출 후 5대 추가항목 자동 매핑</li><li>복합 사이즈와 누락 표기 등 예외 패턴은 검수 시트 검산 후 일괄 반영</li><li>회원 데이터 이전(비밀번호 제외) 및 임시 비밀번호 재설정 안내 세팅</li></ul></div>
+<div class="total row"><div><h3>기본 구축 + 이전 대행 합계</h3><span class="small">VAT 별도 · 세금계산서 발행</span></div><strong class="mono">4,800,000원</strong></div>
+</div></div>
+</section>
+</main>
+<footer><div class="wrap row">
+<p>본 시연 페이지는 프리모아 제안 평가 전용이며 실제 납품 실적이 아닙니다.<br>가상 샘플 데이터를 사용하며 공개 포트폴리오에는 등록하지 않습니다.</p>
+<div><b>WEBINSTUDIO</b> · KOSA SW사업자<small class="mono">CAFE24 &amp; IMWEB PARTNER</small></div>
+</div></footer>
+<dialog id="modalBg" aria-labelledby="mTitle">
+<div class="dialog-head row"><span id="detailPath" class="code mono"></span><button class="tool" aria-label="닫기" id="close"><svg class="ico"><use href="#x"/></svg></button></div>
+<div class="detail">
+<div class="zoom" id="zoomStage" tabindex="0" role="button" aria-label="이미지 확대 또는 축소"></div>
+<div><span class="code mono" id="mCode"></span><h2 id="mTitle"></h2><div id="mPriceWrap"></div>
+<table><tbody id="spec"></tbody></table>
+<button class="btn primary" id="mInquiryBtn" aria-expanded="false"></button>
+<form hidden id="chat"><textarea id="message" required maxlength="300" aria-label="문의 내용"></textarea><button class="btn ink" id="chatSend"></button></form>
+<p class="note" id="detailNote"></p></div>
+</div>
+</dialog>
+<div id="toast" role="status"><svg class="ico"><use href="#check"/></svg><span></span></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)];
+const icon=name=>'<svg class="ico" aria-hidden="true"><use href="#'+name+'"/></svg>';
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let motion=false, toastTimeout;
+function toast(msg){
+  const t=$('toast');
+  ($('modalBg').open?$('modalBg'):document.body).append(t);
+  t.querySelector('span').textContent=msg;
+  t.classList.add('visible');
+  clearTimeout(toastTimeout);
+  toastTimeout=setTimeout(()=>t.classList.remove('visible'),3000);
+}
+function animate(target){
+  if(motion) gsap.fromTo(target,{y:6,clipPath:'inset(0 8% 0 0)'},{y:0,clipPath:'inset(0 0% 0 0)',duration:.36,stagger:.035,overwrite:true,ease:'power3.out',clearProps:'clipPath,transform'});
+}
+function setMenu(open){
+  $('menu').setAttribute('aria-expanded',open);
+  $('menu').innerHTML=icon(open?'x':'menuIcon');
+  $('navLinks').classList.toggle('open',open);
+}
+$('menu').onclick=e=>{e.stopPropagation();setMenu(!$('navLinks').classList.contains('open'))};
+document.addEventListener('click',e=>{if(!e.target.closest('#menu')&&$('navLinks').classList.contains('open'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+const links=all('nav a');
+function markSection(){
+  const active=links.filter(a=>$(a.hash.slice(1)).getBoundingClientRect().top<130).pop();
+  links.forEach(a=>a.classList.toggle('active',a===active&&$('quote').getBoundingClientRect().top>130));
+}
+addEventListener('scroll',markSection,{passive:true});
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const locales=['ko','en','ja'], regions=['KR','EN','JP'];
 
-  <header>
-    <div class="head-row">
-      <div class="logo serif">ARCHIVÉ SILVER</div>
-      <nav class="nav-links" id="navLinks">
-        <a href="#catalog">SHOP</a>
-        <a href="#migration">ABOUT / STORE</a>
-        <a href="#migration">BUY &amp; CONSIGN</a>
-        <a href="#quote">GUIDE / FAQ</a>
-      </nav>
-      <div class="lang-switch" role="group" aria-label="언어 및 통화 전환">
-        <button class="lang-btn active" onclick="setLang('ko')">KR · ₩</button>
-        <button class="lang-btn" onclick="setLang('en')">EN · $</button>
-        <button class="lang-btn" onclick="setLang('ja')">JP · ¥</button>
-      </div>
-    </div>
-  </header>
+// Vector flags used on the network, in the store switcher and in the stock matrix.
+function flag(i){
+  const bars=(a,b,k)=>`<g transform="translate(${a} ${b}) rotate(${a*b>0?-56:56})">${repeat(3,j=>`<path fill="#12213b" d="M-6 ${j*3-4}h12v2h-12z"/>${k.includes(j)?`<path stroke="white" d="M0 ${j*3-4}v2"/>`:''}`)}</g>`;
+  return '<rect width="60" height="40" x="-30" y="-20" fill="#fff"/>'+[
+    `<g transform="rotate(34)"><circle r="10" fill="#d92142"/><path fill="#07499b" d="M-10 0a10 10 0 0 0 20 0 5 5 0 0 0-10 0 5 5 0 0 1-10 0"/></g>${bars(-18,-12,[])}${bars(18,12,[0,1,2])}${bars(18,-12,[0,2])}${bars(-18,12,[1])}`,
+    `${repeat(7,j=>`<rect x="-30" y="${-20+j*6.154}" width="60" height="3.08" fill="#d72745"/>`)}<rect x="-30" y="-20" width="27" height="21.54" fill="#17397e"/>${repeat(9,j=>repeat(j%2?5:6,k=>`<circle cx="${-28+k*4.55+j%2*2.25}" cy="${-18+j*2.21}" r=".82" fill="white"/>`))}`,
+    '<circle r="12" fill="#d7133a"/>'
+  ][i];
+}
+const flagIcon=i=>`<svg class="flag" viewBox="-30 -20 60 40" aria-hidden="true">${flag(i)}</svg>`;
+function gradient(id,colors,dir='x2="100%" y2="0%"'){
+  return `<linearGradient id="${id}" ${dir}>${colors.split(' ').map((s,i,a)=>`<stop offset="${s.split(':')[1]||i/(a.length-1)}" stop-color="#${s.split(':')[0]}"/>`).join('')}</linearGradient>`;
+}
+const diag='x1="10%" y1="0%" x2="80%" y2="100%"';
+const map=$('map');
+const defs=`<defs>
+${gradient('ceramic','ffffff f9fcff e2eaf7',diag)}
+${gradient('metal','a8bad7:0 dce6f6:.04 c7d6ec:.28 b4c7e4:.48 cddcf3:.5 a5b9d8:.526 8ca4cd:.88 c3d2ee:.982 97afd5:1')}
+${gradient('lightMetal','c7d6ec:0 f4f8ff:.045 e1e9fa:.45 f7fbff:.5 c4d5ef:.54 b6c9e6:.91 d9e8ff:.98 acc2e3:1')}
+${gradient('glass','1146e9:0 528ffe:.04 1756f4:.26 1645d3:.46 5b9bff:.5 0a3fd4:.54 0724a7:.82 154be8:.97 497dfa:1')}
+${gradient('cobalt','679dff 215eff 1547e8 0c38db',diag)}
+${gradient('edge','b6e0ff 548aff b5d7ff 739cff 183fc6')}
+${gradient('seam','647fad 324e87 7497d2 182c59 5874a4')}
+${gradient('rail','608dff 1756f4 638aff')}
+<filter id="soft" x="-60%" y="-80%" width="220%" height="280%"><feGaussianBlur stdDeviation="13"/></filter>
+<filter id="tight" x="-50%" y="-80%" width="200%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+<pattern id="micro" width="12" height="6.24" patternUnits="userSpaceOnUse"><path d="M0 0 12 6.24M12 0 0 6.24" stroke="white" stroke-opacity=".18" stroke-width=".65"/></pattern>
+</defs>`;
+// Rounded rhombus with an extruded front face. Horizontal and vertical radii stay proportional.
+function slab(w,y,d,top,side,edge,r=.14){
+  const x=w*(1-r), a=x*.52,b=(w-x)*.52,h=w*.52;
+  const lower=`L${x-w} ${a} Q0 ${h+b} ${w-x} ${a}L${x} ${b}`;
+  const front=`M${-w} 0Q${-w} ${b*.5} ${-x} ${b}${lower}Q${w} ${b*.5} ${w} 0`;
+  const rim=`M${-w} 0Q${-w} ${-b*.5} ${-x} ${-b}L${x-w} ${-a} Q0 ${-h-b} ${w-x} ${-a} L${x} ${-b} Q${w} ${-b*.5} ${w} 0`;
+  return `<g transform="translate(0 ${y})">
+  <path d="${front}v${d}Q${w} ${d+b*.5} ${x} ${d+b}L${w-x} ${d+a}Q0 ${d+h+b} ${x-w} ${d+a}L${-x} ${d+b}Q${-w} ${d+b*.5} ${-w} ${d}Z" fill="url(#${side})"/>
+  <path d="${rim} ${front}" fill="url(#${top})" stroke="${edge}" stroke-width="1.55"/>
+  <path d="${front}" fill="none" transform="translate(0 ${d-1})" stroke="#fff" stroke-opacity=".45"/>
+  </g>`;
+}
+const shadow=(w,y,a=.23,t='soft')=>`<path d="M-${w} ${y}l${w} ${-w*.52} ${w} ${w*.52} -${w} ${w*.52}Z" filter="url(#${t})" fill="#21468c" opacity="${a}"/>`;
+const led=(x,y,n=3,color='#1e60ff')=>repeat(n,i=>`<ellipse rx="2.35" ry="2.9" cx="${x+i*8}" cy="${y+i*4.16}" fill="${color}" stroke="#fff" stroke-width=".65"/>`);
+const vent=(x,y,n=10)=>repeat(n,j=>`<rect transform="translate(${x+j*5} ${y-j*2.6}) skewY(-27.47)" width="2.5" height="10" rx="1.2" fill="#4a638f"/>`);
+const plane='matrix(1 .52 -1 .52 0 0)';
+function core(){
+  return `${shadow(191,68,.22)}${shadow(158,63,.17,'tight')}
+  ${slab(174,35,14,'ceramic','metal','#e3edff')}
+  ${slab(171,29,10,'ceramic','seam','#d9e6fe')}
+  ${slab(181,0,33,'ceramic','lightMetal','white')}
+  ${led(-151,32,4)}${vent(97,54,12)}
+  <path d="M27 96l47-24" stroke="#809bc2" stroke-width="5" stroke-linecap="round"/>
+  <path d="M27 96l33-17" stroke="#27bc99" stroke-width="3" stroke-linecap="round"/>
+  ${shadow(166,2,.35)}
+  ${slab(157,-30,20,'ceramic','glass','#82b3ff')}
+  ${slab(176,-54,30,'ceramic','metal','white')}
+  ${vent(60,16,17)}${led(-63,23,4,'#f5feff')}
+  ${shadow(175,-52,.35)}
+  <g id="processor">
+  ${slab(147,-107,44,'cobalt','glass','#b3deff')}
+  ${slab(172,-112,13,'cobalt','glass','#72aeff')}
+  ${slab(184,-146,38,'cobalt','glass','url(#edge)')}
+  <g transform="translate(0 -146)">
+  <path d="M-161 -9  -20 -82Q0 -92 20 -82L161 -9Q178 0 161 9L20 82Q0 92 -20 82L-161 9 Q-178 0 -161 -9" stroke="#adcdff" stroke-width="1.25" stroke-opacity=".7" fill="url(#micro)"/>
+  <g fill="none" stroke="#a6d2ff" stroke-width="1" opacity=".63">
+  ${repeat(2,i=>`<path transform="scale(${i?-1:1} 1)" d="M25 -72l60 31v8l37 19m-91-48 44 23v7l16 8M-25 71l-65-34v-6l-36-19M-34 60l-45-23v-8l-25-13"/>`)}
+  </g>
+  ${repeat(4,i=>`<ellipse cx="${[0,151,0,-151][i]}" cy="${[-77,0,77,0][i]}" rx="4" ry="2.3" fill="#bfdcff"/>`)}
+  <g fill="#0b249d" opacity=".65" filter="url(#tight)" transform="translate(0 7)"><path d="M0 -52 81 -10 81 13 0 55 -81 13 -81 -10Z"/></g>
+  ${repeat(3,i=>`<g transform="translate(0 ${25-i*24})">
+  <path fill="#aecbff" d="M-72 -1v5L0 42 72 4v-5L0 35Z"/>
+  <path fill="#fff" d="M-72 0L0 -37 72 0 0 37Z"/>
+  </g>`)}
+  </g>
+  ${led(-151,-110,3,'#e4faff')}
+  <g transform="translate(39 -61) skewY(-27.47)">${repeat(21,j=>`<rect x="${5*j}" y="0" width="2.4" height="${j%3?8:15}" fill="#87bfff"/>`)}</g></g>
+  <text transform="translate(-143 -17) skewY(27.47)" style="font:bold 23px Arial;letter-spacing:-1.6px" fill="#163884">cafe<tspan fill="#2562ed">24</tspan></text>`;
+}
+function source(){
+  return `${shadow(106,37,.22)}${shadow(93,34,.19,'tight')}
+  ${slab(94,15,14,'ceramic','metal','white') }
+  ${slab(96,9,10,'cobalt','glass','#357cff')}
+  ${slab(101,-10,24,'ceramic','lightMetal','white')}
+  ${led(-79,13)}${vent(31,33,8)}
+  <g transform="translate(0 -9) ${plane}"><text text-anchor="middle" y="9" style="font:900 28px Arial;letter-spacing:-2px" fill="#172746">imweb</text></g>`;
+}
+function destination(i){
+  return `${shadow(79,31,.22)}${shadow(69,24,.16,'tight')}
+  ${slab(69,7,14,'ceramic','metal','#c9d8f6') }
+  ${slab(73,-8,20,'ceramic','lightMetal','white')}
+  <g transform="translate(0 -8) ${plane}"><rect x="-30" y="-20" width="60" height="40" fill="white" stroke="#d4dbe9" stroke-width="2"/>${flag(i)}</g>
+  ${led(-51,14,2,'#05a77b') }${vent(24,22,6)}`;
+}
+function syncTile(){
+  return `${shadow(79,28)}${slab(65,5,12,'ceramic','metal','#fff') }${slab(70,-10,20,'ceramic','lightMetal','#fff')}
+  <g transform="translate(0 -10) ${plane} scale(.82)"><use href="#cycle" x="-32" y="-32" width="64" height="64" stroke-width="2.9" color="#059669" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  ${led(-50,11,3,'#059669')}`;
+}
+const routes=[
+'M92 265L210 326L296 281',
+'M415 234L665 104',
+'M435 257L528 209Q540 203 552 209L677 274',
+'M446 301L674 420',
+'M190 488L380 389'];
+function wires(){
+  let out='';
+  const traces=['M11 222l128-67 82 43 115-60','M74 205l65-34 86 45 82-43','M84 346l102 53 154-80','M148 87l100 52 123-64','M226 75l49 25 92-48','M262 477l142 74 168-87 67 35','M320 476l85 44 138-72','M372 487l32 17 80-42','M455 55l107 56 112-58','M560 173l55 29 74-39 55 29','M534 333l75-39 95 49','M597 324l23-12 63 33','M565 466l40-21 104 54','M119 433l-58-30 44-23','M376 188l-23-12-70 36'];
+  traces.forEach((p,i)=>{
+    out+=`<path d="${p}" stroke="#bed0ef" fill="none" stroke-width="1.15"/>`;
+    const [x,y]=p.match(/\d+/g);
+    out+=`<circle cx="${x}" cy="${y}" r="${i%2?2.6:3.5}" stroke="#abc2ea" fill="#f5f9ff"/>`;
+  });
+  [[121,112],[30,372],[377,51],[572,524],[724,201],[755,337],[308,538],[492,90],[192,380]].forEach(([x,y])=>out+=`<path transform="translate(${x} ${y})" d="M-5 0h10M0 -5V5" stroke="#90a9d2" stroke-width="1.2"/>`);
+  [[157,328],[613,379],[550,131],[330,474]].forEach(([x,y])=>out+=`<g transform="translate(${x} ${y}) ${plane}">${repeat(20,i=>`<circle cx="${i%5*8}" cy="${Math.floor(i/5)*8}" r="1.1" fill="#94b3e2"/>`)}</g>`);
+  routes.forEach((p,i)=>{
+    const color=i===4?'#059669':'#2964fa';
+    out+=`<g fill="none" stroke-linejoin="round">
+    ${[-8,8].map(y=>`<path d="${p}" transform="translate(0 ${y})" stroke="${color}" stroke-width="1" opacity=".38"/>`).join('')}
+    <path d="${p}" stroke="${color}" stroke-width="2.6" id="wire${i}"/>
+    </g>${repeat(3,j=>`<g class="packet" data-route="${i}" data-offset="${j/3}"><rect x="-8" y="-3.7" width="16" height="7.4" rx="3.7" fill="${color}" stroke="white" stroke-width="1.4"/></g>`)}`;
+  });
+  return out;
+}
+function node(n,x,y,html,label,caption=''){
+  return `<g class="node" id="node${n}" transform="translate(${x} ${y})" tabindex="0" role="link" aria-label="${label}"><g class="lift">${html}</g>${caption}</g>`;
+}
+const cap=(text,y)=>`<text class="caption" text-anchor="middle" y="${y}">${text}</text>`;
+map.innerHTML=defs+`<g id="board">${wires()}
+${node(0,94,244,'<g transform="scale(.91)">'+source()+'</g>','아임웹 원본 상품명 입력',cap('아임웹 원본',111))}
+${node(1,387,322,'<g transform="scale(.91)">'+core()+'</g>','카페24 상품명 정제 엔진')}
+<path d="M306 159v-49l-34-34h-39" stroke="#6686bb" fill="none" stroke-width="1.2"/><circle cx="306" cy="159" r="4.5" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="233" y="64" class="caption">상품명 정제 엔진</text>
+${repeat(3,i=>node(i+2,[665,677,674][i],83+i*158,destination(i),regions[i]+' 멀티몰 보기',`<g transform="translate(0 82)"><circle cx="-19" cy="-6" r="4.5" fill="#059669"/><text class="country" x="-7">${regions[i]}</text></g>`))}
+${node(5,194,463,syncTile(),'품절 자동화 시연',cap('재고 동기화',86))}
+</g>`;
 
-  <div class="sim-bar">
-    <div class="wrap sim-grid">
-      <div class="sim-title">카페24 관리자 연동 핵심 동작 즉시 테스트 (클릭해 확인)</div>
-      <div class="sim-controls">
-        <button id="btnSoldOut" class="ctrl-btn" onclick="toggleOfflineSoldOut()">① 오프라인 판매 재고 0 처리 테스트 (CH-FLR-18 → 3개 몰 동시 품절·가격숨김)</button>
-        <button id="btnSizeToggle" class="ctrl-btn on" onclick="toggleSizeFilter()">② 관리자 사이즈 필터: ON</button>
-      </div>
-    </div>
-  </div>
 
-  <section id="catalog" class="catalog-sec">
-    <div class="wrap">
-      <div id="filterPanel" class="filter-panel">
-        <div class="f-group">
-          <label id="lblSearch">영문 모델명 / 상품 검색 (3개 몰 공통)</label>
-          <input id="qSearch" type="text" placeholder="예: CH-FLR-18, GOROS, HERMES" oninput="render()" />
-        </div>
-        <div class="f-group">
-          <label id="lblPrice">가격대 필터</label>
-          <select id="fPrice" onchange="render()">
-            <option value="all">전체 가격대</option>
-            <option value="low">~ 100만 원 미만</option>
-            <option value="mid">100만 ~ 250만 원</option>
-            <option value="high">250만 원 이상</option>
-          </select>
-        </div>
-        <div class="f-group">
-          <label id="lblGrade">상태등급 필터</label>
-          <select id="fGrade" onchange="render()">
-            <option value="all">전체 등급 (S / A / B)</option>
-            <option value="S">S (미사용·민트급)</option>
-            <option value="A">A (미세 사용감)</option>
-            <option value="B">B (자연스러운 빈티지)</option>
-          </select>
-        </div>
-        <div class="f-group" id="sizeGroup">
-          <label id="lblSize">사이즈 필터 (관리자 ON/OFF)</label>
-          <select id="fSize" onchange="render()">
-            <option value="all">전체 사이즈</option>
-            <option value="16호">16호</option>
-            <option value="18호">18호</option>
-            <option value="FREE">FREE / 50cm</option>
-          </select>
-        </div>
-      </div>
-
-      <div id="prodGrid" class="prod-grid"></div>
-    </div>
-  </section>
-
-  <section id="migration" class="tech-sec">
-    <div class="wrap">
-      <h2 class="sec-h">아임웹 445개 상품명 → 카페24 5대 고정 추가항목 자동 정제 파이프라인 예시</h2>
-      <p class="sec-p">기존 아임웹 상품명에 섞여 있는 등급·사이즈·부속품 텍스트를 파이썬 정규식 규칙과 검수 시트로 분리하여, 카페24 대량등록 엑셀의 고정 추가항목([모델명/소재/사이즈/상태등급/부속품])으로 누락 없이 이관합니다.</p>
-      <div class="table-wrap">
-        <table class="data-tbl">
-          <thead>
-            <tr>
-              <th>아임웹 원본 상품명 (예시)</th>
-              <th>모델명</th>
-              <th>소재</th>
-              <th>사이즈</th>
-              <th>상태등급</th>
-              <th>부속품</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>[A등급] CH 포에버 스페이서 링 6mm 18호 (더스트백)</td>
-              <td class="mono">CH-FLR-18</td>
-              <td>Silver 925</td>
-              <td class="mono">18호</td>
-              <td><strong>A</strong></td>
-              <td>더스트백</td>
-            </tr>
-            <tr>
-              <td>Goro's 페더 펜던트 L 50cm 체인 세트 S급 인보이스</td>
-              <td class="mono">GOROS-FTR-L</td>
-              <td>Silver 925 / 18K</td>
-              <td class="mono">FREE</td>
-              <td><strong>S</strong></td>
-              <td>인보이스 사본·파우치</td>
-            </tr>
-            <tr>
-              <td>H 쉐인단크르 GM 13링크 16호 [B등급] 본품단품</td>
-              <td class="mono">HERMES-CD-GM</td>
-              <td>Silver 925</td>
-              <td class="mono">16호</td>
-              <td><strong>B</strong></td>
-              <td>본품 단품</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div id="quote" class="quote-grid">
-        <div class="q-box">
-          <h3>① 기본 구축·퍼블리싱·기능 개발 (데이터 이전 제외)</h3>
-          <div class="q-num mono">4,100,000원 <span style="font-size:12px;font-weight:500;color:#666">(VAT 별도)</span></div>
-          <ul>
-            <li>국·영·일(KRW/USD/JPY) 3개 멀티몰 세팅 및 통합 재고 공유</li>
-            <li>Figma 기반 7종 PC/모바일 스킨 퍼블리싱 + 주문/회원 톤 통일</li>
-            <li>5대 추가항목 고정 + 필터(사이즈 ON/OFF) + 영문 모델명 검색</li>
-            <li>재고 0 자동 SOLD OUT·가격 숨김, PC/모바일 확대줌, 3개국 1:1 문의</li>
-            <li>국내 PG·글로벌 PG(Eximbay/PayPal) 연동·도메인·SEO·30일 무상보수</li>
-          </ul>
-        </div>
-        <div class="q-box">
-          <h3>② 아임웹 445개 상품·추가항목 분리 정제 + 회원 이전 대행</h3>
-          <div class="q-num mono">700,000원 <span style="font-size:12px;font-weight:500;color:#666">(VAT 별도)</span></div>
-          <ul>
-            <li>카페24 무료 이전센터 기본 이관 + 아임웹 상품 445개 전수 파싱</li>
-            <li>상품명 내 사이즈·상태등급·부속품 추출 → 5대 추가항목 자동 매핑</li>
-            <li>예외 패턴(복합사이즈·누락표기) 검수 시트 검산 후 일괄 반영</li>
-            <li>회원 데이터(비밀번호 제외) 이전 및 임시 비밀번호 재설정 안내 세팅</li>
-            <li>합계 ①+② 진행 시: <strong>4,800,000원 (VAT 별도, 세금계산서 발행)</strong></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-      <span>본 시연 페이지는 프리모아 제안 평가 전용이며 실제 납품 실적이 아닙니다. 공개 포트폴리오에는 등록하지 않습니다.</span>
-      <span class="mono">WEBINSTUDIO · KOSA SW사업자</span>
-    </div>
-  </footer>
-
-  <!-- Detail Modal -->
-  <div id="modalBg" class="modal-bg" onclick="if(event.target===this) closeModal()">
-    <div class="modal">
-      <button class="modal-close" onclick="closeModal()">닫기 ✕</button>
-      <div class="detail-grid">
-        <div class="zoom-stage" id="zoomStage" onmousemove="zoomMove(event)" onmouseleave="zoomReset()">
-          <div class="zoom-target" id="zoomTarget"></div>
-          <div id="modalSold" class="sold-badge" style="display:none;">SOLD OUT</div>
-          <span class="zoom-hint">PC 마우스오버 확대 줌 · 모바일 핀치줌</span>
-        </div>
-        <div>
-          <div id="mCode" class="model-code mono"></div>
-          <h2 id="mTitle" style="margin:6px 0 8px;font-size:20px;"></h2>
-          <div id="mPriceWrap" style="font-size:21px;font-weight:700;margin-bottom:14px;"></div>
-          <table class="spec-tbl">
-            <tr><th>모델명</th><td id="sModel" class="mono"></td></tr>
-            <tr><th>소재</th><td id="sMat"></td></tr>
-            <tr><th>사이즈</th><td id="sSize" class="mono"></td></tr>
-            <tr><th>상태등급</th><td id="sGrade"></td></tr>
-            <tr><th>부속품</th><td id="sAcc"></td></tr>
-          </table>
-          <button id="mInquiryBtn" class="inquiry-cta" onclick="alert(this.dataset.msg)"></button>
-          <div style="font-size:12px;color:var(--muted);margin-top:8px;">※ 재고가 0(SOLD OUT)이 되면 목록과 상세 화면 모두에서 판매 가격이 자동으로 숨겨집니다.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    let lang = 'ko';
-    let sizeFilterEnabled = true;
-    const ITEMS = [
+const ITEMS = [
       { id: 1, code: 'CH-FLR-18', shape: 'ring', stock: 1, krw: 780000, size: '18호', grade: 'A', mat: 'Silver 925', acc: { ko: '더스트백', en: 'Dust Bag', ja: '保存袋' },
         name: { ko: '포에버 스페이서 링 6mm', en: 'Forever Spacer Ring 6mm', ja: 'フォーエバースペーサーリング 6mm' } },
       { id: 2, code: 'GOROS-FTR-L', shape: 'pendant', stock: 1, krw: 2950000, size: 'FREE', grade: 'S', mat: 'Silver 925 / 18K Gold', acc: { ko: '인보이스 사본·파우치', en: 'Invoice Copy / Pouch', ja: 'インボイス写し・ポーチ' },
@@ -519,107 +736,433 @@
       ja: { fmt: v => '¥' + Math.round(v / 9.1).toLocaleString('ja-JP'), hidden: 'SOLD OUT (価格非表示)', cta: 'LINEで1:1お問い合わせ', ctaMsg: 'JP Mall: LINE公式アカウント1:1チャットへ接続します。' }
     };
 
-    function setLang(l) {
-      lang = l;
-      document.querySelectorAll('.lang-btn').forEach((b, i) => b.classList.toggle('active', ['ko','en','ja'][i] === l));
-      render();
-    }
 
-    function toggleOfflineSoldOut() {
-      const target = ITEMS[0];
-      target.stock = target.stock > 0 ? 0 : 1;
-      const btn = document.getElementById('btnSoldOut');
-      btn.classList.toggle('danger-on', target.stock === 0);
-      btn.textContent = target.stock === 0
-        ? '① CH-FLR-18 재고 0 적용됨 (SOLD OUT + 가격 자동숨김) · 다시 복구하기'
-        : '① 오프라인 판매 재고 0 처리 테스트 (CH-FLR-18 → 3개 몰 동시 품절·가격숨김)';
-      render();
-    }
+const samples=[
+  '[A등급] CH 포에버 스페이서 링 6mm 18호 (더스트백)',
+  "Goro's 페더 펜던트 L 50cm 체인 세트 S급 인보이스",
+  'H 쉐인단크르 GM 13링크 16호 [B등급] 본품단품',
+  'CH 더블 대거 펜던트 #5 Silver 925 FREE A급 더스트백·폴리싱천',
+  '[A등급] CH 포에버 스페이서 링 6mm 16호 / 18호',
+  'HERMES-CD-GM 쉐인단크르 GM 13링크 16호 (본품 단품)'
+];
+const labels=['모델명','소재','사이즈','상태등급','부속품'];
+const escapeHTML=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const norm=s=>s.normalize('NFKC').replace(/\s+/g,' ').trim();
+const uniq=list=>[...new Set(list)];
+function parseTitle(text){
+  const raw=norm(text),upper=raw.toUpperCase();
+  const matches=ITEMS.filter((p,i)=>upper.includes(p.code)||[/포에버\s*스페이서|FOREVER SPACER/,/GORO['’]?S|페더|FEATHER/,/쉐인단크르|CHAINE D ANCRE/,/더블\s*대거|DOUBLE DAGGER/][i].test(upper));
+  const known=matches.length===1?matches[0]:null;
+  const codes=uniq(upper.match(/\b[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+\b/g)||[]);
+  const code=codes.join(' / ')||known?.code||'';
+  const sizes=uniq((upper.match(/(?:\d+(?:\.\d+)?\s*(?:호|CM))|\bFREE\b/g)||[]).map(x=>x.replaceAll(' ','').replace('CM','cm')).map(x=>x==='50cm'?'FREE':x));
+  const grades=uniq(Array.from(upper.matchAll(/(?:^|[^A-Z0-9])([SAB])(?:\s*(?:등급|급)|(?=\s*[\]）)]|\s|$))/g),m=>m[1]));
+  const silver=/SILVER\s*925|SV\s*925|925\s*실버|실버\s*925|은\s*925|\b925\b/.test(upper);
+  const gold=upper.match(/(?:14|18|24)\s*K/);
+  const mat=[silver?'Silver 925':'',gold?gold[0].replace(' ',''):''].filter(Boolean).join(' / ')||known?.mat.replace(' Gold','')||'';
+  const extras=[[/더스트\s*백|DUST BAG/,'더스트백'],[/인보이스|INVOICE/,'인보이스 사본'],[/파우치|POUCH/,'파우치'],[/폴리싱\s*천|POLISHING CLOTH/,'폴리싱천'],[/본품\s*단품|단품|ITEM ONLY/,'본품 단품'],[/보증서/,'보증서'],[/박스|BOX/,'박스'],[/부속품\s*없음/,'없음']].filter(([rx])=>rx.test(upper)).map(([,v])=>v);
+  if(known?.id===2&&extras.includes('인보이스 사본')&&!extras.includes('파우치')&&/세트/.test(raw)) extras.push('파우치');
+  const values=[code,mat,sizes.join(' / '),grades.join(' / '),extras.join('·')];
+  const issues=labels.map((x,i)=>!values[i]?x+' 누락':'');
+  if(codes.length>1||matches.length>1||(known&&known.code!==code))issues[0]='모델명 불일치';
+  if(sizes.length>1)issues[2]='복합 사이즈';
+  else if(known&&sizes.length&&known.size!==sizes[0])issues[2]='등록 사이즈 불일치';
+  if(grades.length>1)issues[3]='복수 등급';
+  if(extras.length>1&&extras.some(x=>['본품 단품','없음'].includes(x)))issues[4]='부속품 확인';
+  const errors=issues.filter(Boolean);
+  return {raw,values,issues,errors,valid:!errors.length};
+}
+const review=samples.map(parseTitle);
+let example=0;
+function updateFields(){
+  const r=parseTitle($('raw').value);
+  $('fields').innerHTML=labels.map((k,i)=>`<div><dt>${k}</dt><dd class="${r.issues[i]?'warning':''}">${escapeHTML(r.values[i])||'—'}</dd></div>`).join('');
+  $('validation').classList.toggle('warning',!r.valid);
+  $('validation').innerHTML=icon(r.valid?'check':'warn')+(r.valid?'5개 항목 확인 완료':r.errors.join(' · '));
+  return r;
+}
+function loadExample(i){
+  example=i;$('raw').value=review[i].raw;updateFields();animate('#fields div');
+}
+function visibleRows(){
+  const q=norm($('sampleSearch').value).toLowerCase();
+  return review.filter(r=>[r.raw,...r.values,...r.errors,r.valid?'완료':'검수 필요'].join(' ').toLowerCase().includes(q));
+}
+function renderRows(){
+  const list=visibleRows();
+  $('numRows').textContent=list.length+' / '+review.length;
+  $('rows').innerHTML=list.map(r=>`<tr>
+  <td><button class="sample" data-index="${review.indexOf(r)}">${escapeHTML(r.raw)}</button></td>
+  ${r.values.map((v,i)=>`<td data-label="${labels[i]}" class="${r.issues[i]?'warning ':''}${i===0?'mono':''}">${escapeHTML(v)||'—'}</td>`).join('')}
+  <td><span class="badge ${r.valid?'':'warn'}" title="${r.errors.join(', ')}">${icon(r.valid?'check':'warn')}${r.valid?'완료':'검수 필요'}</span></td></tr>`).join('')||'<tr><td colspan="7" class="empty">검색 결과가 없습니다.</td></tr>';
+}
+$('raw').oninput=updateFields;
+$('nextSample').onclick=()=>loadExample((example+1)%review.length);
+$('sampleSearch').oninput=renderRows;
+$('rows').onclick=e=>{
+  const b=e.target.closest('.sample');if(!b)return;
+  loadExample(+b.dataset.index);
+  $('raw').focus({preventScroll:true});$('raw').scrollIntoView({block:'center'});
+};
+$('addSample').onclick=()=>{
+  const r=updateFields();
+  if(!r.raw)return toast('원본 상품명을 입력하세요.');
+  if(review.some(v=>v.raw===r.raw)) return toast('이미 검수표에 있는 상품명입니다.');
+  review.unshift(r);example=0;$('sampleSearch').value='';renderRows();animate('#rows tr:first-child');
+  toast(r.valid?'정제 결과를 검수표에 추가했습니다.':'확인이 필요한 항목과 함께 추가했습니다.');
+};
+$('raw').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('addSample').click()};
+$('export').onclick=()=>{
+  const list=visibleRows();
+  if(!list.length)return toast('내보낼 검색 결과가 없습니다.');
+  const data=[['아임웹 원본 상품명',...labels,'검증','검수 사유'],...list.map(r=>[r.raw,...r.values,r.valid?'완료':'검수 필요',r.errors.join(' · ')])];
+  const csv=data.map(row=>row.map(v=>'"'+v.replace(/^([=+\-@])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8;'}));a.download='cafe24-review.csv';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);toast('검수표 '+list.length+'건을 CSV로 내보냈습니다.');
+};
+loadExample(0);renderRows();
 
-    function toggleSizeFilter() {
-      sizeFilterEnabled = !sizeFilterEnabled;
-      document.getElementById('sizeGroup').style.display = sizeFilterEnabled ? 'block' : 'none';
-      document.getElementById('filterPanel').classList.toggle('no-size', !sizeFilterEnabled);
-      if (!sizeFilterEnabled) document.getElementById('fSize').value = 'all';
-      const btn = document.getElementById('btnSizeToggle');
-      btn.classList.toggle('on', sizeFilterEnabled);
-      btn.textContent = '② 관리자 사이즈 필터: ' + (sizeFilterEnabled ? 'ON' : 'OFF');
-      render();
-    }
+// The sample storefronts use the same model catalogue, with fixed demo exchange rates.
+const copy=[
+ {fields:labels,tools:['영문 모델명 / 상품 검색','가격대','상태등급','사이즈'],prices:['전체 가격대','100만 원 미만','100만 ~ 250만 원 미만','250만 원 이상'],grades:['전체 등급','S (미사용·민트급)','A (미세 사용감)','B (자연스러운 빈티지)'],sizes:['전체 사이즈','16호','18호','FREE / 50cm'],reset:'필터 초기화',empty:'조건에 맞는 상품이 없습니다.',hint:'마우스오버 · 핀치 또는 탭으로 확대',send:'문의 시연',done:'카카오채널 문의 시연 완료 · 실제 전송되지 않습니다.',note:'재고가 0이 되면 목록과 상세 화면 모두에서 판매 가격이 자동으로 숨겨집니다.',msg:'상품 관련 문의드립니다.'},
+ {fields:['Model','Material','Size','Grade','Accessories'],tools:['Model / Search','Price range','Condition','Size'],prices:['All prices','Under $725','$725 – $1,811','$1,812 and up'],grades:['All grades','S (Mint)','A (Light wear)','B (Vintage)'],sizes:['All sizes','Size 16','Size 18','FREE / 50cm'],reset:'Reset filters',empty:'No products match your filters.',hint:'Hover, pinch or tap to zoom',send:'Simulate inquiry',done:'WhatsApp demo complete. No message was sent.',note:'Sold-out prices are hidden in both the listing and the product details.',msg:'I would like to inquire about this item.'},
+ {fields:['モデル名','素材','サイズ','状態ランク','付属品'],tools:['モデル名 / 商品検索','価格帯','状態ランク','サイズ'],prices:['すべての価格','¥109,890 未満','¥109,890 – ¥274,724','¥274,725 以上'],grades:['すべてのランク','S (未使用)','A (使用感少)','B (ヴィンテージ)'],sizes:['全サイズ','16号','18号','FREE / 50cm'],reset:'絞り込みを解除',empty:'該当する商品がありません。',hint:'ホバー・ピンチ・タップで拡大',send:'お問い合わせデモ',done:'LINEお問い合わせのデモが完了しました。送信はされません。',note:'売り切れの場合、一覧・詳細ページの価格は非表示になります。',msg:'この商品についてお問い合わせします。'}
+];
+let language=0,lang='ko',hideSold=false,selected=0;
+const format=(p,i=language)=>I18N[locales[i]].fmt(p.krw);
+const sizeName=p=>p.size==='FREE'?'FREE':copy[language].sizes[p.size==='16호'?1:2];
+const mallUrl=i=>'https://'+['kr','en','jp'][i]+'.shop.example';
+const pathFor=(p,i=language)=>mallUrl(i)+'/product/'+p.code.toLowerCase()+'/'+(1000+p.id)+'/';
+const priceHTML=p=>p.stock?`<span class="price mono">${format(p)}</span>`:`<span class="price out">${I18N[lang].hidden}</span>`;
+const outBadge=p=>p.stock?'':'<span class="sold">SOLD OUT</span>';
+$('languages').innerHTML=regions.map((r,i)=>`<button data-lang="${i}" class="lang-btn" aria-label="${r} · ${['₩','$','¥'][i]}">${flagIcon(i)}${r} · ${['₩','$','¥'][i]}</button>`).join('');
+function setLang(i){
+  language=i;lang=locales[i];
+  all('.lang-btn').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  const c=copy[i];
+  ['Search','Price','Grade','Size'].forEach((s,k)=>$('lbl'+s).textContent=c.tools[k]);
+  for(const [id,values,opts] of [['fPrice',['all','low','mid','high'],c.prices],['fGrade',['all','S','A','B'],c.grades],['fSize',['all','16호','18호','FREE'],c.sizes]]){
+    const prev=$(id).value;
+    $(id).replaceChildren(...values.map((v,k)=>new Option(opts[k],v)));
+    $(id).value=prev||'all';
+  }
+  $('mallPath').textContent=mallUrl(i)+' / '+['KRW','USD','JPY'][i];
+  $('rate').textContent=['기준 통화 KRW · 가상 쇼핑몰','USD 1 = KRW 1,380 · Demo store','JPY 1 = KRW 9.1 · デモストア'][i];
+  $('clearFilters').textContent=c.reset;
+  $('prodGrid').lang=lang;
+  render();animate('.card .thumb');
+}
+all('.lang-btn').forEach(b=>b.onclick=()=>setLang(+b.dataset.lang));
 
-    function render() {
-      const q = document.getElementById('qSearch').value.trim().toLowerCase();
-      const fp = document.getElementById('fPrice').value;
-      const fg = document.getElementById('fGrade').value;
-      const fs = document.getElementById('fSize').value;
-      const list = ITEMS.filter(it => {
-        if (q && !(it.code.toLowerCase().includes(q) || it.name[lang].toLowerCase().includes(q))) return false;
-        if (fp === 'low' && it.krw >= 1000000) return false;
-        if (fp === 'mid' && (it.krw < 1000000 || it.krw >= 2500000)) return false;
-        if (fp === 'high' && it.krw < 2500000) return false;
-        if (fg !== 'all' && it.grade !== fg) return false;
-        if (sizeFilterEnabled && fs !== 'all' && it.size !== fs) return false;
-        return true;
-      });
-      const grid = document.getElementById('prodGrid');
-      grid.innerHTML = list.map(it => {
-        const sold = it.stock === 0;
-        const shapeHtml = it.shape === 'ring'
-          ? `<div class="silver-ring mono">925</div>`
-          : `<div class="silver-pendant"></div>`;
-        return `
-          <article class="card" onclick="openDetail(${it.id})">
-            <div class="thumb">
-              <span class="grade-pill mono">GRADE ${it.grade}</span>
-              ${shapeHtml}
-              ${sold ? '<div class="sold-badge mono">SOLD OUT</div>' : ''}
-            </div>
-            <div class="card-body">
-              <div class="model-code mono">${it.code}</div>
-              <div class="card-title">${it.name[lang]}</div>
-              <div class="meta-mini mono">${it.mat} · ${it.size}</div>
-              ${sold
-                ? `<div class="price-hidden-note">${I18N[lang].hidden}</div>`
-                : `<div class="card-price mono">${I18N[lang].fmt(it.krw)}</div>`}
-            </div>
-          </article>`;
-      }).join('');
-    }
 
-    function openDetail(id) {
-      const it = ITEMS.find(x => x.id === id);
-      if (!it) return;
-      const sold = it.stock === 0;
-      document.getElementById('zoomTarget').innerHTML = it.shape === 'ring'
-        ? '<div class="silver-ring mono" style="width:62%;height:62%;font-size:15px;">SV925</div>'
-        : '<div class="silver-pendant" style="width:48%;height:62%;"></div>';
-      document.getElementById('modalSold').style.display = sold ? 'grid' : 'none';
-      document.getElementById('mCode').textContent = it.code;
-      document.getElementById('mTitle').textContent = it.name[lang];
-      document.getElementById('mPriceWrap').innerHTML = sold
-        ? `<span style="font-size:14px;color:#767676;font-weight:500;">${I18N[lang].hidden}</span>`
-        : `<span class="mono">${I18N[lang].fmt(it.krw)}</span>`;
-      document.getElementById('sModel').textContent = it.code;
-      document.getElementById('sMat').textContent = it.mat;
-      document.getElementById('sSize').textContent = it.size;
-      document.getElementById('sGrade').textContent = `Grade ${it.grade}`;
-      document.getElementById('sAcc').textContent = it.acc[lang];
-      const cta = document.getElementById('mInquiryBtn');
-      cta.textContent = I18N[lang].cta;
-      cta.dataset.msg = I18N[lang].ctaMsg;
-      document.getElementById('modalBg').classList.add('open');
+function jewelry(p,prefix='product'){
+  const uid=prefix+p.id;
+  const metal='url(#silver'+uid+')',dark='url(#inside'+uid+')',gold='url(#gold'+uid+')';
+  let art='';
+  if(p.id===1){
+    art=`<g transform="rotate(-22)">
+      <ellipse rx="97" ry="61" cy="-23" fill="${dark}" stroke="#899097" stroke-width="2"/>
+      <ellipse rx="94" ry="52" cy="9" fill="#eceef1"/>
+      <path d="M-105-24a105 63 0 0 0 210 0v46a105 63 0 0 1-210 0Z" fill="${metal}" stroke="#82878f"/>
+      <ellipse rx="101" ry="59" cy="-23" fill="none" stroke="#fafafa" stroke-width="8"/>
+      <ellipse rx="96" ry="54" cy="-23" fill="none" stroke="#7a7c7e" stroke-width="1.5"/>
+      <path d="M-104-19a104 63 0 0 0 208 0M-104 16a104 63 0 0 0 208 0" fill="none" stroke="#fff" stroke-width="2"/>
+      <path id="engrave${uid}" d="M-105 9a105 63 0 0 0 210 0" fill="none"/>
+      <text font-family="Georgia,serif" font-size="22" fill="#36393c" stroke="#777" stroke-width=".5" letter-spacing="4"><textPath href="#engrave${uid}" startOffset="50%" text-anchor="middle">+  F O R E V E R  +</textPath></text>
+      <text y="-54" text-anchor="middle" fill="#444" font-family="serif" font-size="11">SILVER 925</text></g>`;
+  }else if(p.id===2){
+    art=`<g transform="rotate(29)">
+      <ellipse cy="-102" rx="12" ry="21" fill="none" stroke="${metal}" stroke-width="9"/>
+      <path d="M0 -97C-64 -62 -23 60 -22 119C-1 104 66 12 23 -72Z" fill="${metal}" stroke="#53585c" stroke-width="2"/>
+      ${repeat(32,i=>{
+        const y=-80+i*5.8,cx=9-((y-5)**2)*.0024,w=29-.002*(y+9)**2;
+        return `<path d="M${cx-w} ${y-7}l${w} 17 ${w*.82} -19" stroke="#232a36" fill="none" stroke-width="1.4"/>`;
+      })}
+      <path d="M0 -96Q-45 -77 -33 -23L6 2 34-42Q22 -94 0 -96Z" fill="${gold}" stroke="#967238"/>
+      ${repeat(12,i=>`<path d="M${-13-i*1.65} ${-78+i*4.5}l${16+i*1.65} 23 26-31" stroke="#75531d" fill="none"/>`)}
+      <path d="M0 -94Q19 32 -22 118" fill="none" stroke="#5f513e" stroke-width="6"/>
+      <path d="M0 -94Q21 32 -22 118" fill="none" stroke="#fffefa" stroke-width="3"/>
+    </g>`;
+  }else if(p.id===3){
+    art=`<g transform="rotate(-19)">${repeat(13,i=>{
+      const a=i*2*Math.PI/13;
+      return `<g transform="translate(${Math.cos(a)*99} ${Math.sin(a)*70}) rotate(${Math.atan2(70*Math.cos(a),-99*Math.sin(a))*180/Math.PI}) scale(1 ${i%2?1:.65})">
+        <rect x="-32" y="-18" width="64" height="36" rx="18" fill="none" stroke="#61666b" stroke-width="14"/>
+        <rect x="-32" y="-18" width="64" height="36" rx="18" fill="none" stroke="${metal}" stroke-width="12"/>
+        <path d="M0 -18V18" stroke="${dark}" stroke-width="10"/>
+        <path d="M-31 0Q-31 -15 -15 -17H17" fill="none" stroke="#fff" stroke-width="2"/>
+      </g>`;
+    })}<rect x="-72" y="62" width="94" height="16" rx="8" fill="${metal}" stroke="#757b80" transform="rotate(24 -16 66)"/></g>`;
+  }else{
+    art=`<g transform="rotate(21)"><ellipse cy="-100" rx="16" ry="23" fill="none" stroke="${metal}" stroke-width="12"/>
+    <path d="M-16 -83H16L11-34Q36 -50 56-29L42-6 18-14 12 72 0 119 -12 72 -18-14 -42-6 -56-29Q-36-50-11-34Z" fill="${metal}" stroke="#474951" stroke-width="3"/>
+    <path d="M0 -18V107L-9 66Z" fill="#505760"/><path d="M0 -18V107L9 66Z" fill="white"/>
+    ${repeat(5,i=>`<ellipse cy="${-77+i*10}" rx="15" ry="5" fill="${dark}" stroke="#30353b"/>`)}
+    <path d="M-41-24Q-21 -34 0-19Q21-34 41-24M-22-20 0 0 22-20" stroke="#363a42" stroke-width="4" fill="none"/>
+    <circle cy="-21" r="14" fill="${dark}"/><path d="M0 -31v20M-10 -21h20" stroke="#eee" stroke-width="5"/></g>`;
+  }
+  return `<svg class="jewel" viewBox="-180 -150 360 300" aria-hidden="true"><defs>
+  ${gradient('silver'+uid,'3c414a 929aa4 ffffff 717882 292e34 babfc4 ffffff c6cbd0 565c65 e7eaee 7f858d')}
+  ${gradient('inside'+uid,'252a30 b5bcc4 454951 24282f e6e7e9 707682 ffffff')}
+  ${gradient('gold'+uid,'6b4514 edb24d fff4be ae791f f9ce78')}
+  <radialGradient id="floor${uid}"><stop stop-color="#222c40" stop-opacity=".24"/><stop offset="1" stop-color="#425373" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cy="93" rx="114" ry="22" fill="url(#floor${uid})"/>${art}</svg>`;
+}
+function render(){
+  const q=norm($('qSearch').value).toLowerCase(),pf=$('fPrice').value,g=$('fGrade').value,s=$('fSize').value;
+  const list=ITEMS.filter(p=>{
+    if(hideSold&&!p.stock)return false;
+    if(q&&![p.code,...Object.values(p.name)].some(x=>x.toLowerCase().includes(q)))return false;
+    const segment=p.krw<1000000?'low':p.krw<2500000?'mid':'high';
+    return (pf==='all'||pf===segment)&&(g==='all'||g===p.grade)&&(s==='all'||s===p.size);
+  });
+  $('prodGrid').innerHTML=list.map(p=>`<button class="card" data-id="${p.id}">
+  <span class="thumb">${jewelry(p)}<span class="grade mono">GRADE ${p.grade}</span>${outBadge(p)}</span>
+  <span class="code mono">${p.code}</span><strong>${p.name[lang]}</strong>
+  <span class="small">${p.mat} · ${sizeName(p)}</span>${priceHTML(p)}</button>`).join('')||`<div class="empty">${copy[language].empty}</div>`;
+}
+$('qSearch').oninput=render;
+['fGrade','fSize','fPrice'].forEach(id=>$(id).onchange=()=>{render();animate('.thumb')});
+$('clearFilters').onclick=()=>{
+  $('qSearch').value='';['fPrice','fGrade','fSize'].forEach(id=>$(id).value='all');render();
+};
+$('btnSizeToggle').onclick=()=>{
+  const on=$('sizeGroup').hidden;
+  $('sizeGroup').hidden=!on;$('fSize').value='all';
+  $('filterPanel').classList.toggle('short',!on);
+  $('btnSizeToggle').setAttribute('aria-pressed',on);
+  $('btnSizeToggle').textContent='관리자 사이즈 필터 '+(on?'ON':'OFF');render();
+};
+setLang(0);
+
+const dialog=$('modalBg'),zoom=$('zoomStage');
+let scale=1,distance=0,originScale=1;
+function magnify(k,x,y){
+  scale=Math.min(3,Math.max(1,k));
+  const target=zoom.querySelector('.jewel'),bounds=zoom.getBoundingClientRect();
+  target.style.transformOrigin=x==null?'center':((x-bounds.left)/bounds.width*100)+'% '+((y-bounds.top)/bounds.height*100)+'%';
+  target.style.transform='scale('+scale+')';
+  zoom.style.cursor=scale===1?'zoom-in':'zoom-out';
+}
+zoom.onpointermove=e=>{if(e.pointerType==='mouse')magnify(1.85,e.clientX,e.clientY)};
+zoom.onpointerleave=e=>{if(e.pointerType==='mouse')magnify(1)};
+zoom.onclick=e=>magnify(scale===1?2:1,e.clientX,e.clientY);
+zoom.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();magnify(scale===1?2:1)}};
+function pinch(e){
+  const [a,b]=e.touches;
+  return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+}
+zoom.addEventListener('touchstart',e=>{
+  if(e.touches.length===2){e.preventDefault();distance=pinch(e);originScale=scale}
+},{passive:false});
+zoom.addEventListener('touchmove',e=>{
+  const [a,b]=e.touches;
+  if(b&&distance){e.preventDefault();magnify(originScale*pinch(e)/distance,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2)}
+  else if(scale>1)magnify(scale,a.clientX,a.clientY);
+},{passive:false});
+function openDetail(p){
+  const c=copy[language];
+  dialog.lang=lang;zoom.innerHTML=jewelry(p,'detail')+outBadge(p)+'<span class="hint">'+c.hint+'</span>';magnify(1);
+  $('detailPath').textContent=pathFor(p);
+  $('mCode').textContent=p.code;$('mTitle').textContent=p.name[lang];$('mPriceWrap').innerHTML=priceHTML(p);
+  $('spec').innerHTML=[p.code,p.mat,sizeName(p),'Grade '+p.grade,p.acc[lang]].map((v,i)=>`<tr><th>${c.fields[i]}</th><td>${v}</td></tr>`).join('');
+  $('mInquiryBtn').textContent=I18N[lang].cta;
+  $('mInquiryBtn').setAttribute('aria-expanded','false');
+  $('detailNote').textContent=c.note;$('chat').hidden=true;
+  $('message').value='['+p.code+'] '+c.msg;$('chatSend').textContent=c.send;
+  dialog.showModal();dialog.scrollTop=0;animate('.detail');
+}
+$('prodGrid').onclick=e=>{
+  const b=e.target.closest('.card');
+  if(b)openDetail(ITEMS[+b.dataset.id-1]);
+};
+$('mInquiryBtn').onclick=()=>{
+  $('chat').hidden=!$('chat').hidden;
+  $('mInquiryBtn').setAttribute('aria-expanded',!$('chat').hidden);
+  if(!$('chat').hidden){$('message').focus();$('chatSend').scrollIntoView({block:'nearest'})}
+};
+$('chat').onsubmit=e=>{
+  e.preventDefault();
+  if(!$('message').value.trim())return $('message').focus();
+  $('chat').hidden=true;$('mInquiryBtn').setAttribute('aria-expanded','false');toast(copy[language].done);
+};
+$('close').onclick=()=>dialog.close();
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+dialog.onclose=()=>{$('toast').classList.remove('visible');document.body.append($('toast'))};
+$('print').onclick=()=>window.print();
+
+
+// One shared inventory drives all three storefronts. No network calls leave the demo.
+function trace(kind,message,ok=false){
+  const line=document.createElement('div');
+  line.innerHTML=`<time>${new Date().toTimeString().slice(0,8)}</time><b class="${ok?'ok':''}">${kind}</b> ${escapeHTML(message)}`;
+  const log=$('log');log.append(line);
+  if(log.childElementCount>120)log.firstChild.remove();
+  log.scrollTop=log.scrollHeight;
+}
+function renderMatrix(){
+  const p=ITEMS[selected];
+  $('qty').textContent=p.stock;
+  $('btnSoldOut').textContent=p.stock?'오프라인 판매 · 재고 0':'재입고 · 재고 1 복구';
+  $('btnSoldOut').classList.toggle('ink',!p.stock);
+  $('btnSoldOut').classList.toggle('primary',!!p.stock);
+  $('matrix').innerHTML=regions.map((r,i)=>`<tr><td>${flagIcon(i)}${r}</td><td><span class="badge ${p.stock?'':'warn'}">${p.stock?'판매 중':'SOLD OUT'}</span></td><td class="${p.stock?'mono':''}">${p.stock?format(p,i):'가격 숨김'}</td><td>${!p.stock&&hideSold?'미진열':'진열'}</td></tr>`).join('');
+}
+$('sku').innerHTML=ITEMS.map((p,i)=>`<option value="${i}">${p.code} · ${p.name.ko}</option>`).join('');
+$('sku').onchange=()=>{
+  selected=+$('sku').value;renderMatrix();animate('#matrix tr');
+  trace('SELECT',ITEMS[selected].code+' · stock='+ITEMS[selected].stock);
+};
+$('clearLog').onclick=()=>{$('log').replaceChildren();toast('시뮬레이션 기록을 지웠습니다.')};
+const delay=n=>new Promise(resolve=>setTimeout(resolve,n));
+async function synchronize(policy){
+  const p=ITEMS[selected];
+  const products=policy?ITEMS.filter(it=>!it.stock):[p];
+  const controls=[$('sku'),$('hideSold'),$('btnSoldOut')];
+  controls.forEach(el=>el.disabled=true);
+  if(policy){
+    hideSold=!hideSold;
+    $('hideSold').setAttribute('aria-pressed',hideSold);
+    trace('POLICY','hide_sold_out=' +hideSold);
+  }else{
+    p.stock=p.stock?0:1;
+    trace('WEBHOOK',p.code+' · quantity='+p.stock+' · '+(p.stock?'RESTOCK':'OFFLINE SALE'));
+    trace('PUT','/api/v2/admin/products/'+(1000+p.id)+'/variants/'+p.code+'/inventories');
+    trace('200 OK','quantity='+p.stock,true);
+  }
+  renderMatrix();render();animate('#matrix tr');
+  for(const item of products){
+    for(let i=0;i<3;i++){
+      await delay(105);
+      trace('PUT','/api/v2/admin/products/'+(1000+item.id)+' · shop_no='+(i+1)+' · display='+(!item.stock&&hideSold?'F':'T'));
+      trace('200 OK',regions[i]+' · '+item.code+' · '+(item.stock?'IN STOCK / PRICE ON':'SOLD OUT / PRICE OFF'),true);
     }
-    function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
-    function zoomMove(e) {
-      const r = e.currentTarget.getBoundingClientRect();
-      const x = ((e.clientX - r.left) / r.width) * 100;
-      const y = ((e.clientY - r.top) / r.height) * 100;
-      const t = document.getElementById('zoomTarget');
-      t.style.transformOrigin = `${x}% ${y}%`;
-      t.style.transform = 'scale(1.85)';
-    }
-    function zoomReset() { document.getElementById('zoomTarget').style.transform = 'scale(1)'; }
-    render();
-  </script>
+  }
+  trace('SYNC','KR · EN · JP 반영 완료',true);
+  toast(policy?(hideSold?'모든 품절 상품을 진열에서 숨겼습니다.':'품절 표시와 함께 다시 진열합니다.'):p.code+' · 3개 몰 '+(p.stock?'재입고 완료':'품절 및 가격 숨김 완료'));
+  controls.forEach(el=>el.disabled=false);
+}
+$('btnSoldOut').onclick=()=>synchronize(false);
+$('hideSold').onclick=()=>synchronize(true);
+renderMatrix();trace('READY','Cafe24 Admin API · simulation only',true);
+trace('LISTEN','inventory.updated');trace('STOCK','CH-FLR-18 · quantity=1');
+trace('SYNC','KR / EN / JP · 3 stores connected',true);
+
+// The paths and the packets share one coordinate space, including in the mobile layout.
+all('#map .node').forEach((n,i)=>{
+  const go=()=>{
+    if(i>=2&&i<=4)setLang(i-2);
+    location.hash=i<2?'migration':i===5?'stock':'catalog';
+  };
+  n.onclick=go;n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
+});
+const packets=all('.packet').map(el=>{
+  const path=$('wire'+el.dataset.route),length=path.getTotalLength();
+  const samples=Array.from({length:241},(_,k)=>{
+    const d=length*k/240,a=path.getPointAtLength(d),b=path.getPointAtLength(Math.min(length,d+1));
+    return `translate(${a.x} ${a.y}) rotate(${Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI})`;
+  });
+  return {el,samples,offset:+el.dataset.offset,route:+el.dataset.route};
+});
+const clock={progress:0};
+function flow(){
+  packets.forEach(({el,samples,offset,route})=>{
+    const f=(clock.progress+offset+.082*route+.2)%1;
+    el.setAttribute('transform',samples[Math.round(240*f)]);
+  });
+}
+flow();
+let paused=reducedMotion.matches,runner=null,inView=true,running=false;
+function playback(){
+  const active=!paused&&inView;
+  if(runner)runner.paused(!active);
+  $('pauseMap').innerHTML=icon(paused?'play':'pause');
+  $('pauseMap').setAttribute('aria-label',paused?'데이터 흐름 재생':'데이터 흐름 일시정지');
+}
+$('pauseMap').onclick=()=>{paused=!paused;playback()};
+new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;playback()}).observe(map);
+reducedMotion.addEventListener('change',()=>{paused=reducedMotion.matches;playback()});
+function highlight(ids){
+  if(!motion||paused)return;
+  ids.forEach(i=>gsap.to('#node'+i+' .lift',{y:-10,duration:.36,repeat:1,yoyo:true,ease:'power2.inOut',overwrite:true,clearProps:'transform'}));
+}
+$('simulate').onclick=async()=>{
+  if(running)return;
+  running=true;const btn=$('simulate');btn.disabled=true;
+  const state=$('runState');
+  if(runner)runner.timeScale(2.7);
+  const parsed=samples.slice(0,4).map(parseTitle);
+  const steps=[
+    [[0],'상품 불러오는 중','아임웹 샘플 4건 수집'],
+    [[1],'상품명 정제 중',parsed.filter(r=>r.valid).length+'건 · 5대 항목 확인'],
+    [[2,3,4],'멀티몰 동기화 중','KR · EN · JP 매핑 완료'],
+    [[5],'공유 재고 확인 중','품절 '+ITEMS.filter(p=>!p.stock).length+'건 · 가격 숨김']
+  ];
+  for(const [ids,title,summary] of steps){
+    btn.querySelector('span').textContent=title;
+    $('syncState').textContent='진행 중';state.textContent=summary;
+    highlight(ids);trace('DEMO',summary,true);await delay(1150);
+  }
+  $('syncState').textContent='정상';state.textContent='시뮬레이션 완료';
+  btn.querySelector('span').textContent='시뮬레이션 재실행';
+  if(runner)runner.timeScale(1);
+  btn.disabled=false;running=false;
+  toast('샘플 상품 4건 정제 · 3개 몰 재고 확인 완료');
+};
+function choreography(){
+  if(window.gsap&&window.ScrollTrigger){
+    gsap.registerPlugin(ScrollTrigger);
+    const media=gsap.matchMedia();
+    runner=gsap.to(clock,{progress:1,ease:'none',duration:3.25,repeat:-1,onUpdate:flow});
+    media.add('(prefers-reduced-motion: no-preference)',()=>{
+      motion=true;
+      const start=gsap.timeline({defaults:{ease:'power3.out'}});
+      start.from('h1 span',{clipPath:'inset(0 0 97% 0)',y:20,duration:.75,stagger:.105,clearProps:'clipPath,transform'},0)
+        .from('#node1 .lift',{y:-28,duration:1.05,clearProps:'transform'},0)
+        .from('#node2 .lift,#node3 .lift,#node4 .lift',{x:-17,y:9,stagger:.12,duration:.75,clearProps:'transform'},.14)
+        .from('.metric-icon',{rotate:-18,scale:.78,stagger:.08,duration:.62,clearProps:'transform'},.32);
+      return ()=>{motion=false};
+    });
+    media.add('(min-width: 981px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',()=>{
+      const x=gsap.quickTo('#board','x',{duration:.68,ease:'power3.out'});
+      const y=gsap.quickTo('#board','y',{duration:.68,ease:'power3.out'});
+      const tilt=gsap.quickTo('#processor','y',{duration:.68,ease:'power3.out'});
+      const aim=e=>{
+        if(paused)return;
+        const b=map.getBoundingClientRect(),u=(e.clientX-b.left)/b.width-.5,v=(e.clientY-b.top)/b.height-.5;
+        x(u*14);y(v*12);tilt(v*11);
+      };
+      const center=()=>{x(0);y(0);tilt(0)};
+      map.addEventListener('pointermove',aim);map.addEventListener('pointerleave',center);
+      return ()=>{map.removeEventListener('pointermove',aim);map.removeEventListener('pointerleave',center)};
+    });
+    media.add({wide:'(min-width:761px)',narrow:'(max-width:760px)',reduced:'(prefers-reduced-motion: reduce)'},ctx=>{
+      if(ctx.conditions.reduced)return;
+      const wide=ctx.conditions.wide;
+      const tl=gsap.timeline({scrollTrigger:{trigger:'.timeline',start:'top 82%',end:wide?'bottom 42%':'bottom 60%',scrub:.42,invalidateOnRefresh:true}});
+      tl.fromTo('.progress',wide?{scaleX:0}:{scaleY:0},{scaleX:1,scaleY:1,duration:4,ease:'none',immediateRender:false},0)
+        .to('.phase span',{backgroundColor:'#1d4ed8',color:'#fff',borderColor:'#1d4ed8',stagger:1,duration:.32,immediateRender:false},0);
+      tl.from('.phase h3',{x:12,duration:.6,stagger:1,immediateRender:false},0);
+    });
+    // Filtering and changing the review table move the timeline's scroll position.
+    let pendingRefresh;
+    const resize=new ResizeObserver(()=>{
+      cancelAnimationFrame(pendingRefresh);
+      pendingRefresh=requestAnimationFrame(()=>ScrollTrigger.refresh());
+    });
+    resize.observe(document.querySelector('main'));
+    document.fonts.ready.then(()=>ScrollTrigger.refresh());
+  }else{
+    let last=0;
+    const tick=t=>{
+      if(!paused&&inView&&t-last>26){clock.progress=t/3250%1;flow();last=t}
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  playback();markSection();
+}
+document.addEventListener('DOMContentLoaded',choreography);
+</script>
 </body>
 </html>
