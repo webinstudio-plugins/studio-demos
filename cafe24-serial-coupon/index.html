@@ -1266,10 +1266,12 @@
       });
     });
 
-    const initialHash = (location.hash || '').replace('#', '').toLowerCase();
-    if (initialHash === 'coupon' || initialHash === 'serial') {
-      activateTab(initialHash);
+    function syncFromHash() {
+      const h = (location.hash || '').replace('#', '').toLowerCase();
+      if (h === 'coupon' || h === 'serial') activateTab(h);
     }
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
 
     // ==================== TAB 1: SERIAL ALIMTALK LOGIC ====================
     const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
