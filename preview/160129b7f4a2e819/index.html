@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>장인×청년 비즈니스 스튜디오 | 6영역 진단·과업DAG·매칭·PDF 시연 (제안 평가 전용)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --ink: #1C1B18;
+      --ink-2: #4A4740;
+      --muted: #767166;
+      --accent: #1E4D3B;
+      --accent-soft: #E9F3EE;
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --line: #E2DDD3;
+      --max: 1180px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Pretendard Variable', -apple-system, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .serif { font-family: 'Noto Serif KR', Georgia, serif; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+
+    .notice-bar {
+      background: var(--ink);
+      color: #D6D1C7;
+      font-size: 12px;
+      padding: 9px 0;
+    }
+    .notice-row {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .notice-row strong { color: #fff; }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 20px 0;
+    }
+    .head-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .brand h1 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+    .brand p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+    .role-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-2);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    main { padding: 28px 0 54px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .step-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 18px; letter-spacing: -0.02em; }
+    .card .sub { margin: 0 0 18px; font-size: 13.5px; color: var(--muted); }
+
+    /* Sliders */
+    .diag-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 54px 72px;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid #F0ECE3;
+    }
+    .diag-row:last-child { border-bottom: none; }
+    .diag-name { font-weight: 600; font-size: 13.5px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .score-num { font-weight: 700; text-align: right; }
+    .prio-tag {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .prio-high { background: #FEE2E2; color: var(--danger); }
+    .prio-mid { background: var(--amber-soft); color: var(--amber); }
+    .prio-ok { background: var(--accent-soft); color: var(--accent); }
+
+    /* DAG Task Pipeline */
+    .task-list { display: flex; flex-direction: column; gap: 12px; }
+    .task-box {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #FCFBF8;
+    }
+    .task-box.shifted { border-color: var(--amber); background: #FFFDF5; }
+    .task-box.approved { border-color: var(--accent); background: #F4FBF7; }
+    .task-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .task-id { font-size: 11.5px; font-weight: 700; color: var(--accent); }
+    .task-title { font-weight: 700; font-size: 14.5px; }
+    .task-meta { font-size: 12.5px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+    .task-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--ink); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #14372A; }
+    .btn-warn { background: var(--amber-soft); border-color: #F59E0B; color: #92400E; }
+
+    /* Summary Metrics & Storefront Preview */
+    .kpi-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    .kpi {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .kpi-l { font-size: 11.5px; color: var(--muted); }
+    .kpi-v { font-size: 19px; font-weight: 700; margin-top: 3px; }
+    .alert-strip {
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #B7DEC9;
+      font-weight: 600;
+    }
+    .alert-strip.warn { background: var(--amber-soft); color: #92400E; border-color: #FCD34D; }
+
+    .store-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: #fff;
+    }
+
+    @media print {
+      .notice-bar, .role-tabs, .task-actions, .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { break-inside: avoid; border: 1px solid #ccc; }
+    }
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .wrap, .notice-row { padding: 0 14px; }
+      .diag-row { grid-template-columns: 94px 1fr 42px 62px; gap: 6px; }
+      .kpi-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="notice-bar">
+    <div class="notice-row">
+      <span><strong>제안 평가 전용 시연</strong> · 6개 영역 진단 → 규칙 기반 과업 DAG 도출 → 전문가 매칭·재조정 → 검수·PDF·상품판매 연동 (가상 샘플 데이터)</span>
+      <span class="mono">WEBINSTUDIO · KOSA SW사업자</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="wrap head-flex">
+      <div class="brand">
+        <h1 class="serif">장인×청년 비즈니스 스튜디오</h1>
+        <p>샘플 장인: <strong>안성 유기공방 (전통 방짜유기 식기)</strong> · 2027.01.31 오픈 목표</p>
+      </div>
+      <div class="role-tabs">
+        <button class="tab-btn active" onclick="scrollSec('secDiag')">① 브랜드 진단·우선순위</button>
+        <button class="tab-btn" onclick="scrollSec('secDag')">② 과업 DAG·전문가 매칭</button>
+        <button class="tab-btn" onclick="scrollSec('secOut')">③ 성과 PDF·상품 판매</button>
+        <button class="btn btn-primary no-print" onclick="window.print()">진단·성과 보고서 PDF 인쇄</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid-2">
+      <!-- LEFT: 6-Area Brand Diagnosis -->
+      <section id="secDiag" class="card">
+        <span class="step-badge mono">STEP 01 · BRAND DIAGNOSIS</span>
+        <h2>6개 영역 브랜드 자동 진단</h2>
+        <p class="sub">슬라이더를 조정하면 60점 미만 취약 영역을 자동 추출해 개선 우선순위와 선행·후행 과업 체인을 즉시 다시 계산합니다.</p>
+
+        <div class="kpi-3">
+          <div class="kpi"><div class="kpi-l">종합 진단 점수</div><div class="kpi-v mono" id="kAvg">56.7점</div></div>
+          <div class="kpi"><div class="kpi-l">자동 도출 과업</div><div class="kpi-v mono" id="kTasks">4건</div></div>
+          <div class="kpi"><div class="kpi-l">권장 패키지</div><div class="kpi-v" id="kPkg" style="font-size:15px;">리브랜딩+판매형</div></div>
+        </div>
+
+        <div id="diagSliders"></div>
+
+        <div style="margin-top:16px;padding:12px 14px;background:#F6F4EE;border-radius:8px;font-size:12.5px;color:var(--ink-2);">
+          <strong>특허 출원 고려 데이터 구조:</strong> 진단 6영역 점수(<code>diagnosis_scores</code>) → 규칙 엔진(<code>task_rules</code>) → 선행·후행 의존 그래프(<code>task_edges</code>) → 전문가 매칭·검수 로그(<code>delivery_approvals</code>)가 단일 관계형 DB(PostgreSQL)로 연결됩니다.
+        </div>
+      </section>
+
+      <!-- RIGHT: Auto-generated Task DAG + Youth Matching + Reschedule -->
+      <section id="secDag" class="card">
+        <span class="step-badge mono">STEP 02 · TASK DAG &amp; MATCHING</span>
+        <h2>규칙 기반 개선 과업 · 청년 전문가 매칭 &amp; 일정 재조정</h2>
+        <p class="sub">선행 과업(T1→T2→T3→T4)이 연결되어 있습니다. 아래에서 <strong>참여 거절/지연 시뮬레이션</strong>과 <strong>결과물 검수 승인</strong>을 직접 눌러보세요.</p>
+
+        <div id="dagAlert" class="alert-strip">전체 4개 과업이 2027-01-31 오픈 일정 안에 정상 배치되어 있습니다.</div>
+
+        <div id="taskList" class="task-list"></div>
+      </section>
+    </div>
+
+    <!-- BOTTOM: Approved Portfolio PDF + Product Storefront -->
+    <section id="secOut" class="card">
+      <span class="step-badge mono">STEP 03 · PORTFOLIO PDF &amp; COMMERCE</span>
+      <h2>검수 완료 연동: 청년 전문가 포트폴리오 PDF 자동 반영 &amp; 개선 상품 판매</h2>
+      <p class="sub">관리자·소상공인이 과업 결과물을 [승인] 처리한 건만 청년 전문가의 검증 포트폴리오와 플랫폼 상품 판매 카탈로그에 자동 반영됩니다.</p>
+
+      <div class="grid-2">
+        <div class="store-card">
+          <div>
+            <div class="mono" style="font-size:11.5px;color:var(--accent);font-weight:700;">VERIFIED YOUTH PORTFOLIO</div>
+            <div style="font-size:16px;font-weight:700;margin:4px 0;">승인 완료 작업물 누적: <span id="approvedCnt" class="mono">1</span> / <span id="totalCnt" class="mono">4</span>건</div>
+            <div id="portfolioSummary" style="font-size:13px;color:var(--ink-2);">승인된 결과물은 수행시간·수정횟수·완료일과 함께 PDF 포트폴리오로 즉시 출력됩니다.</div>
+          </div>
+          <button class="btn btn-primary no-print" onclick="window.print()">포트폴리오·성과 PDF 출력</button>
+        </div>
+
+        <div class="store-card">
+          <div>
+            <div class="mono" style="font-size:11.5px;color:var(--amber);font-weight:700;">IMPROVED PRODUCT CATALOG</div>
+            <div style="font-size:16px;font-weight:700;margin:4px 0;">안성 방짜유기 모던 디저트 2인 세트</div>
+            <div id="storeStatus" style="font-size:13px;color:var(--ink-2);">최종 과업(T4) 승인 전: <strong>상품 등록 대기</strong> · 판매가 ₩89,000</div>
+          </div>
+          <button id="orderBtn" class="btn" disabled onclick="alert('주문 테스트: 장바구니 → 무통장/PG 결제 → 관리자 주문내역으로 연동됩니다.')">승인 후 판매 오픈</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const AREAS = [
+      { key: 'identity', name: '브랜드 정체성', score: 42 },
+      { key: 'product', name: '상품 경쟁력', score: 74 },
+      { key: 'design', name: '디자인·패키지', score: 38 },
+      { key: 'content', name: '콘텐츠·스토리', score: 48 },
+      { key: 'commerce', name: '온라인 판매', score: 52 },
+      { key: 'crm', name: '고객관리(CRM)', score: 66 },
+    ];
+
+    let state = {
+      delayDays: 0,
+      reassignedT2: false,
+      approved: { T1: true, T2: false, T3: false, T4: false }
+    };
+
+    function fmtDate(baseDay) {
+      const d = new Date(2027, 0, baseDay + state.delayDays);
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `2027-${m}-${day}`;
+    }
+
+    function scrollSec(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderSliders() {
+      const wrap = document.getElementById('diagSliders');
+      wrap.innerHTML = AREAS.map((a, idx) => {
+        const cls = a.score < 50 ? 'prio-high' : (a.score < 65 ? 'prio-mid' : 'prio-ok');
+        const lbl = a.score < 50 ? '최우선' : (a.score < 65 ? '개선권장' : '양호');
+        return `
+          <div class="diag-row">
+            <span class="diag-name">${a.name}</span>
+            <input type="range" min="10" max="100" value="${a.score}" oninput="updateScore(${idx}, this.value)" />
+            <span class="score-num mono">${a.score}점</span>
+            <span class="prio-tag ${cls}">${lbl}</span>
+          </div>`;
+      }).join('');
+    }
+
+    function updateScore(idx, val) {
+      AREAS[idx].score = Number(val);
+      renderAll();
+    }
+
+    function renderAll() {
+      renderSliders();
+      const avg = (AREAS.reduce((s, a) => s + a.score, 0) / AREAS.length).toFixed(1);
+      document.getElementById('kAvg').textContent = `${avg}점`;
+
+      const tasks = [
+        { id: 'T1', area: 'identity', title: '브랜드 포지셔닝·네이밍 기준서 수립', dep: '없음 (선행 과업)', expert: '김도현 (브랜드 전략 · 가용 1/5~1/15)', start: 5, end: 11, fee: '60만 원' },
+        { id: 'T2', area: 'design', title: '선물용 패키지·라벨 리디자인 시안', dep: 'T1 승인 후 착수',
+          expert: state.reassignedT2 ? '박서연 [대체 매칭 완료] (패키지 디자이너 · 즉시 착수)' : '이민수 (패키지 디자이너 · 1/12~1/18)',
+          start: 12, end: 18, fee: '85만 원' },
+        { id: 'T3', area: 'content', title: '장인 스토리·상품 상세페이지 제작', dep: 'T2 승인 후 착수', expert: '최지우 (콘텐츠·상세페이지 · 1/19~1/24)', start: 19, end: 24, fee: '70만 원' },
+        { id: 'T4', area: 'commerce', title: '개선 상품 플랫폼 등록·판매 오픈', dep: 'T3 승인 후 착수', expert: '정하은 (커머스 MD · 1/25~1/29)', start: 25, end: 29, fee: '45만 원' },
+      ];
+
+      const activeTasks = tasks.filter(t => {
+        const area = AREAS.find(a => a.key === t.area);
+        return area.score < 80 || t.id === 'T4';
+      });
+      document.getElementById('kTasks').textContent = `${activeTasks.length}건`;
+      document.getElementById('totalCnt').textContent = activeTasks.length;
+      document.getElementById('kPkg').textContent = Number(avg) < 60 ? '종합 리브랜딩+판매' : '판매 고도화 집중';
+
+      const finalDay = 29 + state.delayDays;
+      const alertEl = document.getElementById('dagAlert');
+      if (finalDay > 31) {
+        alertEl.className = 'alert-strip warn';
+        alertEl.textContent = `⚠ T2 일정 지연(+${state.delayDays}일)으로 후행 과업 T3·T4가 자동 시프트되어 마감(1/31)을 초과했습니다. [대체 전문가 즉시 재배정]으로 일정을 복구할 수 있습니다.`;
+      } else if (state.reassignedT2) {
+        alertEl.className = 'alert-strip';
+        alertEl.textContent = `✓ T2 참여 거절 감지 → 가용 대체 전문가(박서연) 자동 재배정 완료. 2027-01-31 오픈 일정 정상 유지 중.`;
+      } else {
+        alertEl.className = 'alert-strip';
+        alertEl.textContent = `✓ 선행·후행 과업 ${activeTasks.length}건이 2027-01-31 오픈 일정 안에 정상 배치되어 있습니다.`;
+      }
+
+      document.getElementById('taskList').innerHTML = activeTasks.map(t => {
+        const isApp = !!state.approved[t.id];
+        const shifted = (t.id !== 'T1' && state.delayDays > 0);
+        return `
+          <div class="task-box ${isApp ? 'approved' : (shifted ? 'shifted' : '')}">
+            <div class="task-top">
+              <div><span class="task-id mono">${t.id}</span> · <span class="task-title">${t.title}</span></div>
+              <span class="mono" style="font-size:12px;font-weight:700;color:${isApp ? 'var(--accent)' : 'var(--ink-2)'}">${isApp ? '✓ 검수 승인완료' : `${fmtDate(t.start)} ~ ${fmtDate(t.end)}`}</span>
+            </div>
+            <div class="task-meta">
+              <span>선행조건: <strong>${t.dep}</strong></span>
+              <span>매칭 전문가: <strong>${t.expert}</strong></span>
+              <span>책정 보수: <strong class="mono">${t.fee}</strong></span>
+            </div>
+            <div class="task-actions no-print">
+              <button class="btn ${isApp ? '' : 'btn-primary'}" onclick="toggleApprove('${t.id}')">${isApp ? '승인 취소' : '결과물 검수 승인'}</button>
+              ${t.id === 'T2' ? `<button class="btn btn-warn" onclick="simDelay()">4일 일정지연 시뮬레이션</button><button class="btn" onclick="simReassign()">참여거절 → 대체 전문가 재배정</button>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+
+      const appCount = activeTasks.filter(t => state.approved[t.id]).length;
+      document.getElementById('approvedCnt').textContent = appCount;
+      const t4Done = !!state.approved.T4;
+      document.getElementById('storeStatus').innerHTML = t4Done
+        ? `<strong style="color:var(--accent)">판매 중 (T4 승인 연동 완료)</strong> · 판매가 ₩89,000 · 주문·정산 활성화`
+        : `최종 과업(T4) 승인 전: <strong>상품 등록 대기</strong> · 판매가 ₩89,000`;
+      const ob = document.getElementById('orderBtn');
+      ob.disabled = !t4Done;
+      ob.className = t4Done ? 'btn btn-primary' : 'btn';
+      ob.textContent = t4Done ? '개선 상품 주문 테스트' : 'T4 승인 시 판매 오픈';
+    }
+
+    function toggleApprove(id) { state.approved[id] = !state.approved[id]; renderAll(); }
+    function simDelay() { state.delayDays = state.delayDays === 0 ? 4 : 0; state.reassignedT2 = false; renderAll(); }
+    function simReassign() { state.reassignedT2 = true; state.delayDays = 0; renderAll(); }
+
+    renderAll();
+  </script>
+</body>
+</html>
