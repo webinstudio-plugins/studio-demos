@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>넥스소프트 엔지니어링 | 구조·지반 해석 소프트웨어 공식 라이선스 포털 (시안)</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F6F9;
+      --surface: #FFFFFF;
+      --surface-alt: #EDF1F6;
+      --ink: #0E1B2A;
+      --ink-secondary: #435368;
+      --ink-muted: #6C7D93;
+      --line: rgba(14, 27, 42, 0.11);
+      --line-strong: rgba(14, 27, 42, 0.22);
+      --accent: #0F4C81;
+      --accent-hover: #0A375F;
+      --accent-soft: #E5EFF8;
+      --ok: #0E6B4E;
+      --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-latin: "Plus Jakarta Sans", "Pretendard Variable", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --radius: 10px;
+      --max-w: 1280px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.68;
+      word-break: keep-all;
+      text-wrap: pretty;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    ::selection { background: var(--accent); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+    .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .latin { font-family: var(--font-latin); }
+
+    /* Top utility strip */
+    .util-bar {
+      background: var(--ink);
+      color: rgba(255,255,255,0.82);
+      font-size: 0.78rem;
+      padding: 8px 0;
+    }
+    .util-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .util-right { display: flex; gap: 18px; align-items: center; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      font-size: 1.05rem;
+    }
+    .brand-sq {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .nav-links { display: flex; gap: 28px; font-size: 0.92rem; color: var(--ink-secondary); font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      padding: 9px 18px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background 0.2s var(--ease);
+    }
+    .nav-cta:hover { background: var(--accent-hover); }
+
+    /* Hero with precision blueprint drafting background */
+    .hero {
+      background:
+        linear-gradient(to right, rgba(15, 76, 129, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 76, 129, 0.04) 1px, transparent 1px),
+        var(--surface);
+      background-size: 40px 40px;
+      border-bottom: 1px solid var(--line);
+      padding: clamp(56px, 8vh, 96px) 0;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.95fr);
+      gap: clamp(28px, 4vw, 60px);
+      align-items: center;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 3.8vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.032em;
+      text-wrap: balance;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero-lead {
+      margin: 22px 0 32px;
+      max-width: 58ch;
+      color: var(--ink-secondary);
+      font-size: 1.02rem;
+      line-height: 1.75;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: 1px solid var(--accent);
+      transition: background 0.2s var(--ease);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: 1px solid var(--line-strong);
+      transition: border-color 0.2s var(--ease);
+    }
+    .btn-outline:hover { border-color: var(--ink); }
+
+    /* Engineering Solver Spec Telemetry Card */
+    .solver-panel {
+      background: var(--ink);
+      color: #EEF3F8;
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .solver-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+    }
+    .solver-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: rgba(15, 76, 129, 0.55);
+      color: #CBE3F9;
+    }
+    .solver-svg {
+      width: 100%;
+      height: 140px;
+      display: block;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px;
+      background: #0A1420;
+    }
+    .solver-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 14px;
+    }
+    .sm-k { display: block; font-size: 0.74rem; color: #94A8BE; }
+    .sm-v { display: block; margin-top: 3px; font-family: var(--font-mono); font-size: 0.98rem; font-weight: 600; color: #FFFFFF; }
+
+    /* Sections */
+    section { padding: clamp(56px, 7vh, 88px) 0; border-bottom: 1px solid var(--line); }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+    .sec-title {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.4vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: -0.028em;
+      text-wrap: balance;
+    }
+    .sec-sub { margin: 8px 0 0; color: var(--ink-secondary); max-width: 60ch; font-size: 0.96rem; }
+
+    /* Suite tabs + product matrix */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s var(--ease);
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .suite-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .sw-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .sw-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .sw-code { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); font-weight: 600; }
+    .sw-origin { font-size: 0.76rem; color: var(--ink-muted); padding: 2px 8px; border-radius: 4px; background: var(--surface-alt); }
+    .sw-name { margin: 6px 0 8px; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; }
+    .sw-desc { margin: 0; font-size: 0.9rem; color: var(--ink-secondary); line-height: 1.65; }
+    .sw-specs {
+      margin: 0;
+      padding: 12px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+    }
+    .sw-specs li { display: flex; justify-content: space-between; padding: 4px 0; }
+    .sw-specs strong { color: var(--ink); font-family: var(--font-mono); font-weight: 500; }
+    .sw-add {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all 0.2s var(--ease);
+    }
+    .sw-add.selected { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    /* License Comparison Table */
+    .billing-toggle {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
+    .bill-btn {
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .bill-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(14,27,42,0.08); }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th, td { padding: 15px 20px; text-align: left; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
+    th { background: var(--surface-alt); font-weight: 600; color: var(--ink); }
+    tr:last-child td { border-bottom: none; }
+    .price-cell { font-family: var(--font-mono); font-weight: 600; color: var(--accent); font-size: 0.98rem; }
+
+    /* Technical Library + Member Tier Gate */
+    .lib-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr); gap: 28px; align-items: start; }
+    .doc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .doc-title { font-weight: 600; font-size: 0.94rem; }
+    .doc-meta { font-size: 0.8rem; color: var(--ink-muted); margin-top: 3px; }
+    .doc-btn {
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .doc-btn.locked { background: var(--surface-alt); color: var(--ink-muted); }
+
+    /* Interactive Quote Estimator Box */
+    .quote-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+    .q-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
+    .q-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 18px 0 14px;
+      font-weight: 700;
+    }
+    .q-amount { font-family: var(--font-mono); font-size: 1.55rem; color: var(--accent); }
+    .seat-ctrl { display: inline-flex; align-items: center; gap: 10px; }
+    .seat-btn { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--surface-alt); font-weight: 700; }
+
+    footer { padding: 44px 0 60px; font-size: 0.85rem; color: var(--ink-muted); }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 18px; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .suite-grid, .lib-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .doc-row { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="util-bar">
+    <div class="wrap util-inner">
+      <div class="mono">NEXSOFT ENGINEERING SOFTWARE PORTAL · PROPOSAL PROTOTYPE</div>
+      <div class="util-right">
+        <span>본 시안은 넥스소프트 엔지니어링 법인 분리 포털 제안용 실동작 데모입니다 (제작: 웹인스튜디오)</span>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-sq">NX</span>
+        <span class="latin">NEXSOFT</span>
+        <span style="font-weight:500; color:var(--ink-secondary); font-size:0.92rem;">Engineering</span>
+      </a>
+      <nav class="nav-links" aria-label="주 메뉴">
+        <a href="#products">소프트웨어 제품군</a>
+        <a href="#licenses">라이선스 비교</a>
+        <a href="#library">기술자료실 · 회원등급</a>
+        <a href="#quote">맞춤 견적 산출</a>
+      </nav>
+      <a href="#quote" class="nav-cta">기업 라이선스 견적</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>
+            토목·구조·지반 엔지니어링,<br />
+            <span>검증된 해석 SW</span> 단일 포털
+          </h1>
+          <p class="hero-lead">
+            해외 글로벌 해석 솔루션의 공식 공급부터 자체 개발 모듈, 기업 등급별 기술자료실, 플로팅 라이선스 견적 산출과 향후 온라인 스토어 확장까지 하나의 엔지니어링 포털에 통합했습니다.
+          </p>
+          <div class="hero-actions">
+            <a href="#products" class="btn-primary">소프트웨어 라인업 비교</a>
+            <a href="#quote" class="btn-outline">실시간 라이선스 견적 산출</a>
+          </div>
+        </div>
+
+        <aside class="solver-panel" aria-label="해석 솔버 성능 명세">
+          <div class="solver-head">
+            <span class="mono">SOLVER TELEMETRY · v2026.4</span>
+            <span class="solver-badge">KDS / EUROCODE VERIFIED</span>
+          </div>
+          <svg class="solver-svg" viewBox="0 0 420 140" fill="none" aria-hidden="true">
+            <g stroke="rgba(148,168,190,0.22)" stroke-width="1">
+              <line x1="20" y1="28" x2="400" y2="28"/><line x1="20" y1="64" x2="400" y2="64"/><line x1="20" y1="100" x2="400" y2="100"/>
+              <line x1="80" y1="16" x2="80" y2="124"/><line x1="180" y1="16" x2="180" y2="124"/><line x1="280" y1="16" x2="280" y2="124"/><line x1="360" y1="16" x2="360" y2="124"/>
+            </g>
+            <polygon points="40,108 110,48 210,36 310,56 385,108" fill="rgba(15,76,129,0.28)" stroke="#4EA1E8" stroke-width="1.5"/>
+            <polyline points="40,108 110,48 165,78 210,36 260,72 310,56 385,108" stroke="#8CC4F5" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <circle cx="110" cy="48" r="3.5" fill="#FFFFFF"/><circle cx="210" cy="36" r="3.5" fill="#4EA1E8"/><circle cx="310" cy="56" r="3.5" fill="#FFFFFF"/>
+            <text x="24" y="128" fill="#8BA1B9" font-family="JetBrains Mono, monospace" font-size="10">MESH NODES: 1,420,000  |  CONVERGENCE: 1.0e-07  |  64-BIT MULTICORE</text>
+          </svg>
+          <div class="solver-metrics">
+            <div><span class="sm-k">해석 제품 라인업</span><span class="sm-v">14 MODULES</span></div>
+            <div><span class="sm-k">기술지원 SLA</span><span class="sm-v">&lt; 4 HOURS</span></div>
+            <div><span class="sm-k">도입 엔지니어링사</span><span class="sm-v">320+ ORGS</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">엔지니어링 소프트웨어 제품군</h2>
+            <p class="sec-sub">해외 파트너 공식 라이선스와 자체 개발 모듈을 분야별로 비교하고, 견적 바구니에 담아 즉시 도입 비용을 산출해 보세요.</p>
+          </div>
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-cat="all">전체 (6)</button>
+            <button type="button" class="tab-btn" data-cat="geo">지반 · 사면</button>
+            <button type="button" class="tab-btn" data-cat="struct">구조 · 내진</button>
+            <button type="button" class="tab-btn" data-cat="own">자체 개발 모듈</button>
+          </div>
+        </div>
+        <div class="suite-grid" id="suiteGrid"></div>
+      </div>
+    </section>
+
+    <section id="licenses">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">라이선스 유형별 사양 비교</h2>
+            <p class="sec-sub">단일 PC 고정형부터 사내 동시접속 플로팅(Network)과 전사 엔터프라이즈까지 명확한 기준을 제공합니다.</p>
+          </div>
+          <div class="billing-toggle" role="group" aria-label="결제 주기">
+            <button type="button" class="bill-btn active" data-bill="annual">연간 구독형</button>
+            <button type="button" class="bill-btn" data-bill="perpetual">영구 라이선스</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>구분 항목</th>
+                <th>Standalone (1인 고정)</th>
+                <th>Floating Network (팀 동시접속)</th>
+                <th>Enterprise Site (전사 무제한)</th>
+              </tr>
+            </thead>
+            <tbody id="licenseBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="library">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">기술자료실 · 회원등급 권한 체험</h2>
+            <p class="sec-sub">아임웹 회원등급 연동 시 일반회원·인증기업·유지보수 고객사별로 기술문서·패치 다운로드 권한을 차등 제어합니다.</p>
+          </div>
+          <div class="tabs" id="tierTabs">
+            <button type="button" class="tab-btn active" data-tier="guest">비회원 · 일반회원</button>
+            <button type="button" class="tab-btn" data-tier="corp">기업 인증회원</button>
+            <button type="button" class="tab-btn" data-tier="vip">유지보수 계약사</button>
+          </div>
+        </div>
+
+        <div class="lib-grid">
+          <div id="docList"></div>
+
+          <aside class="quote-box" id="quote">
+            <h3 style="margin:0 0 6px; font-size:1.15rem; font-weight:700; letter-spacing:-0.02em;">실시간 라이선스 견적 시뮬레이터</h3>
+            <p style="margin:0 0 18px; font-size:0.86rem; color:var(--ink-secondary);">위 제품군에서 항목을 선택하고 시트(Seat) 수량을 조정하세요.</p>
+
+            <div class="q-row">
+              <span>선택 소프트웨어</span>
+              <strong id="qSelectedNames" style="text-align:right; max-width:210px;">NX-GeoFEM 3D</strong>
+            </div>
+            <div class="q-row">
+              <span>라이선스 형태</span>
+              <strong id="qBillLabel">연간 구독형</strong>
+            </div>
+            <div class="q-row">
+              <span>사용자 수량 (Seats)</span>
+              <div class="seat-ctrl">
+                <button type="button" class="seat-btn" id="seatMinus" aria-label="수량 감소">-</button>
+                <span class="mono" id="seatVal" style="min-width:28px; text-align:center; font-weight:600;">3</span>
+                <button type="button" class="seat-btn" id="seatPlus" aria-label="수량 증가">+</button>
+              </div>
+            </div>
+            <div class="q-row">
+              <span>기술지원 · 한국어 교육</span>
+              <span style="color:var(--ok); font-weight:600;">기본 포함</span>
+            </div>
+
+            <div class="q-total">
+              <span>예상 공급가액 (VAT 별도)</span>
+              <span class="q-amount" id="qAmount">₩14,400,000</span>
+            </div>
+
+            <button type="button" class="btn-primary" id="reqQuoteBtn" style="width:100%; justify-content:center;">선택 구성으로 정식 견적서 요청</button>
+            <div id="qMsg" style="margin-top:10px; font-size:0.84rem; color:var(--ok); min-height:20px;"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div><strong>넥스소프트 엔지니어링</strong> · B2B 소프트웨어 라이선스·기술지원 포털 제안 시안</div>
+      <div class="mono">PROTOTYPE CRAFTED BY WEBINSTUDIO · KOSA SW PROVIDER</div>
+    </div>
+  </footer>
+
+  <script>
+    const PRODUCTS = [
+      { id: "geofem", cat: "geo", code: "NX-GEO 3D", origin: "글로벌 공식 공급", name: "GeoFEM 3D 지반·터널 유한요소 해석", desc: "복합 지층·연약지반·지하 굴착 및 NATM 터널 시공 단계별 응력·변위를 3차원 비선형 솔버로 정밀 해석합니다.", annual: 4800000, perp: 14500000, specs: [["최대 요소 수", "무제한 (64-bit)"], ["설계 기준", "KDS 11 / Eurocode 7"], ["CAD 연계", "DXF / DWG / IFC"]] },
+      { id: "slope", cat: "geo", code: "NX-SLOPE", origin: "글로벌 공식 공급", name: "SlopeLimit 2D/3D 사면안정 해석", desc: "한계평형법(LEM)과 강도감소법(SSR)을 동시 검증해 옹벽·앵커·네일링 보강 안전율을 1분 내 산출합니다.", annual: 2600000, perp: 7800000, specs: [["해석 알고리즘", "Bishop / Morgenstern"], ["지진 해석", "유사정적·응답스펙트럼"], ["보고서 출력", "Word / PDF 자동화"]] },
+      { id: "struct", cat: "struct", code: "NX-STRUC PRO", origin: "글로벌 공식 공급", name: "StrucPro 교량·대공간 비선형 내진해석", desc: "시공단계 해석, 프리스트레스 손실, 시간이력 내진해석 및 KDS 교량 설계기준 자동 검토를 지원합니다.", annual: 5400000, perp: 16200000, specs: [["내진 모듈", "시간이력·Pushover"], ["병렬 연산", "32-Core GPU 가속"], ["API 확장", "Python Scripting"]] },
+      { id: "bim", cat: "struct", code: "NX-BIM SYNC", origin: "자체 개발 모듈", name: "BIM-to-FEM 자동 메쉬 변환 브릿지", desc: "Revit·Civil3D BIM 모델의 부재 속성을 해석 모델로 손실 없이 변환해 전처리 공수를 70% 단축합니다.", annual: 1900000, perp: 5500000, specs: [["지원 포맷", "IFC 4.3 / RVT / LandXML"], ["자동 오류 검출", "중복절점·경계조건"], ["배포 방식", "Plugin + Cloud Sync"]] },
+      { id: "kds", cat: "own", code: "NX-KDS CHECK", origin: "자체 개발 모듈", name: "KDS 국토부 설계기준 자동 계산서 엔진", desc: "해석 결과 DB를 불러와 국내 관공서 심의 양식에 맞춘 구조계산서와 부재 검토표를 원클릭 생성합니다.", annual: 2200000, perp: 6400000, specs: [["심의 대응", "KDS 14 / 24 / 41"], ["출력 포맷", "HWPX / DOCX / XLSX"], ["업데이트", "개정 고시 자동 반영"]] },
+      { id: "cloud", cat: "own", code: "NX-LICENSE HUB", origin: "자체 개발 모듈", name: "사내 플로팅 라이선스 사용량 분석 콘솔", desc: "부서·프로젝트별 소프트웨어 동시접속률과 유휴 라이선스를 실시간 집계해 불필요한 시트 증설 비용을 절감합니다.", annual: 1500000, perp: 4200000, specs: [["연동 프로토콜", "FlexLM / RLM / Cloud"], ["권한 관리", "SSO / AD 연동"], ["리포트", "월간 부서별 과금 분배"]] }
+    ];
+
+    const DOCS = [
+      { title: "2026 엔지니어링 SW 라인업 종합 브로슈어 (PDF · 8.4MB)", meta: "공개 자료 · 전체 회원 다운로드 가능", req: "guest" },
+      { title: "KDS 11 지반설계기준 대응 검증 매뉴얼 및 예제 파일 (ZIP · 24MB)", meta: "기업 인증회원 이상 · 사업자 확인 후 즉시 열람", req: "corp" },
+      { title: "GeoFEM 3D v2026.4 핫픽스 패치 & Python 자동화 스크립트 팩", meta: "유지보수 계약사 전용 · 라이선스 키 검증", req: "vip" },
+      { title: "BIM-to-FEM Civil3D 연동 실무 웨비나 녹화본 & 슬라이드", meta: "기업 인증회원 이상 · 기술지원팀 제공", req: "corp" }
+    ];
+
+    const state = { cat: "all", bill: "annual", tier: "guest", selected: new Set(["geofem"]), seats: 3 };
+
+    function renderProducts() {
+      const grid = document.getElementById("suiteGrid");
+      const items = state.cat === "all" ? PRODUCTS : PRODUCTS.filter(p => p.cat === state.cat);
+      grid.innerHTML = items.map(p => {
+        const isSel = state.selected.has(p.id);
+        const unit = state.bill === "annual" ? p.annual : p.perp;
+        return `
+          <article class="sw-card">
+            <div>
+              <div class="sw-top">
+                <span class="sw-code">${p.code}</span>
+                <span class="sw-origin">${p.origin}</span>
+              </div>
+              <h3 class="sw-name">${p.name}</h3>
+              <p class="sw-desc">${p.desc}</p>
+            </div>
+            <div>
+              <ul class="sw-specs">
+                ${p.specs.map(([k,v]) => `<li><span>${k}</span><strong>${v}</strong></li>`).join("")}
+                <li><span>1 Seat 기준가</span><strong style="color:var(--accent)">₩${unit.toLocaleString()}</strong></li>
+              </ul>
+              <button type="button" class="sw-add ${isSel ? 'selected' : ''}" data-id="${p.id}" style="margin-top:14px;">
+                ${isSel ? '견적 목록에 포함됨 (선택 해제)' : '견적 시뮬레이터에 추가'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+      grid.querySelectorAll(".sw-add").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          if (state.selected.has(id) && state.selected.size > 1) state.selected.delete(id);
+          else state.selected.add(id);
+          renderProducts();
+          renderQuote();
+        });
+      });
+    }
+
+    function renderLicenses() {
+      const ann = state.bill === "annual";
+      const rows = [
+        ["과금 방식", ann ? "연간 구독 (최신 버전 자동 포함)" : "영구 보유 (1년차 유지보수 포함)", ann ? "연간 플로팅 풀 구독" : "영구 플로팅 서버 라이선스", ann ? "전사 연간 협약" : "전사 영구 사이트 계약"],
+        ["기준 단가 (대표 모듈)", ann ? "₩4,800,000 /년" : "₩14,500,000 (일시)", ann ? "₩6,200,000 /seat·년" : "₩18,800,000 /seat", "별도 협의 (20+ Seats)"],
+        ["설치 · 동시접속", "지정 PC 1대 고정 인증", "사내 전 PC 설치 · 동시사용 제어", "본사·현장 전 지사 무제한"],
+        ["기술지원 · 교육", "이메일·원격 8시간 내 응답", "전담 엔지니어 4시간 SLA + 분기 교육", "전담 핫라인 + 맞춤형 커스텀 스크립트"],
+        ["향후 온라인 스토어", "카드·계산서 즉시 자동 발급", "견적 승인 후 온라인 결제 전환", "전자계약 및 연간 분할 정산"]
+      ];
+      document.getElementById("licenseBody").innerHTML = rows.map((r, idx) => `
+        <tr>
+          <td style="font-weight:600;">${r[0]}</td>
+          <td class="${idx===1?'price-cell':''}">${r[1]}</td>
+          <td class="${idx===1?'price-cell':''}">${r[2]}</td>
+          <td class="${idx===1?'price-cell':''}">${r[3]}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderDocs() {
+      const rank = { guest: 0, corp: 1, vip: 2 };
+      const curRank = rank[state.tier];
+      document.getElementById("docList").innerHTML = DOCS.map(d => {
+        const ok = curRank >= rank[d.req];
+        return `
+          <div class="doc-row">
+            <div>
+              <div class="doc-title">${d.title}</div>
+              <div class="doc-meta">${d.meta}</div>
+            </div>
+            <button type="button" class="doc-btn ${ok ? '' : 'locked'}" ${ok ? '' : 'disabled'}>
+              ${ok ? '자료 다운로드' : (d.req === 'corp' ? '기업회원 인증 필요' : '유지보수 고객사 전용')}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderQuote() {
+      const picked = PRODUCTS.filter(p => state.selected.has(p.id));
+      const names = picked.map(p => p.code).join(", ");
+      const sumUnit = picked.reduce((a, p) => a + (state.bill === "annual" ? p.annual : p.perp), 0);
+      const total = sumUnit * state.seats;
+      document.getElementById("qSelectedNames").textContent = names;
+      document.getElementById("qBillLabel").textContent = state.bill === "annual" ? "연간 구독형" : "영구 라이선스";
+      document.getElementById("seatVal").textContent = String(state.seats);
+      document.getElementById("qAmount").textContent = "₩" + total.toLocaleString();
+    }
+
+    document.querySelectorAll("#products .tab-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#products .tab-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      state.cat = b.dataset.cat;
+      renderProducts();
+    }));
+    document.querySelectorAll(".bill-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".bill-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      state.bill = b.dataset.bill;
+      renderProducts();
+      renderLicenses();
+      renderQuote();
+    }));
+    document.querySelectorAll("#tierTabs .tab-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#tierTabs .tab-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      state.tier = b.dataset.tier;
+      renderDocs();
+    }));
+    document.getElementById("seatMinus").addEventListener("click", () => {
+      if (state.seats > 1) { state.seats--; renderQuote(); }
+    });
+    document.getElementById("seatPlus").addEventListener("click", () => {
+      if (state.seats < 50) { state.seats++; renderQuote(); }
+    });
+    document.getElementById("reqQuoteBtn").addEventListener("click", () => {
+      document.getElementById("qMsg").textContent = "견적 구성이 임시 접수되었습니다. 실제 구축 시 관리자 알림톡·PDF 자동견적서 발송 및 아임웹 스토어 결제 모듈과 연동됩니다.";
+    });
+
+    renderProducts();
+    renderLicenses();
+    renderDocs();
+    renderQuote();
+  </script>
+</body>
+</html>

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>경일대학교 산학협력단 | 지식재산 통합관리시스템 (IPMS) 규격 시안</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F6F8;
+      --surface: #FFFFFF;
+      --surface-alt: #EEF1F5;
+      --ink: #111B2B;
+      --ink-sec: #4A5568;
+      --ink-muted: #718096;
+      --line: rgba(17, 27, 43, 0.1);
+      --line-strong: rgba(17, 27, 43, 0.22);
+      --navy: #142A4F;
+      --navy-soft: #E8EEF7;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --ok: #0F6B4E;
+      --ok-soft: #E3F5EE;
+      --font-sans: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --radius: 10px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font-family: inherit; }
+    button { cursor: pointer; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .tnum { font-variant-numeric: tabular-nums; }
+
+    /* App Shell */
+    .shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; }
+    .sidebar {
+      background: var(--navy);
+      color: #E2E8F0;
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .side-brand { padding: 4px 8px 18px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .side-title { font-size: 1.02rem; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
+    .side-sub { font-size: 0.76rem; color: #94A8C4; margin-top: 4px; }
+    .side-nav { display: flex; flex-direction: column; gap: 4px; }
+    .nav-btn {
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #CBD5E1;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .nav-btn.active { background: rgba(255,255,255,0.16); color: #fff; font-weight: 600; }
+    .nav-pill { font-family: var(--font-mono); font-size: 0.72rem; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,0.14); }
+    .side-foot {
+      margin-top: auto;
+      padding: 14px 12px;
+      border-radius: 8px;
+      background: rgba(0,0,0,0.22);
+      font-size: 0.76rem;
+      color: #A5B8D0;
+      line-height: 1.55;
+    }
+
+    /* Main column */
+    .main { display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .role-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
+    .role-btn {
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--ink-sec);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .role-btn.active { background: var(--surface); color: var(--navy); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+    .sec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      color: var(--ok);
+      background: var(--ok-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+
+    .content { padding: 26px 28px 48px; max-width: 1220px; width: 100%; }
+    .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+    .page-h1 { margin: 0; font-size: 1.45rem; font-weight: 700; letter-spacing: -0.025em; }
+    .page-sub { margin: 4px 0 0; font-size: 0.88rem; color: var(--ink-sec); }
+
+    /* KPI Strip */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .kpi-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+    .kpi-label { font-size: 0.8rem; color: var(--ink-muted); font-weight: 500; }
+    .kpi-val { margin-top: 6px; font-family: var(--font-mono); font-size: 1.55rem; font-weight: 600; color: var(--ink); }
+    .kpi-note { margin-top: 4px; font-size: 0.78rem; color: var(--ink-sec); }
+
+    /* Panel & Table */
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-bottom: 20px; }
+    .panel-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .panel-title { margin: 0; font-size: 1rem; font-weight: 700; letter-spacing: -0.015em; }
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-sec);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    th, td { padding: 13px 18px; text-align: left; border-bottom: 1px solid var(--line); font-size: 0.87rem; }
+    th { background: var(--surface-alt); font-weight: 600; color: var(--ink-sec); font-size: 0.81rem; }
+    tr:last-child td { border-bottom: none; }
+    .st-tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+    .st-urgent { background: var(--danger-soft); color: var(--danger); }
+    .st-warn { background: var(--warn-soft); color: var(--warn); }
+    .st-ok { background: var(--ok-soft); color: var(--ok); }
+    .st-info { background: var(--navy-soft); color: var(--navy); }
+
+    /* Form grid for 직무발명 */
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 20px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--ink-sec); margin-bottom: 6px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      font-size: 0.9rem;
+      background: var(--surface);
+    }
+    .btn-navy {
+      padding: 10px 18px;
+      border-radius: 7px;
+      border: none;
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .view-sec { display: none; }
+    .view-sec.active { display: block; }
+
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 14px 18px; gap: 12px; }
+      .side-brand { border-bottom: none; padding: 0; }
+      .side-nav { flex-direction: row; flex-wrap: wrap; }
+      .side-foot { display: none; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .content, .topbar { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <div class="side-title">경일대 산학협력단 IPMS</div>
+        <div class="side-sub mono">R26BK01887609 · SPEC PROTOTYPE</div>
+      </div>
+      <nav class="side-nav" aria-label="IPMS 모듈">
+        <button type="button" class="nav-btn active" data-view="cases"><span>사건 통합 관리</span><span class="nav-pill">14</span></button>
+        <button type="button" class="nav-btn" data-view="invention"><span>직무발명 신고·평가</span><span class="nav-pill">3</span></button>
+        <button type="button" class="nav-btn" data-view="deadlines"><span>통합 법정기일 관리</span><span class="nav-pill">5</span></button>
+        <button type="button" class="nav-btn" data-view="billing"><span>관납료·수수료 청구</span><span class="nav-pill">4</span></button>
+        <button type="button" class="nav-btn" data-view="security"><span>권한(10 User)·이관·보안</span><span class="nav-pill">IDC</span></button>
+      </nav>
+      <div class="side-foot">
+        <strong>IDC 호스팅 · 보안 규격</strong><br />
+        전용 방화벽 · 중복 로그인 차단<br />
+        일일 DB/첨부파일 자동 백업<br />
+        제작 시안: 웹인스튜디오 (SW 1468)
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="role-switch" role="group" aria-label="계정 권한 전환">
+          <button type="button" class="role-btn active" data-role="ip">IP팀 관리자 (전체 사건 조회)</button>
+          <button type="button" class="role-btn" data-role="agent">국내대리인 (위임 사건 한정)</button>
+        </div>
+        <div class="sec-badge">
+          <span class="dot"></span>
+          <span class="mono">IDC FIREWALL ACTIVE · SINGLE SESSION (10 USER LICENSE)</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">관리 중 전체 지식재산 사건</div>
+            <div class="kpi-val" id="kpiTotal">142건</div>
+            <div class="kpi-note">국내출원 · 해외출원 · 심판 · 조사</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">14일 이내 법정·OA 마감</div>
+            <div class="kpi-val" style="color:var(--danger);">5건</div>
+            <div class="kpi-note">의견제출통지서(OA) 3 · 연차료 2</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">금월 관납료·대리인 청구</div>
+            <div class="kpi-val">₩8,420,000</div>
+            <div class="kpi-note">승인 대기 2건 · 정산 완료 2건</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">활성 계정 현황 (기본 10 User)</div>
+            <div class="kpi-val">10 / 10</div>
+            <div class="kpi-note">IP팀 6계정 · 국내대리인 4계정</div>
+          </div>
+        </div>
+
+        <!-- VIEW 1: 사건 통합 관리 -->
+        <section class="view-sec active" id="view-cases">
+          <div class="page-head">
+            <div>
+              <h1 class="page-h1">지식재산권 사건 통합 관리</h1>
+              <p class="page-sub" id="roleHint">IP팀 관리자 권한으로 국내출원·해외출원·심판소송·기타조사 전체 사건을 조회합니다.</p>
+            </div>
+            <div class="filter-row" id="caseFilters">
+              <button type="button" class="chip active" data-type="all">전체 사건</button>
+              <button type="button" class="chip" data-type="kr">국내출원</button>
+              <button type="button" class="chip" data-type="intl">해외출원</button>
+              <button type="button" class="chip" data-type="trial">심판·소송</button>
+              <button type="button" class="chip" data-type="etc">선행기술·상표조사</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>관리번호</th>
+                    <th>구분</th>
+                    <th>발명·사건 명칭</th>
+                    <th>발명자 / 학과</th>
+                    <th>위임 대리인</th>
+                    <th>진행 단계</th>
+                    <th>차기 법정기일</th>
+                  </tr>
+                </thead>
+                <tbody id="caseTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: 직무발명 신고 -->
+        <section class="view-sec" id="view-invention">
+          <div class="page-head">
+            <div>
+              <h1 class="page-h1">직무발명 신고서 접수 · IP팀 평가 워크플로우</h1>
+              <p class="page-sub">경일대학교 산학협력단 기존 직무발명신고서 양식에 맞춰 사용자 UI를 1:1 커스터마이징합니다.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2 class="panel-title">신규 직무발명 신고서 등록 (산학협력단 양식 연동)</h2></div>
+            <form id="invForm" class="form-grid">
+              <div class="field"><label>발명의 국문 명칭</label><input id="invTitle" value="자율주행 라이다 점군 노이즈 실시간 보정 알고리즘" required /></div>
+              <div class="field"><label>주발명자 / 소속 학과</label><input id="invAuthor" value="김도현 교수 · 스마트모빌리티공학과" required /></div>
+              <div class="field"><label>권리 유형</label><select id="invKind"><option>국내 특허 출원</option><option>해외 PCT 출원</option><option>프로그램 저작권 등록</option></select></div>
+              <div class="field"><label>연구과제 연계 번호 (AGORA 사업단)</label><input id="invGrant" value="KIU-AGORA-2026-041" /></div>
+              <div style="grid-column: 1 / -1; display:flex; align-items:center; gap:14px;">
+                <button type="submit" class="btn-navy">신고서 접수 → IP팀 평가 대기열 등록</button>
+                <span id="invMsg" style="font-size:0.85rem; color:var(--ok); font-weight:600;"></span>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- VIEW 3: 통합 기일 관리 -->
+        <section class="view-sec" id="view-deadlines">
+          <div class="page-head">
+            <div>
+              <h1 class="page-h1">통합 법정기일 · 관리 마감일 단일 조회</h1>
+              <p class="page-sub">국내·해외출원 OA 제출기한, 우선권 주장일, 연차등록료 납부기한을 단일 화면에서 D-Day 순으로 통제합니다.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr><th>잔여일</th><th>마감일자</th><th>사건번호</th><th>기일 구분</th><th>사건명</th><th>담당 대리인</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><span class="st-tag st-urgent mono">D-4</span></td><td class="mono">2026-12-18</td><td class="mono">KIU-KR-2026-084</td><td>의견제출통지서(OA)</td><td>경량 복합소재 배터리 하우징 냉각 구조</td><td>특허법인 한성</td></tr>
+                  <tr><td><span class="st-tag st-urgent mono">D-7</span></td><td class="mono">2026-12-21</td><td class="mono">KIU-US-2025-019</td><td>해외 OA 보정서</td><td>AI 기반 미세균열 비파괴 영상 판독 장치</td><td>지명 국제특허</td></tr>
+                  <tr><td><span class="st-tag st-warn mono">D-11</span></td><td class="mono">2026-12-25</td><td class="mono">KIU-KR-2022-031</td><td>4년차 연차료 납부</td><td>고효율 태양광 인버터 전력 제어 방법</td><td>특허법인 한성</td></tr>
+                  <tr><td><span class="st-tag st-warn mono">D-14</span></td><td class="mono">2026-12-28</td><td class="mono">KIU-TR-2026-004</td><td>심판 답변서 제출</td><td>의료용 광학 센서 무효심판 대응</td><td>법무·특허 세움</td></tr>
+                  <tr><td><span class="st-tag st-ok mono">D-26</span></td><td class="mono">2027-01-09</td><td class="mono">KIU-ETC-2026-112</td><td>선행기술조사 완료</td><td>스마트팜 복합환경제어 IoT 게이트웨이</td><td>지명 국제특허</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: 청구 관리 -->
+        <section class="view-sec" id="view-billing">
+          <div class="page-head">
+            <div>
+              <h1 class="page-h1">특허청 관납료 · 국내대리인 수수료 청구 정산</h1>
+              <p class="page-sub">사건별 관납료와 대리인 수수료를 분리 집계하고 원클릭 승인 및 엑셀 회계 내보내기를 지원합니다.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr><th>청구번호</th><th>사건번호</th><th>청구처(대리인)</th><th>관납료</th><th>대리인 수수료</th><th>합계 (VAT 포함)</th><th>상태</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="mono">INV-2026-1201</td><td class="mono">KIU-KR-2026-084</td><td>특허법인 한성</td><td class="mono">₩218,000</td><td class="mono">₩1,650,000</td><td class="mono" style="font-weight:700;">₩1,868,000</td><td><span class="st-tag st-warn">승인 대기</span></td></tr>
+                  <tr><td class="mono">INV-2026-1202</td><td class="mono">KIU-US-2025-019</td><td>지명 국제특허</td><td class="mono">₩940,000</td><td class="mono">₩3,200,000</td><td class="mono" style="font-weight:700;">₩4,140,000</td><td><span class="st-tag st-warn">승인 대기</span></td></tr>
+                  <tr><td class="mono">INV-2026-1194</td><td class="mono">KIU-KR-2026-071</td><td>특허법인 한성</td><td class="mono">₩143,000</td><td class="mono">₩1,320,000</td><td class="mono" style="font-weight:700;">₩1,463,000</td><td><span class="st-tag st-ok">정산 완료</span></td></tr>
+                  <tr><td class="mono">INV-2026-1188</td><td class="mono">KIU-ETC-2026-112</td><td>지명 국제특허</td><td class="mono">₩0</td><td class="mono">₩949,000</td><td class="mono" style="font-weight:700;">₩949,000</td><td><span class="st-tag st-ok">정산 완료</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: 보안 및 초기 데이터 이관 -->
+        <section class="view-sec" id="view-security">
+          <div class="page-head">
+            <div>
+              <h1 class="page-h1">IDC 호스팅 보안 · 10 User 권한 · Excel/CSV 데이터 이관</h1>
+              <p class="page-sub">규격설명서 4-바 및 9항 요구사항(전용 방화벽, 다중 PC 중복 로그인 차단, 백업/복구, 초기 사건 데이터 일괄 이관)을 기본 충족합니다.</p>
+            </div>
+          </div>
+          <div class="panel" style="padding:22px;">
+            <ul style="margin:0; padding-left:20px; line-height:2; font-size:0.92rem; color:var(--ink-sec);">
+              <li><strong style="color:var(--ink);">전용 IDC 호스팅 및 방화벽</strong> — 교내 물리 서버 설치 없이 국내 인증 IDC(KT/Naver Cloud IDC) 전용 방화벽 환경 제공</li>
+              <li><strong style="color:var(--ink);">세션 접속 통제</strong> — 동일 PC 내 다중 창 실행은 허용하되, 타 PC에서 동일 계정 중복 로그인 시 즉시 차단·세션 만료</li>
+              <li><strong style="color:var(--ink);">자동 백업 및 시점 복구</strong> — 매일 새벽 03:00 DB + 첨부파일(명세서·통지서 PDF) 암호화 스냅샷 보관 및 장애 시 시점 복구</li>
+              <li><strong style="color:var(--ink);">초기 데이터 일괄 이관</strong> — 기존 산학협력단 보유 IP 엑셀/CSV 사건 목록 정합성 검수 후 무손실 일괄 등록 지원</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const CASES = [
+      { no: "KIU-KR-2026-084", type: "kr", typeNm: "국내출원", title: "경량 복합소재 배터리 하우징 냉각 구조", author: "박준서 · 기계자동차학부", agent: "특허법인 한성", stage: "OA 대응중", stCls: "st-urgent", due: "2026-12-18" },
+      { no: "KIU-US-2025-019", type: "intl", typeNm: "해외출원(US)", title: "AI 기반 미세균열 비파괴 영상 판독 장치", author: "이서연 · 컴퓨터공학과", agent: "지명 국제특허", stage: "해외 OA 보정", stCls: "st-urgent", due: "2026-12-21" },
+      { no: "KIU-TR-2026-004", type: "trial", typeNm: "심판·소송", title: "의료용 광학 센서 무효심판 당사자계 대응", author: "정민호 · 의공학과", agent: "특허법인 한성", stage: "답변서 작성", stCls: "st-warn", due: "2026-12-28" },
+      { no: "KIU-ETC-2026-112", type: "etc", typeNm: "선행기술조사", title: "스마트팜 복합환경제어 IoT 게이트웨이", author: "최유진 · 스마트농업과", agent: "지명 국제특허", stage: "조사 진행", stCls: "st-info", due: "2027-01-09" },
+      { no: "KIU-KR-2026-091", type: "kr", typeNm: "국내출원", title: "산학협력단 AGORA 자율드론 항로 최적화 방법", author: "한상우 · 드론응용학과", agent: "특허법인 한성", stage: "출원 완료", stCls: "st-ok", due: "2027-02-15" }
+    ];
+
+    let role = "ip";
+    let caseFilter = "all";
+
+    function renderCases() {
+      let rows = CASES.slice();
+      if (role === "agent") {
+        rows = rows.filter(r => r.agent === "특허법인 한성");
+        document.getElementById("roleHint").textContent = "국내대리인(특허법인 한성) 권한으로 자사에 위임된 사건만 격리 조회됩니다.";
+        document.getElementById("kpiTotal").textContent = "38건";
+      } else {
+        document.getElementById("roleHint").textContent = "IP팀 관리자 권한으로 국내출원·해외출원·심판소송·기타조사 전체 사건을 조회합니다.";
+        document.getElementById("kpiTotal").textContent = "142건";
+      }
+      if (caseFilter !== "all") rows = rows.filter(r => r.type === caseFilter);
+      document.getElementById("caseTbody").innerHTML = rows.map(r => `
+        <tr>
+          <td class="mono" style="font-weight:600; color:var(--navy);">${r.no}</td>
+          <td>${r.typeNm}</td>
+          <td style="font-weight:600;">${r.title}</td>
+          <td>${r.author}</td>
+          <td>${r.agent}</td>
+          <td><span class="st-tag ${r.stCls}">${r.stage}</span></td>
+          <td class="mono">${r.due}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".nav-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      document.querySelectorAll(".view-sec").forEach(s => s.classList.remove("active"));
+      document.getElementById("view-" + b.dataset.view).classList.add("active");
+    }));
+
+    document.querySelectorAll(".role-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".role-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      role = b.dataset.role;
+      renderCases();
+    }));
+
+    document.querySelectorAll("#caseFilters .chip").forEach(c => c.addEventListener("click", () => {
+      document.querySelectorAll("#caseFilters .chip").forEach(x => x.classList.remove("active"));
+      c.classList.add("active");
+      caseFilter = c.dataset.type;
+      renderCases();
+    }));
+
+    document.getElementById("invForm").addEventListener("submit", e => {
+      e.preventDefault();
+      CASES.unshift({
+        no: "KIU-INV-2026-NEW",
+        type: "kr",
+        typeNm: "직무발명(신규)",
+        title: document.getElementById("invTitle").value,
+        author: document.getElementById("invAuthor").value,
+        agent: "IP팀 평가중",
+        stage: "신고 접수",
+        stCls: "st-info",
+        due: "2026-12-30"
+      });
+      renderCases();
+      document.getElementById("invMsg").textContent = "직무발명 신고서가 정상 접수되어 [사건 통합 관리] 최상단에 반영되었습니다.";
+    });
+
+    renderCases();
+  </script>
+</body>
+</html>
