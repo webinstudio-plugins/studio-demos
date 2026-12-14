@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>아임웹→카페24 국·영·일 멀티몰 이전·품절자동화 기능 시연 (제안 평가 전용)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --sub: #F7F7F7;
+      --ink: #111111;
+      --ink-2: #4A4A4A;
+      --muted: #767676;
+      --line: #E5E5E5;
+      --line-dark: #111111;
+      --accent: #111111;
+      --danger: #B91C1C;
+      --ok: #15803D;
+      --max: 1200px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Pretendard Variable', -apple-system, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.6;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; letter-spacing: 0.04em; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* Evaluation Notice Bar */
+    .eval-bar {
+      background: #111;
+      color: #D4D4D4;
+      font-size: 12px;
+      padding: 9px 0;
+    }
+    .eval-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .eval-inner strong { color: #fff; }
+
+    /* Minimal Rinkan-tone Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .head-row {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .logo { font-size: 20px; font-weight: 600; letter-spacing: 0.14em; white-space: nowrap; }
+    .nav-links { display: flex; gap: 22px; font-size: 13px; color: var(--ink-2); }
+    .nav-links a { text-decoration: none; color: inherit; white-space: nowrap; }
+    .nav-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+    .lang-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+    .lang-btn {
+      border: none;
+      background: #fff;
+      color: var(--muted);
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: #111; color: #fff; }
+
+    /* Interactive Admin Control Strip */
+    .sim-bar {
+      background: var(--sub);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 0;
+    }
+    .sim-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .sim-title { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+    .sim-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .ctrl-btn {
+      border: 1px solid #111;
+      background: #fff;
+      color: #111;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .ctrl-btn:hover, .ctrl-btn.on { background: #111; color: #fff; }
+    .ctrl-btn.danger-on { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+    /* Search & Filter Bar */
+    .catalog-sec { padding: 36px 0 56px; border-bottom: 1px solid var(--line); }
+    .filter-panel {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      background: #fff;
+      margin-bottom: 26px;
+    }
+    .filter-panel.no-size { grid-template-columns: 1.5fr 1fr 1fr; }
+    .f-group label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 5px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .f-group input, .f-group select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      font-family: inherit;
+      font-size: 13.5px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    /* Product Grid (Minimal White Studio) */
+    .prod-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .card {
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+      transition: border-color .15s;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover { border-color: #111; }
+    .thumb {
+      aspect-ratio: 1 / 1;
+      background: #F4F4F2;
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .silver-ring {
+      width: 56%;
+      height: 56%;
+      border-radius: 50%;
+      border: 14px solid #C8CDD3;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.22), 0 8px 18px rgba(0,0,0,0.08);
+      background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #F4F4F2 62%, #E2E5E9 100%);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      color: #6B7280;
+    }
+    .silver-pendant {
+      width: 44%;
+      height: 56%;
+      border: 3px solid #9AA3AE;
+      background: linear-gradient(145deg, #EAECEF 0%, #B8C0C9 52%, #F8F9FA 100%);
+      clip-path: polygon(50% 0%, 100% 30%, 82% 100%, 18% 100%, 0% 30%);
+      box-shadow: 0 10px 18px rgba(0,0,0,0.08);
+    }
+    .sold-badge {
+      position: absolute;
+      inset: 0;
+      background: rgba(17,17,17,0.58);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+    }
+    .grade-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .card-body { padding: 14px 14px 16px; flex: 1; display: flex; flex-direction: column; }
+    .model-code { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+    .card-title { font-size: 14px; font-weight: 600; margin: 4px 0 8px; line-height: 1.4; }
+    .meta-mini { font-size: 12px; color: var(--ink-2); margin-bottom: 10px; }
+    .card-price { margin-top: auto; font-size: 15px; font-weight: 700; }
+    .price-hidden-note { margin-top: auto; font-size: 12px; color: var(--muted); font-style: italic; }
+
+    /* Detail Modal with Hover Zoom + 5 Fixed Extra Fields */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0,0,0,0.55);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: #fff;
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      border: 1px solid #111;
+      padding: 28px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 5px 11px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    .zoom-stage {
+      aspect-ratio: 1 / 1;
+      background: #F4F4F2;
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+      cursor: zoom-in;
+      display: grid;
+      place-items: center;
+    }
+    .zoom-target {
+      transition: transform 0.12s ease-out;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+    }
+    .zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid var(--line);
+      padding: 3px 8px;
+      font-size: 11px;
+      color: var(--ink-2);
+    }
+    table.spec-tbl { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 13px; }
+    table.spec-tbl th, table.spec-tbl td { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 9px 10px; text-align: left; }
+    table.spec-tbl th { width: 34%; color: var(--muted); background: #FAFAFA; font-weight: 600; }
+    .inquiry-cta {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 13px 16px;
+      background: #111;
+      color: #fff;
+      font-weight: 600;
+      font-size: 13.5px;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    /* Migration Parser & Quote Breakdown Section */
+    .tech-sec { padding: 52px 0; border-bottom: 1px solid var(--line); background: #FAFAFA; }
+    .sec-h { font-size: 21px; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .sec-p { font-size: 14px; color: var(--ink-2); margin: 0 0 22px; }
+    .table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); }
+    table.data-tbl { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 680px; }
+    table.data-tbl th, table.data-tbl td { border-bottom: 1px solid var(--line); padding: 11px 13px; text-align: left; }
+    table.data-tbl th { background: #F3F4F6; font-weight: 700; font-size: 12px; color: var(--ink-2); }
+    .quote-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; }
+    .q-box { background: #fff; border: 1px solid var(--line); padding: 20px; }
+    .q-box h3 { margin: 0 0 6px; font-size: 15.5px; }
+    .q-num { font-size: 22px; font-weight: 700; margin: 6px 0 10px; }
+    .q-box ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); }
+
+    footer { padding: 28px 0; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .prod-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .filter-panel, .filter-panel.no-size { grid-template-columns: 1fr 1fr; }
+      .detail-grid, .quote-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .wrap, .head-row, .eval-inner { padding: 0 16px; }
+      .filter-panel, .filter-panel.no-size { grid-template-columns: 1fr; }
+      .prod-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="eval-bar">
+    <div class="eval-inner">
+      <span><strong>제안 평가 전용 시연</strong> · 아임웹→카페24 국·영·일 멀티몰 이전·품절 가격숨김·추가항목 파싱 검증 (가상 샘플 데이터 · 공개 포트폴리오 미등록)</span>
+      <span class="mono">WEBINSTUDIO · CAFE24 &amp; IMWEB PARTNER</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="head-row">
+      <div class="logo serif">ARCHIVÉ SILVER</div>
+      <nav class="nav-links" id="navLinks">
+        <a href="#catalog">SHOP</a>
+        <a href="#migration">ABOUT / STORE</a>
+        <a href="#migration">BUY &amp; CONSIGN</a>
+        <a href="#quote">GUIDE / FAQ</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="언어 및 통화 전환">
+        <button class="lang-btn active" onclick="setLang('ko')">KR · ₩</button>
+        <button class="lang-btn" onclick="setLang('en')">EN · $</button>
+        <button class="lang-btn" onclick="setLang('ja')">JP · ¥</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sim-bar">
+    <div class="wrap sim-grid">
+      <div class="sim-title">카페24 관리자 연동 핵심 동작 즉시 테스트 (클릭해 확인)</div>
+      <div class="sim-controls">
+        <button id="btnSoldOut" class="ctrl-btn" onclick="toggleOfflineSoldOut()">① 오프라인 판매 재고 0 처리 테스트 (CH-FLR-18 → 3개 몰 동시 품절·가격숨김)</button>
+        <button id="btnSizeToggle" class="ctrl-btn on" onclick="toggleSizeFilter()">② 관리자 사이즈 필터: ON</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="catalog" class="catalog-sec">
+    <div class="wrap">
+      <div id="filterPanel" class="filter-panel">
+        <div class="f-group">
+          <label id="lblSearch">영문 모델명 / 상품 검색 (3개 몰 공통)</label>
+          <input id="qSearch" type="text" placeholder="예: CH-FLR-18, GOROS, HERMES" oninput="render()" />
+        </div>
+        <div class="f-group">
+          <label id="lblPrice">가격대 필터</label>
+          <select id="fPrice" onchange="render()">
+            <option value="all">전체 가격대</option>
+            <option value="low">~ 100만 원 미만</option>
+            <option value="mid">100만 ~ 250만 원</option>
+            <option value="high">250만 원 이상</option>
+          </select>
+        </div>
+        <div class="f-group">
+          <label id="lblGrade">상태등급 필터</label>
+          <select id="fGrade" onchange="render()">
+            <option value="all">전체 등급 (S / A / B)</option>
+            <option value="S">S (미사용·민트급)</option>
+            <option value="A">A (미세 사용감)</option>
+            <option value="B">B (자연스러운 빈티지)</option>
+          </select>
+        </div>
+        <div class="f-group" id="sizeGroup">
+          <label id="lblSize">사이즈 필터 (관리자 ON/OFF)</label>
+          <select id="fSize" onchange="render()">
+            <option value="all">전체 사이즈</option>
+            <option value="16호">16호</option>
+            <option value="18호">18호</option>
+            <option value="FREE">FREE / 50cm</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="prodGrid" class="prod-grid"></div>
+    </div>
+  </section>
+
+  <section id="migration" class="tech-sec">
+    <div class="wrap">
+      <h2 class="sec-h">아임웹 445개 상품명 → 카페24 5대 고정 추가항목 자동 정제 파이프라인 예시</h2>
+      <p class="sec-p">기존 아임웹 상품명에 섞여 있는 등급·사이즈·부속품 텍스트를 파이썬 정규식 규칙과 검수 시트로 분리하여, 카페24 대량등록 엑셀의 고정 추가항목([모델명/소재/사이즈/상태등급/부속품])으로 누락 없이 이관합니다.</p>
+      <div class="table-wrap">
+        <table class="data-tbl">
+          <thead>
+            <tr>
+              <th>아임웹 원본 상품명 (예시)</th>
+              <th>모델명</th>
+              <th>소재</th>
+              <th>사이즈</th>
+              <th>상태등급</th>
+              <th>부속품</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>[A등급] CH 포에버 스페이서 링 6mm 18호 (더스트백)</td>
+              <td class="mono">CH-FLR-18</td>
+              <td>Silver 925</td>
+              <td class="mono">18호</td>
+              <td><strong>A</strong></td>
+              <td>더스트백</td>
+            </tr>
+            <tr>
+              <td>Goro's 페더 펜던트 L 50cm 체인 세트 S급 인보이스</td>
+              <td class="mono">GOROS-FTR-L</td>
+              <td>Silver 925 / 18K</td>
+              <td class="mono">FREE</td>
+              <td><strong>S</strong></td>
+              <td>인보이스 사본·파우치</td>
+            </tr>
+            <tr>
+              <td>H 쉐인단크르 GM 13링크 16호 [B등급] 본품단품</td>
+              <td class="mono">HERMES-CD-GM</td>
+              <td>Silver 925</td>
+              <td class="mono">16호</td>
+              <td><strong>B</strong></td>
+              <td>본품 단품</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="quote" class="quote-grid">
+        <div class="q-box">
+          <h3>① 기본 구축·퍼블리싱·기능 개발 (데이터 이전 제외)</h3>
+          <div class="q-num mono">4,100,000원 <span style="font-size:12px;font-weight:500;color:#666">(VAT 별도)</span></div>
+          <ul>
+            <li>국·영·일(KRW/USD/JPY) 3개 멀티몰 세팅 및 통합 재고 공유</li>
+            <li>Figma 기반 7종 PC/모바일 스킨 퍼블리싱 + 주문/회원 톤 통일</li>
+            <li>5대 추가항목 고정 + 필터(사이즈 ON/OFF) + 영문 모델명 검색</li>
+            <li>재고 0 자동 SOLD OUT·가격 숨김, PC/모바일 확대줌, 3개국 1:1 문의</li>
+            <li>국내 PG·글로벌 PG(Eximbay/PayPal) 연동·도메인·SEO·30일 무상보수</li>
+          </ul>
+        </div>
+        <div class="q-box">
+          <h3>② 아임웹 445개 상품·추가항목 분리 정제 + 회원 이전 대행</h3>
+          <div class="q-num mono">700,000원 <span style="font-size:12px;font-weight:500;color:#666">(VAT 별도)</span></div>
+          <ul>
+            <li>카페24 무료 이전센터 기본 이관 + 아임웹 상품 445개 전수 파싱</li>
+            <li>상품명 내 사이즈·상태등급·부속품 추출 → 5대 추가항목 자동 매핑</li>
+            <li>예외 패턴(복합사이즈·누락표기) 검수 시트 검산 후 일괄 반영</li>
+            <li>회원 데이터(비밀번호 제외) 이전 및 임시 비밀번호 재설정 안내 세팅</li>
+            <li>합계 ①+② 진행 시: <strong>4,800,000원 (VAT 별도, 세금계산서 발행)</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <span>본 시연 페이지는 프리모아 제안 평가 전용이며 실제 납품 실적이 아닙니다. 공개 포트폴리오에는 등록하지 않습니다.</span>
+      <span class="mono">WEBINSTUDIO · KOSA SW사업자</span>
+    </div>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div id="modalBg" class="modal-bg" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">닫기 ✕</button>
+      <div class="detail-grid">
+        <div class="zoom-stage" id="zoomStage" onmousemove="zoomMove(event)" onmouseleave="zoomReset()">
+          <div class="zoom-target" id="zoomTarget"></div>
+          <div id="modalSold" class="sold-badge" style="display:none;">SOLD OUT</div>
+          <span class="zoom-hint">PC 마우스오버 확대 줌 · 모바일 핀치줌</span>
+        </div>
+        <div>
+          <div id="mCode" class="model-code mono"></div>
+          <h2 id="mTitle" style="margin:6px 0 8px;font-size:20px;"></h2>
+          <div id="mPriceWrap" style="font-size:21px;font-weight:700;margin-bottom:14px;"></div>
+          <table class="spec-tbl">
+            <tr><th>모델명</th><td id="sModel" class="mono"></td></tr>
+            <tr><th>소재</th><td id="sMat"></td></tr>
+            <tr><th>사이즈</th><td id="sSize" class="mono"></td></tr>
+            <tr><th>상태등급</th><td id="sGrade"></td></tr>
+            <tr><th>부속품</th><td id="sAcc"></td></tr>
+          </table>
+          <button id="mInquiryBtn" class="inquiry-cta" onclick="alert(this.dataset.msg)"></button>
+          <div style="font-size:12px;color:var(--muted);margin-top:8px;">※ 재고가 0(SOLD OUT)이 되면 목록과 상세 화면 모두에서 판매 가격이 자동으로 숨겨집니다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let lang = 'ko';
+    let sizeFilterEnabled = true;
+    const ITEMS = [
+      { id: 1, code: 'CH-FLR-18', shape: 'ring', stock: 1, krw: 780000, size: '18호', grade: 'A', mat: 'Silver 925', acc: { ko: '더스트백', en: 'Dust Bag', ja: '保存袋' },
+        name: { ko: '포에버 스페이서 링 6mm', en: 'Forever Spacer Ring 6mm', ja: 'フォーエバースペーサーリング 6mm' } },
+      { id: 2, code: 'GOROS-FTR-L', shape: 'pendant', stock: 1, krw: 2950000, size: 'FREE', grade: 'S', mat: 'Silver 925 / 18K Gold', acc: { ko: '인보이스 사본·파우치', en: 'Invoice Copy / Pouch', ja: 'インボイス写し・ポーチ' },
+        name: { ko: '상금 특대 페더 펜던트 L', en: 'Gold Top Extra Large Feather L', ja: '上金特大フェザー L' } },
+      { id: 3, code: 'HERMES-CD-GM', shape: 'ring', stock: 1, krw: 1850000, size: '16호', grade: 'B', mat: 'Silver 925', acc: { ko: '본품 단품', en: 'Item Only', ja: '本体のみ' },
+        name: { ko: '쉐인단크르 GM 브레이슬릿 13L', en: 'Chaine d Ancre GM 13 Links', ja: 'シェーヌダンクル GM 13コマ' } },
+      { id: 4, code: 'CH-DAG-05', shape: 'pendant', stock: 0, krw: 1420000, size: 'FREE', grade: 'A', mat: 'Silver 925', acc: { ko: '더스트백·폴리싱천', en: 'Dust Bag / Polishing Cloth', ja: '保存袋・クロス' },
+        name: { ko: '더블 대거 펜던트 #5', en: 'Double Dagger Pendant #5', ja: 'ダブルダガーペンダント #5' } },
+    ];
+
+    const I18N = {
+      ko: { fmt: v => '₩' + v.toLocaleString('ko-KR'), hidden: '품절 상품 (가격 비노출)', cta: '카카오채널 1:1 문의하기', ctaMsg: '국문몰: 카카오채널 1:1 상담 창으로 연결됩니다.' },
+      en: { fmt: v => '$' + Math.round(v / 1380).toLocaleString('en-US'), hidden: 'SOLD OUT (Price Hidden)', cta: 'Inquire via WhatsApp', ctaMsg: 'EN Mall: Opens WhatsApp 1:1 concierge chat.' },
+      ja: { fmt: v => '¥' + Math.round(v / 9.1).toLocaleString('ja-JP'), hidden: 'SOLD OUT (価格非表示)', cta: 'LINEで1:1お問い合わせ', ctaMsg: 'JP Mall: LINE公式アカウント1:1チャットへ接続します。' }
+    };
+
+    function setLang(l) {
+      lang = l;
+      document.querySelectorAll('.lang-btn').forEach((b, i) => b.classList.toggle('active', ['ko','en','ja'][i] === l));
+      render();
+    }
+
+    function toggleOfflineSoldOut() {
+      const target = ITEMS[0];
+      target.stock = target.stock > 0 ? 0 : 1;
+      const btn = document.getElementById('btnSoldOut');
+      btn.classList.toggle('danger-on', target.stock === 0);
+      btn.textContent = target.stock === 0
+        ? '① CH-FLR-18 재고 0 적용됨 (SOLD OUT + 가격 자동숨김) · 다시 복구하기'
+        : '① 오프라인 판매 재고 0 처리 테스트 (CH-FLR-18 → 3개 몰 동시 품절·가격숨김)';
+      render();
+    }
+
+    function toggleSizeFilter() {
+      sizeFilterEnabled = !sizeFilterEnabled;
+      document.getElementById('sizeGroup').style.display = sizeFilterEnabled ? 'block' : 'none';
+      document.getElementById('filterPanel').classList.toggle('no-size', !sizeFilterEnabled);
+      if (!sizeFilterEnabled) document.getElementById('fSize').value = 'all';
+      const btn = document.getElementById('btnSizeToggle');
+      btn.classList.toggle('on', sizeFilterEnabled);
+      btn.textContent = '② 관리자 사이즈 필터: ' + (sizeFilterEnabled ? 'ON' : 'OFF');
+      render();
+    }
+
+    function render() {
+      const q = document.getElementById('qSearch').value.trim().toLowerCase();
+      const fp = document.getElementById('fPrice').value;
+      const fg = document.getElementById('fGrade').value;
+      const fs = document.getElementById('fSize').value;
+      const list = ITEMS.filter(it => {
+        if (q && !(it.code.toLowerCase().includes(q) || it.name[lang].toLowerCase().includes(q))) return false;
+        if (fp === 'low' && it.krw >= 1000000) return false;
+        if (fp === 'mid' && (it.krw < 1000000 || it.krw >= 2500000)) return false;
+        if (fp === 'high' && it.krw < 2500000) return false;
+        if (fg !== 'all' && it.grade !== fg) return false;
+        if (sizeFilterEnabled && fs !== 'all' && it.size !== fs) return false;
+        return true;
+      });
+      const grid = document.getElementById('prodGrid');
+      grid.innerHTML = list.map(it => {
+        const sold = it.stock === 0;
+        const shapeHtml = it.shape === 'ring'
+          ? `<div class="silver-ring mono">925</div>`
+          : `<div class="silver-pendant"></div>`;
+        return `
+          <article class="card" onclick="openDetail(${it.id})">
+            <div class="thumb">
+              <span class="grade-pill mono">GRADE ${it.grade}</span>
+              ${shapeHtml}
+              ${sold ? '<div class="sold-badge mono">SOLD OUT</div>' : ''}
+            </div>
+            <div class="card-body">
+              <div class="model-code mono">${it.code}</div>
+              <div class="card-title">${it.name[lang]}</div>
+              <div class="meta-mini mono">${it.mat} · ${it.size}</div>
+              ${sold
+                ? `<div class="price-hidden-note">${I18N[lang].hidden}</div>`
+                : `<div class="card-price mono">${I18N[lang].fmt(it.krw)}</div>`}
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function openDetail(id) {
+      const it = ITEMS.find(x => x.id === id);
+      if (!it) return;
+      const sold = it.stock === 0;
+      document.getElementById('zoomTarget').innerHTML = it.shape === 'ring'
+        ? '<div class="silver-ring mono" style="width:62%;height:62%;font-size:15px;">SV925</div>'
+        : '<div class="silver-pendant" style="width:48%;height:62%;"></div>';
+      document.getElementById('modalSold').style.display = sold ? 'grid' : 'none';
+      document.getElementById('mCode').textContent = it.code;
+      document.getElementById('mTitle').textContent = it.name[lang];
+      document.getElementById('mPriceWrap').innerHTML = sold
+        ? `<span style="font-size:14px;color:#767676;font-weight:500;">${I18N[lang].hidden}</span>`
+        : `<span class="mono">${I18N[lang].fmt(it.krw)}</span>`;
+      document.getElementById('sModel').textContent = it.code;
+      document.getElementById('sMat').textContent = it.mat;
+      document.getElementById('sSize').textContent = it.size;
+      document.getElementById('sGrade').textContent = `Grade ${it.grade}`;
+      document.getElementById('sAcc').textContent = it.acc[lang];
+      const cta = document.getElementById('mInquiryBtn');
+      cta.textContent = I18N[lang].cta;
+      cta.dataset.msg = I18N[lang].ctaMsg;
+      document.getElementById('modalBg').classList.add('open');
+    }
+    function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
+    function zoomMove(e) {
+      const r = e.currentTarget.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * 100;
+      const y = ((e.clientY - r.top) / r.height) * 100;
+      const t = document.getElementById('zoomTarget');
+      t.style.transformOrigin = `${x}% ${y}%`;
+      t.style.transform = 'scale(1.85)';
+    }
+    function zoomReset() { document.getElementById('zoomTarget').style.transform = 'scale(1)'; }
+    render();
+  </script>
+</body>
+</html>
