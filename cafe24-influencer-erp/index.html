@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='14' font-weight='bold' font-family='sans-serif' fill='%23fff'%3EBH%3C/text%3E%3C/svg%3E" />
+  <title>카페24 인플루언서 판매 기여도 추적 &amp; 재구매 귀속·수수료 정산 시스템 — 프로토타입</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --navy: #0f172a;
+      --indigo: #1d4ed8;
+      --indigo-dark: #1e3a8a;
+      --indigo-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #dc2626;
+      --rose-soft: #fef2f2;
+      --violet: #7c3aed;
+      --violet-soft: #f5f3ff;
+      --radius: 13px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Top Proposal Strip */
+    .proposal-bar {
+      background: #0b1220;
+      color: #e2e8f0;
+      padding: 9px 20px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .proposal-bar .left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tag-official {
+      background: #2563eb;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      min-height: calc(100vh - 38px);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      border-right: 1px solid #1e293b;
+    }
+    .sb-brand {
+      padding: 4px 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sb-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .sb-brand h1 { font-size: 14.5px; font-weight: 800; color: #fff; line-height: 1.2; }
+    .sb-brand span { font-size: 11px; color: #94a3b8; display: block; margin-top: 2px; }
+
+    .sb-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0 10px;
+      margin-bottom: 6px;
+    }
+    .sb-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+    .nav-btn.active { background: #1d4ed8; color: #fff; font-weight: 700; }
+    .nav-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+    }
+
+    .sb-status {
+      margin-top: auto;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12px;
+    }
+    .dot-live {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      margin-right: 6px;
+    }
+
+    /* Main Content */
+    .main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .topbar-title h2 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+    .topbar-title p { font-size: 12px; color: var(--muted); }
+
+    .role-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .role-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .role-btn.active {
+      background: #fff;
+      color: var(--indigo);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    .content {
+      padding: 22px 24px 36px;
+      max-width: 1420px;
+      width: 100%;
+    }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    /* Cards & Grids */
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+    .kpi-val { font-size: 22px; font-weight: 800; margin-top: 6px; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .grid-asym {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .grid-2 .card, .grid-asym .card { margin-bottom: 0; }
+    .card-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-head h3 { font-size: 14.5px; font-weight: 800; color: var(--ink); }
+    .card-head .sub { font-size: 12px; color: var(--muted); }
+    .card-body { padding: 18px; }
+
+    /* Badges & Buttons */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-blue { background: var(--indigo-soft); color: #1e40af; }
+    .b-green { background: var(--emerald-soft); color: #065f46; }
+    .b-amber { background: var(--amber-soft); color: #92400e; }
+    .b-red { background: var(--rose-soft); color: #991b1b; }
+    .b-violet { background: var(--violet-soft); color: #5b21b6; }
+    .b-slate { background: #f1f5f9; color: #475569; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 15px;
+      cursor: pointer;
+      transition: all 0.14s;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--indigo); color: #fff; }
+    .btn-primary:hover { background: var(--indigo-dark); }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-emerald:hover { background: #047857; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-amber:hover { background: #b45309; }
+    .btn-rose { background: var(--rose); color: #fff; }
+    .btn-rose:hover { background: #b91c1c; }
+    .btn-outline { background: #fff; color: var(--ink-2); border: 1px solid var(--border-strong); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-xs { padding: 5px 9px; font-size: 11.5px; border-radius: 7px; }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+    .input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: #fff;
+    }
+    .input:focus, select:focus {
+      outline: none;
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+    }
+
+    /* Tables */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td {
+      padding: 10px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th { background: var(--surface-2); font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    tr:hover td { background: #fafcff; }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #0f172a;
+    }
+
+    /* Charts */
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 11px;
+      font-size: 12.5px;
+    }
+    .bar-label { width: 88px; font-weight: 700; color: var(--ink-2); flex-shrink: 0; }
+    .bar-track {
+      flex: 1;
+      height: 12px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+    .bar-val { width: 104px; text-align: right; font-weight: 700; color: var(--ink); flex-shrink: 0; }
+
+    .split-bar {
+      height: 28px;
+      border-radius: 9px;
+      overflow: hidden;
+      display: flex;
+      margin: 12px 0;
+    }
+    .split-new { background: #2563eb; color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; }
+    .split-re { background: #059669; color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; }
+
+    /* Scenario Cards */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .sc-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 11px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .sc-btn:hover { border-color: var(--indigo); background: var(--indigo-soft); }
+    .sc-btn .sc-num { font-size: 11px; font-weight: 800; color: var(--indigo); margin-bottom: 4px; }
+    .sc-btn .sc-title { font-size: 12.5px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+    .sc-btn .sc-desc { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.35; }
+
+    .sim-result {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    .sim-result-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .sim-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .sim-step {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 9px;
+      padding: 10px;
+      font-size: 12px;
+    }
+    .sim-step strong { display: block; color: #93c5fd; font-size: 11px; margin-bottom: 3px; }
+
+    .url-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      word-break: break-all;
+      margin-bottom: 10px;
+    }
+
+    /* Portal Highlight Banner */
+    .portal-hero {
+      background: linear-gradient(135deg, #065f46, #0f172a);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Mobile Nav Strip */
+    .mobile-nav {
+      display: none;
+      background: #0f172a;
+      padding: 8px 12px;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .mobile-nav .nav-btn {
+      width: auto;
+      padding: 7px 11px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 480px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+    }
+    .modal-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 17px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.25);
+      transform: translateY(120px);
+      opacity: 0;
+      transition: all 0.22s ease;
+      z-index: 200;
+      max-width: 400px;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 1120px) {
+      .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .scenario-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .grid-asym { grid-template-columns: 1fr; }
+      .sim-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 860px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .mobile-nav { display: flex; }
+      .content { padding: 14px; }
+      .topbar { padding: 12px 14px; }
+      .form-grid, .form-grid-2 { grid-template-columns: 1fr; }
+      .scenario-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="proposal-bar">
+    <div class="left">
+      <span class="tag-official">카페24 엑스퍼트 공식 파트너</span>
+      <strong>웹인스튜디오</strong>
+      <span>카페24 연동형 인플루언서 기여도 추적 · 재구매 귀속 · 수수료 정산 ERP 프로토타입</span>
+    </div>
+    <div style="color:#94a3b8;font-size:12px;">요구사항 정의서(§1~§12) 전 항목 반영 · 모든 상담은 카페24 엑스퍼트 내에서 진행</div>
+  </div>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav" id="mobile-nav">
+    <button class="nav-btn active" data-view="dashboard">대시보드</button>
+    <button class="nav-btn" data-view="influencers">인플루언서·URL</button>
+    <button class="nav-btn" data-view="simulator">재구매 귀속 시뮬레이터</button>
+    <button class="nav-btn" data-view="settlement">주문·취소·정산</button>
+    <button class="nav-btn" data-view="policy">정책·API로그</button>
+    <button class="nav-btn" data-view="portal">인플루언서 포털</button>
+  </nav>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="sb-logo">BH</div>
+        <div>
+          <h1>Attribution ERP</h1>
+          <span>Cafe24 Affiliate &amp; Repurchase</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="sb-section-label">관리자 콘솔 (§8.1)</div>
+        <nav class="sb-nav" id="desktop-nav">
+          <button class="nav-btn active" data-view="dashboard">
+            <span>1. 통합 대시보드</span>
+            <span class="nav-pill">§5.8</span>
+          </button>
+          <button class="nav-btn" data-view="influencers">
+            <span>2. 인플루언서·추적 URL</span>
+            <span class="nav-pill">§5.1-2</span>
+          </button>
+          <button class="nav-btn" data-view="simulator">
+            <span>3. 재구매 귀속 시뮬레이터</span>
+            <span class="nav-pill">핵심</span>
+          </button>
+          <button class="nav-btn" data-view="settlement">
+            <span>4. 주문·취소·정산 관리</span>
+            <span class="nav-pill">CSV</span>
+          </button>
+          <button class="nav-btn" data-view="policy">
+            <span>5. 수수료 정책·API 로그</span>
+            <span class="nav-pill">§7·9</span>
+          </button>
+        </nav>
+      </div>
+
+      <div>
+        <div class="sb-section-label">인플루언서 화면 (§8.2)</div>
+        <nav class="sb-nav">
+          <button class="nav-btn" data-view="portal">
+            <span>6. 인플루언서 전용 포털</span>
+            <span class="nav-pill">§4.3</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sb-status">
+        <div style="font-weight:700;color:#fff;margin-bottom:6px;"><span class="dot-live"></span>카페24 API 연동 정상</div>
+        <div style="color:#94a3b8;line-height:1.5;">
+          • Admin API OAuth 2.0: 활성<br/>
+          • 주문/취소 Webhook: 실시간<br/>
+          • 기본 귀속: <strong id="sb-policy-txt" style="color:#93c5fd;">최초구매고정 · 12개월</strong>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h2 id="view-title">통합 대시보드</h2>
+          <p id="view-sub">인플루언서별 유입·신규구매·재구매 귀속 매출 및 확정 수수료 현황을 실시간 집계합니다.</p>
+        </div>
+
+        <div class="role-switcher" id="role-switcher" title="권한별 화면 체험 (§4)">
+          <button class="role-btn active" data-role="admin">최고 관리자</button>
+          <button class="role-btn" data-role="operator">운영 담당자</button>
+          <button class="role-btn" data-role="influencer">인플루언서 전용 포털</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+        <section id="view-dashboard" class="view-section active">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <span class="badge b-blue">카페24 실주문 연동</span>
+              <span class="badge b-green">회원·비회원(SHA-256)·카카오·네이버 통합 추적</span>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <select id="dash-period" style="width:auto;padding:7px 12px;font-weight:700;">
+                <option value="30d">최근 30일</option>
+                <option value="90d">이번 분기 (90일)</option>
+                <option value="all">누적 전체</option>
+              </select>
+              <button class="btn btn-emerald" id="btn-dash-csv">정산 요약 CSV 다운로드</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid-4 tabular">
+            <div class="kpi-card">
+              <div class="kpi-label">전체 추적 클릭 수 <span class="badge b-slate">중복제외</span></div>
+              <div class="kpi-val" id="d-clicks">14,820</div>
+              <div class="kpi-sub">유효 클릭 14,105건 · 봇/중복 715건 차단</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">기여 주문 건수 <span class="badge b-blue" id="d-cvr">CVR 4.2%</span></div>
+              <div class="kpi-val" id="d-orders">0건</div>
+              <div class="kpi-sub" id="d-orders-split">신규 0건 · 재구매 귀속 0건</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">총매출 / 확정 매출 <span class="badge b-green">실시간</span></div>
+              <div class="kpi-val" id="d-confirmed-sales">0원</div>
+              <div class="kpi-sub" id="d-total-sales">총매출 0원 · 취소/환불 0원</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">수수료 확정 / 예정 <span class="badge b-violet">정산대기</span></div>
+              <div class="kpi-val" style="color:var(--indigo);" id="d-comm-confirmed">0원</div>
+              <div class="kpi-sub" id="d-comm-pending">예정/보류 수수료 0원</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>신규 구매 vs 귀속 재구매 매출 비중</h3>
+                  <div class="sub">최초 유입 인플루언서 고정 정책으로 재구매까지 실적이 자동 누적됩니다.</div>
+                </div>
+                <span class="badge b-green">재구매 권한 유지</span>
+              </div>
+              <div class="card-body">
+                <div class="split-bar tabular" id="split-bar">
+                  <div class="split-new" id="split-new" style="width:55%;">신규 55%</div>
+                  <div class="split-re" id="split-re" style="width:45%;">재구매 45%</div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;" class="tabular">
+                  <div style="background:var(--indigo-soft);padding:12px;border-radius:10px;">
+                    <div style="font-size:12px;font-weight:700;color:#1e40af;">신규 유입 확정 매출</div>
+                    <div style="font-size:19px;font-weight:800;color:#1d4ed8;margin-top:3px;" id="split-new-amt">0원</div>
+                  </div>
+                  <div style="background:var(--emerald-soft);padding:12px;border-radius:10px;">
+                    <div style="font-size:12px;font-weight:700;color:#065f46;">귀속 기간 내 재구매 매출</div>
+                    <div style="font-size:19px;font-weight:800;color:#059669;margin-top:3px;" id="split-re-amt">0원</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>활동 채널별 기여 매출 성과</h3>
+                  <div class="sub">유튜브·인스타그램·틱톡·블로그·카페 유입별 전환 비교</div>
+                </div>
+                <span class="badge b-slate">인앱브라우저 지원</span>
+              </div>
+              <div class="card-body" id="channel-bars"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>인플루언서별 실적 TOP 순위</h3>
+                <div class="sub">신규 매출·재구매 귀속 매출·취소차감·최종 정산 예정 수수료 실시간 집계</div>
+              </div>
+              <button class="btn btn-outline btn-xs" onclick="switchView('simulator')">재구매 귀속 직접 테스트 &rarr;</button>
+            </div>
+            <div class="card-body">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>순위</th>
+                      <th>인플루언서 ID / 활동명</th>
+                      <th>주력 채널</th>
+                      <th>수수료율</th>
+                      <th>신규 주문</th>
+                      <th>재구매 귀속</th>
+                      <th>확정 매출액</th>
+                      <th>정산 수수료</th>
+                      <th>상태</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dash-rank-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: INFLUENCERS & TRACKING URL ==================== -->
+        <section id="view-influencers" class="view-section">
+          <div class="grid-asym">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>인플루언서별 추적 URL &amp; 단축 URL 즉시 생성 (§5.2)</h3>
+                  <div class="sub">상품 상세 → 장바구니 → 카카오/네이버 로그인 → 결제까지 파라미터 무손실 유지</div>
+                </div>
+                <span class="badge b-blue">Cookie + LocalStorage + Server Session</span>
+              </div>
+              <div class="card-body">
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label>대상 인플루언서</label>
+                    <select id="url-inf"></select>
+                  </div>
+                  <div class="field">
+                    <label>게시 채널</label>
+                    <select id="url-ch">
+                      <option value="youtube">유튜브 (설명란/고정댓글)</option>
+                      <option value="instagram">인스타그램 (스토리/프로필 링크)</option>
+                      <option value="tiktok">틱톡 (프로필 바이오)</option>
+                      <option value="blog">네이버 블로그</option>
+                      <option value="cafe">네이버 카페/커뮤니티</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>캠페인 / 게시물 코드</label>
+                    <input id="url-cmp" class="input" value="winter_special_26" />
+                  </div>
+                  <div class="field">
+                    <label>연결 상품번호 (카페24)</label>
+                    <select id="url-prod">
+                      <option value="1042">[P1042] 시그니처 콜라겐 앰플 세트 (89,000원)</option>
+                      <option value="1088">[P1088] 프리미엄 장건강 프로바이오틱스 (64,000원)</option>
+                      <option value="1105">[P1105] 데일리 멀티비타민 3개월분 (120,000원)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="url-box" id="gen-full-url"></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+                  <div>
+                    <span style="font-size:12px;color:var(--muted);font-weight:700;">단축 리디렉션 URL: </span>
+                    <span class="mono" id="gen-short-url"></span>
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="btn btn-primary btn-xs" id="btn-copy-url">URL 복사</button>
+                    <button class="btn btn-emerald btn-xs" id="btn-sim-click">유효 클릭 +1 시뮬레이션</button>
+                    <button class="btn btn-outline btn-xs" id="btn-sim-bot">중복/봇 클릭 차단 테스트</button>
+                  </div>
+                </div>
+                <div style="font-size:12px;color:var(--muted);background:var(--surface-2);padding:11px 13px;border-radius:9px;border:1px solid var(--border);">
+                  <strong>인앱 브라우저 유실 방어 설계:</strong> 인스타그램·카카오톡 인앱 브라우저에서 외부 사파리/크롬으로 전환 시에도 URL 리디렉션 서버가 1st-party 세션 토큰 및 카페24 회원 연동 훅을 통해 파라미터 유실을 최소화합니다.
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>신규 인플루언서 등록 (§5.1)</h3>
+                  <div class="sub">고유 ID 자동 발급 · 개별 수수료율 및 계약기간 관리</div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label>활동명</label>
+                    <input id="new-inf-name" class="input" placeholder="예: 뷰티하은" />
+                  </div>
+                  <div class="field">
+                    <label>주력 채널</label>
+                    <select id="new-inf-ch">
+                      <option value="유튜브">유튜브</option>
+                      <option value="인스타그램">인스타그램</option>
+                      <option value="틱톡">틱톡</option>
+                      <option value="블로그">블로그</option>
+                      <option value="카페">카페</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>기본 수수료율 (%)</label>
+                    <input id="new-inf-rate" class="input tabular" type="number" value="12" min="1" max="50" />
+                  </div>
+                  <div class="field">
+                    <label>사업자 구분</label>
+                    <select id="new-inf-biz">
+                      <option value="개인(3.3%)">개인 프리랜서 (3.3%)</option>
+                      <option value="개인사업자">개인사업자</option>
+                      <option value="법인사업자">법인사업자</option>
+                    </select>
+                  </div>
+                </div>
+                <button class="btn btn-primary" style="width:100%;" id="btn-add-inf">인플루언서 등록 &amp; 고유 ID 발급</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>등록 인플루언서 마스터 목록</h3>
+                <div class="sub">상태(활동/중지/종료)별 신규 기여도 인정 여부 및 암호화 정산계좌 관리</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>고유 ID</th>
+                      <th>활동명</th>
+                      <th>채널</th>
+                      <th>계약 기간</th>
+                      <th>기본 수수료율</th>
+                      <th>사업자 구분</th>
+                      <th>정산 계좌 (암호화)</th>
+                      <th>유효 클릭</th>
+                      <th>상태</th>
+                      <th>관리</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inf-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: REPURCHASE ATTRIBUTION SIMULATOR ==================== -->
+        <section id="view-simulator" class="view-section">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>귀속 기간 &amp; 충돌 정책 실시간 설정 (§6.1 ~ §6.3)</h3>
+                <div class="sub">정책을 변경한 뒤 아래 5개 시나리오를 눌러 귀속 판정이 어떻게 달라지는지 즉시 확인하세요.</div>
+              </div>
+              <span class="badge b-blue">요구사항 정의서 §11 테스트 시나리오 반영</span>
+            </div>
+            <div class="card-body">
+              <div class="form-grid">
+                <div class="field">
+                  <label>재구매 귀속 기간</label>
+                  <select id="pol-window">
+                    <option value="90">3개월 (90일)</option>
+                    <option value="365" selected>12개월 (365일 · 권장 기본값)</option>
+                    <option value="180">6개월 (180일 · 사용자 지정)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>귀속 시작 기준일</label>
+                  <select id="pol-anchor">
+                    <option value="paid" selected>최초 결제 완료일 기준</option>
+                    <option value="confirmed">구매 확정일 기준</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>귀속 충돌 정책 (복수 인플루언서 링크 클릭 시)</label>
+                  <select id="pol-conflict">
+                    <option value="first_buyer_lock" selected>최초 구매 인플루언서 고정 (권장 기본값)</option>
+                    <option value="last_click">최종 유입 인플루언서 우선 (전환 허용)</option>
+                    <option value="first_click">최초 유입 인플루언서 우선</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-2" style="margin-bottom:16px;">
+                <div class="field">
+                  <label>테스트 고객 주문 유형 (§1.3, §5.4)</label>
+                  <select id="sim-cust-type">
+                    <option value="member">일반 회원 로그인 (cafe24 member_id)</option>
+                    <option value="kakao">카카오 소셜 로그인 (member_id 통합 매핑)</option>
+                    <option value="naver">네이버 소셜 로그인 (member_id 통합 매핑)</option>
+                    <option value="guest">비회원 주문 (연락처+성명 SHA-256 단방향 해시)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>접속 기기 / 브라우저 환경 (§7.5)</label>
+                  <select id="sim-device">
+                    <option value="insta_inapp">모바일 · 인스타그램 인앱 → 외부 브라우저</option>
+                    <option value="kakao_inapp">모바일 · 카카오톡 인앱 브라우저</option>
+                    <option value="pc_to_mo">PC 유입 클릭 → 모바일 앱/웹 재구매</option>
+                    <option value="pc_chrome">PC 웹 (Chrome)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="font-size:12.5px;font-weight:800;color:var(--ink-2);margin-bottom:8px;">원클릭 테스트 시나리오 실행 (§11 검수 항목)</div>
+              <div class="scenario-grid">
+                <button type="button" class="sc-btn" onclick="runScenario(1)">
+                  <div class="sc-num">시나리오 1</div>
+                  <div class="sc-title">최초구매 → 45일 뒤 직접방문 재구매</div>
+                  <div class="sc-desc">네이버 검색으로 재방문해도 최초 인플루언서 A 귀속</div>
+                </button>
+                <button type="button" class="sc-btn" onclick="runScenario(2)">
+                  <div class="sc-num">시나리오 2</div>
+                  <div class="sc-title">귀속 중 다른 인플루언서 B 링크 구매</div>
+                  <div class="sc-desc">충돌 정책(고정 vs 최종유입)에 따라 귀속 판정</div>
+                </button>
+                <button type="button" class="sc-btn" onclick="runScenario(3)">
+                  <div class="sc-num">시나리오 3</div>
+                  <div class="sc-title">귀속 기간 만료(370일) 후 B 링크 구매</div>
+                  <div class="sc-desc">기존 A 만료 → 신규 인플루언서 B 재귀속</div>
+                </button>
+                <button type="button" class="sc-btn" onclick="runScenario(4)">
+                  <div class="sc-num">시나리오 4</div>
+                  <div class="sc-title">최초 주문 전체 취소 후 재주문</div>
+                  <div class="sc-desc">취소된 최초 주문은 귀속 미확정 처리 (§6.3)</div>
+                </button>
+                <button type="button" class="sc-btn" onclick="runScenario(5)">
+                  <div class="sc-num">시나리오 5</div>
+                  <div class="sc-title">비회원(SHA-256) → 회원가입 통합</div>
+                  <div class="sc-desc">비회원 구매 후 가입 시 동일 고객으로 귀속 승계</div>
+                </button>
+              </div>
+
+              <div class="sim-result" id="sim-result-box">
+                <div class="sim-result-head">
+                  <div>
+                    <span class="badge b-blue" style="margin-right:8px;" id="sr-tag">시뮬레이션 대기</span>
+                    <strong id="sr-title">위 5개 시나리오 중 하나를 클릭하면 실제 귀속 판정 엔진과 주문/정산 테이블이 실시간 갱신됩니다.</strong>
+                  </div>
+                  <span class="mono" style="background:rgba(255,255,255,0.12);color:#e2e8f0;" id="sr-hash">HASH: 대기</span>
+                </div>
+                <div id="sr-summary" style="color:#cbd5e1;font-size:12.5px;">
+                  현재 적용 정책: 최초 구매 인플루언서 고정 · 귀속 기간 12개월(365일) · 시작 기준 최초 결제 완료일
+                </div>
+                <div class="sim-steps" id="sr-steps">
+                  <div class="sim-step"><strong>1. 고객 식별</strong>member_id 또는 SHA-256 해시 조회</div>
+                  <div class="sim-step"><strong>2. 기존 귀속 확인</strong>귀속 만료일 및 최초주문 유효성 검증</div>
+                  <div class="sim-step"><strong>3. 충돌 정책 판정</strong>최초구매고정 / 최종유입 규칙 적용</div>
+                  <div class="sim-step"><strong>4. 정산·감사 반영</strong>주문 귀속 확정 및 이력 로그 기록</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>고객-인플루언서 귀속 현황 테이블 (§5.4, §8.1)</h3>
+                <div class="sub">최초 구매 고객과 인플루언서의 연결 관계·만료 예정일·누적 재구매 횟수를 관리합니다.</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>고객 식별값 (비식별/ID)</th>
+                      <th>주문 유형</th>
+                      <th>귀속 인플루언서</th>
+                      <th>귀속 시작일</th>
+                      <th>만료 예정일</th>
+                      <th>재구매 건수</th>
+                      <th>귀속 상태</th>
+                    </tr>
+                  </thead>
+                  <tbody id="attr-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: ORDERS, CANCEL/REFUND & SETTLEMENT ==================== -->
+        <section id="view-settlement" class="view-section">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>주문·취소·반품·환불 연동 및 정산 관리 (§5.5 ~ §5.7, §5.9)</h3>
+                <div class="sub">전체취소(전액차감) · 부분취소(재계산) · 반품(보류) · 정산후 환불(익월 마이너스 차감) · 수동 귀속변경을 직접 테스트하세요.</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-emerald" id="btn-export-csv">정산 명세서 CSV 다운로드 (§5.7)</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+                <input id="ord-search" class="input" style="max-width:260px;" placeholder="주문번호 / 고객ID / 인플루언서 검색..." />
+                <select id="ord-status-filter" style="width:auto;">
+                  <option value="ALL">전체 정산 상태</option>
+                  <option value="정산예정">정산예정</option>
+                  <option value="구매확정대기">구매확정대기</option>
+                  <option value="정산보류">정산보류</option>
+                  <option value="정산확정">정산확정</option>
+                  <option value="지급완료">지급완료</option>
+                  <option value="취소·차감">취소·차감</option>
+                </select>
+                <select id="ord-type-filter" style="width:auto;">
+                  <option value="ALL">신규 + 재구매 전체</option>
+                  <option value="신규구매">신규구매만</option>
+                  <option value="재구매귀속">재구매귀속만</option>
+                  <option value="익월차감조정">익월차감조정</option>
+                </select>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>주문번호 / 일시</th>
+                      <th>구분</th>
+                      <th>고객식별 / 로그인</th>
+                      <th>귀속 인플루언서</th>
+                      <th>상품명 (수량)</th>
+                      <th>기준 매출액</th>
+                      <th>수수료율</th>
+                      <th>수수료 금액</th>
+                      <th>정산 상태</th>
+                      <th>예외·정산 액션</th>
+                    </tr>
+                  </thead>
+                  <tbody id="orders-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 5: COMMISSION POLICY & API / AUDIT LOGS ==================== -->
+        <section id="view-policy" class="view-section">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>수수료 산정 기준 &amp; 절사 정책 (§5.6)</h3>
+                  <div class="sub">기준 금액 5종 및 배송비·소수점 처리 방식을 실시간으로 시뮬레이션합니다.</div>
+                </div>
+                <span class="badge b-blue" id="pol-role-badge">최고 관리자 수정 가능</span>
+              </div>
+              <div class="card-body">
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label>수수료 산정 기준 금액</label>
+                    <select id="comm-basis">
+                      <option value="sale_price">상품 판매가 (100,000원)</option>
+                      <option value="discounted">상품 할인 후 금액 (90,000원)</option>
+                      <option value="after_coupon">쿠폰·적립금 차감 후 금액 (82,000원)</option>
+                      <option value="paid_ex_ship" selected>배송비 제외 실결제금액 (82,000원)</option>
+                      <option value="vat_excluded">부가세 제외 공급가액 (74,545원)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>소수점 처리 정책</label>
+                    <select id="comm-round">
+                      <option value="floor" selected>원 단위 내림 (절사)</option>
+                      <option value="round">원 단위 반올림</option>
+                      <option value="ceil">원 단위 올림</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>배송비 (3,000원) 포함 여부</label>
+                    <select id="comm-ship">
+                      <option value="exclude" selected>배송비 제외 (권장)</option>
+                      <option value="include">배송비 포함</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>정산 주기 (§5.7)</label>
+                    <select id="comm-cycle">
+                      <option value="monthly" selected>월 1회 (익월 10일 지급)</option>
+                      <option value="bimonthly">월 2회 (15일 / 말일)</option>
+                      <option value="custom">사용자 지정 기간</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div style="background:#0f172a;color:#f8fafc;border-radius:10px;padding:15px;" class="tabular">
+                  <div style="font-size:12px;color:#94a3b8;margin-bottom:6px;">샘플 주문 계산 미리보기 (수수료율 12% 적용 시)</div>
+                  <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px;">
+                    <span>산정 기준 금액</span>
+                    <strong id="pol-preview-base">82,000원</strong>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;font-size:15px;color:#34d399;font-weight:800;">
+                    <span>최종 계산 수수료</span>
+                    <span id="pol-preview-fee">9,840원</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>카페24 API · Webhook 장애 복구 &amp; 중복 차단 (§7.4, §9)</h3>
+                  <div class="sub">API 지연/장애 발생 시 누락 주문 재수집 및 중복 주문 생성 방지</div>
+                </div>
+                <button class="btn btn-primary btn-xs" id="btn-resync-api">누락 주문 1클릭 재동기화</button>
+              </div>
+              <div class="card-body">
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>발생 시각</th>
+                        <th>이벤트 유형</th>
+                        <th>대상 주문</th>
+                        <th>처리 결과</th>
+                      </tr>
+                    </thead>
+                    <tbody id="api-log-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>수동 귀속·정산 변경 감사 로그 (§5.9, §7.1)</h3>
+                <div class="sub">변경 전 값, 변경 후 값, 사유, 담당자, 처리 일시가 위변조 불가 형태로 자동 기록됩니다.</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>처리 일시</th>
+                      <th>담당자(권한)</th>
+                      <th>대상 주문/고객</th>
+                      <th>변경 전</th>
+                      <th>변경 후</th>
+                      <th>변경 사유</th>
+                    </tr>
+                  </thead>
+                  <tbody id="audit-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 6: INFLUENCER PORTAL (§8.2) ==================== -->
+        <section id="view-portal" class="view-section">
+          <div class="portal-hero">
+            <div>
+              <span class="badge" style="background:rgba(255,255,255,0.16);color:#fff;margin-bottom:8px;">인플루언서 전용 포털 (§4.3 · §8.2)</span>
+              <h2 style="font-size:20px;font-weight:800;">안녕하세요, <span id="p-name">유나뷰티TV</span> 파트너님</h2>
+              <p style="font-size:13px;color:#cbd5e1;margin-top:4px;">전용 추적 URL을 통해 유입된 고객의 최초 구매 및 12개월 재구매 실적이 실시간으로 집계됩니다.</p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <select id="portal-select-inf" style="width:auto;font-weight:700;"></select>
+              <button class="btn btn-emerald" id="btn-portal-csv">내 정산 명세서 CSV</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid-4 tabular">
+            <div class="kpi-card">
+              <div class="kpi-label">전용 URL 누적 클릭</div>
+              <div class="kpi-val" id="p-clicks">4,820</div>
+              <div class="kpi-sub">유효 유입 기준</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">신규 + 재구매 확정 매출</div>
+              <div class="kpi-val" id="p-sales">0원</div>
+              <div class="kpi-sub" id="p-split">신규 0건 · 재구매 0건</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">정산 확정 / 지급 완료</div>
+              <div class="kpi-val" style="color:var(--emerald);" id="p-confirmed">0원</div>
+              <div class="kpi-sub" id="p-rate">적용 수수료율 12%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">정산 예정 / 보류</div>
+              <div class="kpi-val" style="color:var(--amber);" id="p-pending">0원</div>
+              <div class="kpi-sub">구매확정 후 자동 정산 전환</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>내 전용 추적 URL (§8.2)</h3>
+                  <div class="sub">유튜브 설명란·인스타 프로필에 그대로 복사해 게시하세요.</div>
+                </div>
+                <button class="btn btn-primary btn-xs" id="btn-portal-copy">링크 복사</button>
+              </div>
+              <div class="card-body">
+                <div class="url-box" id="p-url"></div>
+                <div style="font-size:12px;color:var(--muted);">
+                  정산 계좌 정보: <strong id="p-bank" style="color:var(--ink);"></strong> · 사업자 구분: <strong id="p-biz" style="color:var(--ink);"></strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>내 주문·재구매 귀속 실적 내역</h3>
+                  <div class="sub">고객 개인정보는 비식별 마스킹 처리되어 안전하게 조회됩니다.</div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>주문번호</th>
+                        <th>구분</th>
+                        <th>상품명</th>
+                        <th>기준 매출</th>
+                        <th>수수료</th>
+                        <th>상태</th>
+                      </tr>
+                    </thead>
+                    <tbody id="portal-orders-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manual Attribution Modal -->
+  <div class="modal-backdrop" id="reassign-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <strong style="font-size:15px;">수동 귀속 인플루언서 변경 (§5.9 감사로그 기록)</strong>
+        <button class="btn btn-outline btn-xs" onclick="closeModal()">닫기</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size:12.5px;color:var(--muted);">대상 주문번호: <strong id="m-order-id" style="color:var(--ink);"></strong></div>
+        <div class="field">
+          <label>변경할 귀속 인플루언서</label>
+          <select id="m-inf-select"></select>
+        </div>
+        <div class="field">
+          <label>변경 사유 (필수 — 감사로그 보관)</label>
+          <input id="m-reason" class="input" placeholder="예: 인앱브라우저 쿠키 유실 확인 후 고객 증빙 기반 수동 귀속" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" onclick="closeModal()">취소</button>
+        <button class="btn btn-primary" id="btn-confirm-reassign">귀속 변경 및 감사로그 저장</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const won = n => (n < 0 ? '-' : '') + Math.abs(Math.round(n)).toLocaleString('ko-KR') + '원';
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3400);
+    }
+
+    function nowStr() {
+      const d = new Date();
+      const p = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+    }
+
+    // ---------- Core State ----------
+    let currentRole = 'admin';
+    let currentView = 'dashboard';
+    let reassignTargetId = null;
+    let orderSeq = 490;
+
+    const influencers = [
+      { id: 'INF-2601', name: '유나뷰티TV', channel: '유튜브', period: '2026-01-01 ~ 2027-12-31', rate: 12, biz: '개인사업자', bank: '국민 ***-**-****41', clicks: 5420, status: '활동' },
+      { id: 'INF-2602', name: '민지라이프', channel: '인스타그램', period: '2026-03-01 ~ 2027-02-28', rate: 10, biz: '개인(3.3%)', bank: '신한 ***-***-***82', clicks: 4180, status: '활동' },
+      { id: 'INF-2603', name: '헬스닥터준', channel: '유튜브', period: '2026-05-01 ~ 2027-04-30', rate: 15, biz: '법인사업자', bank: '우리 ****-***-**19', clicks: 2890, status: '활동' },
+      { id: 'INF-2604', name: '소담홈카페', channel: '블로그', period: '2026-02-01 ~ 2026-12-31', rate: 8, biz: '개인(3.3%)', bank: '카카오 ****-**-***07', clicks: 1510, status: '활동' },
+      { id: 'INF-2605', name: '틱톡리뷰랩', channel: '틱톡', period: '2026-06-01 ~ 2026-11-30', rate: 10, biz: '개인사업자', bank: '하나 ***-******-**5', clicks: 820, status: '중지' }
+    ];
+
+    const attributions = [
+      { custId: 'c24_m_8821', loginType: '일반회원', infId: 'INF-2601', start: '2026-09-12', expire: '2027-09-12', repurchases: 3, status: '귀속유지' },
+      { custId: 'c24_kk_4019', loginType: '카카오 소셜', infId: 'INF-2602', start: '2026-10-03', expire: '2027-10-03', repurchases: 2, status: '귀속유지' },
+      { custId: 'sha256:9f4a...82c1', loginType: '비회원(SHA-256)', infId: 'INF-2603', start: '2026-11-18', expire: '2027-11-18', repurchases: 1, status: '귀속유지' },
+      { custId: 'c24_nv_5102', loginType: '네이버 소셜', infId: 'INF-2601', start: '2025-11-20', expire: '2026-11-20', repurchases: 4, status: '기간만료' }
+    ];
+
+    const orders = [
+      { id: '20261214-000488', date: '2026-12-14 08:42', kind: '재구매귀속', custId: 'c24_m_8821', loginType: '일반회원', infId: 'INF-2601', channel: '유튜브', product: '시그니처 콜라겐 앰플 세트', qty: 2, baseAmt: 178000, rate: 12, fee: 21360, status: '정산확정' },
+      { id: '20261213-000475', date: '2026-12-13 21:15', kind: '신규구매', custId: 'c24_kk_4019', loginType: '카카오 소셜', infId: 'INF-2602', channel: '인스타그램', product: '프리미엄 장건강 프로바이오틱스', qty: 3, baseAmt: 192000, rate: 10, fee: 19200, status: '정산확정' },
+      { id: '20261213-000462', date: '2026-12-13 15:08', kind: '재구매귀속', custId: 'sha256:9f4a...82c1', loginType: '비회원(SHA-256)', infId: 'INF-2603', channel: '유튜브', product: '데일리 멀티비타민 3개월분', qty: 2, baseAmt: 240000, rate: 15, fee: 36000, status: '구매확정대기' },
+      { id: '20261212-000441', date: '2026-12-12 11:30', kind: '신규구매', custId: 'c24_nv_7731', loginType: '네이버 소셜', infId: 'INF-2601', channel: '유튜브', product: '시그니처 콜라겐 앰플 세트', qty: 1, baseAmt: 89000, rate: 12, fee: 10680, status: '지급완료' },
+      { id: '20261211-000419', date: '2026-12-11 19:22', kind: '재구매귀속', custId: 'c24_kk_4019', loginType: '카카오 소셜', infId: 'INF-2602', channel: '인스타그램', product: '시그니처 콜라겐 앰플 세트', qty: 2, baseAmt: 178000, rate: 10, fee: 17800, status: '정산예정' },
+      { id: '20261210-000398', date: '2026-12-10 14:05', kind: '신규구매', custId: 'c24_m_3319', loginType: '일반회원', infId: 'INF-2604', channel: '블로그', product: '프리미엄 장건강 프로바이오틱스', qty: 2, baseAmt: 128000, rate: 8, fee: 10240, status: '정산보류' },
+      { id: '20261209-000371', date: '2026-12-09 10:11', kind: '신규구매', custId: 'c24_m_1182', loginType: '일반회원', infId: 'INF-2605', channel: '틱톡', product: '데일리 멀티비타민 3개월분', qty: 1, baseAmt: 120000, rate: 10, fee: 0, status: '취소·차감' }
+    ];
+
+    const apiLogs = [
+      { time: '2026-12-14 09:12', type: 'Webhook 주문수신', target: '20261214-000488', result: '정상 귀속 (INF-2601 재구매)' },
+      { time: '2026-12-14 08:45', type: '중복 수신 차단', target: '20261213-000475', result: 'Idempotency Key 중복 방지 완료' },
+      { time: '2026-12-13 22:01', type: 'OAuth 토큰 갱신', target: 'Cafe24 Admin API', result: 'Access Token 자동 갱신 성공' },
+      { time: '2026-12-12 16:30', type: '일시 API 지연 재시도', target: '20261212-000441', result: '2차 백오프 재수집 성공 (누락 0건)' }
+    ];
+
+    const auditLogs = [
+      { time: '2026-12-13 18:10', actor: '최고 관리자', target: '20261213-000462', before: '귀속 대기(비회원)', after: 'INF-2603 (SHA-256 매칭)', reason: '동일 연락처 해시 재구매 자동 검증 확정' },
+      { time: '2026-12-10 14:20', actor: '운영 담당자', target: '20261210-000398', before: '구매확정대기', after: '정산보류', reason: '고객 반품 접수(회수 진행중) 자동 보류 전환' }
+    ];
+
+    const getInf = id => influencers.find(i => i.id === id) || { id, name: id, channel: '-', rate: 10, bank: '-', biz: '-' };
+
+    // ---------- View Switching ----------
+    const viewMeta = {
+      dashboard: ['통합 대시보드 (§5.8)', '인플루언서별 유입·신규구매·재구매 귀속 매출 및 확정 수수료 현황을 실시간 집계합니다.'],
+      influencers: ['인플루언서 & 추적 URL 관리 (§5.1~5.2)', '고유 추적 URL·단축 URL 생성 및 인플루언서별 계약·수수료율을 관리합니다.'],
+      simulator: ['최초구매 → 재구매 귀속 시뮬레이터 (§5.4, §6, §11)', '회원·비회원(SHA-256)·소셜 로그인 및 귀속 기간·충돌 정책을 실시간 검증합니다.'],
+      settlement: ['주문·취소·반품·환불 & 정산 관리 (§5.5~5.7)', '전체/부분취소, 반품 보류, 정산 후 환불 익월차감, 수동귀속 변경 및 정산 명세서 CSV를 지원합니다.'],
+      policy: ['수수료 정책 & 카페24 API·감사 로그 (§5.6, §7, §9)', '기준금액 5종·절사 정책, 누락주문 재동기화, 수동변경 감사로그를 관리합니다.'],
+      portal: ['인플루언서 전용 포털 (§4.3, §8.2)', '인플루언서가 본인 전용 URL, 실적, 정산 예정·확정 금액 및 명세서를 직접 조회하는 화면입니다.']
+    };
+
+    window.switchView = function(view) {
+      currentView = view;
+      document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === 'view-' + view));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+      document.getElementById('view-title').textContent = viewMeta[view][0];
+      document.getElementById('view-sub').textContent = viewMeta[view][1];
+      renderAll();
+    };
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.view === 'portal') {
+          setRole('influencer', false);
+        } else if (currentRole === 'influencer') {
+          setRole('admin', false);
+        }
+        switchView(btn.dataset.view);
+      });
+    });
+
+    function setRole(role, autoNav = true) {
+      currentRole = role;
+      document.querySelectorAll('.role-btn').forEach(b => b.classList.toggle('active', b.dataset.role === role));
+      const badge = document.getElementById('pol-role-badge');
+      if (role === 'admin') {
+        badge.className = 'badge b-blue';
+        badge.textContent = '최고 관리자 (전체 권한)';
+      } else if (role === 'operator') {
+        badge.className = 'badge b-amber';
+        badge.textContent = '운영 담당자 (정책 변경 제한)';
+      }
+      if (autoNav) {
+        if (role === 'influencer') switchView('portal');
+        else if (currentView === 'portal') switchView('dashboard');
+      }
+      renderAll();
+    }
+
+    document.querySelectorAll('.role-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setRole(btn.dataset.role, true);
+        const label = btn.textContent;
+        showToast(`[권한 전환] '${label}' 화면으로 전환되었습니다.`);
+      });
+    });
+
+    // ---------- Rendering Functions ----------
+    function statusBadge(st) {
+      const map = {
+        '정산확정': 'b-green',
+        '지급완료': 'b-blue',
+        '정산예정': 'b-violet',
+        '구매확정대기': 'b-slate',
+        '정산보류': 'b-amber',
+        '취소·차감': 'b-red',
+        '귀속유지': 'b-green',
+        '기간만료': 'b-slate',
+        '귀속미확정': 'b-red',
+        '활동': 'b-green',
+        '중지': 'b-amber',
+        '종료': 'b-slate'
+      };
+      return `<span class="badge ${map[st] || 'b-slate'}">${st}</span>`;
+    }
+
+    function renderDashboard() {
+      const mult = document.getElementById('dash-period').value === '90d' ? 2.6 : document.getElementById('dash-period').value === 'all' ? 4.2 : 1;
+      const totalClicks = Math.round(influencers.reduce((s, i) => s + i.clicks, 0) * mult);
+      const validOrders = orders.filter(o => o.kind !== '익월차감조정');
+      const newOrders = validOrders.filter(o => o.kind === '신규구매');
+      const reOrders = validOrders.filter(o => o.kind === '재구매귀속');
+
+      const totalSales = validOrders.reduce((s, o) => s + Math.max(0, o.baseAmt), 0);
+      const canceledSales = orders.filter(o => o.status === '취소·차감').reduce((s, o) => s + Math.abs(o.baseAmt), 0);
+      const confirmedSales = orders.filter(o => ['정산확정', '지급완료'].includes(o.status)).reduce((s, o) => s + o.baseAmt, 0);
+      const commConfirmed = orders.filter(o => ['정산확정', '지급완료', '취소·차감'].includes(o.status)).reduce((s, o) => s + o.fee, 0);
+      const commPending = orders.filter(o => ['정산예정', '구매확정대기', '정산보류'].includes(o.status)).reduce((s, o) => s + o.fee, 0);
+
+      document.getElementById('d-clicks').textContent = totalClicks.toLocaleString('ko-KR');
+      document.getElementById('d-orders').textContent = `${validOrders.length}건`;
+      document.getElementById('d-orders-split').textContent = `신규 ${newOrders.length}건 · 재구매 귀속 ${reOrders.length}건`;
+      document.getElementById('d-confirmed-sales').textContent = won(confirmedSales);
+      document.getElementById('d-total-sales').textContent = `총매출 ${won(totalSales)} · 취소/환불 ${won(canceledSales)}`;
+      document.getElementById('d-comm-confirmed').textContent = won(commConfirmed);
+      document.getElementById('d-comm-pending').textContent = `예정/보류 수수료 ${won(commPending)}`;
+
+      const newAmt = newOrders.filter(o => o.status !== '취소·차감').reduce((s, o) => s + o.baseAmt, 0);
+      const reAmt = reOrders.filter(o => o.status !== '취소·차감').reduce((s, o) => s + o.baseAmt, 0);
+      const sumAmt = Math.max(1, newAmt + reAmt);
+      const newPct = Math.round((newAmt / sumAmt) * 100);
+      const rePct = 100 - newPct;
+      document.getElementById('split-new').style.width = newPct + '%';
+      document.getElementById('split-new').textContent = `신규 ${newPct}%`;
+      document.getElementById('split-re').style.width = rePct + '%';
+      document.getElementById('split-re').textContent = `재구매 ${rePct}%`;
+      document.getElementById('split-new-amt').textContent = won(newAmt);
+      document.getElementById('split-re-amt').textContent = won(reAmt);
+
+      // Channel bars
+      const chMap = { '유튜브': 0, '인스타그램': 0, '블로그': 0, '틱톡': 0 };
+      orders.forEach(o => {
+        if (o.status !== '취소·차감' && o.baseAmt > 0) {
+          chMap[o.channel] = (chMap[o.channel] || 0) + o.baseAmt;
+        }
+      });
+      const maxCh = Math.max(1, ...Object.values(chMap));
+      const chColors = { '유튜브': '#dc2626', '인스타그램': '#7c3aed', '블로그': '#059669', '틱톡': '#0f172a' };
+      document.getElementById('channel-bars').innerHTML = Object.entries(chMap).map(([ch, amt]) => `
+        <div class="bar-row tabular">
+          <div class="bar-label">${ch}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.max(6, Math.round(amt/maxCh*100))}%;background:${chColors[ch]||'#2563eb'};"></div></div>
+          <div class="bar-val">${won(amt)}</div>
+        </div>
+      `).join('');
+
+      // Influencer rank table
+      const ranked = influencers.map(inf => {
+        const my = orders.filter(o => o.infId === inf.id);
+        const nCnt = my.filter(o => o.kind === '신규구매' && o.status !== '취소·차감').length;
+        const rCnt = my.filter(o => o.kind === '재구매귀속' && o.status !== '취소·차감').length;
+        const sales = my.filter(o => o.status !== '취소·차감').reduce((s, o) => s + o.baseAmt, 0);
+        const fee = my.reduce((s, o) => s + o.fee, 0);
+        return { ...inf, nCnt, rCnt, sales, fee };
+      }).sort((a, b) => b.sales - a.sales);
+
+      document.getElementById('dash-rank-tbody').innerHTML = ranked.map((r, idx) => `
+        <tr class="tabular">
+          <td><strong>#${idx + 1}</strong></td>
+          <td><span class="mono">${r.id}</span> <strong>${r.name}</strong></td>
+          <td>${r.channel}</td>
+          <td>${r.rate}%</td>
+          <td>${r.nCnt}건</td>
+          <td><strong style="color:var(--emerald);">${r.rCnt}건</strong></td>
+          <td><strong>${won(r.sales)}</strong></td>
+          <td style="color:var(--indigo);font-weight:800;">${won(r.fee)}</td>
+          <td>${statusBadge(r.status)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderInfluencers() {
+      const urlSel = document.getElementById('url-inf');
+      const curVal = urlSel.value || influencers[0].id;
+      urlSel.innerHTML = influencers.map(i => `<option value="${i.id}" ${i.id===curVal?'selected':''}>${i.id} · ${i.name} (${i.rate}%)</option>`).join('');
+
+      const pSel = document.getElementById('portal-select-inf');
+      const pVal = pSel.value || influencers[0].id;
+      pSel.innerHTML = influencers.map(i => `<option value="${i.id}" ${i.id===pVal?'selected':''}>${i.name} (${i.id})</option>`).join('');
+
+      updateGeneratedUrl();
+
+      document.getElementById('inf-tbody').innerHTML = influencers.map((inf, idx) => `
+        <tr class="tabular">
+          <td><span class="mono">${inf.id}</span></td>
+          <td><strong>${inf.name}</strong></td>
+          <td>${inf.channel}</td>
+          <td style="font-size:12px;color:var(--muted);">${inf.period}</td>
+          <td><strong>${inf.rate}%</strong></td>
+          <td>${inf.biz}</td>
+          <td style="font-size:12px;">${inf.bank}</td>
+          <td>${inf.clicks.toLocaleString('ko-KR')}</td>
+          <td>${statusBadge(inf.status)}</td>
+          <td>
+            <button class="btn btn-outline btn-xs" onclick="toggleInfStatus(${idx})">${inf.status === '활동' ? '중지 전환' : '활동 재개'}</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    window.toggleInfStatus = function(idx) {
+      if (currentRole === 'operator') {
+        showToast('운영 담당자 권한은 인플루언서 상태 변경이 제한됩니다. (최고 관리자 전용)');
+        return;
+      }
+      const inf = influencers[idx];
+      const before = inf.status;
+      inf.status = inf.status === '활동' ? '중지' : '활동';
+      auditLogs.unshift({
+        time: nowStr(),
+        actor: '최고 관리자',
+        target: `${inf.id} (${inf.name})`,
+        before,
+        after: inf.status,
+        reason: '인플루언서 활동 상태 수동 전환'
+      });
+      renderAll();
+      showToast(`${inf.name} 상태가 '${inf.status}'로 변경되었습니다.`);
+    };
+
+    function updateGeneratedUrl() {
+      const infId = document.getElementById('url-inf').value || 'INF-2601';
+      const ch = document.getElementById('url-ch').value;
+      const cmp = (document.getElementById('url-cmp').value || 'camp').trim();
+      const prod = document.getElementById('url-prod').value;
+      const full = `https://sample-mall.cafe24.com/product/detail.html?product_no=${prod}&ref=${infId}&ch=${ch}&cmp=${encodeURIComponent(cmp)}`;
+      const shortCode = (infId.slice(-2) + ch.slice(0,2) + prod.slice(-2)).toLowerCase();
+      document.getElementById('gen-full-url').textContent = full;
+      document.getElementById('gen-short-url').textContent = `https://bh.kr/r/${shortCode}`;
+    }
+
+    ['url-inf', 'url-ch', 'url-cmp', 'url-prod'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateGeneratedUrl);
+      document.getElementById(id).addEventListener('change', updateGeneratedUrl);
+    });
+
+    document.getElementById('btn-copy-url').addEventListener('click', () => {
+      const txt = document.getElementById('gen-full-url').textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      showToast('추적 URL이 클립보드에 복사되었습니다.');
+    });
+
+    document.getElementById('btn-sim-click').addEventListener('click', () => {
+      const inf = getInf(document.getElementById('url-inf').value);
+      inf.clicks += 1;
+      renderAll();
+      showToast(`[유효 클릭 기록] ${inf.name} 추적 URL 클릭 +1 (현재 ${inf.clicks.toLocaleString()}회)`);
+    });
+
+    document.getElementById('btn-sim-bot').addEventListener('click', () => {
+      showToast('[중복/비정상 클릭 차단] 동일 세션 3초 내 반복 클릭을 필터링해 실적 오염을 방지했습니다.');
+    });
+
+    document.getElementById('btn-add-inf').addEventListener('click', () => {
+      if (currentRole === 'operator') {
+        showToast('운영 담당자 권한은 신규 인플루언서 등록이 제한됩니다.');
+        return;
+      }
+      const name = (document.getElementById('new-inf-name').value || '').trim();
+      if (!name) { showToast('인플루언서 활동명을 입력해 주세요.'); return; }
+      const ch = document.getElementById('new-inf-ch').value;
+      const rate = Math.max(1, Math.min(50, Number(document.getElementById('new-inf-rate').value || 10)));
+      const biz = document.getElementById('new-inf-biz').value;
+      const newId = `INF-260${influencers.length + 1}`;
+      influencers.unshift({
+        id: newId,
+        name,
+        channel: ch,
+        period: '2026-12-14 ~ 2027-12-13',
+        rate,
+        biz,
+        bank: '등록대기 (암호화)',
+        clicks: 0,
+        status: '활동'
+      });
+      document.getElementById('new-inf-name').value = '';
+      auditLogs.unshift({
+        time: nowStr(),
+        actor: '최고 관리자',
+        target: `${newId} (${name})`,
+        before: '-',
+        after: `신규등록 (${rate}%)`,
+        reason: '인플루언서 신규 계약 등록'
+      });
+      renderAll();
+      showToast(`${name} (${newId}, 수수료 ${rate}%) 등록 완료! 추적 URL을 바로 생성할 수 있습니다.`);
+    });
+
+    // ---------- Simulator (§11 Scenarios) ----------
+    function updateSidebarPolicyText() {
+      const days = document.getElementById('pol-window').value;
+      const pol = document.getElementById('pol-conflict').value;
+      const polName = pol === 'first_buyer_lock' ? '최초구매고정' : pol === 'last_click' ? '최종유입우선' : '최초유입우선';
+      const mon = days === '90' ? '3개월' : days === '180' ? '6개월' : '12개월';
+      document.getElementById('sb-policy-txt').textContent = `${polName} · ${mon}`;
+    }
+    ['pol-window', 'pol-anchor', 'pol-conflict'].forEach(id => {
+      document.getElementById(id).addEventListener('change', updateSidebarPolicyText);
+    });
+
+    window.runScenario = function(num) {
+      const days = Number(document.getElementById('pol-window').value);
+      const anchor = document.getElementById('pol-anchor').value === 'paid' ? '최초 결제 완료일' : '구매 확정일';
+      const conflict = document.getElementById('pol-conflict').value;
+      const custType = document.getElementById('sim-cust-type').value;
+      const device = document.getElementById('sim-device').value;
+
+      const loginLabel = { member: '일반회원', kakao: '카카오 소셜', naver: '네이버 소셜', guest: '비회원(SHA-256)' }[custType];
+      const custKey = custType === 'guest' ? 'sha256:4b8e...91d0' : custType === 'kakao' ? 'c24_kk_9042' : custType === 'naver' ? 'c24_nv_6128' : 'c24_m_8821';
+      const devLabel = { insta_inapp: '인스타 인앱→외부', kakao_inapp: '카카오톡 인앱', pc_to_mo: 'PC→모바일 교차', pc_chrome: 'PC Chrome' }[device];
+
+      let tag = '', title = '', summary = '', steps = [];
+      const newOrdId = `20261214-000${++orderSeq}`;
+
+      if (num === 1) {
+        tag = '재구매 귀속 성공';
+        title = `45일 경과 후 네이버 검색 직접 재구매 → 최초 인플루언서 '유나뷰티TV(INF-2601)' 귀속 확정!`;
+        summary = `귀속 기간(${days}일, ${anchor} 기준) 내 재방문 주문으로 판정되어 외부 링크 없이도 기존 귀속 인플루언서에게 수수료가 지급됩니다.`;
+        steps = [
+          ['1. 고객 식별', `${custKey} (${loginLabel} · ${devLabel})`],
+          ['2. 기존 귀속 조회', `INF-2601 귀속 활성 (경과 45일 / 한도 ${days}일)`],
+          ['3. 유입 경로 분석', '네이버 검색 직접방문 (추적 파라미터 없음)'],
+          ['4. 최종 판정', 'INF-2601 재구매 귀속 확정 (+10,680원)']
+        ];
+        orders.unshift({
+          id: newOrdId, date: nowStr(), kind: '재구매귀속', custId: custKey, loginType: loginLabel,
+          infId: 'INF-2601', channel: '유튜브', product: '시그니처 콜라겐 앰플 세트', qty: 1,
+          baseAmt: 89000, rate: 12, fee: 10680, status: '정산예정'
+        });
+        const ex = attributions.find(a => a.custId === 'c24_m_8821');
+        if (ex) ex.repurchases += 1;
+      } else if (num === 2) {
+        const winner = conflict === 'last_click' ? 'INF-2602' : 'INF-2601';
+        const winnerName = getInf(winner).name;
+        tag = conflict === 'last_click' ? '최종유입 전환' : '기존 귀속 보호';
+        title = `귀속 기간 중 다른 인플루언서(민지라이프) 링크 클릭 구매 → '${winnerName}(${winner})' 귀속 판정!`;
+        summary = conflict === 'last_click'
+          ? `현재 충돌 정책이 [최종 유입 우선]이므로 신규 클릭한 민지라이프(INF-2602)로 귀속이 전환되었습니다.`
+          : `현재 충돌 정책이 [최초 구매 인플루언서 고정]이므로 귀속 기간 내 타 링크 클릭에도 기존 유나뷰티TV(INF-2601) 권한이 보호됩니다.`;
+        steps = [
+          ['1. 고객 식별', `${custKey} (${loginLabel})`],
+          ['2. 충돌 감지', '기존 INF-2601 활성 중 INF-2602 링크 유입'],
+          ['3. 정책 적용', conflict === 'last_click' ? '최종 유입 우선 규칙 적용' : '최초 구매 고정 규칙 적용 (권장)'],
+          ['4. 최종 판정', `${winner} (${winnerName}) 귀속 확정`]
+        ];
+        orders.unshift({
+          id: newOrdId, date: nowStr(), kind: '재구매귀속', custId: custKey, loginType: loginLabel,
+          infId: winner, channel: getInf(winner).channel, product: '프리미엄 장건강 프로바이오틱스', qty: 2,
+          baseAmt: 128000, rate: getInf(winner).rate, fee: Math.floor(128000 * getInf(winner).rate / 100), status: '정산예정'
+        });
+      } else if (num === 3) {
+        tag = '만료 후 신규 귀속';
+        title = `귀속 기간 만료(370일 경과) 후 '민지라이프(INF-2602)' 링크 구매 → 신규 귀속 생성!`;
+        summary = `기존 INF-2601 귀속 기간(${days}일)이 만료되어 이전 관계를 종료 처리하고, 새로운 추적 링크의 인플루언서 B에게 신규 귀속을 부여했습니다.`;
+        steps = [
+          ['1. 고객 식별', 'c24_nv_5102 (네이버 소셜)'],
+          ['2. 만료 판정', `기존 INF-2601 경과 370일 > ${days}일 (만료)`],
+          ['3. 신규 링크 확인', 'INF-2602 인스타그램 추적 URL 유효'],
+          ['4. 최종 판정', 'INF-2602 신규 귀속 생성 및 이력 저장']
+        ];
+        attributions.unshift({
+          custId: 'c24_nv_5102', loginType: '네이버 소셜', infId: 'INF-2602',
+          start: '2026-12-14', expire: '2027-12-14', repurchases: 0, status: '귀속유지'
+        });
+        orders.unshift({
+          id: newOrdId, date: nowStr(), kind: '신규구매', custId: 'c24_nv_5102', loginType: '네이버 소셜',
+          infId: 'INF-2602', channel: '인스타그램', product: '데일리 멀티비타민 3개월분', qty: 1,
+          baseAmt: 120000, rate: 10, fee: 12000, status: '정산예정'
+        });
+      } else if (num === 4) {
+        tag = '취소 → 귀속 미확정';
+        title = `최초 주문 전체 취소 발생 → 귀속 관계 미확정 및 수수료 0원 자동 처리 (§6.3)`;
+        summary = `최초 유입 주문이 결제 취소되면 해당 고객의 귀속 관계를 확정하지 않아 허위/취소 건에 대한 부당 귀속을 원천 차단합니다.`;
+        steps = [
+          ['1. Webhook 수신', `주문 ${newOrdId} 전체 취소 이벤트 수신`],
+          ['2. 최초주문 검증', '확정된 선행 구매 이력 없음 확인'],
+          ['3. 귀속 롤백', '고객 귀속 상태 → [귀속미확정] 전환'],
+          ['4. 수수료 처리', '예정 수수료 전액 취소 (0원)']
+        ];
+        attributions.unshift({
+          custId: 'c24_m_9904', loginType: loginLabel, infId: 'INF-2603',
+          start: '2026-12-14', expire: '-', repurchases: 0, status: '귀속미확정'
+        });
+        orders.unshift({
+          id: newOrdId, date: nowStr(), kind: '신규구매', custId: 'c24_m_9904', loginType: loginLabel,
+          infId: 'INF-2603', channel: '유튜브', product: '시그니처 콜라겐 앰플 세트', qty: 1,
+          baseAmt: 89000, rate: 15, fee: 0, status: '취소·차감'
+        });
+      } else if (num === 5) {
+        tag = '비회원→회원 통합';
+        title = `비회원(SHA-256 해시) 최초구매 후 회원가입 재구매 → 동일 고객 귀속 자동 승계!`;
+        summary = `비회원 최초 주문 시 연락처+성명 단방향 SHA-256 해시를 안전 저장하고, 추후 회원가입/소셜로그인 시 동일 해시 매칭으로 '헬스닥터준(INF-2603)' 귀속을 승계합니다.`;
+        steps = [
+          ['1. 해시 매칭', 'sha256:9f4a...82c1 == 신규회원 c24_m_7015'],
+          ['2. 개인정보 보호', '원문 미저장 · 단방향 해시 비교 완료'],
+          ['3. 귀속 통합', '비회원 귀속(INF-2603) → 회원 계정 병합'],
+          ['4. 최종 판정', 'INF-2603 재구매 귀속 확정 (+18,000원)']
+        ];
+        attributions.unshift({
+          custId: 'c24_m_7015 (←비회원통합)', loginType: '비회원→회원 통합', infId: 'INF-2603',
+          start: '2026-11-18', expire: '2027-11-18', repurchases: 2, status: '귀속유지'
+        });
+        orders.unshift({
+          id: newOrdId, date: nowStr(), kind: '재구매귀속', custId: 'c24_m_7015', loginType: '비회원→회원 통합',
+          infId: 'INF-2603', channel: '유튜브', product: '데일리 멀티비타민 3개월분', qty: 1,
+          baseAmt: 120000, rate: 15, fee: 18000, status: '정산예정'
+        });
+      }
+
+      document.getElementById('sr-tag').textContent = tag;
+      document.getElementById('sr-title').textContent = title;
+      document.getElementById('sr-hash').textContent = `ORDER: ${newOrdId}`;
+      document.getElementById('sr-summary').textContent = summary;
+      document.getElementById('sr-steps').innerHTML = steps.map(([k, v]) => `<div class="sim-step"><strong>${k}</strong>${v}</div>`).join('');
+
+      auditLogs.unshift({
+        time: nowStr(),
+        actor: '귀속 엔진(자동)',
+        target: newOrdId,
+        before: '신규 이벤트',
+        after: tag,
+        reason: title
+      });
+
+      renderAll();
+      showToast(`[시나리오 ${num} 실행 완료] 주문·정산 테이블 및 대시보드에 실시간 반영되었습니다.`);
+    };
+
+    function renderAttributions() {
+      document.getElementById('attr-tbody').innerHTML = attributions.map(a => `
+        <tr class="tabular">
+          <td><span class="mono">${a.custId}</span></td>
+          <td>${a.loginType}</td>
+          <td><strong>${getInf(a.infId).name}</strong> <span style="color:var(--muted);font-size:11.5px;">(${a.infId})</span></td>
+          <td>${a.start}</td>
+          <td>${a.expire}</td>
+          <td><strong>${a.repurchases}회</strong></td>
+          <td>${statusBadge(a.status)}</td>
+        </tr>
+      `).join('');
+    }
+
+    // ---------- Orders & Settlement ----------
+    function renderOrders() {
+      const q = (document.getElementById('ord-search').value || '').trim().toLowerCase();
+      const stFilter = document.getElementById('ord-status-filter').value;
+      const typeFilter = document.getElementById('ord-type-filter').value;
+
+      const filtered = orders.filter(o => {
+        if (stFilter !== 'ALL' && o.status !== stFilter) return false;
+        if (typeFilter !== 'ALL' && o.kind !== typeFilter) return false;
+        if (q) {
+          const hay = `${o.id} ${o.custId} ${o.infId} ${getInf(o.infId).name} ${o.product}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('orders-tbody').innerHTML = filtered.map(o => {
+        const idx = orders.indexOf(o);
+        const kindBadge = o.kind === '재구매귀속'
+          ? '<span class="badge b-green">재구매귀속</span>'
+          : o.kind === '익월차감조정'
+          ? '<span class="badge b-red">익월차감</span>'
+          : '<span class="badge b-blue">신규구매</span>';
+
+        return `
+          <tr class="tabular">
+            <td><strong>${o.id}</strong><div style="font-size:11px;color:var(--muted);">${o.date}</div></td>
+            <td>${kindBadge}</td>
+            <td><span class="mono">${o.custId}</span><div style="font-size:11px;color:var(--muted);">${o.loginType}</div></td>
+            <td><strong>${getInf(o.infId).name}</strong> <span style="font-size:11px;color:var(--muted);">(${o.infId})</span></td>
+            <td>${o.product} <span style="color:var(--muted);">×${o.qty}</span></td>
+            <td style="${o.baseAmt < 0 ? 'color:var(--rose);font-weight:700;' : ''}">${won(o.baseAmt)}</td>
+            <td>${o.rate}%</td>
+            <td style="font-weight:800;color:${o.fee < 0 ? 'var(--rose)' : 'var(--indigo)'};">${won(o.fee)}</td>
+            <td>${statusBadge(o.status)}</td>
+            <td>
+              <div style="display:flex;gap:4px;flex-wrap:nowrap;">
+                ${o.status !== '취소·차감' && o.kind !== '익월차감조정' ? `
+                  <button class="btn btn-outline btn-xs" onclick="orderAction(${idx}, 'partial')">부분취소</button>
+                  <button class="btn btn-outline btn-xs" onclick="orderAction(${idx}, 'return')">반품보류</button>
+                  <button class="btn btn-outline btn-xs" onclick="orderAction(${idx}, 'cancel')">전체취소</button>
+                  <button class="btn btn-outline btn-xs" onclick="orderAction(${idx}, 'post_refund')">정산후환불</button>
+                  <button class="btn btn-outline btn-xs" onclick="openReassign(${idx})">수동귀속</button>
+                ` : '<span style="font-size:11.5px;color:var(--muted);">조정완료</span>'}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    ['ord-search', 'ord-status-filter', 'ord-type-filter'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderOrders);
+      document.getElementById(id).addEventListener('change', renderOrders);
+    });
+
+    window.orderAction = function(idx, action) {
+      const o = orders[idx];
+      const actor = currentRole === 'admin' ? '최고 관리자' : '운영 담당자';
+      if (action === 'cancel') {
+        const prev = `${won(o.fee)} (${o.status})`;
+        o.fee = 0;
+        o.status = '취소·차감';
+        auditLogs.unshift({ time: nowStr(), actor, target: o.id, before: prev, after: '0원 (취소·차감)', reason: '주문 전체 취소 — 수수료 전액 차감 (§3.3)' });
+        showToast(`[전체취소 반영] ${o.id} 주문의 수수료가 전액 취소(0원) 처리되었습니다.`);
+      } else if (action === 'partial') {
+        const prevAmt = o.baseAmt;
+        const newAmt = Math.round(o.baseAmt * 0.7);
+        const newFee = Math.floor(newAmt * o.rate / 100);
+        auditLogs.unshift({ time: nowStr(), actor, target: o.id, before: `매출 ${won(prevAmt)} / 수수료 ${won(o.fee)}`, after: `매출 ${won(newAmt)} / 수수료 ${won(newFee)}`, reason: '부분 취소(30%) — 실확정매출 기준 수수료 재계산 (§3.3)' });
+        o.baseAmt = newAmt;
+        o.fee = newFee;
+        showToast(`[부분취소 재계산] ${o.id} 실확정 매출 ${won(newAmt)} 기준 수수료 ${won(newFee)}으로 재계산 완료!`);
+      } else if (action === 'return') {
+        const prev = o.status;
+        o.status = '정산보류';
+        auditLogs.unshift({ time: nowStr(), actor, target: o.id, before: prev, after: '정산보류', reason: '반품 처리 중 — 정산 보류 전환 (§3.3)' });
+        showToast(`[반품 보류] ${o.id} 건이 정산 보류 상태로 전환되었습니다.`);
+      } else if (action === 'post_refund') {
+        const adjId = `${o.id}-ADJ`;
+        orders.unshift({
+          id: adjId, date: nowStr(), kind: '익월차감조정', custId: o.custId, loginType: o.loginType,
+          infId: o.infId, channel: o.channel, product: `[정산후 환불 익월차감] ${o.product}`, qty: o.qty,
+          baseAmt: -Math.abs(o.baseAmt), rate: o.rate, fee: -Math.abs(o.fee), status: '취소·차감'
+        });
+        auditLogs.unshift({ time: nowStr(), actor, target: adjId, before: `지급/확정 ${won(o.fee)}`, after: `익월 차감 ${won(-Math.abs(o.fee))}`, reason: '정산 확정 후 환불 발생 — 익월 정산 차감 조정 행 생성 (§3.3)' });
+        showToast(`[정산 후 환불 처리] 익월 정산 차감 조정 내역(${won(-Math.abs(o.fee))})이 생성되었습니다.`);
+      }
+      renderAll();
+    };
+
+    window.openReassign = function(idx) {
+      reassignTargetId = idx;
+      const o = orders[idx];
+      document.getElementById('m-order-id').textContent = `${o.id} (현재: ${getInf(o.infId).name})`;
+      document.getElementById('m-inf-select').innerHTML = influencers.map(i => `<option value="${i.id}" ${i.id===o.infId?'selected':''}>${i.id} · ${i.name} (${i.rate}%)</option>`).join('');
+      document.getElementById('m-reason').value = '';
+      document.getElementById('reassign-modal').classList.add('open');
+    };
+
+    window.closeModal = function() {
+      document.getElementById('reassign-modal').classList.remove('open');
+    };
+
+    document.getElementById('btn-confirm-reassign').addEventListener('click', () => {
+      if (reassignTargetId === null) return;
+      const reason = (document.getElementById('m-reason').value || '').trim();
+      if (!reason) { showToast('감사로그 기록을 위해 변경 사유를 입력해 주세요.'); return; }
+      const o = orders[reassignTargetId];
+      const newInf = getInf(document.getElementById('m-inf-select').value);
+      const prevInf = getInf(o.infId);
+      o.infId = newInf.id;
+      o.channel = newInf.channel;
+      o.rate = newInf.rate;
+      if (o.status !== '취소·차감') o.fee = Math.floor(o.baseAmt * newInf.rate / 100);
+      auditLogs.unshift({
+        time: nowStr(),
+        actor: currentRole === 'admin' ? '최고 관리자' : '운영 담당자',
+        target: o.id,
+        before: `${prevInf.name} (${prevInf.id})`,
+        after: `${newInf.name} (${newInf.id})`,
+        reason
+      });
+      closeModal();
+      renderAll();
+      showToast(`[수동 귀속 완료] ${o.id} → ${newInf.name} 변경 및 감사로그 저장 완료!`);
+    });
+
+    // ---------- CSV Export (§5.7 ALL 10 FIELDS) ----------
+    function downloadSettlementCsv(filterInfId = null) {
+      const target = filterInfId ? orders.filter(o => o.infId === filterInfId) : orders;
+      const headers = ['정산대상기간', '주문번호', '주문및결제일', '구분', '인플루언서ID', '인플루언서명', '상품명', '수량', '기준매출액', '수수료율(%)', '수수료금액', '정산상태'];
+      const rows = target.map(o => [
+        '2026-12-01~2026-12-31',
+        o.id,
+        o.date,
+        o.kind,
+        o.infId,
+        getInf(o.infId).name,
+        `"${o.product.replace(/"/g, '""')}"`,
+        o.qty,
+        o.baseAmt,
+        o.rate,
+        o.fee,
+        o.status
+      ]);
+      const csv = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filterInfId ? `settlement_${filterInfId}_202612.csv` : 'cafe24_influencer_settlement_202612.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('엑셀 호환 UTF-8 정산 명세서 CSV 파일이 다운로드되었습니다.');
+    }
+
+    document.getElementById('btn-export-csv').addEventListener('click', () => downloadSettlementCsv(null));
+    document.getElementById('btn-dash-csv').addEventListener('click', () => downloadSettlementCsv(null));
+
+    // ---------- Policy & API Logs ----------
+    function updateCommissionPreview() {
+      const basisVal = { sale_price: 100000, discounted: 90000, after_coupon: 82000, paid_ex_ship: 82000, vat_excluded: 74545.45 }[document.getElementById('comm-basis').value];
+      const ship = document.getElementById('comm-ship').value === 'include' ? 3000 : 0;
+      const base = basisVal + ship;
+      const rawFee = base * 0.12;
+      const roundMode = document.getElementById('comm-round').value;
+      const fee = roundMode === 'floor' ? Math.floor(rawFee) : roundMode === 'ceil' ? Math.ceil(rawFee) : Math.round(rawFee);
+      document.getElementById('pol-preview-base').textContent = won(base);
+      document.getElementById('pol-preview-fee').textContent = won(fee);
+    }
+    ['comm-basis', 'comm-round', 'comm-ship', 'comm-cycle'].forEach(id => {
+      document.getElementById(id).addEventListener('change', updateCommissionPreview);
+    });
+
+    document.getElementById('btn-resync-api').addEventListener('click', () => {
+      const syncId = `20261214-000${++orderSeq}`;
+      apiLogs.unshift({ time: nowStr(), type: '수동 누락주문 재동기화', target: syncId, result: '누락 1건 복구 완료 · 기존 7건 중복 차단' });
+      orders.unshift({
+        id: syncId, date: nowStr(), kind: '재구매귀속', custId: 'c24_m_8821', loginType: '일반회원',
+        infId: 'INF-2601', channel: '유튜브', product: '프리미엄 장건강 프로바이오틱스', qty: 1,
+        baseAmt: 64000, rate: 12, fee: 7680, status: '정산예정'
+      });
+      renderAll();
+      showToast(`[재동기화 완료] 카페24 API 배치 재수집으로 누락 주문 ${syncId} 1건을 복구했습니다. (중복 생성 0건)`);
+    });
+
+    function renderLogs() {
+      document.getElementById('api-log-tbody').innerHTML = apiLogs.map(l => `
+        <tr class="tabular">
+          <td style="font-size:12px;color:var(--muted);">${l.time}</td>
+          <td><strong>${l.type}</strong></td>
+          <td><span class="mono">${l.target}</span></td>
+          <td style="color:var(--emerald);font-weight:600;">${l.result}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('audit-tbody').innerHTML = auditLogs.map(l => `
+        <tr class="tabular">
+          <td style="font-size:12px;color:var(--muted);">${l.time}</td>
+          <td><span class="badge b-slate">${l.actor}</span></td>
+          <td><span class="mono">${l.target}</span></td>
+          <td style="color:var(--muted);">${l.before}</td>
+          <td style="font-weight:700;color:var(--indigo);">${l.after}</td>
+          <td>${l.reason}</td>
+        </tr>
+      `).join('');
+    }
+
+    // ---------- Influencer Portal (§8.2) ----------
+    function renderPortal() {
+      const infId = document.getElementById('portal-select-inf').value || influencers[0].id;
+      const inf = getInf(infId);
+      const my = orders.filter(o => o.infId === infId);
+      const sales = my.filter(o => o.status !== '취소·차감').reduce((s, o) => s + o.baseAmt, 0);
+      const confirmed = my.filter(o => ['정산확정', '지급완료', '취소·차감'].includes(o.status)).reduce((s, o) => s + o.fee, 0);
+      const pending = my.filter(o => ['정산예정', '구매확정대기', '정산보류'].includes(o.status)).reduce((s, o) => s + o.fee, 0);
+      const nCnt = my.filter(o => o.kind === '신규구매' && o.status !== '취소·차감').length;
+      const rCnt = my.filter(o => o.kind === '재구매귀속' && o.status !== '취소·차감').length;
+
+      document.getElementById('p-name').textContent = inf.name;
+      document.getElementById('p-clicks').textContent = inf.clicks.toLocaleString('ko-KR');
+      document.getElementById('p-sales').textContent = won(sales);
+      document.getElementById('p-split').textContent = `신규 ${nCnt}건 · 재구매 귀속 ${rCnt}건`;
+      document.getElementById('p-confirmed').textContent = won(confirmed);
+      document.getElementById('p-rate').textContent = `적용 기본 수수료율 ${inf.rate}%`;
+      document.getElementById('p-pending').textContent = won(pending);
+      document.getElementById('p-url').textContent = `https://sample-mall.cafe24.com/?ref=${inf.id}&ch=${encodeURIComponent(inf.channel)}`;
+      document.getElementById('p-bank').textContent = inf.bank;
+      document.getElementById('p-biz').textContent = inf.biz;
+
+      document.getElementById('portal-orders-tbody').innerHTML = my.map(o => `
+        <tr class="tabular">
+          <td><strong>${o.id}</strong></td>
+          <td>${o.kind === '재구매귀속' ? '<span class="badge b-green">재구매귀속</span>' : '<span class="badge b-blue">' + o.kind + '</span>'}</td>
+          <td>${o.product}</td>
+          <td>${won(o.baseAmt)}</td>
+          <td style="font-weight:800;color:var(--indigo);">${won(o.fee)}</td>
+          <td>${statusBadge(o.status)}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--muted);">집계된 주문이 없습니다.</td></tr>';
+    }
+
+    document.getElementById('portal-select-inf').addEventListener('change', renderPortal);
+    document.getElementById('btn-portal-copy').addEventListener('click', () => {
+      const url = document.getElementById('p-url').textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+      showToast('내 전용 추적 URL이 클립보드에 복사되었습니다.');
+    });
+    document.getElementById('btn-portal-csv').addEventListener('click', () => {
+      downloadSettlementCsv(document.getElementById('portal-select-inf').value || influencers[0].id);
+    });
+    document.getElementById('dash-period').addEventListener('change', renderDashboard);
+
+    function renderAll() {
+      renderDashboard();
+      renderInfluencers();
+      renderAttributions();
+      renderOrders();
+      renderLogs();
+      renderPortal();
+      updateCommissionPreview();
+      updateSidebarPolicyText();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
