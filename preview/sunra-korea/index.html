@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>선라코리아 SUNRA KOREA | 전기오토바이 플래그십 쇼룸</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0D11;
+      --surface: #131720;
+      --surface-hi: #1A202C;
+      --ink: #F2F5FA;
+      --muted: #A1AEBE;
+      --accent: #E85D2A;
+      --accent-soft: rgba(232, 93, 42, 0.16);
+      --line: rgba(242, 245, 250, 0.11);
+      --font-sans: 'Pretendard Variable', -apple-system, sans-serif;
+      --font-display: 'Space Grotesk', 'Pretendard Variable', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--font-sans); font-size: 16px; line-height: 1.72;
+      letter-spacing: 0.005em; word-break: keep-all; overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--accent); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11, 13, 17, 0.88); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 74px; gap: 20px;
+    }
+    .brand { display: flex; align-items: baseline; gap: 10px; }
+    .brand-en { font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: 0.06em; }
+    .brand-kr { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    nav { display: flex; gap: 28px; font-size: 14.5px; font-weight: 600; color: var(--muted); }
+    nav a:hover { color: #fff; }
+    .nav-btn {
+      background: var(--accent); color: #fff; border: none; border-radius: 6px;
+      padding: 10px 18px; font-size: 14px; font-weight: 600;
+    }
+
+    /* Flagship Metallic Stage Hero */
+    .hero {
+      padding: 68px 0 60px; border-bottom: 1px solid var(--line);
+      background: radial-gradient(70% 60% at 75% 35%, rgba(232, 93, 42, 0.14) 0%, rgba(11, 13, 17, 0) 70%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 44px; align-items: center; }
+    h1 {
+      font-family: var(--font-display); font-size: clamp(34px, 4.4vw, 54px);
+      line-height: 1.14; letter-spacing: -0.025em; margin: 0 0 18px; text-wrap: balance;
+    }
+    .hero-lead { color: var(--muted); font-size: 16.5px; max-width: 50ch; margin: 0 0 28px; }
+    .model-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .m-tab {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--line);
+      padding: 9px 16px; border-radius: 6px; font-family: var(--font-display);
+      font-size: 13.5px; font-weight: 600; transition: all .18s;
+    }
+    .m-tab.active { background: #fff; color: var(--bg); border-color: #fff; }
+
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-fire {
+      background: var(--accent); color: #fff; border: none; border-radius: 8px;
+      padding: 13px 24px; font-size: 15px; font-weight: 600;
+    }
+    .btn-wire {
+      background: transparent; color: #fff; border: 1px solid var(--line); border-radius: 8px;
+      padding: 13px 22px; font-size: 15px; font-weight: 600;
+    }
+    .btn-wire:hover { border-color: #fff; }
+
+    /* 3D Render Showcase Pedestal */
+    .stage-box {
+      background: linear-gradient(160deg, #171D28 0%, #0D1017 100%);
+      border: 1px solid var(--line); border-radius: 16px; padding: 28px;
+      position: relative; overflow: hidden;
+    }
+    .stage-top {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;
+    }
+    .stage-model { font-family: var(--font-display); font-size: 26px; font-weight: 700; }
+    .stage-class { font-family: var(--font-mono); font-size: 12px; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 4px; }
+    .stage-canvas {
+      height: 230px; border-radius: 12px;
+      background: radial-gradient(ellipse at 50% 78%, rgba(232,93,42,0.22) 0%, rgba(255,255,255,0.03) 48%, transparent 72%), #0A0C10;
+      border: 1px solid rgba(255,255,255,0.07);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      margin-bottom: 22px; padding: 16px;
+    }
+    .spec-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    }
+    .spec-box {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--line);
+      border-radius: 10px; padding: 14px 12px;
+    }
+    .spec-num { font-family: var(--font-display); font-size: 21px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+    .spec-lbl { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+    /* Sections */
+    section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+    h2 {
+      font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 36px);
+      margin: 0 0 10px; letter-spacing: -0.02em; line-height: 1.25;
+    }
+    .sec-lead { color: var(--muted); max-width: 60ch; margin: 0 0 36px; font-size: 15.5px; }
+
+    /* Subsidy Calculator */
+    .calc-panel {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 32px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center;
+    }
+    .calc-group { margin-bottom: 18px; }
+    .calc-group label { display: block; font-size: 13.5px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+    .calc-group select {
+      width: 100%; background: var(--bg); color: #fff; border: 1px solid var(--line);
+      border-radius: 8px; padding: 12px 14px; font-size: 15px; font-family: inherit;
+    }
+    .price-summary {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 24px;
+    }
+    .p-line { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
+    .p-final { display: flex; justify-content: space-between; align-items: baseline; padding-top: 16px; }
+    .p-final strong { font-family: var(--font-display); font-size: 30px; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+    /* Sub-Lineup: E-Bike Section */
+    .ebike-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .ebike-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 26px; display: flex; justify-content: space-between; gap: 20px; align-items: center;
+    }
+    .ebike-spec { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+
+    /* Dealer & Test Ride Inquiry */
+    .inq-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 36px; align-items: start; }
+    .inq-form {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px;
+    }
+    .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .f-col { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .f-col label { font-size: 13.5px; font-weight: 600; color: var(--muted); }
+    .f-col input, .f-col select {
+      background: var(--bg); color: #fff; border: 1px solid var(--line);
+      border-radius: 8px; padding: 11px 13px; font-size: 15px; font-family: inherit;
+    }
+    .toast {
+      margin-top: 14px; padding: 13px 15px; border-radius: 8px;
+      background: var(--accent-soft); color: #FFB79D; font-size: 14px; font-weight: 600; display: none;
+    }
+
+    footer { padding: 38px 0; font-size: 13.5px; color: var(--muted); }
+    .foot-wrap { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .calc-panel, .ebike-grid, .inq-grid { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 16px; }
+      .spec-grid { grid-template-columns: repeat(2, 1fr); }
+      .f-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-en">SUNRA</span>
+        <span class="brand-kr">주식회사 선라코리아</span>
+      </a>
+      <nav>
+        <a href="#flagship">전기오토바이</a>
+        <a href="#subsidy">정부보조금 계산</a>
+        <a href="#ebike">전기자전거</a>
+        <a href="#inquiry">시승 · 대리점 문의</a>
+      </nav>
+      <button class="nav-btn" onclick="document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})">시승 · 구매 상담</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="flagship">
+      <div class="container hero-grid">
+        <div>
+          <h1>도심을 지배하는 차세대 전기오토바이 플래그십</h1>
+          <p class="hero-lead">
+            주식회사 선라코리아의 전기오토바이 주력 전환을 위한 하이엔드 다크·메탈릭 쇼룸 시안입니다. 보유하신 3D 제품 렌더링 에셋을 전면에 배치하고 핵심 주행 스펙과 정부 보조금 실구매가를 즉각 전달합니다.
+          </p>
+          <div class="model-tabs" role="tablist">
+            <button class="m-tab active" onclick="pickModel('rs7000', this)">RS-7000 플래그십</button>
+            <button class="m-tab" onclick="pickModel('robos', this)">ROBO-S 퍼포먼스</button>
+            <button class="m-tab" onclick="pickModel('hawk', this)">HAWK-LI 도심형</button>
+          </div>
+          <div class="cta-row">
+            <a href="#subsidy" class="btn-fire">보조금 적용 실구매가 계산</a>
+            <a href="#inquiry" class="btn-wire">전국 대리점 · 시승 신청</a>
+          </div>
+        </div>
+
+        <div class="stage-box">
+          <div class="stage-top">
+            <div class="stage-model" id="stName">SUNRA RS-7000</div>
+            <div class="stage-class" id="stClass">HIGH-SPEED E-MOTO</div>
+          </div>
+          <div class="stage-canvas">
+            <svg width="260" height="124" viewBox="0 0 260 124" fill="none" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="3D 제품 렌더링 배치 슬롯">
+              <circle cx="58" cy="88" r="26" stroke="#94A3B8" stroke-width="3"/>
+              <circle cx="58" cy="88" r="10" stroke="#E85D2A" stroke-width="2"/>
+              <circle cx="202" cy="88" r="26" stroke="#94A3B8" stroke-width="3"/>
+              <circle cx="202" cy="88" r="10" stroke="#E85D2A" stroke-width="2"/>
+              <path d="M58 88 L108 54 L168 54 L202 88"/>
+              <path d="M96 44 L146 44 L178 28 L194 34" stroke="#E85D2A" stroke-width="2.6"/>
+              <path d="M108 54 L126 88 L168 54"/>
+              <path d="M174 28 L188 88"/>
+            </svg>
+            <div class="mono" style="font-size:12px; color:var(--muted); margin-top:8px;" id="stHint">3D RENDERING ASSET STAGE · RS-7000 METALLIC GRAPHITE</div>
+          </div>
+          <div class="spec-grid">
+            <div class="spec-box"><div class="spec-num" id="spTop">95 km/h</div><div class="spec-lbl">최고속도</div></div>
+            <div class="spec-box"><div class="spec-num" id="spRange">135 km</div><div class="spec-lbl">1회 충전 주행</div></div>
+            <div class="spec-box"><div class="spec-num" id="spMotor">5,000 W</div><div class="spec-lbl">정격·피크 출력</div></div>
+            <div class="spec-box"><div class="spec-num" id="spBat">Dual 72V</div><div class="spec-lbl">탈착식 리튬팩</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="subsidy">
+      <div class="container">
+        <h2>2026 전기이륜차 정부보조금 실구매가 시뮬레이터</h2>
+        <p class="sec-lead">모델과 구매 유형(일반·배달·소상공인)을 선택하면 예상 보조금 차감 후 자부담 금액을 즉시 산출합니다.</p>
+        <div class="calc-panel">
+          <div>
+            <div class="calc-group">
+              <label for="calcModel">주력 전기오토바이 모델</label>
+              <select id="calcModel" onchange="calcSubsidy()">
+                <option value="4490000|1950000">RS-7000 플래그십 (권장소비자가 449만 원)</option>
+                <option value="3790000|1750000">ROBO-S 퍼포먼스 (권장소비자가 379만 원)</option>
+                <option value="2890000|1400000">HAWK-LI 도심형 (권장소비자가 289만 원)</option>
+              </select>
+            </div>
+            <div class="calc-group">
+              <label for="calcType">구매자 보조금 우대 유형</label>
+              <select id="calcType" onchange="calcSubsidy()">
+                <option value="1.0">일반 개인 구매 (국비+지방비 기본 지원)</option>
+                <option value="1.1">배달용 · 소상공인 추가 지원 (+10% 국비 가산)</option>
+                <option value="1.2">기존 내연기관 이륜차 폐차 전환 (+20만 원 추가)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="price-summary">
+            <div class="p-line"><span>차량 권장소비자가</span><span class="mono" id="pMsrp">4,490,000원</span></div>
+            <div class="p-line"><span>예상 정부·지자체 보조금</span><span class="mono" style="color:#7DD3A8;" id="pSub">-1,950,000원</span></div>
+            <div class="p-final">
+              <span style="font-weight:700;">예상 실구매가</span>
+              <strong id="pNet">2,540,000원</strong>
+            </div>
+            <p style="font-size:12px; color:var(--muted); margin:10px 0 0;">* 지자체별 공고 단가에 따라 최종 보조금은 달라질 수 있으며, 상담 시 대리점이 서류 대행을 지원합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ebike">
+      <div class="container">
+        <h2>전기자전거 서브 라인업 (E-Bike Collection)</h2>
+        <p class="sec-lead">전기오토바이 주력 포지셔닝을 유지하면서, 출퇴근·레저 수요를 위한 전기자전거 라인업을 정돈된 서브 섹션으로 연결합니다.</p>
+        <div class="ebike-grid">
+          <article class="ebike-card">
+            <div>
+              <h3 style="margin:0 0 6px; font-size:20px;">SUNRA URBAN-F20 폴딩 E-Bike</h3>
+              <p style="margin:0; font-size:14.5px; color:var(--muted);">차량 트렁크 적재가 가능한 경량 알루미늄 폴딩 프레임과 PAS 5단계 주행 지원</p>
+              <div class="ebike-spec">350W BRUSHLESS · 48V 15Ah · MAX 90km PAS</div>
+            </div>
+            <a href="#inquiry" class="btn-wire" style="flex-shrink:0; padding:10px 16px; font-size:13.5px;">상세 문의</a>
+          </article>
+          <article class="ebike-card">
+            <div>
+              <h3 style="margin:0 0 6px; font-size:20px;">SUNRA FAT-X 올터레인 E-Bike</h3>
+              <p style="margin:0; font-size:14.5px; color:var(--muted);">20×4.0 광폭 팻타이어와 유압 디스크 브레이크로 도심·비포장 겸용 안정 주행</p>
+              <div class="ebike-spec">500W HIGH-TORQUE · 48V 20Ah · DUAL SUSPENSION</div>
+            </div>
+            <a href="#inquiry" class="btn-wire" style="flex-shrink:0; padding:10px 16px; font-size:13.5px;">상세 문의</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="inquiry" style="border-bottom:none;">
+      <div class="container inq-grid">
+        <div>
+          <h2>시승 예약 및 전국 대리점 개설 문의</h2>
+          <p class="sec-lead">개인 구매·보조금 대행 상담부터 법인 B2B 납품·지역 대리점 파트너십까지 담당 팀이 신속히 안내합니다.</p>
+          <div style="border-top:1px solid var(--line); padding-top:18px; font-size:14.5px; color:var(--muted);">
+            <div style="margin-bottom:8px;"><strong style="color:#fff;">3D 렌더링 최적화</strong> — 고해상도 WebP·지연 로딩으로 모바일에서도 즉시 렌더링</div>
+            <div><strong style="color:#fff;">보조금 서류 원스톱</strong> — 신청서·전입 확인·출고 등록까지 대리점 연동 UX</div>
+          </div>
+        </div>
+
+        <form class="inq-form" id="sunraForm">
+          <div class="f-row">
+            <div class="f-col"><label for="sName">성함 / 업체명</label><input id="sName" type="text" placeholder="홍길동" required /></div>
+            <div class="f-col"><label for="sTel">연락처</label><input id="sTel" type="tel" placeholder="010-0000-0000" required /></div>
+          </div>
+          <div class="f-row">
+            <div class="f-col">
+              <label for="sType">문의 구분</label>
+              <select id="sType">
+                <option>전기오토바이 구매 · 보조금 상담</option>
+                <option>시승 체험 예약</option>
+                <option>법인 B2B / 배달 대량 도입</option>
+                <option>지역 대리점 개설 문의</option>
+              </select>
+            </div>
+            <div class="f-col">
+              <label for="sModel">관심 모델</label>
+              <select id="sModel">
+                <option>RS-7000 플래그십</option>
+                <option>ROBO-S 퍼포먼스</option>
+                <option>HAWK-LI 도심형</option>
+                <option>전기자전거 (URBAN-F20 / FAT-X)</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-fire" style="width:100%;">시승 · 구매 상담 접수하기</button>
+          <div class="toast" id="sunraToast"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-wrap">
+      <div><strong style="color:#fff;">주식회사 선라코리아 (SUNRA KOREA)</strong> · 전기오토바이 주력 전환 메인 리뉴얼 전용 시안</div>
+      <div class="mono" style="font-size:12.5px;">CRAFTED BY WEBINSTUDIO · IMWEB READY</div>
+    </div>
+  </footer>
+
+  <script>
+    const MODELS = {
+      rs7000: { name:'SUNRA RS-7000', cls:'HIGH-SPEED E-MOTO', hint:'3D RENDERING ASSET STAGE · RS-7000 METALLIC GRAPHITE', top:'95 km/h', rng:'135 km', mot:'5,000 W', bat:'Dual 72V' },
+      robos:  { name:'SUNRA ROBO-S',  cls:'URBAN PERFORMANCE', hint:'3D RENDERING ASSET STAGE · ROBO-S TITANIUM SILVER',  top:'80 km/h', rng:'115 km', mot:'3,000 W', bat:'Dual 72V' },
+      hawk:   { name:'SUNRA HAWK-LI', cls:'COMMUTER COMPACT',  hint:'3D RENDERING ASSET STAGE · HAWK-LI MATTE OBSIDIAN', top:'55 km/h', rng:'85 km',  mot:'1,800 W', bat:'60V 20Ah' }
+    };
+    function pickModel(k, btn) {
+      document.querySelectorAll('.m-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const m = MODELS[k];
+      document.getElementById('stName').textContent = m.name;
+      document.getElementById('stClass').textContent = m.cls;
+      document.getElementById('stHint').textContent = m.hint;
+      document.getElementById('spTop').textContent = m.top;
+      document.getElementById('spRange').textContent = m.rng;
+      document.getElementById('spMotor').textContent = m.mot;
+      document.getElementById('spBat').textContent = m.bat;
+    }
+    function calcSubsidy() {
+      const [msrp, baseSub] = document.getElementById('calcModel').value.split('|').map(Number);
+      const mult = Number(document.getElementById('calcType').value);
+      const sub = mult === 1.2 ? baseSub + 200000 : Math.round(baseSub * mult);
+      const net = Math.max(0, msrp - sub);
+      document.getElementById('pMsrp').textContent = msrp.toLocaleString() + '원';
+      document.getElementById('pSub').textContent = '-' + sub.toLocaleString() + '원';
+      document.getElementById('pNet').textContent = net.toLocaleString() + '원';
+    }
+    calcSubsidy();
+    document.getElementById('sunraForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nm = document.getElementById('sName').value.trim();
+      const mdl = document.getElementById('sModel').value;
+      const t = document.getElementById('sunraToast');
+      t.style.display = 'block';
+      t.textContent = `[접수 완료] ${nm}님의 ${mdl} 상담 요청이 접수되었습니다. 가까운 공식 대리점에서 순차 연락드립니다.`;
+    });
+  </script>
+</body>
+</html>

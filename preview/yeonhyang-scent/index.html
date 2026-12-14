@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>연향 YEONHYANG | SCENT OF KOREA, IN YOUR SPACE</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --hanji: #F5EFE6;
+      --hanji-deep: #EAE0D0;
+      --surface: #FBF8F3;
+      --pine: #4A3728;
+      --sumi: #1C1917;
+      --muted: #655B51;
+      --brass: #8A7152;
+      --line: #DED4C5;
+      --font-sans: 'Pretendard Variable', -apple-system, sans-serif;
+      --font-serif-kr: 'Noto Serif KR', Georgia, serif;
+      --font-serif-en: 'Cormorant Garamond', Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--hanji); color: var(--sumi);
+      font-family: var(--font-sans); font-size: 16px; line-height: 1.72;
+      word-break: keep-all; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--pine); color: var(--hanji); }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Authored Signature Moment: Hanok Hanji & Wooden Lattice Sliding Doors */
+    .hanok-gate {
+      position: fixed; inset: 0; z-index: 100;
+      display: grid; grid-template-columns: 1fr 1fr;
+      pointer-events: none;
+    }
+    .hanok-gate.opening .door-left { transform: translateX(-104%); }
+    .hanok-gate.opening .door-right { transform: translateX(104%); }
+    .hanok-gate.closed { pointer-events: auto; }
+    .door {
+      position: relative;
+      background:
+        linear-gradient(90deg, transparent 24%, rgba(74,55,40,0.22) 24%, rgba(74,55,40,0.22) 25.4%, transparent 25.4%, transparent 49%, rgba(74,55,40,0.22) 49%, rgba(74,55,40,0.22) 50.4%, transparent 50.4%, transparent 74%, rgba(74,55,40,0.22) 74%, rgba(74,55,40,0.22) 75.4%, transparent 75.4%),
+        linear-gradient(180deg, transparent 19%, rgba(74,55,40,0.20) 19%, rgba(74,55,40,0.20) 20.2%, transparent 20.2%, transparent 39%, rgba(74,55,40,0.20) 39%, rgba(74,55,40,0.20) 40.2%, transparent 40.2%, transparent 59%, rgba(74,55,40,0.20) 59%, rgba(74,55,40,0.20) 60.2%, transparent 60.2%, transparent 79%, rgba(74,55,40,0.20) 79%, rgba(74,55,40,0.20) 80.2%, transparent 80.2%),
+        #F3EBDD;
+      border-top: 14px solid var(--pine);
+      border-bottom: 14px solid var(--pine);
+      transition: transform 1.45s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: inset 0 0 60px rgba(74,55,40,0.14);
+    }
+    .door-left { border-left: 14px solid var(--pine); border-right: 7px solid var(--pine); }
+    .door-right { border-right: 14px solid var(--pine); border-left: 7px solid var(--pine); }
+    .gate-seal {
+      position: fixed; inset: 0; z-index: 101;
+      display: grid; place-items: center; pointer-events: none;
+      transition: opacity 0.8s ease;
+    }
+    .gate-seal.hide { opacity: 0; }
+    .seal-inner {
+      background: rgba(245, 239, 230, 0.92); border: 1px solid var(--pine);
+      padding: 22px 34px; text-align: center;
+    }
+    .seal-kr { font-family: var(--font-serif-kr); font-size: 30px; letter-spacing: 0.22em; color: var(--sumi); }
+    .seal-en { font-family: var(--font-serif-en); font-size: 13px; letter-spacing: 0.28em; color: var(--brass); margin-top: 4px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(245, 239, 230, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 76px; gap: 16px;
+    }
+    .logo { display: flex; align-items: baseline; gap: 10px; }
+    .logo-kr { font-family: var(--font-serif-kr); font-size: 22px; font-weight: 600; letter-spacing: 0.14em; }
+    .logo-en { font-family: var(--font-serif-en); font-size: 13px; letter-spacing: 0.22em; color: var(--brass); }
+    nav { display: flex; gap: 30px; font-size: 14.5px; font-weight: 500; color: var(--muted); }
+    nav a:hover { color: var(--sumi); }
+    .replay-btn {
+      background: transparent; border: 1px solid var(--pine); color: var(--pine);
+      padding: 8px 15px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      transition: all .2s;
+    }
+    .replay-btn:hover { background: var(--pine); color: var(--hanji); }
+
+    /* Hero Story */
+    .hero {
+      padding: 88px 0 80px; border-bottom: 1px solid var(--line);
+      text-align: center;
+    }
+    .hero-en {
+      font-family: var(--font-serif-en); font-size: clamp(36px, 5.6vw, 70px);
+      font-weight: 500; letter-spacing: 0.04em; line-height: 1.08;
+      margin: 0 auto 20px; max-width: 18ch; text-wrap: balance; color: var(--sumi);
+    }
+    .hero-kr {
+      font-family: var(--font-serif-kr); font-size: clamp(18px, 2.2vw, 24px);
+      font-weight: 500; color: var(--pine); margin: 0 0 18px;
+    }
+    .hero-desc {
+      max-width: 52ch; margin: 0 auto 36px; color: var(--muted); font-size: 15.5px; text-wrap: pretty;
+    }
+    .hero-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn-sumi {
+      background: var(--sumi); color: var(--hanji); border: 1px solid var(--sumi);
+      padding: 13px 28px; font-size: 14.5px; font-weight: 600; letter-spacing: 0.04em;
+    }
+    .btn-sumi:hover { background: var(--pine); border-color: var(--pine); }
+    .btn-hanji {
+      background: var(--surface); color: var(--sumi); border: 1px solid var(--line);
+      padding: 13px 26px; font-size: 14.5px; font-weight: 600;
+    }
+
+    /* Scent Explorer */
+    section { padding: 78px 0; border-bottom: 1px solid var(--line); }
+    h2 {
+      font-family: var(--font-serif-kr); font-size: clamp(24px, 3vw, 34px);
+      font-weight: 600; margin: 0 0 10px; letter-spacing: -0.02em;
+    }
+    .sec-lead { color: var(--muted); max-width: 58ch; margin: 0 0 36px; }
+
+    .scent-layout { display: grid; grid-template-columns: 320px 1fr; gap: 36px; align-items: start; }
+    .scent-list { display: flex; flex-direction: column; gap: 10px; }
+    .scent-tab {
+      text-align: left; background: var(--surface); border: 1px solid var(--line);
+      padding: 18px 20px; transition: all .2s;
+    }
+    .scent-tab:hover { border-color: var(--pine); }
+    .scent-tab.active { background: var(--pine); color: var(--hanji); border-color: var(--pine); }
+    .st-en { font-family: var(--font-serif-en); font-size: 13px; letter-spacing: 0.14em; color: var(--brass); }
+    .scent-tab.active .st-en { color: #D7C2A3; }
+    .st-kr { font-family: var(--font-serif-kr); font-size: 18px; font-weight: 600; margin-top: 2px; }
+
+    .scent-stage {
+      background: var(--surface); border: 1px solid var(--line); padding: 36px;
+      display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px; align-items: center;
+    }
+    .bottle-frame {
+      aspect-ratio: 4 / 5; border: 1px solid var(--line);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 24px; transition: background .35s ease;
+    }
+    .note-row {
+      padding: 12px 0; border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; gap: 16px; font-size: 14.5px;
+    }
+    .note-k { font-family: var(--font-serif-en); font-size: 15px; font-weight: 600; color: var(--brass); min-width: 72px; }
+    .format-bar { display: flex; gap: 10px; margin: 20px 0; flex-wrap: wrap; }
+    .fmt-btn {
+      border: 1px solid var(--line); background: var(--hanji); color: var(--sumi);
+      padding: 8px 16px; font-size: 13.5px; font-weight: 600;
+    }
+    .fmt-btn.active { background: var(--sumi); color: var(--hanji); border-color: var(--sumi); }
+
+    /* Story Three Pillars */
+    .story-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .story-col { padding-top: 18px; border-top: 1px solid var(--pine); }
+    .story-col h3 { font-family: var(--font-serif-kr); font-size: 19px; margin: 0 0 10px; }
+    .story-col p { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+    .bag-toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+      background: var(--sumi); color: var(--hanji); padding: 13px 24px;
+      font-size: 14px; font-weight: 500; z-index: 60; display: none;
+    }
+
+    footer { padding: 42px 0; font-size: 13.5px; color: var(--muted); }
+    .foot-wrap { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+
+    @media (max-width: 940px) {
+      .scent-layout, .scent-stage, .story-grid { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 16px; }
+      .hero { padding: 54px 0 48px; }
+      .scent-stage { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hanok Hanji Sliding Door Intro -->
+  <div class="hanok-gate closed" id="hanokGate" aria-hidden="true">
+    <div class="door door-left"></div>
+    <div class="door door-right"></div>
+  </div>
+  <div class="gate-seal" id="gateSeal" aria-hidden="true">
+    <div class="seal-inner">
+      <div class="seal-kr">연 향</div>
+      <div class="seal-en">YEONHYANG</div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="logo">
+        <span class="logo-kr">연향</span>
+        <span class="logo-en">YEONHYANG</span>
+      </a>
+      <nav>
+        <a href="#scents">시그니처 조향</a>
+        <a href="#story">한옥의 숨결</a>
+      </nav>
+      <button class="replay-btn" onclick="replayGate()">한지문 인트로 다시 보기</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero-en">SCENT OF KOREA, IN YOUR SPACE</h1>
+        <div class="hero-kr">한지문을 열면 스며드는 한국적 여백의 향기</div>
+        <p class="hero-desc">
+          비 갠 한옥 처마 아래의 편백과 젖은 흙내음, 서재의 묵향, 이른 봄 백매화의 고요함을 현대적인 공간 디퓨저와 오 드 퍼퓸으로 빚었습니다.
+        </p>
+        <div class="hero-actions">
+          <a href="#scents" class="btn-sumi">4가지 시그니처 향 시향하기</a>
+          <button class="btn-hanji" onclick="replayGate()">한옥 한지문 열림 다시 체험</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="scents">
+      <div class="container">
+        <h2>시그니처 조향 아카이브 · 시향 노트</h2>
+        <p class="sec-lead">향을 선택해 탑·미들·베이스 노트와 어울리는 공간, 제품 형태(디퓨저·오 드 퍼퓸)를 확인해 보세요.</p>
+
+        <div class="scent-layout">
+          <div class="scent-list" role="tablist">
+            <button class="scent-tab active" onclick="pickScent(0, this)">
+              <div class="st-en">NO. 01 · SOSEO</div>
+              <div class="st-kr">소서 · 비 갠 소나무 숲</div>
+            </button>
+            <button class="scent-tab" onclick="pickScent(1, this)">
+              <div class="st-en">NO. 02 · UGOK</div>
+              <div class="st-kr">우곡 · 처마 아래 젖은 편백</div>
+            </button>
+            <button class="scent-tab" onclick="pickScent(2, this)">
+              <div class="st-en">NO. 03 · MUNBANG</div>
+              <div class="st-kr">문방 · 고요한 한지와 묵향</div>
+            </button>
+            <button class="scent-tab" onclick="pickScent(3, this)">
+              <div class="st-en">NO. 04 · SEOLMAE</div>
+              <div class="st-kr">설매 · 눈 속의 백매화 뜰</div>
+            </button>
+          </div>
+
+          <div class="scent-stage" id="scentStage"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="story" style="border-bottom:none;">
+      <div class="container">
+        <h2>한옥의 정취를 머금은 세 가지 약속</h2>
+        <p class="sec-lead">브랜드 인트로부터 상세 시향 노트, 선물 포장 및 간편결제까지 아임웹 기반으로 매끄럽게 연결됩니다.</p>
+        <div class="story-grid">
+          <article class="story-col">
+            <h3>한지 격자문 커스텀 인트로</h3>
+            <p>페이지 진입 시 한옥 창호지 문이 좌우로 부드럽게 열리며 브랜드 로고와 슬로건이 드러나는 시그니처 인터랙션을 구현합니다.</p>
+          </article>
+          <article class="story-col">
+            <h3>한국적 소재에서 추출한 조향</h3>
+            <p>제주 삼나무, 남해 유자, 지리산 편백 등 국내 자연 원료에서 영감을 얻은 안정적인 부향률과 깨끗한 발향 지속력을 제공합니다.</p>
+          </article>
+          <article class="story-col">
+            <h3>한지 보자기 선물 패키징</h3>
+            <p>결제 단계에서 전통 한지 포장 및 맞춤 메시지 카드 옵션을 선택할 수 있어 집들이·기념일 선물 전환율을 극대화합니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="bag-toast" id="bagToast"></div>
+
+  <footer>
+    <div class="container foot-wrap">
+      <div><strong style="color:var(--sumi);">연향 YEONHYANG</strong> · 한옥 한지문 인트로 &amp; 에디토리얼 향수·디퓨저 브랜드몰 전용 시안</div>
+      <div style="font-family:var(--font-serif-en); font-size:14px; letter-spacing:0.12em;">CRAFTED BY WEBINSTUDIO</div>
+    </div>
+  </footer>
+
+  <script>
+    function openGate() {
+      const gate = document.getElementById('hanokGate');
+      const seal = document.getElementById('gateSeal');
+      setTimeout(() => { seal.classList.add('hide'); }, 450);
+      setTimeout(() => {
+        gate.classList.add('opening');
+        gate.classList.remove('closed');
+      }, 650);
+    }
+    function replayGate() {
+      const gate = document.getElementById('hanokGate');
+      const seal = document.getElementById('gateSeal');
+      gate.classList.remove('opening');
+      gate.classList.add('closed');
+      seal.classList.remove('hide');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(openGate, 400);
+    }
+    window.addEventListener('load', openGate);
+
+    const SCENTS = [
+      { no:'NO. 01 · SOSEO', kr:'소서 · 비 갠 소나무 숲', desc:'새벽 안개가 걷히는 고택 뒤뜰, 솔잎 사이로 스며드는 청량한 바람과 마른 삼나무의 온기를 담았습니다.', top:'적송 잎 · 베르가못 · 유자 껍질', mid:'편백나무 · 유칼립투스 · 이슬', base:'시더우드 · 베티버 · 화이트 머스크', space:'거실 · 서재 추천', bg:'linear-gradient(155deg,#2D3A30 0%,#1B231D 100%)', fg:'#F5EFE6', priceDiff:54000, priceEdp:78000 },
+      { no:'NO. 02 · UGOK', kr:'우곡 · 처마 아래 젖은 편백', desc:'비가 내린 뒤 마루 끝으로 번지는 젖은 기와와 편백 기둥의 차분한 우디 향이 공간을 고요하게 감쌉니다.', top:'빗물 어코드 · 클라리 세이지', mid:'지리산 편백 · 젖은 이끼 · 아이리스', base:'샌달우드 · 패출리 · 앰버그리스', space:'침실 · 명상 공간 추천', bg:'linear-gradient(155deg,#463A31 0%,#28201A 100%)', fg:'#F5EFE6', priceDiff:56000, priceEdp:82000 },
+      { no:'NO. 03 · MUNBANG', kr:'문방 · 고요한 한지와 묵향', desc:'오래된 책장과 정갈한 먹물, 따뜻한 닥나무 한지가 어우러진 지적이고 부드러운 스모키 머스크입니다.', top:'블랙 페퍼 · 인센스 · 백단', mid:'먹물 어코드 · 한지 · 제비꽃 잎', base:'가이악 우드 · 시암 벤조인 · 스킨 머스크', space:'작업실 · 오피스 추천', bg:'linear-gradient(155deg,#272422 0%,#151312 100%)', fg:'#F5EFE6', priceDiff:58000, priceEdp:84000 },
+      { no:'NO. 04 · SEOLMAE', kr:'설매 · 눈 속의 백매화 뜰', desc:'잔설이 남은 이른 봄 담장 너머 피어난 백매화의 맑고 절제된 꽃향기를 잔잔한 백차와 엮었습니다.', top:'백매화 · 화이트 티 · 만다린', mid:'작약 · 목련 · 연꽃 잎', base:'캐시미어 우드 · 화이트 앰버', space:'현관 · 드레스룸 추천', bg:'linear-gradient(155deg,#ECE2D3 0%,#D8C8B0 100%)', fg:'#1C1917', priceDiff:54000, priceEdp:78000 }
+    ];
+    let curIdx = 0, curFmt = 'diff';
+    function renderScent() {
+      const s = SCENTS[curIdx];
+      const price = curFmt === 'diff' ? s.priceDiff : s.priceEdp;
+      const fmtName = curFmt === 'diff' ? '공간 디퓨저 200ml' : '오 드 퍼퓸 50ml';
+      document.getElementById('scentStage').innerHTML = `
+        <div class="bottle-frame" style="background:${s.bg}; color:${s.fg};">
+          <div style="font-family:var(--font-serif-en); font-size:13px; letter-spacing:0.2em; opacity:0.85;">${s.no}</div>
+          <div>
+            <div style="font-family:var(--font-serif-kr); font-size:26px; font-weight:500; margin-bottom:6px;">${s.kr.split('·')[0].trim()}</div>
+            <div style="font-size:13px; opacity:0.8;">${s.space}</div>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-family:var(--font-serif-kr); font-size:24px; margin:0 0 10px;">${s.kr}</h3>
+          <p style="margin:0 0 18px; color:var(--muted); font-size:15px;">${s.desc}</p>
+          <div class="note-row"><span class="note-k">TOP</span><span>${s.top}</span></div>
+          <div class="note-row"><span class="note-k">MIDDLE</span><span>${s.mid}</span></div>
+          <div class="note-row"><span class="note-k">BASE</span><span>${s.base}</span></div>
+          <div class="format-bar">
+            <button class="fmt-btn ${curFmt==='diff'?'active':''}" onclick="setFmt('diff')">디퓨저 200ml</button>
+            <button class="fmt-btn ${curFmt==='edp'?'active':''}" onclick="setFmt('edp')">오 드 퍼퓸 50ml</button>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:14px;">
+            <strong style="font-size:21px; font-variant-numeric:tabular-nums;">₩${price.toLocaleString()}</strong>
+            <button class="btn-sumi" onclick="addBag('${s.kr} (${fmtName})', ${price})">쇼핑백에 담기</button>
+          </div>
+        </div>`;
+    }
+    function pickScent(i, btn) {
+      curIdx = i;
+      document.querySelectorAll('.scent-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderScent();
+    }
+    function setFmt(f) { curFmt = f; renderScent(); }
+    function addBag(label, price) {
+      const t = document.getElementById('bagToast');
+      t.textContent = `쇼핑백에 담겼습니다 — ${label} (₩${price.toLocaleString()}) · 한지 보자기 선물포장 가능`;
+      t.style.display = 'block';
+      clearTimeout(window._bt);
+      window._bt = setTimeout(() => { t.style.display = 'none'; }, 3500);
+    }
+    renderScent();
+  </script>
+</body>
+</html>

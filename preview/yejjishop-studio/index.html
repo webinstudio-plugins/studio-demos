@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>yejjiSHOP | Original Illustration Goods &amp; Zine Gallery (KR / EN)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FBF8F3;
+      --surface: #FFFFFF;
+      --paper: #F2ECE1;
+      --ink: #1B1A18;
+      --muted: #5F5A52;
+      --vermilion: #C43B2B;
+      --cobalt: #294B84;
+      --line: #E2DACD;
+      --font-sans: 'Pretendard Variable', -apple-system, sans-serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-grotesk: 'Space Grotesk', 'Pretendard Variable', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--font-sans); font-size: 15.5px; line-height: 1.65;
+      word-break: keep-all; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--vermilion); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+    .num { font-family: var(--font-grotesk); font-variant-numeric: tabular-nums; }
+
+    /* Header with live KR/EN switcher */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(251, 248, 243, 0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 74px; gap: 16px;
+    }
+    .brand {
+      font-family: var(--font-serif); font-size: 28px; font-weight: 700;
+      letter-spacing: -0.01em; display: flex; align-items: baseline; gap: 8px;
+    }
+    .brand span { font-family: var(--font-grotesk); font-size: 11px; letter-spacing: 0.08em; color: var(--vermilion); font-weight: 600; }
+    nav { display: flex; gap: 28px; font-size: 14.5px; font-weight: 600; }
+    nav a:hover { color: var(--vermilion); }
+    .nav-tools { display: flex; align-items: center; gap: 10px; }
+    .lang-switch {
+      display: inline-flex; border: 1px solid var(--line); border-radius: 999px;
+      background: var(--surface); padding: 3px;
+    }
+    .lang-btn {
+      border: none; background: transparent; padding: 5px 12px; border-radius: 999px;
+      font-family: var(--font-grotesk); font-size: 12.5px; font-weight: 700; color: var(--muted);
+    }
+    .lang-btn.active { background: var(--ink); color: #fff; }
+    .bag-btn {
+      background: var(--vermilion); color: #fff; border: none; border-radius: 999px;
+      padding: 8px 16px; font-size: 13.5px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+
+    /* Editorial Hero */
+    .hero { padding: 58px 0 54px; border-bottom: 1px solid var(--line); }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: center; }
+    h1 {
+      font-family: var(--font-serif); font-size: clamp(38px, 5vw, 60px);
+      line-height: 1.08; letter-spacing: -0.015em; margin: 0 0 18px;
+      font-weight: 600; text-wrap: balance;
+    }
+    .hero-ko {
+      font-size: clamp(19px, 2.2vw, 24px); font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 16px; color: var(--ink);
+    }
+    .hero-desc { color: var(--muted); max-width: 54ch; margin: 0 0 28px; font-size: 15.5px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-dark {
+      background: var(--ink); color: #fff; border: 1px solid var(--ink);
+      padding: 12px 22px; border-radius: 8px; font-size: 14.5px; font-weight: 600;
+    }
+    .btn-dark:hover { background: var(--vermilion); border-color: var(--vermilion); }
+    .btn-line {
+      background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+      padding: 12px 22px; border-radius: 8px; font-size: 14.5px; font-weight: 600;
+    }
+
+    /* Zine Spread Preview Plate */
+    .edition-plate {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+      padding: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+    .print-sheet {
+      aspect-ratio: 3 / 4; border-radius: 8px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid rgba(27,26,24,0.12);
+    }
+    .sheet-a { background: linear-gradient(155deg, #273D6B 0%, #17233E 100%); color: #F7F2E8; }
+    .sheet-b { background: linear-gradient(155deg, #EFE5D3 0%, #DFD0B5 100%); color: #1B1A18; }
+    .sheet-title { font-family: var(--font-serif); font-size: 23px; font-weight: 600; line-height: 1.15; }
+    .sheet-meta { font-family: var(--font-grotesk); font-size: 11.5px; opacity: 0.85; }
+
+    /* Dual-Axis Filter Catalog */
+    section { padding: 66px 0; border-bottom: 1px solid var(--line); }
+    h2 {
+      font-family: var(--font-serif); font-size: clamp(28px, 3.6vw, 40px);
+      margin: 0 0 8px; line-height: 1.15; font-weight: 600;
+    }
+    .sec-sub { color: var(--muted); margin: 0 0 28px; font-size: 15px; }
+
+    .dual-filter {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+      padding: 20px 22px; margin-bottom: 28px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .filter-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .filter-label {
+      font-size: 13px; font-weight: 700; color: var(--muted); min-width: 96px;
+    }
+    .chip {
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+      padding: 6px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+      transition: all .15s;
+    }
+    .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .chip.char.active { background: var(--cobalt); border-color: var(--cobalt); }
+
+    .goods-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .goods-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+      overflow: hidden; display: flex; flex-direction: column; transition: transform .2s;
+    }
+    .goods-card:hover { transform: translateY(-3px); }
+    .goods-art {
+      height: 200px; padding: 18px; display: flex; flex-direction: column;
+      justify-content: space-between; position: relative;
+    }
+    .goods-badge {
+      align-self: flex-start; font-family: var(--font-grotesk); font-size: 11px;
+      font-weight: 700; padding: 4px 9px; border-radius: 4px;
+      background: rgba(255,255,255,0.9); color: var(--ink);
+    }
+    .goods-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .goods-title { font-size: 16.5px; font-weight: 700; margin: 0; }
+    .goods-spec { font-size: 13px; color: var(--muted); }
+    .goods-foot {
+      margin-top: auto; padding-top: 12px; border-top: 1px solid var(--paper);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .goods-price { font-size: 17px; font-weight: 700; }
+    .add-btn {
+      border: 1px solid var(--ink); background: transparent; color: var(--ink);
+      padding: 6px 13px; border-radius: 6px; font-size: 13px; font-weight: 600;
+    }
+    .add-btn:hover { background: var(--ink); color: #fff; }
+
+    /* Dedicated Zine / Artbook Gallery */
+    .book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .book-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 26px; display: grid; grid-template-columns: 148px 1fr; gap: 22px; align-items: center;
+    }
+    .book-cover {
+      aspect-ratio: 3 / 4.2; border-radius: 6px; padding: 14px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 6px 8px 18px rgba(27,26,24,0.16);
+    }
+    .book-meta-list {
+      margin: 12px 0 16px; padding: 10px 0; border-top: 1px solid var(--paper);
+      border-bottom: 1px solid var(--paper); font-size: 13px; color: var(--muted);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    }
+
+    /* Cart Drawer */
+    .cart-panel {
+      position: fixed; right: 20px; bottom: 20px; z-index: 50;
+      width: 340px; max-width: calc(100vw - 32px);
+      background: var(--surface); border: 1px solid var(--ink); border-radius: 12px;
+      padding: 18px 20px; box-shadow: 0 18px 40px rgba(27,26,24,0.18); display: none;
+    }
+    .cart-panel.open { display: block; }
+
+    footer { padding: 38px 0; font-size: 13.5px; color: var(--muted); }
+    .foot-wrap { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .book-grid { grid-template-columns: 1fr; }
+      .goods-grid { grid-template-columns: repeat(2, 1fr); }
+      nav { display: none; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 16px; }
+      .brand { font-size: 22px; gap: 4px; }
+      .brand span { display: none; }
+      .nav-tools { gap: 6px; }
+      .lang-btn { padding: 4px 9px; font-size: 11.5px; }
+      .bag-btn { padding: 7px 12px; font-size: 12.5px; white-space: nowrap; }
+      .goods-grid { grid-template-columns: 1fr; }
+      .book-card { grid-template-columns: 1fr; }
+      .book-cover { max-width: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="brand">yejjiSHOP <span>ORIGINAL</span></a>
+      <nav>
+        <a href="#goods" data-i18n="nav_goods">굿즈 스토어</a>
+        <a href="#books" data-i18n="nav_books">회지·일러스트북</a>
+        <a href="#global" data-i18n="nav_global">해외배송 안내</a>
+      </nav>
+      <div class="nav-tools">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" id="btnKR" onclick="setLang('ko')">KR</button>
+          <button class="lang-btn" id="btnEN" onclick="setLang('en')">EN</button>
+        </div>
+        <button class="bag-btn" onclick="toggleCart()">
+          <span data-i18n="bag">장바구니</span>
+          <span class="num" id="bagCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Original Characters, Paper &amp; Collectibles</h1>
+          <div class="hero-ko" data-i18n="hero_ko">캐릭터별·형식별 2중 탐색과 일러스트북 아카이브를 담은 공식 굿즈샵</div>
+          <p class="hero-desc" data-i18n="hero_desc">
+            오리지널 아크릴 스탠드·키링·포스터는 물론 한정판 회지와 일러스트북을 전용 갤러리로 감상하고, 우측 상단 KR/EN 버튼으로 해외 팬 결제(PayPal·Eximbay)까지 원스톱 지원합니다.
+          </p>
+          <div class="hero-btns">
+            <a href="#goods" class="btn-dark" data-i18n="cta_goods">굿즈 2중 필터 탐색</a>
+            <a href="#books" class="btn-line" data-i18n="cta_books">일러스트북 전용 갤러리</a>
+          </div>
+        </div>
+
+        <div class="edition-plate" aria-label="회지·아트북 에디션 미리보기">
+          <div class="print-sheet sheet-a">
+            <div class="sheet-meta">VOL. 04 · 2026 WINTER</div>
+            <div>
+              <div class="sheet-title">Nocturne<br/>Starlight</div>
+              <div class="sheet-meta" style="margin-top:8px;">B5 · 64p · RISO + FOIL</div>
+            </div>
+          </div>
+          <div class="print-sheet sheet-b">
+            <div class="sheet-meta">ARCHIVE EDITION</div>
+            <div>
+              <div class="sheet-title">Sunset<br/>Bookshop</div>
+              <div class="sheet-meta" style="margin-top:8px;">A5 · 48p · COTTON 150g</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="goods">
+      <div class="container">
+        <h2 data-i18n="sec_goods_h">Goods Archive — Dual Filter</h2>
+        <p class="sec-sub" data-i18n="sec_goods_p">굿즈 형식과 캐릭터 세계관을 동시에 교차 선택해 원하는 컬렉션만 즉시 모아보세요.</p>
+
+        <div class="dual-filter">
+          <div class="filter-row">
+            <span class="filter-label" data-i18n="lbl_type">굿즈 형식</span>
+            <button class="chip active" onclick="setType('all', this)" data-i18n="t_all">전체</button>
+            <button class="chip" onclick="setType('acrylic', this)" data-i18n="t_acrylic">아크릴 스탠드</button>
+            <button class="chip" onclick="setType('keyring', this)" data-i18n="t_keyring">키링·뱃지</button>
+            <button class="chip" onclick="setType('print', this)" data-i18n="t_print">포스터·엽서</button>
+          </div>
+          <div class="filter-row">
+            <span class="filter-label" data-i18n="lbl_char">캐릭터별</span>
+            <button class="chip char active" onclick="setChar('all', this)" data-i18n="c_all">전 캐릭터</button>
+            <button class="chip char" onclick="setChar('starlight', this)" data-i18n="c_star">별빛 수호자</button>
+            <button class="chip char" onclick="setChar('bookshop', this)" data-i18n="c_book">노을 서점</button>
+            <button class="chip char" onclick="setChar('short', this)" data-i18n="c_short">오리지널 단편</button>
+          </div>
+        </div>
+
+        <div class="goods-grid" id="goodsGrid"></div>
+      </div>
+    </section>
+
+    <section id="books">
+      <div class="container">
+        <h2 data-i18n="sec_books_h">Zine &amp; Artbook Gallery</h2>
+        <p class="sec-sub" data-i18n="sec_books_p">일반 소품 굿즈와 분리하여 회지·일러스트북만 책등 사양, 지류, 페이지 구성과 함께 독립 전시합니다.</p>
+
+        <div class="book-grid">
+          <article class="book-card">
+            <div class="book-cover sheet-a">
+              <span class="sheet-meta">LIMITED 300</span>
+              <div class="sheet-title" style="font-size:20px;">Nocturne<br/>Starlight</div>
+            </div>
+            <div>
+              <h3 style="margin:0 0 6px; font-size:19px;" data-i18n="b1_t">별빛 수호자 공식 화보집 Vol.04</h3>
+              <p style="margin:0; font-size:14px; color:var(--muted);" data-i18n="b1_d">미공개 콘셉트 원화 32점과 캐릭터 설정 스케치, 은박 양장 표지 사양의 정규 일러스트북입니다.</p>
+              <div class="book-meta-list num">
+                <span>Size: B5 (182×257mm)</span><span>Pages: 64p Full Color</span>
+                <span>Paper: Montblanc 130g</span><span>Binding: PUR Open-Flat</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong class="num" style="font-size:18px;" id="b1Price">₩24,000</strong>
+                <button class="btn-dark" style="padding:8px 16px; font-size:13.5px;" onclick="addToCart('Nocturne Starlight Vol.04', 24000)" data-i18n="add">담기</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card">
+            <div class="book-cover sheet-b">
+              <span class="sheet-meta">RISO PRINT</span>
+              <div class="sheet-title" style="font-size:20px;">Sunset<br/>Bookshop</div>
+            </div>
+            <div>
+              <h3 style="margin:0 0 6px; font-size:19px;" data-i18n="b2_t">노을 서점 단편 회지 &amp; 엽서 세트</h3>
+              <p style="margin:0; font-size:14px; color:var(--muted);" data-i18n="b2_d">가을 골목 서점의 세 인물을 그린 48페이지 만화 회지와 리소그래프 특전 엽서 2종이 동봉됩니다.</p>
+              <div class="book-meta-list num">
+                <span>Size: A5 (148×210mm)</span><span>Pages: 48p 2-Tone</span>
+                <span>Paper: Cotton 150g</span><span>Bonus: 2 Riso Cards</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong class="num" style="font-size:18px;" id="b2Price">₩16,000</strong>
+                <button class="btn-dark" style="padding:8px 16px; font-size:13.5px;" onclick="addToCart('Sunset Bookshop Zine', 16000)" data-i18n="add">담기</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="global" style="border-bottom:none;">
+      <div class="container">
+        <div style="background:var(--ink); color:#F7F3EC; border-radius:14px; padding:32px; display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;">
+          <div style="max-width:60ch;">
+            <h3 style="font-family:var(--font-serif); font-size:28px; margin:0 0 8px; color:#fff;" data-i18n="gl_h">Global KR / EN Checkout Ready</h3>
+            <p style="margin:0; font-size:14.5px; color:#CFC8BC;" data-i18n="gl_p">아임웹 글로벌 멀티사이트 연동으로 국내(네이버페이·카카오페이·신용카드)와 해외 팬(PayPal·Eximbay·EMS/DHL 배송비 자동 산정)을 단일 관리자에서 동시에 운영합니다.</p>
+          </div>
+          <button class="bag-btn" style="padding:12px 22px; font-size:14.5px;" onclick="setLang(lang === 'ko' ? 'en' : 'ko')" data-i18n="gl_btn">영문(EN) 스토어 즉시 전환</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cart-panel" id="cartPanel" aria-label="장바구니">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <strong data-i18n="bag">장바구니</strong>
+      <button onclick="toggleCart()" style="background:none; border:none; font-size:18px;">&times;</button>
+    </div>
+    <div id="cartItems" style="font-size:13.5px; color:var(--muted); margin-bottom:12px;"></div>
+    <div style="display:flex; justify-content:space-between; font-weight:700; padding-top:10px; border-top:1px solid var(--line); margin-bottom:12px;">
+      <span data-i18n="total">합계</span><span class="num" id="cartTotal">₩0</span>
+    </div>
+    <button class="btn-dark" style="width:100%;" onclick="alert(lang==='ko'?'국내 PG(네이버페이·카카오페이) 결제 화면으로 연결됩니다.':'Redirecting to PayPal / Eximbay Global Checkout.')" data-i18n="checkout">결제 진행</button>
+  </div>
+
+  <footer>
+    <div class="container foot-wrap">
+      <div><strong style="color:var(--ink);">yejjiSHOP</strong> · 일러스트·서브컬처 오리지널 굿즈 &amp; 일러스트북 스토어 전용 시안</div>
+      <div class="num" style="font-size:12.5px;">DESIGNED BY WEBINSTUDIO · IMWEB GLOBAL READY</div>
+    </div>
+  </footer>
+
+  <script>
+    const PRODUCTS = [
+      { id:1, type:'acrylic', char:'starlight', ko:'별빛 수호자 홀로그램 아크릴 스탠드', en:'Starlight Guardian Hologram Acrylic Stand', specKo:'140mm · 양면 에폭시 코팅', specEn:'140mm · Double-sided Epoxy', krw:18000, bg:'linear-gradient(135deg,#1E355E,#3F5E96)', fg:'#FFF', tag:'STARLIGHT' },
+      { id:2, type:'keyring', char:'bookshop', ko:'노을 서점 황동 참 아크릴 키링', en:'Sunset Bookshop Brass Charm Keyring', specKo:'65mm · 군번줄·황동 별 참', specEn:'65mm · Brass Star Charm', krw:11000, bg:'linear-gradient(135deg,#D8B994,#A9744F)', fg:'#1B1A18', tag:'BOOKSHOP' },
+      { id:3, type:'print', char:'short', ko:'여름 창가 리소그래프 A3 아트포스터', en:'Summer Window Risograph A3 Art Poster', specKo:'A3 · 문켄 퓨어 240g 3도 인쇄', specEn:'A3 · Munken Pure 240g 3-Color', krw:15000, bg:'linear-gradient(135deg,#2F5B4E,#578A78)', fg:'#FFF', tag:'SHORT STORY' },
+      { id:4, type:'acrylic', char:'bookshop', ko:'서점 고양이 디오라마 미니 아크릴', en:'Bookshop Cat Diorama Mini Acrylic', specKo:'85mm · 3단 배경 레이어', specEn:'85mm · 3-Layer Diorama', krw:16500, bg:'linear-gradient(135deg,#EDE0CC,#C9AE86)', fg:'#1B1A18', tag:'BOOKSHOP' },
+      { id:5, type:'keyring', char:'starlight', ko:'성좌 에나멜 핀 뱃지 2종 세트', en:'Constellation Enamel Pin Badge Set', specKo:'32mm · 흑니켈 도금 칠보', specEn:'32mm · Black Nickel Enamel', krw:14000, bg:'linear-gradient(135deg,#26243D,#4A3E6D)', fg:'#FFF', tag:'STARLIGHT' },
+      { id:6, type:'print', char:'short', ko:'오리지널 단편 사계절 엽서팩 (8매)', en:'Original Shorts Four-Season Postcard Pack', specKo:'100×150mm · 코튼지 300g', specEn:'100×150mm · Cotton 300g (8pcs)', krw:12000, bg:'linear-gradient(135deg,#B84A39,#DF826C)', fg:'#FFF', tag:'SHORT STORY' }
+    ];
+    const I18N = {
+      ko: {
+        nav_goods:'굿즈 스토어', nav_books:'회지·일러스트북', nav_global:'해외배송 안내', bag:'장바구니',
+        hero_ko:'캐릭터별·형식별 2중 탐색과 일러스트북 아카이브를 담은 공식 굿즈샵',
+        hero_desc:'오리지널 아크릴 스탠드·키링·포스터는 물론 한정판 회지와 일러스트북을 전용 갤러리로 감상하고, 우측 상단 KR/EN 버튼으로 해외 팬 결제(PayPal·Eximbay)까지 원스톱 지원합니다.',
+        cta_goods:'굿즈 2중 필터 탐색', cta_books:'일러스트북 전용 갤러리',
+        sec_goods_h:'Goods Archive — Dual Filter', sec_goods_p:'굿즈 형식과 캐릭터 세계관을 동시에 교차 선택해 원하는 컬렉션만 즉시 모아보세요.',
+        lbl_type:'굿즈 형식', lbl_char:'캐릭터별', t_all:'전체', t_acrylic:'아크릴 스탠드', t_keyring:'키링·뱃지', t_print:'포스터·엽서',
+        c_all:'전 캐릭터', c_star:'별빛 수호자', c_book:'노을 서점', c_short:'오리지널 단편',
+        sec_books_h:'Zine & Artbook Gallery', sec_books_p:'일반 소품 굿즈와 분리하여 회지·일러스트북만 책등 사양, 지류, 페이지 구성과 함께 독립 전시합니다.',
+        b1_t:'별빛 수호자 공식 화보집 Vol.04', b1_d:'미공개 콘셉트 원화 32점과 캐릭터 설정 스케치, 은박 양장 표지 사양의 정규 일러스트북입니다.',
+        b2_t:'노을 서점 단편 회지 & 엽서 세트', b2_d:'가을 골목 서점의 세 인물을 그린 48페이지 만화 회지와 리소그래프 특전 엽서 2종이 동봉됩니다.',
+        gl_h:'Global KR / EN Checkout Ready', gl_p:'아임웹 글로벌 멀티사이트 연동으로 국내(네이버페이·카카오페이·신용카드)와 해외 팬(PayPal·Eximbay·EMS/DHL 배송비 자동 산정)을 단일 관리자에서 동시에 운영합니다.',
+        gl_btn:'영문(EN) 스토어 즉시 전환', add:'담기', total:'합계', checkout:'결제 진행'
+      },
+      en: {
+        nav_goods:'Goods Shop', nav_books:'Zines & Artbooks', nav_global:'Global Shipping', bag:'Bag',
+        hero_ko:'Dual-axis filtering by format & character, plus a dedicated Artbook Gallery',
+        hero_desc:'Browse original acrylic stands, charms, risograph prints, and limited artbooks with instant KR/EN bilingual switching and PayPal / Eximbay international checkout.',
+        cta_goods:'Explore Goods Catalog', cta_books:'View Artbook Gallery',
+        sec_goods_h:'Goods Archive — Dual Filter', sec_goods_p:'Combine goods format and character universe filters simultaneously to find exact editions.',
+        lbl_type:'Format', lbl_char:'Character', t_all:'All Formats', t_acrylic:'Acrylic Stands', t_keyring:'Keyrings & Pins', t_print:'Prints & Cards',
+        c_all:'All Universes', c_star:'Starlight', c_book:'Sunset Bookshop', c_short:'Original Shorts',
+        sec_books_h:'Zine & Artbook Gallery', sec_books_p:'Dedicated exhibition space for doujinshi zines and artbooks with paper stock and binding specs.',
+        b1_t:'Starlight Guardian Artbook Vol.04', b1_d:'64-page official collection featuring 32 unreleased concept pieces and silver-foil cover finish.',
+        b2_t:'Sunset Bookshop Zine & Riso Pack', b2_d:'48-page original comic zine set in an autumn alley bookshop, bundled with two risograph cards.',
+        gl_h:'Global KR / EN Checkout Ready', gl_p:'Unified Imweb Global store managing Korean payments (Naver Pay, Kakao Pay) and international orders (PayPal, Eximbay, EMS/DHL rates) from one dashboard.',
+        gl_btn:'Switch Back to Korean (KR)', add:'Add', total:'Total', checkout:'Proceed to Checkout'
+      }
+    };
+    let lang = 'ko', curType = 'all', curChar = 'all', cart = [];
+    function fmtPrice(krw) {
+      return lang === 'ko' ? `₩${krw.toLocaleString()}` : `$${(krw / 1350).toFixed(2)}`;
+    }
+    function renderGoods() {
+      const list = PRODUCTS.filter(p => (curType==='all' || p.type===curType) && (curChar==='all' || p.char===curChar));
+      document.getElementById('goodsGrid').innerHTML = list.map(p => `
+        <article class="goods-card">
+          <div class="goods-art" style="background:${p.bg}; color:${p.fg};">
+            <span class="goods-badge">${p.tag}</span>
+            <div style="font-family:var(--font-serif); font-size:24px; font-weight:600; line-height:1.15;">${p.en.split(' ').slice(0,2).join('<br/>')}</div>
+          </div>
+          <div class="goods-body">
+            <h3 class="goods-title">${lang==='ko' ? p.ko : p.en}</h3>
+            <div class="goods-spec">${lang==='ko' ? p.specKo : p.specEn}</div>
+            <div class="goods-foot">
+              <span class="goods-price num">${fmtPrice(p.krw)}</span>
+              <button class="add-btn" onclick="addToCart('${p.ko}', ${p.krw})">${I18N[lang].add}</button>
+            </div>
+          </div>
+        </article>`).join('') || `<p style="color:var(--muted);">선택한 조합에 해당하는 상품이 없습니다.</p>`;
+      document.getElementById('b1Price').textContent = fmtPrice(24000);
+      document.getElementById('b2Price').textContent = fmtPrice(16000);
+      renderCart();
+    }
+    function setLang(l) {
+      lang = l;
+      document.getElementById('btnKR').classList.toggle('active', l==='ko');
+      document.getElementById('btnEN').classList.toggle('active', l==='en');
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.dataset.i18n;
+        if (I18N[l][k]) el.textContent = I18N[l][k];
+      });
+      renderGoods();
+    }
+    function setType(t, btn) {
+      curType = t;
+      btn.parentElement.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderGoods();
+    }
+    function setChar(c, btn) {
+      curChar = c;
+      btn.parentElement.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderGoods();
+    }
+    function addToCart(name, krw) {
+      cart.push({name, krw});
+      document.getElementById('bagCount').textContent = cart.length;
+      document.getElementById('cartPanel').classList.add('open');
+      renderCart();
+    }
+    function renderCart() {
+      const box = document.getElementById('cartItems');
+      if (!cart.length) {
+        box.textContent = lang==='ko' ? '담긴 상품이 없습니다.' : 'Your bag is empty.';
+      } else {
+        box.innerHTML = cart.map(i => `<div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>${i.name}</span><span class="num">${fmtPrice(i.krw)}</span></div>`).join('');
+      }
+      const sum = cart.reduce((a,b)=>a+b.krw, 0);
+      document.getElementById('cartTotal').textContent = fmtPrice(sum);
+    }
+    function toggleCart() { document.getElementById('cartPanel').classList.toggle('open'); }
+    renderGoods();
+  </script>
+</body>
+</html>

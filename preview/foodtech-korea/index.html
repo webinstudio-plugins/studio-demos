@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>(사)중소기업 푸드테크 연합회 | K-FoodTech Association</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8F7F3;
+      --surface: #FFFFFF;
+      --surface-tint: #F0EFE9;
+      --ink: #122132;
+      --ink-muted: #4A5968;
+      --accent: #176546;
+      --accent-dark: #104932;
+      --accent-soft: #E7F3EE;
+      --line: #DCDAD2;
+      --radius: 12px;
+      --font-sans: 'Pretendard Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Noto Serif KR', Georgia, serif;
+      --font-latin: 'Plus Jakarta Sans', 'Pretendard Variable', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--font-sans); font-size: 16px; line-height: 1.65;
+      word-break: keep-all; -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    ::selection { background: var(--accent); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top Institutional Bar */
+    .utility-bar {
+      background: var(--ink); color: #DCE5EE; font-size: 13px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .utility-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0; gap: 16px; flex-wrap: wrap;
+    }
+    .utility-links { display: flex; gap: 18px; align-items: center; }
+    .utility-links a:hover { color: #FFFFFF; text-decoration: underline; text-underline-offset: 4px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(248, 247, 243, 0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 74px; gap: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 8px; background: var(--accent);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .brand-name { font-family: var(--font-serif); font-size: 18px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+    .brand-sub { font-family: var(--font-latin); font-size: 11px; color: var(--ink-muted); letter-spacing: 0.04em; }
+    nav { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 600; }
+    nav a { padding: 6px 0; border-bottom: 2px solid transparent; transition: border-color .2s, color .2s; }
+    nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+    .nav-cta {
+      background: var(--ink); color: #fff; border: none; border-radius: 8px;
+      padding: 10px 18px; font-size: 14px; font-weight: 600; transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--accent); }
+
+    /* Hero — AMCHAM Editorial Split */
+    .hero {
+      padding: 64px 0 56px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 48px; align-items: end;
+    }
+    h1 {
+      font-family: var(--font-serif); font-size: clamp(32px, 4.2vw, 48px);
+      line-height: 1.24; letter-spacing: -0.025em; margin: 0 0 22px;
+      text-wrap: balance; font-weight: 700;
+    }
+    .hero-lead {
+      font-size: 17px; color: var(--ink-muted); max-width: 58ch;
+      margin: 0 0 32px; text-wrap: pretty;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: #fff; border: 1px solid var(--accent);
+      padding: 13px 24px; border-radius: 8px; font-size: 15px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 8px; transition: background .2s;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-outline {
+      background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+      padding: 13px 22px; border-radius: 8px; font-size: 15px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 8px; transition: border-color .2s;
+    }
+    .btn-outline:hover { border-color: var(--ink); }
+
+    .dispatch-panel {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 24px;
+    }
+    .dispatch-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line);
+      font-size: 14px; font-weight: 700;
+    }
+    .dispatch-item {
+      display: flex; justify-content: space-between; gap: 14px;
+      padding: 12px 0; border-bottom: 1px solid var(--surface-tint);
+      align-items: baseline;
+    }
+    .dispatch-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .dispatch-tag {
+      font-size: 12px; font-weight: 600; color: var(--accent);
+      background: var(--accent-soft); padding: 2px 8px; border-radius: 4px; flex-shrink: 0;
+    }
+    .dispatch-title { font-size: 14.5px; font-weight: 600; flex: 1; }
+    .dispatch-date { font-size: 12.5px; color: var(--ink-muted); flex-shrink: 0; }
+
+    /* Key Figures Strip */
+    .facts-strip {
+      background: var(--surface); border-bottom: 1px solid var(--line);
+    }
+    .facts-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    .fact-cell {
+      padding: 24px 20px; border-right: 1px solid var(--line);
+    }
+    .fact-cell:last-child { border-right: none; }
+    .fact-val {
+      font-family: var(--font-latin); font-size: 28px; font-weight: 700;
+      color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.15;
+    }
+    .fact-label { font-size: 13.5px; color: var(--ink-muted); margin-top: 6px; }
+
+    /* Sections */
+    section { padding: 68px 0; border-bottom: 1px solid var(--line); }
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 24px; margin-bottom: 32px; flex-wrap: wrap;
+    }
+    h2 {
+      font-family: var(--font-serif); font-size: clamp(24px, 3vw, 32px);
+      margin: 0 0 8px; letter-spacing: -0.02em; line-height: 1.3; text-wrap: balance;
+    }
+    .sec-desc { margin: 0; color: var(--ink-muted); font-size: 15.5px; max-width: 60ch; }
+
+    /* Filter Pills */
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink-muted);
+      padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
+      transition: all .18s;
+    }
+    .pill:hover { border-color: var(--ink); color: var(--ink); }
+    .pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    /* Archive Split: Documents + Video Seminars */
+    .archive-layout { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 32px; align-items: start; }
+    .doc-table {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .doc-row {
+      display: grid; grid-template-columns: 92px 1fr 110px 96px;
+      gap: 16px; align-items: center; padding: 16px 20px;
+      border-bottom: 1px solid var(--surface-tint); font-size: 14.5px;
+    }
+    .doc-row:last-child { border-bottom: none; }
+    .doc-row.doc-head {
+      background: var(--surface-tint); font-size: 13px; font-weight: 700; color: var(--ink-muted);
+      padding: 12px 20px;
+    }
+    .doc-cat {
+      font-size: 12px; font-weight: 600; color: var(--accent);
+      background: var(--accent-soft); padding: 3px 8px; border-radius: 4px; text-align: center;
+    }
+    .doc-btn {
+      background: transparent; border: 1px solid var(--line); border-radius: 6px;
+      padding: 6px 10px; font-size: 13px; font-weight: 600; color: var(--ink);
+      transition: all .15s;
+    }
+    .doc-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .video-stack { display: flex; flex-direction: column; gap: 16px; }
+    .video-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 18px; display: flex; gap: 16px; align-items: center; transition: border-color .2s;
+    }
+    .video-card:hover { border-color: var(--accent); }
+    .video-thumb {
+      width: 112px; height: 76px; border-radius: 8px; background: var(--ink);
+      color: #fff; flex-shrink: 0; display: flex; flex-direction: column;
+      justify-content: space-between; padding: 10px; position: relative;
+    }
+    .video-len { font-size: 11px; color: #C5D4E4; align-self: flex-end; }
+    .video-title { font-size: 15px; font-weight: 700; margin: 0 0 4px; line-height: 1.4; }
+    .video-meta { font-size: 13px; color: var(--ink-muted); }
+
+    /* Member Directory */
+    .member-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    .member-row {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px 22px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .member-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .member-name { font-size: 17px; font-weight: 700; }
+    .member-code { font-size: 12px; color: var(--ink-muted); }
+    .member-desc { font-size: 14px; color: var(--ink-muted); margin: 0; }
+    .member-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 10px; border-top: 1px solid var(--surface-tint); font-size: 13px;
+    }
+    .member-sector { color: var(--accent); font-weight: 600; }
+
+    /* Membership + Kakao DB Sync Form */
+    .join-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: start; }
+    .sync-card {
+      background: var(--ink); color: #F2F5F8; border-radius: var(--radius); padding: 28px;
+    }
+    .sync-card h3 { font-family: var(--font-serif); font-size: 21px; margin: 0 0 12px; color: #fff; }
+    .sync-card p { font-size: 14.5px; color: #C5D2E0; margin: 0 0 22px; line-height: 1.7; }
+    .sync-flow { display: flex; flex-direction: column; gap: 12px; }
+    .sync-step {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px; padding: 13px 16px; display: flex; justify-content: space-between;
+      align-items: center; gap: 12px; font-size: 14px;
+    }
+    .sync-badge {
+      font-size: 11.5px; font-family: var(--font-mono); background: rgba(23,101,70,0.45);
+      color: #9EE6C8; padding: 3px 8px; border-radius: 4px; flex-shrink: 0;
+    }
+
+    .join-form {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 28px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 13.5px; font-weight: 600; }
+    .field input, .field select {
+      border: 1px solid var(--line); border-radius: 8px; padding: 11px 13px;
+      font-size: 15px; font-family: inherit; background: var(--bg); color: var(--ink);
+    }
+    .field input:focus, .field select:focus { outline: 2px solid var(--accent); border-color: var(--accent); background: #fff; }
+    .check-row {
+      display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px;
+      color: var(--ink-muted); margin: 8px 0 20px;
+    }
+    .form-toast {
+      margin-top: 14px; padding: 14px 16px; border-radius: 8px;
+      background: var(--accent-soft); color: var(--accent-dark);
+      font-size: 14px; font-weight: 600; display: none;
+    }
+
+    /* Floating AI Association Concierge Widget */
+    .ai-fab {
+      position: fixed; right: 24px; bottom: 24px; z-index: 50;
+      background: var(--ink); color: #fff; border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 999px; padding: 13px 20px; font-size: 14px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 9px;
+      box-shadow: 0 12px 28px rgba(18,33,50,0.22); transition: transform .2s, background .2s;
+    }
+    .ai-fab:hover { background: var(--accent); transform: translateY(-2px); }
+    .ai-drawer {
+      position: fixed; right: 24px; bottom: 82px; z-index: 50;
+      width: 360px; max-width: calc(100vw - 32px);
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      box-shadow: 0 18px 42px rgba(18,33,50,0.18); display: none; flex-direction: column;
+      overflow: hidden;
+    }
+    .ai-drawer.open { display: flex; }
+    .ai-head {
+      background: var(--ink); color: #fff; padding: 15px 18px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .ai-body { padding: 16px; max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+    .msg-bot { background: var(--surface-tint); padding: 11px 13px; border-radius: 10px; color: var(--ink); }
+    .msg-user { background: var(--accent); color: #fff; padding: 10px 13px; border-radius: 10px; align-self: flex-end; }
+    .ai-prompts { padding: 0 16px 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .ai-chip {
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+      border-radius: 999px; padding: 5px 11px; font-size: 12.5px; font-weight: 600;
+    }
+    .ai-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    footer {
+      padding: 40px 0; font-size: 13.5px; color: var(--ink-muted);
+    }
+    .foot-inner { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .archive-layout, .join-grid { grid-template-columns: 1fr; gap: 28px; }
+      .facts-grid { grid-template-columns: repeat(2, 1fr); }
+      .fact-cell:nth-child(2) { border-right: none; }
+      .fact-cell:nth-child(1), .fact-cell:nth-child(2) { border-bottom: 1px solid var(--line); }
+      .member-grid { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 16px; }
+      .hero { padding: 40px 0 36px; }
+      .doc-row { grid-template-columns: 78px 1fr; gap: 8px; }
+      .doc-row .doc-date-col, .doc-row .doc-act-col { display: none; }
+      .form-grid { grid-template-columns: 1fr; }
+      .utility-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div>사단법인 중소기업 푸드테크 연합회 · 정책·연구·회원사 공식 포털 시안</div>
+      <div class="utility-links">
+        <a href="#archive">정책자료실</a>
+        <a href="#members">회원사 디렉토리</a>
+        <a href="#join">회원가입 · 카카오 DB 연계</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"/><path d="M5 10c2-3 5-5 7-5s5 2 7 5"/><path d="M5 17c2-2 5-3 7-3s5 1 7 3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">(사)중소기업 푸드테크 연합회</div>
+          <div class="brand-sub">KOREA SME FOODTECH ASSOCIATION</div>
+        </div>
+      </a>
+      <nav aria-label="주 메뉴">
+        <a href="#archive">자료실 · 영상</a>
+        <a href="#members">회원사 네트워크</a>
+        <a href="#join">정회원 가입</a>
+      </nav>
+      <button class="nav-cta" onclick="document.getElementById('join').scrollIntoView({behavior:'smooth'})">회원 가입 안내</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>중소 푸드테크 기업의 규제 혁신과 글로벌 판로를 연결합니다</h1>
+          <p class="hero-lead">
+            대체단백·스마트 제조·콜드체인·AI 식품유통 분야 중소기업이 정책 제언, 기술 세미나, 공동 R&amp;D와 수출 바우처 정보를 한곳에서 공유하는 공식 연합회 포털입니다.
+          </p>
+          <div class="hero-actions">
+            <a href="#join" class="btn-primary">
+              <span>정회원 가입 및 카카오 알림 연계</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#archive" class="btn-outline">최신 정책·법령 자료실 열람</a>
+          </div>
+        </div>
+
+        <aside class="dispatch-panel" aria-label="협회 주요 소식">
+          <div class="dispatch-head">
+            <span>사무국 공지 · 분과 일정</span>
+            <span class="mono" style="font-size:12px; color:var(--ink-muted);">2026.12</span>
+          </div>
+          <div class="dispatch-item">
+            <span class="dispatch-tag">정책</span>
+            <span class="dispatch-title">2027년 농식품 푸드테크 R&amp;D 지원사업 합동 설명회</span>
+            <span class="dispatch-date mono">12.18</span>
+          </div>
+          <div class="dispatch-item">
+            <span class="dispatch-tag">세미나</span>
+            <span class="dispatch-title">세포배양·식물성 대체식품 표시기준 개정 실무 포럼</span>
+            <span class="dispatch-date mono">12.22</span>
+          </div>
+          <div class="dispatch-item">
+            <span class="dispatch-tag">회원</span>
+            <span class="dispatch-title">2026년 4분기 신규 정회원사 승인 및 분과위원회 배정</span>
+            <span class="dispatch-date mono">12.26</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="facts-strip">
+      <div class="container facts-grid">
+        <div class="fact-cell">
+          <div class="fact-val">148개사</div>
+          <div class="fact-label">전국 정회원·특별회원 기업</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-val">6개 분과</div>
+          <div class="fact-label">대체식품·스마트공정·콜드체인 등</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-val">34건</div>
+          <div class="fact-label">2026 정책브리프·규제건의 채택</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-val">실시간</div>
+          <div class="fact-label">회원 DB 카카오톡 채널 자동 연계</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="archive">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2>정책 자료실 및 세미나 영상 아카이브</h2>
+            <p class="sec-desc">사무국 담당자가 별도 개발 지식 없이 게시판에 PDF와 유튜브 링크만 등록하면 자동으로 분류·노출됩니다.</p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="자료 분류">
+            <button class="pill active" onclick="filterDocs('all', this)">전체 자료</button>
+            <button class="pill" onclick="filterDocs('정책', this)">정책브리프</button>
+            <button class="pill" onclick="filterDocs('법령', this)">규제·법령</button>
+            <button class="pill" onclick="filterDocs('바우처', this)">지원사업</button>
+          </div>
+        </div>
+
+        <div class="archive-layout">
+          <div class="doc-table" id="docList">
+            <div class="doc-row doc-head">
+              <div>분류</div><div>문서명</div><div class="doc-date-col">등록일</div><div class="doc-act-col">열람</div>
+            </div>
+            <div class="doc-row" data-cat="정책">
+              <div class="doc-cat">정책</div>
+              <div style="font-weight:600;">2027 중소 푸드테크 산업 육성 정책 제언집 (PDF 42p)</div>
+              <div class="doc-date-col mono" style="color:var(--ink-muted);">2026-12-11</div>
+              <div class="doc-act-col"><button class="doc-btn" onclick="alert('정회원 로그인 시 원문 PDF가 즉시 다운로드됩니다.')">PDF 열람</button></div>
+            </div>
+            <div class="doc-row" data-cat="법령">
+              <div class="doc-cat">법령</div>
+              <div style="font-weight:600;">식약처 푸드테크 신소재 안전성 심사 가이드라인 요약본</div>
+              <div class="doc-date-col mono" style="color:var(--ink-muted);">2026-12-08</div>
+              <div class="doc-act-col"><button class="doc-btn" onclick="alert('정회원 로그인 시 원문 PDF가 즉시 다운로드됩니다.')">PDF 열람</button></div>
+            </div>
+            <div class="doc-row" data-cat="바우처">
+              <div class="doc-cat">바우처</div>
+              <div style="font-weight:600;">2027년 중소기업 혁신·수출바우처 신청 체크리스트</div>
+              <div class="doc-date-col mono" style="color:var(--ink-muted);">2026-12-04</div>
+              <div class="doc-act-col"><button class="doc-btn" onclick="alert('정회원 로그인 시 원문 PDF가 즉시 다운로드됩니다.')">PDF 열람</button></div>
+            </div>
+            <div class="doc-row" data-cat="정책">
+              <div class="doc-cat">정책</div>
+              <div style="font-weight:600;">콜드체인 탄소저감 스마트 패키징 표준화 백서</div>
+              <div class="doc-date-col mono" style="color:var(--ink-muted);">2026-11-29</div>
+              <div class="doc-act-col"><button class="doc-btn" onclick="alert('정회원 로그인 시 원문 PDF가 즉시 다운로드됩니다.')">PDF 열람</button></div>
+            </div>
+          </div>
+
+          <div class="video-stack">
+            <article class="video-card">
+              <div class="video-thumb">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span class="video-len mono">38:14</span>
+              </div>
+              <div>
+                <h3 class="video-title">2026 K-FoodTech 정책 포럼 기조강연 다시보기</h3>
+                <div class="video-meta">농식품부·연합회 공동 주최 · 조회 1,240</div>
+              </div>
+            </article>
+            <article class="video-card">
+              <div class="video-thumb" style="background:#176546;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span class="video-len mono">24:50</span>
+              </div>
+              <div>
+                <h3 class="video-title">중소 식품제조 스마트 HACCP 자동화 구축 실무 사례</h3>
+                <div class="video-meta">스마트제조 분과위원회 · 조회 892</div>
+              </div>
+            </article>
+            <article class="video-card">
+              <div class="video-thumb" style="background:#26394D;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span class="video-len mono">19:05</span>
+              </div>
+              <div>
+                <h3 class="video-title">동남아·북미 K-푸드 수출 인증 및 바이어 매칭 노하우</h3>
+                <div class="video-meta">글로벌판로 분과 · 조회 745</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="members">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2>분야별 회원사 디렉토리</h2>
+            <p class="sec-desc">분과별 중소 푸드테크 혁신 기업을 탐색하고 공동 R&amp;D 및 B2B 파트너십을 연결합니다.</p>
+          </div>
+          <div class="filter-bar">
+            <button class="pill active" onclick="filterMembers('all', this)">전체 분과</button>
+            <button class="pill" onclick="filterMembers('대체단백', this)">대체단백</button>
+            <button class="pill" onclick="filterMembers('스마트제조', this)">스마트제조</button>
+            <button class="pill" onclick="filterMembers('콜드체인', this)">콜드체인·AI</button>
+          </div>
+        </div>
+
+        <div class="member-grid" id="memberGrid">
+          <div class="member-row" data-sec="대체단백">
+            <div class="member-top"><span class="member-name">그린프로틴랩(주)</span><span class="member-code mono">KFTA-014</span></div>
+            <p class="member-desc">국산 콩·미세조류 기반 고함량 식물성 조직단백 원료 생산 및 HMR 공급</p>
+            <div class="member-foot"><span class="member-sector">대체단백 분과</span><span class="mono">경기 성남</span></div>
+          </div>
+          <div class="member-row" data-sec="스마트제조">
+            <div class="member-top"><span class="member-name">에이아이팩토리푸드</span><span class="member-code mono">KFTA-028</span></div>
+            <p class="member-desc">비전 AI 이물 선별 및 중소 식품공장 맞춤형 스마트 HACCP 관제 솔루션</p>
+            <div class="member-foot"><span class="member-sector">스마트제조 분과</span><span class="mono">충북 청주</span></div>
+          </div>
+          <div class="member-row" data-sec="콜드체인">
+            <div class="member-top"><span class="member-name">프레시링크 로지스</span><span class="member-code mono">KFTA-041</span></div>
+            <p class="member-desc">IoT 온도 로거 연동 신선식품 다회용 보냉 패키징 및 실시간 품질 추적</p>
+            <div class="member-foot"><span class="member-sector">콜드체인·AI 분과</span><span class="mono">부산 강서</span></div>
+          </div>
+          <div class="member-row" data-sec="대체단백">
+            <div class="member-top"><span class="member-name">바이오발효 연구소</span><span class="member-code mono">KFTA-053</span></div>
+            <p class="member-desc">정밀발효 기반 저당 천연 감미료 및 기능성 유산균 소재 위탁개발(CDMO)</p>
+            <div class="member-foot"><span class="member-sector">대체단백 분과</span><span class="mono">전북 익산</span></div>
+          </div>
+          <div class="member-row" data-sec="스마트제조">
+            <div class="member-top"><span class="member-name">로보키친 시스템즈</span><span class="member-code mono">KFTA-067</span></div>
+            <p class="member-desc">외식·급식 소상공인용 자동 조리 협동로봇 및 레시피 정량화 제어 플랫폼</p>
+            <div class="member-foot"><span class="member-sector">스마트제조 분과</span><span class="mono">서울 금천</span></div>
+          </div>
+          <div class="member-row" data-sec="콜드체인">
+            <div class="member-top"><span class="member-name">테이블데이터(주)</span><span class="member-code mono">KFTA-089</span></div>
+            <p class="member-desc">농수산물 산지 시세 예측 및 식자재 수요 자동 발주 AI 유통 플랫폼</p>
+            <div class="member-foot"><span class="member-sector">콜드체인·AI 분과</span><span class="mono">경남 김해</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="join" style="border-bottom:none;">
+      <div class="container join-grid">
+        <div class="sync-card">
+          <h3>회원가입 DB · 카카오톡 자동 연계 구조</h3>
+          <p>
+            신규 회원사가 웹사이트에서 가입 신청서를 제출하면 아임웹 회원 DB에 자동 적재됨과 동시에 사무국 알림 및 카카오톡 채널 웰컴 메시지·세미나 안내 발송 파이프라인과 연계할 수 있습니다.
+          </p>
+          <div class="sync-flow">
+            <div class="sync-step">
+              <span>웹 회원가입 신청서 제출 (기업명·분과·담당자)</span>
+              <span class="sync-badge">STEP 1</span>
+            </div>
+            <div class="sync-step">
+              <span>아임웹 회원 DB 자동 분류 및 정회원 승인 대기</span>
+              <span class="sync-badge">STEP 2</span>
+            </div>
+            <div class="sync-step">
+              <span>카카오톡 비즈채널 알림톡 자동 발송 · DB 동기화</span>
+              <span class="sync-badge">OPTION</span>
+            </div>
+            <div class="sync-step">
+              <span>우측 하단 AI 협회 챗봇으로 24시간 회비·행사 자동 응대</span>
+              <span class="sync-badge">OPTION</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="join-form" id="joinForm">
+          <h3 style="font-family:var(--font-serif); font-size:22px; margin:0 0 18px;">연합회 정회원 가입 신청</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="fCorp">기업명 / 기관명</label>
+              <input id="fCorp" type="text" placeholder="예: (주)푸드이노베이션" required />
+            </div>
+            <div class="field">
+              <label for="fSector">희망 분과위원회</label>
+              <select id="fSector">
+                <option>대체단백·신소재 분과</option>
+                <option>스마트제조·로봇 분과</option>
+                <option>콜드체인·AI유통 분과</option>
+                <option>글로벌수출·규제혁신 분과</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="fName">담당자 성명 / 직책</label>
+              <input id="fName" type="text" placeholder="예: 김민수 팀장" required />
+            </div>
+            <div class="field">
+              <label for="fPhone">휴대전화 (카카오 알림 연계용)</label>
+              <input id="fPhone" type="tel" placeholder="010-0000-0000" required />
+            </div>
+          </div>
+          <label class="check-row">
+            <input type="checkbox" checked required style="margin-top:3px;" />
+            <span>회원가입 DB 저장 및 연합회 정책·세미나 안내 카카오톡 채널 자동 연계에 동의합니다.</span>
+          </label>
+          <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">정회원 가입 신청 및 카카오 연계 테스트</button>
+          <div class="form-toast" id="joinToast"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div>
+        <strong style="color:var(--ink);">(사)중소기업 푸드테크 연합회</strong> · 비영리 사단법인 포털 시안<br/>
+        제작 시안 설계: 웹인스튜디오 (KOSA 소프트웨어사업자 · 아임웹 공식 전문가)
+      </div>
+      <div class="mono" style="font-size:12.5px;">AMCHAM-GRADE EDITORIAL PORTAL DEMO · 2026</div>
+    </div>
+  </footer>
+
+  <!-- Interactive AI Concierge Widget -->
+  <button class="ai-fab" id="aiToggle" aria-expanded="false">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>협회 AI 안내 도우미</span>
+  </button>
+
+  <div class="ai-drawer" id="aiDrawer" role="dialog" aria-label="협회 AI 안내 도우미">
+    <div class="ai-head">
+      <div style="font-weight:700; font-size:14.5px;">푸드테크 연합회 AI 도우미</div>
+      <button onclick="toggleAI()" style="background:none; border:none; color:#DCE5EE; font-size:18px; line-height:1;">&times;</button>
+    </div>
+    <div class="ai-body" id="aiBody">
+      <div class="msg-bot">안녕하세요. (사)중소기업 푸드테크 연합회 안내 챗봇입니다. 아래 항목을 눌러 즉시 확인해 보세요.</div>
+    </div>
+    <div class="ai-prompts">
+      <button class="ai-chip" onclick="askAI('정회원 가입 절차')">정회원 가입 절차</button>
+      <button class="ai-chip" onclick="askAI('카톡 DB 자동연계')">카톡 DB 자동연계</button>
+      <button class="ai-chip" onclick="askAI('2027 바우처 일정')">2027 바우처 일정</button>
+    </div>
+  </div>
+
+  <script>
+    function filterDocs(cat, btn) {
+      btn.parentElement.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#docList .doc-row[data-cat]').forEach(r => {
+        r.style.display = (cat === 'all' || r.dataset.cat === cat) ? '' : 'none';
+      });
+    }
+    function filterMembers(sec, btn) {
+      btn.parentElement.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#memberGrid .member-row').forEach(c => {
+        c.style.display = (sec === 'all' || c.dataset.sec === sec) ? '' : 'none';
+      });
+    }
+    document.getElementById('joinForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const corp = document.getElementById('fCorp').value.trim();
+      const sec = document.getElementById('fSector').value;
+      const toast = document.getElementById('joinToast');
+      toast.style.display = 'block';
+      toast.textContent = `[접수 시뮬레이션 완료] '${corp}' (${sec}) 회원 DB 적재 및 카카오톡 알림톡 자동 발송 큐에 등록되었습니다.`;
+    });
+    const drawer = document.getElementById('aiDrawer');
+    const toggleBtn = document.getElementById('aiToggle');
+    function toggleAI() {
+      const open = drawer.classList.toggle('open');
+      toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    toggleBtn.addEventListener('click', toggleAI);
+    const QA = {
+      '정회원 가입 절차': '홈페이지 회원가입 신청서 제출 → 사무국 사업자 확인(1~2영업일) → 이사회 승인 후 자료실 전체 열람 및 분과 참여가 활성화됩니다.',
+      '카톡 DB 자동연계': '아임웹 회원가입 웹훅(Webhook)과 카카오 비즈메시지/채널 API를 연결해, 가입 즉시 환영 알림톡과 분과 공지를 자동 발송할 수 있습니다.',
+      '2027 바우처 일정': '2027년 농식품 R&D 및 중소기업 혁신·수출바우처 합동 설명회가 12월 18일 예정되어 있으며, 자료실에서 사전 체크리스트 PDF를 받으실 수 있습니다.'
+    };
+    function askAI(q) {
+      const body = document.getElementById('aiBody');
+      body.insertAdjacentHTML('beforeend', `<div class="msg-user">${q}</div>`);
+      body.insertAdjacentHTML('beforeend', `<div class="msg-bot">${QA[q]}</div>`);
+      body.scrollTop = body.scrollHeight;
+    }
+  </script>
+</body>
+</html>

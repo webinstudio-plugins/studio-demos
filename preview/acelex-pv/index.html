@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>아셀렉스 Acelex | 의약품 약물감시(PV) · 시판 후 조사 전문기관</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAFBFD;
+      --surface: #FFFFFF;
+      --tint: #F1F5F9;
+      --navy: #0D223D;
+      --cerulean: #0E639C;
+      --cerulean-soft: #E8F2F9;
+      --ink: #132234;
+      --muted: #4D6075;
+      --line: #DAE3EC;
+      --font-sans: 'Pretendard Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-latin: 'Plus Jakarta Sans', 'Pretendard Variable', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--font-sans); font-size: 16px; line-height: 1.65;
+      word-break: keep-all; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--cerulean); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(250, 251, 253, 0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 76px; gap: 20px;
+    }
+    .logo { display: flex; align-items: center; gap: 11px; }
+    .logo-word {
+      font-family: var(--font-latin); font-size: 21px; font-weight: 700;
+      letter-spacing: -0.025em; color: var(--navy);
+    }
+    .logo-kr { font-size: 13px; color: var(--muted); font-weight: 600; border-left: 1px solid var(--line); padding-left: 11px; }
+    nav { display: flex; gap: 30px; font-size: 15px; font-weight: 600; color: var(--muted); }
+    nav a:hover { color: var(--navy); }
+    .nav-btn {
+      background: var(--navy); color: #fff; border: none; border-radius: 8px;
+      padding: 10px 18px; font-size: 14px; font-weight: 600; transition: background .2s;
+    }
+    .nav-btn:hover { background: var(--cerulean); }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 64px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 100%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 48px; align-items: center; }
+    h1 {
+      font-size: clamp(32px, 4.1vw, 46px); font-weight: 700; line-height: 1.24;
+      letter-spacing: -0.03em; color: var(--navy); margin: 0 0 20px; text-wrap: balance;
+    }
+    .hero-lead { font-size: 17px; color: var(--muted); max-width: 56ch; margin: 0 0 32px; text-wrap: pretty; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--cerulean); color: #fff; border: 1px solid var(--cerulean);
+      padding: 13px 24px; border-radius: 8px; font-size: 15px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 8px; transition: background .2s;
+    }
+    .btn-primary:hover { background: var(--navy); border-color: var(--navy); }
+    .btn-ghost {
+      background: #fff; color: var(--navy); border: 1px solid var(--line);
+      padding: 13px 22px; border-radius: 8px; font-size: 15px; font-weight: 600;
+    }
+    .btn-ghost:hover { border-color: var(--navy); }
+
+    /* Regulatory Spec Card */
+    .spec-sheet {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+      overflow: hidden;
+    }
+    .spec-top {
+      background: var(--navy); color: #fff; padding: 18px 22px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 14px; font-weight: 600;
+    }
+    .spec-list { padding: 8px 22px; }
+    .spec-row {
+      display: flex; justify-content: space-between; gap: 16px;
+      padding: 14px 0; border-bottom: 1px solid var(--tint); font-size: 14px;
+    }
+    .spec-row:last-child { border-bottom: none; }
+    .spec-k { color: var(--muted); font-weight: 500; }
+    .spec-v { color: var(--navy); font-weight: 600; text-align: right; }
+
+    /* Sections */
+    section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+    h2 {
+      font-size: clamp(24px, 3vw, 32px); font-weight: 700; letter-spacing: -0.025em;
+      color: var(--navy); margin: 0 0 10px; line-height: 1.3; text-wrap: balance;
+    }
+    .sec-lead { color: var(--muted); font-size: 15.5px; max-width: 62ch; margin: 0 0 36px; }
+
+    /* Interactive PV Service Selector */
+    .pv-workbench { display: grid; grid-template-columns: 320px 1fr; gap: 28px; align-items: start; }
+    .pv-tabs { display: flex; flex-direction: column; gap: 8px; }
+    .pv-tab {
+      text-align: left; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 10px; padding: 16px 18px; transition: all .18s;
+    }
+    .pv-tab:hover { border-color: var(--cerulean); }
+    .pv-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .pv-tab-code { font-family: var(--font-mono); font-size: 11.5px; color: var(--cerulean); margin-bottom: 4px; }
+    .pv-tab.active .pv-tab-code { color: #8AC8F2; }
+    .pv-tab-name { font-size: 15.5px; font-weight: 700; }
+
+    .pv-detail {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+      padding: 32px;
+    }
+    .pv-detail h3 { font-size: 22px; margin: 0 0 12px; color: var(--navy); }
+    .pv-detail p { color: var(--muted); margin: 0 0 24px; max-width: 64ch; }
+    .pv-deliverables {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px;
+    }
+    .deliv-item {
+      background: var(--tint); border-radius: 8px; padding: 14px 16px;
+      font-size: 14px; font-weight: 600; color: var(--navy);
+    }
+    .deliv-sub { display: block; font-size: 12.5px; font-weight: 400; color: var(--muted); margin-top: 3px; }
+    .pv-standards {
+      padding-top: 18px; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+      font-size: 13.5px; color: var(--muted);
+    }
+
+    /* Archive + Gallery */
+    .lib-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 28px; flex-wrap: wrap; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      border: 1px solid var(--line); background: #fff; color: var(--muted);
+      padding: 7px 15px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+    }
+    .pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .lib-table {
+      background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    }
+    .lib-row {
+      display: grid; grid-template-columns: 110px 1fr 120px 100px; gap: 16px;
+      padding: 16px 22px; border-bottom: 1px solid var(--tint); align-items: center; font-size: 14.5px;
+    }
+    .lib-row:last-child { border-bottom: none; }
+    .lib-tag {
+      font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+      color: var(--cerulean); background: var(--cerulean-soft);
+      padding: 3px 9px; border-radius: 4px; text-align: center;
+    }
+    .lib-dl {
+      border: 1px solid var(--line); background: #fff; color: var(--navy);
+      padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600;
+    }
+    .lib-dl:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    /* Contact / Consultation */
+    .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: start; }
+    .contact-info {
+      background: var(--navy); color: #E4EDF5; border-radius: 12px; padding: 30px;
+    }
+    .contact-info h3 { font-size: 21px; margin: 0 0 12px; color: #fff; }
+    .contact-info p { font-size: 14.5px; color: #B8C9DC; margin: 0 0 24px; }
+    .info-line {
+      padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.12);
+      display: flex; justify-content: space-between; font-size: 14px;
+    }
+
+    .consult-form {
+      background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 30px;
+    }
+    .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .f-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .f-group label { font-size: 13.5px; font-weight: 600; color: var(--navy); }
+    .f-group input, .f-group select, .f-group textarea {
+      border: 1px solid var(--line); border-radius: 8px; padding: 11px 13px;
+      font-size: 15px; font-family: inherit; background: var(--bg); color: var(--ink);
+    }
+    .f-group textarea { min-height: 92px; resize: vertical; }
+    .f-group input:focus, .f-group select:focus, .f-group textarea:focus {
+      outline: 2px solid var(--cerulean); border-color: var(--cerulean); background: #fff;
+    }
+    .toast {
+      margin-top: 14px; padding: 13px 15px; border-radius: 8px;
+      background: var(--cerulean-soft); color: var(--navy); font-size: 14px; font-weight: 600;
+      display: none;
+    }
+
+    footer { padding: 38px 0; font-size: 13.5px; color: var(--muted); }
+    .foot-wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+    @media (max-width: 940px) {
+      .hero-grid, .pv-workbench, .contact-grid { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 16px; }
+      .hero { padding: 42px 0 38px; }
+      .pv-deliverables, .f-row { grid-template-columns: 1fr; }
+      .lib-row { grid-template-columns: 92px 1fr; }
+      .lib-date, .lib-act { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="logo">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E639C" stroke-width="2.2">
+          <rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10"/><path d="M7 12h10"/>
+        </svg>
+        <span class="logo-word">ACELEX</span>
+        <span class="logo-kr">아셀렉스 약물감시</span>
+      </a>
+      <nav>
+        <a href="#services">PV 전문 서비스</a>
+        <a href="#library">규제·자료실</a>
+        <a href="#contact">위탁 상담</a>
+      </nav>
+      <button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">PV 프로젝트 문의</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>국제 기준 ICH E2B(R3) 기반<br/>의약품 약물감시(PV) 전문 파트너</h1>
+          <p class="hero-lead">
+            아셀렉스(Acelex)는 시판 후 조사(PMS), 위해성관리계획(RMP), 정기적 유익성-위해성 평가보고서(PBRER) 및 식약처 이상사례 보고 전 주기를 전담 수행하는 의약품 안전성 전문기관입니다.
+          </p>
+          <div class="cta-row">
+            <a href="#contact" class="btn-primary">약물감시 위탁 상담 신청</a>
+            <a href="#services" class="btn-ghost">핵심 PV 서비스 구조 보기</a>
+          </div>
+        </div>
+
+        <aside class="spec-sheet" aria-label="아셀렉스 규제 대응 기준">
+          <div class="spec-top">
+            <span>Regulatory Compliance Profile</span>
+            <span class="mono" style="font-size:12px; color:#8AC8F2;">acelex.co.kr</span>
+          </div>
+          <div class="spec-list">
+            <div class="spec-row"><span class="spec-k">전자보고 표준</span><span class="spec-v mono">ICH E2B(R3) / MFDS KIDS</span></div>
+            <div class="spec-row"><span class="spec-k">의학용어 사전</span><span class="spec-v mono">MedDRA · WHO-DD</span></div>
+            <div class="spec-row"><span class="spec-k">핵심 수행 영역</span><span class="spec-v">PMS · RMP · PBRER · ICSR</span></div>
+            <div class="spec-row"><span class="spec-k">실사 대응 체계</span><span class="spec-v">SOP 기반 Audit-Ready 품질관리</span></div>
+            <div class="spec-row"><span class="spec-k">도메인·보안 이관</span><span class="spec-v">acelex.co.kr SSL 무중단 연결</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2>의약품 전 주기 약물감시(PV) 수행 범위</h2>
+        <p class="sec-lead">항목을 선택하면 각 규제 단계별 제출 산출물과 식약처·글로벌 기준 대응 체계를 확인할 수 있습니다.</p>
+
+        <div class="pv-workbench">
+          <div class="pv-tabs" role="tablist">
+            <button class="pv-tab active" onclick="selectPV(0, this)">
+              <div class="pv-tab-code">PV-01 · ICSR</div>
+              <div class="pv-tab-name">이상사례 수집·평가 및 신속보고</div>
+            </button>
+            <button class="pv-tab" onclick="selectPV(1, this)">
+              <div class="pv-tab-code">PV-02 · RMP / PMS</div>
+              <div class="pv-tab-name">위해성관리계획 및 시판 후 조사</div>
+            </button>
+            <button class="pv-tab" onclick="selectPV(2, this)">
+              <div class="pv-tab-code">PV-03 · PBRER / PSUR</div>
+              <div class="pv-tab-name">정기적 유익성-위해성 평가보고</div>
+            </button>
+            <button class="pv-tab" onclick="selectPV(3, this)">
+              <div class="pv-tab-code">PV-04 · SIGNAL</div>
+              <div class="pv-tab-name">실마리정보 탐지 및 SOP·실사 대비</div>
+            </button>
+          </div>
+
+          <div class="pv-detail" id="pvDetail"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="library">
+      <div class="container">
+        <div class="lib-head">
+          <div>
+            <h2>약물감시 규제 자료실 · 세미나 아카이브</h2>
+            <p class="sec-lead" style="margin-bottom:0;">식약처 고시 개정 요약, MedDRA 코딩 지침, RMP 이행 체크리스트를 체계적으로 제공합니다.</p>
+          </div>
+          <div class="pills">
+            <button class="pill active" onclick="filterLib('all', this)">전체</button>
+            <button class="pill" onclick="filterLib('MFDS', this)">MFDS 고시</button>
+            <button class="pill" onclick="filterLib('ICH', this)">ICH 가이드</button>
+            <button class="pill" onclick="filterLib('SOP', this)">실무 가이드</button>
+          </div>
+        </div>
+
+        <div class="lib-table" id="libTable">
+          <div class="lib-row" data-tag="MFDS">
+            <div class="lib-tag">MFDS</div>
+            <div style="font-weight:600;">의약품 등 안전성 정보관리 규정 개정 주요 변경점 요약</div>
+            <div class="lib-date mono" style="color:var(--muted);">2026-12-09</div>
+            <div class="lib-act"><button class="lib-dl" onclick="alert('자료실 PDF 열람 시뮬레이션입니다.')">자료 보기</button></div>
+          </div>
+          <div class="lib-row" data-tag="ICH">
+            <div class="lib-tag">ICH</div>
+            <div style="font-weight:600;">ICH E2B(R3) XML 전자보고 항목 검증 및 오류 방지 체크리스트</div>
+            <div class="lib-date mono" style="color:var(--muted);">2026-12-02</div>
+            <div class="lib-act"><button class="lib-dl" onclick="alert('자료실 PDF 열람 시뮬레이션입니다.')">자료 보기</button></div>
+          </div>
+          <div class="lib-row" data-tag="SOP">
+            <div class="lib-tag">SOP</div>
+            <div style="font-weight:600;">시판 후 조사(PMS) 종료 후 RMP 전환 시 핵심 이행 서류 안내</div>
+            <div class="lib-date mono" style="color:var(--muted);">2026-11-24</div>
+            <div class="lib-act"><button class="lib-dl" onclick="alert('자료실 PDF 열람 시뮬레이션입니다.')">자료 보기</button></div>
+          </div>
+          <div class="lib-row" data-tag="MFDS">
+            <div class="lib-tag">MFDS</div>
+            <div style="font-weight:600;">정기적 유익성-위해성 평가보고서(PBRER) 제출 기한 캘린더</div>
+            <div class="lib-date mono" style="color:var(--muted);">2026-11-18</div>
+            <div class="lib-act"><button class="lib-dl" onclick="alert('자료실 PDF 열람 시뮬레이션입니다.')">자료 보기</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="border-bottom:none;">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <h3>약물감시(PV) 전담 위탁 상담</h3>
+          <p>품목 수, 국내·글로벌 보고 범위, RMP/PBRER 일정에 맞춰 전담 PV 매니저가 영업일 24시간 이내 회신드립니다.</p>
+          <div class="info-line"><span>공식 도메인</span><span class="mono">acelex.co.kr</span></div>
+          <div class="info-line"><span>상담 가능 범위</span><span>전 품목 PV 위탁 · 단건 PBRER · 실사 대비</span></div>
+          <div class="info-line"><span>보안 원칙</span><span>비밀유지계약(NDA) 체결 후 자료 수령</span></div>
+        </div>
+
+        <form class="consult-form" id="pvForm">
+          <div class="f-row">
+            <div class="f-group">
+              <label for="cOrg">제약사 / 바이오사명</label>
+              <input id="cOrg" type="text" placeholder="예: (주)메디팜코리아" required />
+            </div>
+            <div class="f-group">
+              <label for="cRole">담당자 성명 / 부서</label>
+              <input id="cRole" type="text" placeholder="예: 박서연 RA/PV 팀장" required />
+            </div>
+          </div>
+          <div class="f-row">
+            <div class="f-group">
+              <label for="cMail">업무용 이메일</label>
+              <input id="cMail" type="email" placeholder="pv@company.co.kr" required />
+            </div>
+            <div class="f-group">
+              <label for="cSvc">문의 서비스 영역</label>
+              <select id="cSvc">
+                <option>전 주기 PV 위탁 (ICSR·문헌·실마리)</option>
+                <option>위해성관리계획(RMP) 작성 및 이행</option>
+                <option>PBRER / PSUR 정기 안전성 보고</option>
+                <option>PV SOP 수립 및 식약처 실사 대비</option>
+              </select>
+            </div>
+          </div>
+          <div class="f-group">
+            <label for="cMsg">품목 개요 및 일정</label>
+            <textarea id="cMsg" placeholder="대상 품목 수, 국내/해외 허가 현황, 희망 개시 일정을 간략히 적어주세요."></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">PV 전문 상담 요청 보내기</button>
+          <div class="toast" id="pvToast"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-wrap">
+      <div><strong style="color:var(--navy);">아셀렉스 Acelex</strong> · 의약품 약물감시(PV) 전문기관 공식 홈페이지 리뉴얼 시안 (acelex.co.kr 도메인·SSL 무중단 이관 대응)</div>
+      <div class="mono" style="font-size:12.5px;">CRAFTED BY WEBINSTUDIO · KOSA SW</div>
+    </div>
+  </footer>
+
+  <script>
+    const PV_DATA = [
+      {
+        title: "이상사례(ICSR) 수집·의학적 평가 및 식약처 신속보고",
+        desc: "국내외 자발보고, 임상시험 SUSAR, 주간 문헌검색을 통해 수집된 이상사례를 MedDRA 코딩·인과성 평가 후 ICH E2B(R3) 규격으로 15일 기한 내 정확히 보고합니다.",
+        items: [
+          ["주간 문헌 모니터링", "KISS·PubMed·EMBASE 정기 스크리닝"],
+          ["의학적 인과성 평가", "WHO-UMC 기준 중대성·예상성 검증"],
+          ["E2B(R3) 전자보고", "의약품안전나라(NeDrug)·KIDS 연동"],
+          ["글로벌 파트너 교환", "SDEA 계약 기반 해외 본사 안전성 동기화"]
+        ],
+        std: "적용 기준: ICH E2A · E2B(R3) · E2D · 식약처 안전성정보관리규정"
+      },
+      {
+        title: "위해성관리계획(RMP) 수립 및 시판 후 조사(PMS) 운영",
+        desc: "신약·개량신약·바이오시밀러의 안전성 중점검토항목 설계부터 시판 후 조사 프로토콜 작성, 증례 수집·모니터링, 정기 이행결과 보고까지 일괄 수행합니다.",
+        items: [
+          ["RMP 신규·변경 작성", "안전성 요약서 및 위해성 완화조치 설계"],
+          ["환자·의료진 교육자료", "위해성 최소화 추가조치(aRMM) 배포 관리"],
+          ["시판 후 조사(PMS)", "다기관 증례수집·EDC 데이터 클리닝"],
+          ["정기 이행결과 제출", "식약처 보완 요청 대응 및 일정 트래킹"]
+        ],
+        std: "적용 기준: 식약처 위해성관리계획 가이드라인 · GVP Module V"
+      },
+      {
+        title: "정기적 유익성-위해성 평가보고서(PBRER / PSUR)",
+        desc: "국제 생년월일(IBD) 및 국내 허가 주기에 맞춰 누적 노출 데이터와 안전성 프로파일을 종합 분석하고, 허가사항 반영 여부까지 일관되게 정리합니다.",
+        items: [
+          ["데이터 락 포인트 관리", "DLP 일정 산정 및 글로벌 본사 자료 취합"],
+          ["누적 이상사례 집계표", "SOC·PT별 MedDRA 요약 테이블 자동 검증"],
+          ["유익성-위해성 종합평가", "국내 처방 환경 반영 의학적 고찰 작성"],
+          ["국문·영문 제출본 완비", "식약처 제출 규격 서식 및 QA 최종 검수"]
+        ],
+        std: "적용 기준: ICH E2C(R2) · 식약처 PBRER 작성 가이드라인"
+      },
+      {
+        title: "실마리정보(Signal) 탐지 및 PV 품질시스템(SOP)·실사 대비",
+        desc: "축적된 안전성 DB에서 통계적 불균형 분석으로 실마리정보를 조기 포착하며, 식약처 및 글로벌 파트너사 PV 실사(Audit/Inspection)에 대비한 SOP 체계를 구축합니다.",
+        items: [
+          ["정기 실마리정보 탐지", "PRR·ROR 불균형 지표 분석 및 평가기록"],
+          ["안전관리책임자 지원", "PV 조직 직무기술서·연간 교육 기록 관리"],
+          ["PV SOP 풀세트 구축", "업무별 표준작업지침서 및 변경이력 관리"],
+          ["모의 실사(Mock Audit)", "CAPA 도출 및 식약처 점검 현장 대응"]
+        ],
+        std: "적용 기준: CIOMS VIII · EU GVP Module I / IX"
+      }
+    ];
+    function selectPV(idx, btn) {
+      document.querySelectorAll('.pv-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const d = PV_DATA[idx];
+      document.getElementById('pvDetail').innerHTML = `
+        <h3>${d.title}</h3>
+        <p>${d.desc}</p>
+        <div class="pv-deliverables">
+          ${d.items.map(([k,v]) => `<div class="deliv-item">${k}<span class="deliv-sub">${v}</span></div>`).join('')}
+        </div>
+        <div class="pv-standards">
+          <span class="mono" style="font-size:12.5px;">${d.std}</span>
+          <a href="#contact" style="color:var(--cerulean); font-weight:700;">해당 영역 위탁 문의 &rarr;</a>
+        </div>`;
+    }
+    selectPV(0, document.querySelector('.pv-tab'));
+
+    function filterLib(tag, btn) {
+      btn.parentElement.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#libTable .lib-row').forEach(r => {
+        r.style.display = (tag === 'all' || r.dataset.tag === tag) ? '' : 'none';
+      });
+    }
+    document.getElementById('pvForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const org = document.getElementById('cOrg').value.trim();
+      const svc = document.getElementById('cSvc').value;
+      const t = document.getElementById('pvToast');
+      t.style.display = 'block';
+      t.textContent = `[상담 접수 확인] '${org}' 담당자님의 [${svc}] 문의가 정상 접수되었습니다. 영업일 24시간 내 회신드립니다.`;
+    });
+  </script>
+</body>
+</html>
