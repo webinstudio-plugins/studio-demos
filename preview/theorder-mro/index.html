@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>더오더 THE ORDER | 관공서·기업·건물관리단 MRO 안전·청소용품 납품 및 즉시 견적</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#F4F6F9; --card:#FFF; --ink:#111827; --ink2:#4B5563; --accent:#0F4C81; --ok:#0F6E4A; --line:#DCE2EA; --max:1160px; }
+    *,*::before,*::after { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:'Pretendard Variable',sans-serif; font-size:14.5px; line-height:1.6; word-break:keep-all; }
+    .mono { font-family:'JetBrains Mono',monospace; font-variant-numeric:tabular-nums; }
+    .wrap { max-width:var(--max); margin:0 auto; padding:0 20px; }
+    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:30; }
+    .h-row { max-width:var(--max); margin:0 auto; padding:0 20px; height:64px; display:flex; justify-content:space-between; align-items:center; gap:14px; }
+    .logo { font-size:20px; font-weight:800; letter-spacing:-0.03em; color:var(--accent); }
+    .nav { display:flex; gap:20px; font-weight:600; font-size:14px; }
+    .nav a { color:var(--ink2); text-decoration:none; }
+    .nav a:hover { color:var(--accent); }
+    .hero { background:#0F1E33; color:#fff; padding:42px 0; }
+    .hero-grid { display:grid; grid-template-columns:1.2fr 0.8fr; gap:28px; align-items:center; }
+    .hero h1 { margin:0 0 12px; font-size:clamp(26px,3.2vw,38px); line-height:1.22; letter-spacing:-0.025em; }
+    .hero p { margin:0 0 20px; color:#CBD5E1; font-size:15px; }
+    .perf-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .perf-box { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:10px; padding:14px; }
+    .perf-v { font-size:20px; font-weight:700; color:#38BDF8; }
+    .perf-l { font-size:12px; color:#CBD5E1; margin-top:2px; }
+    .pay-card { background:#fff; color:var(--ink); border-radius:12px; padding:20px; }
+    .pay-card h3 { margin:0 0 8px; font-size:16px; color:var(--accent); }
+    .pay-row { display:flex; gap:8px; margin-top:10px; }
+    .pay-row input { flex:1; padding:10px 12px; border:1px solid var(--line); border-radius:7px; font-size:14px; }
+    .btn { padding:10px 16px; border-radius:7px; border:none; background:var(--accent); color:#fff; font-weight:600; font-size:13.5px; cursor:pointer; white-space:nowrap; }
+    .btn-o { background:#fff; color:var(--ink); border:1px solid var(--line); }
+    main { padding:36px 0 56px; }
+    .mro-grid { display:grid; grid-template-columns:1.35fr 0.65fr; gap:22px; align-items:start; }
+    .cats { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .pill { padding:7px 14px; border-radius:999px; border:1px solid var(--line); background:#fff; font-weight:600; font-size:13px; cursor:pointer; }
+    .pill.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .prod-list { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+    .item { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px; display:flex; flex-direction:column; gap:8px; }
+    .item-tag { font-size:11px; font-weight:700; color:var(--accent); background:#EBF3FA; padding:2px 8px; border-radius:4px; align-self:flex-start; }
+    .item h3 { margin:0; font-size:15.5px; }
+    .item-foot { margin-top:auto; display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid #EEF2F6; }
+    .quote-box { background:#fff; border:2px solid var(--accent); border-radius:12px; padding:20px; position:sticky; top:80px; }
+    .q-row { display:flex; justify-content:space-between; font-size:13px; padding:7px 0; border-bottom:1px solid #EEF2F6; gap:8px; }
+    .records { margin-top:34px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:22px; }
+    .rec-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:14px; }
+    .rec-card { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:13px; font-size:13px; }
+    footer { background:var(--ink); color:#94A3B8; padding:28px 0; font-size:12.5px; }
+    @media (max-width:900px) { .hero-grid,.mro-grid { grid-template-columns:1fr; } .rec-grid { grid-template-columns:repeat(2,1fr); } .nav { display:none; } }
+    @media (max-width:560px) { .prod-list,.perf-grid,.rec-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="h-row">
+      <div class="logo">THE ORDER <span style="font-size:12px;color:#64748B;font-weight:600;">더오더 기업·관공서 MRO</span></div>
+      <nav class="nav">
+        <a href="#catalog">상품·즉시견적</a>
+        <a href="#records">관공서 납품실적</a>
+        <a href="#pay">관공서 맞춤결제</a>
+      </nav>
+      <a href="#catalog" class="btn">견적서 즉시 담기</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="mono" style="font-size:11.5px;color:#38BDF8;margin-bottom:8px;">PUBLIC SECTOR &amp; BUILDING MRO SUPPLY</div>
+        <h1>관공서 수의계약·건물관리단<br />안전·청소용품 즉시 견적·맞춤결제</h1>
+        <p>담당자님이 필요한 품목을 클릭해 비교견적서를 바로 확인하고, 발행된 맞춤결제 번호로 법인카드·계좌이체를 한 번에 처리할 수 있습니다.</p>
+        <div class="perf-grid">
+          <div class="perf-box"><div class="perf-v mono">320+ 건</div><div class="perf-l">관공서·지자체 수의계약 납품</div></div>
+          <div class="perf-box"><div class="perf-v mono">48개 단지</div><div class="perf-l">건물관리단 정기 청소용품 공급</div></div>
+          <div class="perf-box"><div class="perf-v mono">당일 발행</div><div class="perf-l">전자세금계산서·비교견적·납품서</div></div>
+        </div>
+      </div>
+
+      <div id="pay" class="pay-card">
+        <h3>관공서·기업 맞춤결제 (견적번호 결제)</h3>
+        <div style="font-size:13px;color:var(--ink2);">협의 완료된 견적번호를 입력하시면 법인카드·나라장터·계좌이체 전용 결제창으로 즉시 연결됩니다.</div>
+        <div class="pay-row">
+          <input id="payCode" type="text" value="TO-2026-1214-08" aria-label="견적번호" />
+          <button class="btn" onclick="checkPay()">견적 조회</button>
+        </div>
+        <div id="payRes" style="margin-top:10px;font-size:12.5px;color:var(--ok);font-weight:600;display:none;">✓ 견적 확인: OO구청 시설관리과 (안전화 외 3종 · ₩1,240,000 VAT 포함) — 법인카드 즉시결제 준비완료</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div id="catalog" class="mro-grid">
+      <div>
+        <h2 style="margin:0 0 12px;font-size:20px;">컴퓨존 스타일 즉시 견적 상품 카탈로그</h2>
+        <div class="cats" id="catBar">
+          <button class="pill active" onclick="filterCat('all',this)">전체 (6)</button>
+          <button class="pill" onclick="filterCat('safety',this)">안전용품</button>
+          <button class="pill" onclick="filterCat('clean',this)">청소·관리단</button>
+          <button class="pill" onclick="filterCat('season',this)">계절·제설용품</button>
+        </div>
+        <div id="prodList" class="prod-list"></div>
+      </div>
+
+      <aside class="quote-box">
+        <div class="mono" style="font-size:11px;color:var(--accent);font-weight:700;">INSTANT RFQ BUILDER</div>
+        <h3 style="margin:4px 0 12px;font-size:17px;">실시간 견적함</h3>
+        <div id="quoteItems" style="margin-bottom:12px;"></div>
+        <div class="q-row"><span>공급가액</span><strong class="mono" id="qSub">₩0</strong></div>
+        <div class="q-row"><span>부가세 (10%)</span><strong class="mono" id="qVat">₩0</strong></div>
+        <div class="q-row" style="border:none;font-size:16px;"><span>총 견적금액</span><strong class="mono" style="color:var(--accent)" id="qTot">₩0</strong></div>
+        <button class="btn" style="width:100%;margin-top:10px;" onclick="alert('견적 의뢰가 접수되었습니다. 담당자가 정식 비교견적서와 맞춤결제 링크를 발송합니다.')">이 구성으로 견적서·맞춤결제 요청</button>
+      </aside>
+    </div>
+
+    <section id="records" class="records">
+      <div class="mono" style="font-size:11.5px;color:var(--accent);font-weight:700;">VERIFIED DELIVERY TRACK RECORD</div>
+      <h2 style="margin:4px 0 6px;font-size:19px;">주요 관공서·건물관리단 납품 실적</h2>
+      <div class="rec-grid">
+        <div class="rec-card"><strong>OO시청 도로관리과</strong><div style="color:var(--ink2);margin-top:4px;">동절기 친환경 염화칼슘 25kg × 400포 · 수의계약 납품</div></div>
+        <div class="rec-card"><strong>OO구 시설관리공단</strong><div style="color:var(--ink2);margin-top:4px;">안전모·형광조끼·절연장갑 120세트 일괄 납품</div></div>
+        <div class="rec-card"><strong>센텀 비즈니스센터 관리단</strong><div style="color:var(--ink2);margin-top:4px;">친환경 바닥세정제·극세사 대걸레 매월 정기 납품</div></div>
+        <div class="rec-card"><strong>OO교육지원청 관내 학교</strong><div style="color:var(--ink2);margin-top:4px;">미끄럼방지 매트·분리수거함 18개교 동시 납품</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <span>더오더 THE ORDER | 관공서 수의계약·기업 MRO·건물관리단 정기납품 전용 시안 (웹인스튜디오 사전 제작)</span>
+      <span class="mono">WEBINSTUDIO · KOSA SW사업자</span>
+    </div>
+  </footer>
+
+  <script>
+    const PRODS = [
+      { id:1, cat:'safety', tag:'안전용품', name:'KCS 인증 경량 안전화 (방수·미끄럼방지)', unit:'켤레', price:48000 },
+      { id:2, cat:'safety', tag:'안전용품', name:'고휘도 LED 형광 안전조끼 (야간 현장용)', unit:'벌', price:14500 },
+      { id:3, cat:'clean', tag:'청소·관리단', name:'대용량 친환경 다목적 바닥 세정제 18L', unit:'말', price:36000 },
+      { id:4, cat:'clean', tag:'청소·관리단', name:'업소용 점보롤 화장지 16롤 × 5박스 (정기)', unit:'세트', price:92000 },
+      { id:5, cat:'season', tag:'계절·제설용품', name:'친환경 고상 제설제 (염화칼슘) 25kg × 10포', unit:'팔레트소분', price:155000 },
+      { id:6, cat:'season', tag:'계절·제설용품', name:'산업용 스노우 넉가래·제설삽 강화 세트', unit:'5개입', price:64000 },
+    ];
+    let curCat = 'all';
+    const cart = { 1: 10, 3: 4 };
+
+    function filterCat(c, btn) {
+      curCat = c;
+      document.querySelectorAll('#catBar .pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProds();
+    }
+    function addCart(id) { cart[id] = (cart[id] || 0) + 1; renderCart(); }
+    function chgCart(id, d) { cart[id] = Math.max(0, (cart[id] || 0) + d); if (!cart[id]) delete cart[id]; renderCart(); }
+    function checkPay() { document.getElementById('payRes').style.display = 'block'; }
+
+    function renderProds() {
+      const list = PRODS.filter(p => curCat === 'all' || p.cat === curCat);
+      document.getElementById('prodList').innerHTML = list.map(p => `
+        <article class="item">
+          <span class="item-tag">${p.tag}</span>
+          <h3>${p.name}</h3>
+          <div style="font-size:12.5px;color:var(--ink2)">공급단위: ${p.unit} · 비교견적서·납품확인서 지원</div>
+          <div class="item-foot">
+            <strong class="mono" style="font-size:15.5px;">₩${p.price.toLocaleString()}</strong>
+            <button class="btn btn-o" onclick="addCart(${p.id})">+ 견적 담기</button>
+          </div>
+        </article>`).join('');
+    }
+    function renderCart() {
+      const entries = Object.entries(cart);
+      const wrap = document.getElementById('quoteItems');
+      if (!entries.length) {
+        wrap.innerHTML = '<div style="font-size:13px;color:#64748B;">좌측 상품에서 [+ 견적 담기]를 눌러보세요.</div>';
+      } else {
+        wrap.innerHTML = entries.map(([id, qty]) => {
+          const p = PRODS.find(x => x.id === Number(id));
+          return `<div class="q-row">
+            <span style="flex:1">${p.name.slice(0,18)}…</span>
+            <span class="mono" style="white-space:nowrap;">
+              <button onclick="chgCart(${id},-1)" style="border:1px solid #ccc;background:#fff;cursor:pointer;">-</button>
+              ${qty}
+              <button onclick="chgCart(${id},1)" style="border:1px solid #ccc;background:#fff;cursor:pointer;">+</button>
+            </span>
+          </div>`;
+        }).join('');
+      }
+      const sub = entries.reduce((s, [id, q]) => s + PRODS.find(x => x.id === Number(id)).price * q, 0);
+      const vat = Math.round(sub * 0.1);
+      document.getElementById('qSub').textContent = '₩' + sub.toLocaleString();
+      document.getElementById('qVat').textContent = '₩' + vat.toLocaleString();
+      document.getElementById('qTot').textContent = '₩' + (sub + vat).toLocaleString();
+    }
+    renderProds();
+    renderCart();
+  </script>
+</body>
+</html>
