@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f4f5fa">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>신임 리더 워크숍 · 견적 워크룸</title>
+<style>
+.steps{display:flex;align-items:center}
+:root{--ink:#191b36;--muted:#61667d;--rule:#e2e4ed;--brand:#5635d0;--paper:#f4f5fa;--green:#086b54;--tint:#eeebff;--pad:28px;scrollbar-color:#aeb0c7 var(--paper);color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Pretendard","SUIT","Inter","Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.025em;word-break:keep-all;font-variant-numeric:tabular-nums}
+button,a{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:none;border:none;font-weight:650;text-decoration:none;padding:0;min-height:40px;border-radius:9px;transition:background .15s,color .15s}
+button:active,a:active{translate:0 1px}button:hover,a:hover{color:var(--brand);background:var(--tint)}:focus-visible{outline:3px solid #9a85ff;outline-offset:3px}::selection{background:#d8d1ff;color:#211552}
+svg{display:block;flex-shrink:0}h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:-.035em;line-height:1.3}h2{font-size:19px;letter-spacing:-.03em}h3{font-size:17px}small,.small{font-size:13px;color:var(--muted)}.num{white-space:nowrap;letter-spacing:-.015em;font-weight:700}.frame{width:min(1104px,92%);margin:auto}.row,.line{display:flex;align-items:center;gap:10px}.line{justify-content:space-between}
+header{background:white;border-bottom:1px solid var(--rule)}header .frame{height:74px}.logo{font-weight:800;font-size:19px;letter-spacing:-.035em}.sample{font-weight:600;padding-left:16px;margin-left:6px;border-left:1px solid var(--rule)}header a,header button{padding:0 14px;font-size:14px}header a{border:1px solid #d9dce7}header button{color:#52586d}
+.intro{padding:39px 0 26px}.intro p{margin-top:9px;color:var(--muted)}.steps{font-size:14px;font-weight:600;color:var(--muted);gap:12px}.steps span{display:flex;align-items:center;gap:7px}.steps i{height:24px;width:24px;background:#e4e6ef;display:grid;place-items:center;border-radius:50%;font:700 13px "Segoe UI",sans-serif}.steps .current{color:var(--brand)}.current i{background:var(--brand);color:white}
+.columns{display:grid;grid-template-columns:minmax(0,1.84fr) minmax(334px,1fr);gap:24px;align-items:start}
+.sheet,.receipt{background:white;border-radius:17px;box-shadow:0 5px 21px #333b7010,0 1px 3px #333b7009;overflow:hidden}.head{padding:21px var(--pad);border-bottom:1px solid var(--rule)}.head .row{gap:9px}.head small{font-weight:600}.count{color:var(--brand)}
+.entry{padding:24px var(--pad)}.entry+.entry{border-top:1px solid var(--rule)}.person{gap:14px}.portrait{width:58px;height:58px;border-radius:50%}.who{display:flex;align-items:center;gap:9px;margin-bottom:3px}.flag{font-size:12px;font-weight:700;padding:3px 8px;background:#e2f6f0;color:var(--green);border-radius:6px}.flag.wait{background:#fff0d8;color:#94500a}.service{font-size:14px;color:var(--muted)}.price{text-align:right;line-height:1.45}.price strong{display:block;font-size:21px}.price small{display:block;margin-top:3px}
+.revision{margin:18px calc(0px - var(--pad)) 0;background:#f5f3ff;padding:19px var(--pad);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:13px}.revision .glyph{color:var(--brand);align-self:start;margin-top:3px}.revision strong{display:block;font-size:15px;color:#433297}.revision small{display:block;color:#5b547a;margin-top:4px}.revision.done{background:#eff8f6}.revision.done strong,.revision.done .glyph{color:var(--green)}.revision.done small{color:#47625c}
+.primary,.secondary{font-size:14px;padding:0 16px;border:1px solid var(--brand);min-height:42px;font-weight:700}.primary{background:var(--brand);color:white}.primary:hover{background:#4223ac;color:white}.secondary{color:var(--brand);background:white}.secondary:hover{background:var(--tint)}.quiet{border-color:var(--rule);color:var(--muted)}
+.actions{margin-top:14px;display:flex;align-items:center;gap:14px;justify-content:space-between}.detail{color:var(--muted);font-size:13px;min-height:36px;margin-left:-7px;padding:0 7px}.detail[aria-expanded=true] svg{transform:rotate(180deg)}.detail svg{transition:transform .2s}.history{margin-top:10px;border-top:1px dashed #dce0eb;padding-top:12px}.history .line{font-size:14px;margin-block:6px}.history p{font-size:13px;color:var(--muted);margin-top:12px}.first{padding-bottom:17px}
+.slip{background:#302567;position:relative;color:white;isolation:isolate;padding:25px var(--pad) 28px}.slip h2{font-size:15px;color:#e1dbff;font-weight:600;letter-spacing:-.01em}.slip .sum{font-size:36px;letter-spacing:-.035em;line-height:1.3;margin:6px 0 12px;font-weight:750}.sum span{font-size:.68em;margin-left:4px}.slip p{font-weight:600;font-size:13px;color:#e6e1ff}.seal{position:absolute;z-index:-1;right:-42px;top:-40px;width:174px;height:174px;color:#9981fc;opacity:.52}
+.slip:after{position:absolute;bottom:-1px;left:0;right:0;height:7px;content:"";background:radial-gradient(circle at 50% 100%,white 5px,transparent 5.6px) 0 0/16px 7px}
+.lines{padding:9px var(--pad) 24px}.billrow{padding:17px 0;border-bottom:1px solid var(--rule);font-weight:650}.billrow small{display:block;font-weight:500;margin-top:3px}.billrow:last-child{border-bottom:0}.notice{display:flex;color:var(--muted);gap:8px;font-size:13px;align-items:flex-start;margin:18px 0 21px;line-height:1.55}.notice svg{margin-top:2px}.bar{width:100%;min-height:50px;font-size:15px}.bar svg{margin-left:4px}.caption{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}.settle .line:not(.profile){margin-top:12px;font-size:14px;color:#505670}.settle .line.total{color:var(--ink);font-weight:700;border-top:1px dashed #d9dceb;padding-top:14px;font-size:16px}.total strong{color:var(--brand);font-size:18px}.check{color:var(--green);font-weight:700;margin-top:18px;font-size:14px}.check .row{gap:6px}.settle .portrait{width:48px;height:48px}
+.mobile{display:none}footer{padding:26px 0 32px;font-size:13px;color:var(--muted);text-align:center}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.pop{animation:ink .32s cubic-bezier(.16,1,.3,1)}@keyframes ink{from{color:#bbaaff;transform:translateY(3px)}to{color:white;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(max-width:990px){:root{--pad:20px}.frame{width:94%}.columns{gap:16px;grid-template-columns:minmax(0,1.6fr) minmax(302px,1fr)}.steps{gap:8px}.revision{gap:10px}.revision .glyph{display:none}.revision{grid-template-columns:1fr auto}.portrait{width:49px;height:49px}.person{gap:10px}.price strong{font-size:19px}.service{font-size:13px}.slip .sum{font-size:32px}.intro p{font-size:14px}.intro{padding:30px 0 22px}.seal{right:-59px}}
+@media(max-width:800px){.frame{width:min(93%,600px)}header .frame{height:62px}.logo{font-size:17px;gap:7px}.logo svg{width:28px}.sample{display:none}header button,header a{font-size:13px;padding:0 10px;gap:5px}header .tools{gap:3px}.intro{display:block;padding:25px 3px 19px}.intro p{font-size:14px;margin-top:7px}.steps{display:none}h1{font-size:26px}.columns{display:block}.receipt{margin-top:16px}.receipt .bar{display:none}.head{padding:17px var(--pad)}h2{font-size:17px}.entry{padding:19px var(--pad)}.first{padding-bottom:13px}.revision{padding:16px var(--pad);margin-top:15px}.actions{margin-top:12px}.slip{padding:21px var(--pad) 24px}.seal{right:-20px}.slip .sum{margin:3px 0 7px}.lines{padding-top:4px;padding-bottom:16px}.notice{margin-bottom:0}.mobile{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:2;padding:13px max(4.5%,calc(50% - 296px)) calc(13px + env(safe-area-inset-bottom));background:white;box-shadow:0 -4px 20px #29234f10}.mobile small{display:block;font-size:12px}.mobile strong{font-size:20px;line-height:1.25}.mobile button{min-height:48px}.caption{margin-top:11px}footer{padding:21px 10px calc(109px + env(safe-area-inset-bottom))}body{scroll-padding-bottom:90px}html{scroll-padding-bottom:90px}}
+@media(max-width:510px){:root{--pad:16px}.portrait{width:42px;height:42px}.who{gap:5px;margin-bottom:2px}.flag{padding:2px 5px;font-size:11px}h3{font-size:15px}.price strong{font-size:17px}.price small,.service{font-size:12px}.person{gap:8px}.revision{display:flex;align-items:stretch;flex-direction:column;gap:13px}.revision strong{font-size:14px}.revision small{font-size:13px}.revision button{min-height:42px}.profile{gap:5px}.primary,.secondary{padding:0 12px}.mobile .primary{padding:0 15px}.intro p{font-size:13px}.sheet,.receipt{border-radius:14px}.head small{font-size:12px}.settle .portrait{width:42px;height:42px}.notice{font-size:13px}.head .row{gap:6px}.head svg{width:18px}.entry{padding-top:17px}.tools .wider{display:none}}
+@media(max-width:367px){:root{--pad:13px}.logo{font-size:15px}.logo svg{width:24px}header a,header button{padding:0 6px}.portrait{width:36px;height:36px}.price strong{font-size:15px}.mobile .primary{padding:0 9px;font-size:13px}.mobile strong{font-size:18px}.revision strong{font-size:13px}.service{font-size:11px}.secondary{font-size:13px}.settle .profile{flex-wrap:wrap}.settle .profile>.num{margin-left:auto}.profile .who{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="frame line">
+ <div class="logo row"><svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true"><path fill="#a08af8" d="M0 10 17 1v10L0 20zM19 25l17-9v10l-17 9z"/><path fill="#5635d0" d="M0 23 36 4v9L0 32z"/></svg>견적 워크룸<small class="sample">가상 데이터 시연</small></div>
+ <div class="tools row"><button type="button" id="reset"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3.5 10A8.8 8.8 0 1 1 5 18"/></svg>초기화</button>
+ <a href="./guide.pdf" target="_blank" rel="noopener noreferrer" aria-label="시안 PDF 보기, 새 탭"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg>시안 PDF</a></div>
+</div></header>
+<main class="frame" id="app"></main>
+<div class="sr" role="status" id="status"></div>
+<footer class="frame">가상 인물과 예시 금액으로 체험하는 화면입니다. 실제 청구나 송금은 이루어지지 않습니다.</footer>
+<script>
+const app=document.querySelector('#app'), live=document.querySelector('#status');
+const initial=()=>({revision:false,extra:false,closed:false,history:[false,false]});
+let state=initial();
+const money=n=>n.toLocaleString('ko-KR')+'원';
+const paths={arrow:'M4 12h16m-7-7 7 7-7 7',back:'M20 12H4m7-7-7 7 7 7',check:'m5 12 4.5 4.5L19 7',down:'m6 9 6 6 6-6',list:'M4 5h16v14H4zM4 10h16m-9 0v9',note:'M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM9 8h6M9 12h5',info:'M12 11v5m0-9v.4 M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',swap:'M3 7h17l-4-4m5 14H4l4 4',plus:'M12 5v14M5 12h14'};
+function icon(k,n=18){return `<svg class="glyph" width="${n}" height="${n}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`}
+function face(i){return `<svg class="portrait" aria-hidden="true" viewBox="0 0 80 80"><rect width="80" height="80" fill="${i?'#d2eee4':'#ffdeb9'}"/>${i?`
+ <path fill="#262746" d="M18 38C12 20 20 12 26 12q10-8 23-3c18-2 17 19 11 31z"/>
+ <path fill="#1c5852" d="M6 82q2-19 27-23h15q24 4 27 23z"/><path fill="white" d="M29 59h21l-8 21h-5z"/>
+ <path fill="#e09b77" d="M32 48v15q8 8 16 0V48"/><path fill="#f9c39c" d="M23 30q6-3 7-9c6 8 22 3 27 9v5c8-7 9 9 0 10-5 17-27 17-33 0-10-2-9-16-1-10z"/>
+ <path fill="none" stroke="#22253e" stroke-width="1.9" d="M25 36h-5m37 0h5m-36-1q6-3 12 0v5q-6 8-12 0zm17 0q6-3 12 0v5q-6 8-12 0zm-5 2h5"/><path d="m27 60-4 10 8-1-3 5 8 6m17-20 4 10-8-1 3 5-8 6" stroke="#5d9e8b" fill="none" stroke-width="2"/>`:`
+ <path fill="#352246" d="M12 69c-6-11 6-19 5-31-3-20 10-31 22-30 16-3 25 9 24 25-1 21 15 23 4 38z"/>
+ <path fill="#7247cb" d="M7 82q6-23 33-23t33 23"/><path fill="white" d="M30 59h20l-5 15-5-5-5 5z"/>
+ <path fill="#e49a7c" d="M33 49v13l7 7 7-7V49"/><path fill="#ffcfaa" d="M23 33q12-2 17-13 5 10 17 12v4c8-5 7 9-1 8-3 18-27 18-32 0-8 1-9-13-1-8z"/>
+ <path fill="#ffb091" d="M25 43q4-4 9 0-5 4-9 0M46 43q4-4 9 0-5 4-9 0"/><g fill="#fff3db"><circle cx="21" cy="46" r="2.7"/><circle cx="59" cy="46" r="2.7"/></g>`}
+ <g stroke="#3e2736" stroke-width="2.4" stroke-linecap="round"><path d="M32 37v1.7M48 37v1.7"/></g><path d="M36 48q4 4 8 0" fill="none" stroke="#983f3d" stroke-width="1.7" stroke-linecap="round"/><path d="m40 40-1 3h2" fill="none" stroke="#d88766" stroke-width="1.3"/></svg>`}
+function calc(s){
+ const people=[{name:'한서윤',task:'리더십 강의',v:s.revision?2:1,amount:s.revision?880000:800000,ok:true},{name:'윤재호',task:'그룹 실습 진행',v:1,amount:420000,ok:s.extra}];
+ const orders=people.filter(a=>a.ok).map(a=>{const fee=a.amount/10,tax=Math.round((a.amount-fee)*33/1000);return {...a,fee,tax,pay:a.amount-fee-tax}});
+ const sum=k=>orders.reduce((t,a)=>t+a[k],0);
+ const amount=sum('amount'),fee=sum('fee'),tax=sum('tax'),pay=sum('pay');
+ return {people,orders,amount,fee,tax,pay,diff:amount-fee-tax-pay}
+}
+function profile(a,i,flag){return `<div class="line profile"><div class="person row">${face(i)}<div><div class="who"><h3>${a.name}</h3>${flag}</div><div class="service">${a.task}</div></div></div><div class="price"><strong class="num">${money(a.amount)}</strong><small>v${a.v} · ${a.ok?'확정액':'제안액'}</small></div></div>`}
+const item=(label,price)=>`<div class="line"><span>${label}</span><span class="num">${price}</span></div>`;
+function entry(a,i){
+ const rev=state.revision,h=state.history[i];
+ const edit=`<div class="revision ${rev?'done':''}">${icon(rev?'check':'swap',21)}<div><strong>${rev?'수정안 v2 수락 완료':'수정안 v2 · 실습 교재 20부 추가'}</strong><small>${rev?'교재비 80,000원 포함 · v1 대체':'4,000원 × 20부 · 수락 시 880,000원'}</small></div>${rev?'':`<button class="primary" data-do="accept">수정안 수락</button>`}</div>`;
+ const flags=i?(a.ok?'확정':'신규 견적'):(rev?'확정':'수정 요청');
+ const detail=i?item('실습 진행비','350,000원')+item('활동 자료 제작','70,000원')+'<p>v1 · '+(a.ok?'확정 완료':'확정 대기')+'</p>':item('v1 · 강의료','800,000원')+item('v2 · 교재비 추가','+80,000원')+'<p>'+(rev?'v1을 보관하고 v2를 청구 기준으로 변경했습니다.':'v2가 수락되기 전에는 v1만 청구됩니다.')+'</p>';
+ return `<article class="entry ${i?'':'first'}">${profile(a,i,`<span class="flag ${i?a.ok?'':'wait':rev?'':'wait'}">${flags}</span>`)}${i?'':edit}
+ <div class="actions"><button class="detail" data-do="history${i}" aria-expanded="${h}" aria-controls="history${i}">${i?'산출 내역':'견적 이력'} ${icon('down',16)}</button>
+ ${i?`<button data-do="extra" class="secondary ${a.ok?'quiet':''}">${a.ok?'확정 취소':icon('plus',16)+'추가 확정'}</button>`:''}</div>
+ <div class="history" id="history${i}" ${h?'':'hidden'}>${detail}</div></article>`
+}
+function settlement(a,i){return `<article class="entry settle">${profile(a,i,'<span class="flag">완료</span>')}${item('수수료 · 10%','−'+money(a.fee))}${item('원천징수 예시 · 3.3%','−'+money(a.tax))}<div class="line total">지급 예정액<strong class="num">${money(a.pay)}</strong></div></article>`}
+function seal(){return `<svg class="seal" viewBox="-90 -90 180 180" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".9">${Array.from({length:25},(_,i)=>`<ellipse rx="77" ry="37" transform="rotate(${i*7.2})"/>`).join('')}</svg>`}
+function render(animate=false){
+ const d=calc(state),closed=state.closed,n=d.orders.length;
+ const label=closed?'5월 통합 청구액':'현재 확정액';
+ const bill=closed?[['전문가 지급액',d.pay],['수수료 합계',d.fee],['원천징수 합계',d.tax]].map(([k,v])=>`<div class="billrow line">${k}<span class="num">${money(v)}</span></div>`).join('')+`<div class="line check"><div class="row">${icon('check')}청구액과의 차이</div><span class="num">${money(d.diff)}</span></div>`:d.people.map(a=>`<div class="billrow line"><div>${a.name}<small>${a.ok?'수락한 v'+a.v:'미확정 · 합계 제외'}</small></div><span class="num">${a.ok?money(a.amount):'0원'}</span></div>`).join('');
+ const help=closed?'예시 계산은 수수료를 뺀 금액에 3.3%를 적용합니다. 실제 세무 기준과 다를 수 있습니다.':state.revision?'전문가별 마지막 수락액만 합산합니다. 완료 처리하면 5월 청구서에 반영됩니다.':'수정안은 수락한 뒤에 반영됩니다. 지금 완료하면 한서윤 님의 v1으로 청구됩니다.';
+ const action=mobile=>`<button data-do="${closed?'back':'close'}" class="${mobile?'':'bar '}${closed?'secondary':'primary'}">${closed?icon('back')+'견적 검토로':n+'건 완료 · 청구 반영'+icon('arrow')}</button>`;
+ const tip=closed?'2027년 5월에 완료한 '+n+'건의 청구액과 지급액을 비교하세요.':state.extra?(state.revision?'두 전문가의 확정액을 확인하고 5월 청구서에 반영하세요.':'두 명을 확정했습니다. 교재비는 수정안을 수락해야 반영됩니다.'):(state.revision?'교재비가 반영됐습니다. 실습을 진행할 전문가도 확정해 보세요.':'수정안을 검토하고 함께할 전문가를 추가로 확정하세요.');
+ app.innerHTML=`<div class="intro line"><div><h1 tabindex="-1">신임 리더 워크숍</h1><p>${tip}</p></div>
+ <div class="steps" aria-label="진행 단계"><span class="${closed?'':'current'}"><i>${closed?icon('check',15):'1'}</i>견적 검토</span>${icon('arrow',17)}<span class="${closed?'current':''}"><i>2</i>월 청구·정산</span></div></div>
+ <div class="columns"><section class="sheet"><div class="head line"><h2 class="row">${icon(closed?'note':'list',21)}${closed?'전문가별 정산':'전문가 견적'}</h2><small>${closed?n+'건 완료':'<span class="count">'+n+'명 확정</span> / 총 2명'}</small></div>
+ ${closed?d.orders.map(settlement).join(''):d.people.map(entry).join('')}</section>
+ <aside><div class="receipt"><div class="slip">${seal()}<h2>${label}</h2><div class="sum num ${animate?'pop':''}">${d.amount.toLocaleString('ko-KR')}<span>원</span></div><p>${closed?'청구서 1장 · 완료 '+n+'건':'2027년 5월 · 전문가 '+n+'명'}</p></div>
+ <div class="lines">${bill}<div class="notice">${icon('info',17)}<span>${help}</span></div>${action(false)}</div></div>
+ <p class="caption">${closed?'견적 검토로 돌아가면 시연용 청구가 취소됩니다.':'완료한 건만 월 청구서에 포함됩니다.'}</p></aside></div>
+ <div class="mobile line"><div><small>${label} · 시연</small><strong class="num">${money(d.amount)}</strong></div>${action(true)}</div>`;
+}
+function update(event){
+ const btn=event.target.closest('[data-do]');if(!btn)return;
+ const k=btn.dataset.do;
+ if(k==='accept')state.revision=true;
+ else if(k==='extra')state.extra=!state.extra;
+ else if(k.startsWith('history')){let i=+k.slice(-1);state.history[i]=!state.history[i]}
+ else state.closed=k==='close';
+ render(['accept','extra'].includes(k));
+ if(k==='back'||k==='close'){window.scrollTo(0,0);app.querySelector('h1').focus({preventScroll:true})}
+ else app.querySelector('[data-do="'+(k==='accept'?'history0':k)+'"]').focus({preventScroll:true});
+ live.textContent=(state.closed?'5월 청구에 반영했습니다. ':'확정액 ')+money(calc(state).amount);
+}
+document.querySelector('#reset').onclick=()=>{state=initial();render();window.scrollTo(0,0);live.textContent='초기화했습니다.'};
+app.addEventListener('click',update);
+render();
+</script>
+</body>
+</html>

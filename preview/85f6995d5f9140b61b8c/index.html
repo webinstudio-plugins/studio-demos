@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f9f9f4">
+<title>하이드라 밸런스 세럼 | 소울더마 가상 스토어</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fafaf6;--ink:#122e28;--pine:#164d41;--leaf:#326858;--dim:#50635c;--line:#ced7cf;--tint:#e7f0e9;--display:"Baskerville","Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif;--ease:cubic-bezier(.16,1,.3,1);scrollbar-color:#9aafa4 var(--paper)}
+::selection{background:#c4ded0;color:var(--ink)}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.022em;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+button,a,input{font:inherit;letter-spacing:inherit;color:inherit;touch-action:manipulation}
+button,a{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0;background:none;border:0}
+a{color:inherit;text-decoration:none;text-underline-offset:.3em}
+button:disabled{cursor:default;color:#80928b}
+button:not(:disabled),a{transition:background-color .2s,color .2s}
+:focus-visible{outline:3px solid #41866c;outline-offset:3px}
+[hidden]{display:none!important}
+p,h1,h2,h3,fieldset,legend,figure{margin:0;padding:0;border:0}
+svg.ico{width:22px;height:22px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.bar,.head,.line,.row,.subtotal,.foot,.meta,.head nav,.tools,.bag-trigger,.intro,.pager,.baghead,.actions{display:flex;align-items:center}
+.line,.row,.subtotal,.head,.foot,.baghead,.actions{justify-content:space-between}
+.bar{justify-content:center;gap:14px;min-height:34px;font-size:12px;background:#183f36;color:#fff}
+.bar a{display:inline-flex;align-items:center;gap:4px;text-decoration:underline}
+.bar .ico{width:14px;height:14px}
+.head,.layout,.foot{width:min(92%,1490px);margin-inline:auto}
+.head{height:86px}
+.brand{display:inline-flex;align-items:center;gap:9px;font:400 25px/1 Arial,sans-serif;letter-spacing:-.04em}
+.brand svg{width:36px;height:36px;color:var(--leaf)}
+.head nav{gap:clamp(22px,3.5vw,58px);font-weight:550;font-size:14px}
+.head nav button{min-height:46px}
+.tools{gap:18px}
+.bag-trigger,.heart{min-width:42px;height:44px}
+.bag-trigger b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pine);color:white;font-size:12px}
+.heart[aria-pressed=true] svg{fill:var(--leaf);color:var(--leaf)}
+.layout{display:grid;grid-template-columns:55.5% 1fr;gap:clamp(44px,6.2vw,98px);align-items:start}
+.photo{height:clamp(582px,76svh,805px);position:sticky;top:18px;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 20% 15%,#f9fdf8 0,transparent 54%),linear-gradient(140deg,#dcebe3 0%,#c1d9cd 70%,#eff4ed);touch-action:pan-y pinch-zoom}
+.photo:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(53deg,#fff6 3%,#fff0 32%,#fff1 43%,#fff7 48%,#fff0 58%);mix-blend-mode:soft-light}
+.stage{position:absolute;width:100%;height:100%;left:0;top:0}
+.stage canvas,.unit,.pack{display:block}
+.stage canvas,.unit,.label-size{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%)}
+.stage canvas{height:120%;max-width:115%;object-fit:contain;pointer-events:none}
+.unit{height:73%;width:36%;transform:translate(-50%,-50%) rotate(14deg);filter:drop-shadow(13px 24px 15px #204c3c31)}
+.pack{width:100%;height:100%;overflow:visible}
+.stage[data-view="1"] .unit{width:65%;height:160%;top:27%;transform:translate(-50%,-50%) rotate(-12deg)}
+.stage[data-view="2"]{display:flex;align-items:flex-end;justify-content:center;gap:5%;padding-bottom:17%}
+.stage[data-view="2"] .unit{position:relative;top:auto;left:auto;transform:none;height:76%;width:24%}
+.stage[data-view="2"] .unit:nth-child(2){height:92%;width:29%}
+.label-size{top:105%;white-space:nowrap;font:italic 19px/1.4 var(--display)}
+.shot-caption{position:absolute;top:26px;left:29px;font:italic 19px/1.15 var(--display);color:var(--pine)}
+.pager{position:absolute;bottom:21px;left:26px;right:26px;justify-content:space-between}
+.pager button{font-size:14px;min-width:44px;height:44px;color:#143d32}
+.pager .arrow{border:1px solid #2c665759;border-radius:50%;background:#fafaf65c}
+.pager .arrow svg{width:20px;height:20px}
+.views{display:flex;gap:22px}
+.views button[aria-pressed=true]{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.info{padding:clamp(8px,2.6svh,40px) 0 32px;max-width:510px}
+h1{font:400 clamp(48px,4.9vw,79px)/.99 var(--display);letter-spacing:-.04em;word-break:normal}
+h1 i{display:block;font-weight:400;color:var(--leaf)}
+.intro{margin-top:18px;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.intro strong{font-size:20px;letter-spacing:-.035em}
+.intro span{font-size:17px;font-weight:600}
+.copy{color:var(--dim);margin-top:9px;line-height:1.65}
+.options{padding-top:26px}
+.row{font-size:14px;gap:7px;min-height:36px}
+.row>strong{font-size:15px}
+.row .more{font-size:13px;color:var(--leaf);display:inline-flex;align-items:center;gap:1px;padding:6px 0}
+.more .ico{width:16px;height:16px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:5px}
+.opt{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;text-align:left;gap:1px 4px;padding:11px 15px 10px;border:1px solid #b2c2b8;font-size:16px;white-space:nowrap}
+.opt small{grid-column:1;color:var(--dim);font-size:13px}
+.opt .ico{visibility:hidden;grid-row:1;grid-column:2;width:20px;height:20px}
+.opt[aria-checked=true]{background:#e7f1ea;outline:1px solid var(--pine);outline-offset:-2px;border-color:var(--pine);color:var(--pine)}
+.opt[aria-checked=true] .ico{visibility:visible}
+.qty-row{margin:18px 0 20px}
+.step{display:inline-flex;align-items:center;border:1px solid #bbc9c1;font-size:15px}
+.step button{width:42px;height:40px}
+.step svg.ico{height:17px;width:17px}
+.step output{width:32px;text-align:center}
+.primary{display:flex;width:100%;min-height:60px;gap:12px;align-items:center;justify-content:center;background:var(--pine);color:white;font-size:16px;font-weight:700;padding:12px 20px}
+.primary .separator{background:#ffffff77;width:1px;height:14px;margin:0 4px}
+.shipping{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);margin:14px 0 24px}
+.shipping .ico{width:20px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;min-height:58px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary svg.ico{width:18px;height:18px;transition:transform .4s var(--ease)}
+details[open] summary svg{transform:rotate(45deg)}
+details p{padding-bottom:20px;color:var(--dim);font-size:14px;line-height:1.8}
+.foot{padding:22px 0 42px;border-top:1px solid var(--line);font-size:12px;line-height:1.6;color:var(--dim);gap:14px}
+.foot a{text-decoration:underline;flex-shrink:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+dialog{background:var(--paper);color:var(--ink);border:none;max-height:none;max-width:none;width:min(470px,100%);height:100%;height:100dvh;padding:0;margin:0 0 0 auto}
+dialog[open]{display:flex;flex-direction:column;animation:enter .45s var(--ease)}
+dialog::backdrop{background:#0b251f69}
+@keyframes enter{from{transform:translateX(100%)}}
+body:has(dialog[open]){overflow:hidden}
+.baghead{padding:20px 26px;border-bottom:1px solid var(--line)}
+h2{font-size:23px;letter-spacing:-.035em}
+.close{width:43px;height:44px;margin-right:-10px}
+#baglist{overflow:auto;padding-inline:26px;flex:auto}
+.bagline{display:grid;grid-template-columns:86px 1fr;gap:17px;padding:23px 0;border-bottom:1px solid var(--line)}
+.thumb{height:116px;background:var(--tint);padding:9px}
+.thumb .pack{filter:drop-shadow(4px 4px 4px #213a2c2b)}
+.bagline h3{font-size:16px}
+.bagline small,.actions button,.fine{color:var(--dim);font-size:13px}
+.actions button{text-decoration:underline;text-underline-offset:3px;height:32px;min-width:40px}
+.bagline .line{margin-top:8px}
+.bagline .step button{width:35px;height:37px}
+.bagline .step output{width:24px}
+#checkout{padding:22px 26px max(22px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.rate{height:4px;background:#dee5de;margin:10px 0 16px}
+.rate span{display:block;background:var(--leaf);height:100%;transition:width .4s var(--ease)}
+.subtotal{margin:12px 0 20px;font-size:17px;font-weight:700}
+.subtotal>strong{font-size:23px}
+#checkout .fine:last-child{margin-top:9px;text-align:center}
+#feedback:not(:empty){margin-top:12px;font-size:14px;color:var(--pine);font-weight:600}
+.empty{text-align:center;padding:9vh 0}
+.empty .ico{height:46px;width:46px;stroke-width:.85}
+.empty h3{margin:18px auto 12px}
+.empty .primary{margin-top:30px}
+#feedback button{text-decoration:underline;margin-left:12px;min-height:42px}
+#notify{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 19px;background:var(--ink);color:#fff;font-size:14px;max-width:92%;width:max-content;z-index:5}
+#notify:empty{display:none}
+@media(hover:hover){
+.primary:hover{background:#0b342b}
+.head button:hover,.more:hover,.actions button:hover{color:#317c62;text-decoration:underline;text-underline-offset:5px}
+.step button:enabled:hover,.opt:hover,.arrow:hover{background:#e1ece3}
+.views button:hover{color:#0d221c;font-weight:700}}
+@media(max-width:1030px){
+.layout{grid-template-columns:51% 1fr;gap:4vw}
+.head nav{gap:22px}
+.intro strong{font-size:18px}
+.opt{padding-inline:12px}
+.pager{left:15px;right:15px}
+.views{gap:15px}
+.stage canvas{max-width:123%}
+.unit{height:68%}
+.stage[data-view="2"]{padding-bottom:120px}
+}
+@media(max-width:820px){
+.head,.foot,.layout{width:min(100%,660px)}
+.head,.foot,.info{padding-inline:5.2%}
+.head{height:64px}
+.head nav{display:none}
+.brand{font-size:20px;gap:6px}
+.brand svg{width:28px;height:28px}
+.bar{min-height:30px;font-size:11.5px;gap:12px}
+.tools{gap:6px}
+.bag-trigger{gap:4px}
+.heart{min-width:39px}
+.layout{display:block}
+.photo{position:relative;top:auto;width:100%;height:clamp(258px,81vw,490px)}
+.stage canvas{max-width:108%;height:119%;top:46%}
+.unit{top:45%;height:74%;width:37%;filter:drop-shadow(7px 13px 9px #204c3c38)}
+.stage[data-view="2"]{padding-bottom:75px}
+.stage[data-view="2"] .unit{height:80%}
+.stage[data-view="2"] .unit:nth-child(2){height:97%}
+.label-size{font-size:15px}
+.shot-caption{top:15px;left:18px;font-size:15px}
+.pager{left:10px;right:10px;bottom:6px}
+.pager .arrow{border:none;background:transparent}
+.views{gap:18px}
+.views button{font-size:13px;min-width:40px}
+.info{max-width:unset;padding-top:23px}
+h1{font-size:clamp(29px,8.25vw,51px);line-height:1.1}
+h1 i{display:inline}
+.intro{margin-top:8px;gap:8px}
+.intro strong{font-size:17px}
+.intro span{font-size:16px}
+.copy{font-size:14px;margin-top:5px}
+.options{padding-top:14px}
+.qty-row{margin:14px 0}
+.opt{padding:9px 13px 8px}
+.primary{font-size:15px;min-height:55px}
+.shipping{margin-bottom:18px}
+.foot{align-items:flex-start;padding-bottom:34px}
+.baghead{padding:12px 20px}
+#baglist{padding-inline:20px}
+#checkout{padding:18px 20px max(18px,env(safe-area-inset-bottom))}
+}
+@media(max-width:370px){
+.bar{font-size:11px;gap:8px}
+.brand{font-size:18px}
+.tools{gap:0}
+.bagline{grid-template-columns:60px 1fr;gap:10px}
+.bagline h3{font-size:14px}
+.bagline .step button{width:29px}
+.bagline .line{font-size:14px}
+.views{gap:11px}
+.info{padding-top:17px}
+.copy{font-size:13px}
+.intro strong,.intro span{font-size:15px}
+.opt{padding-inline:9px}
+}
+@media(max-height:590px){#bag[open]{display:block;overflow:auto}#baglist{overflow:visible}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+ <symbol id="i-bag" viewBox="0 0 24 24"><path d="M4 7.5h16l1 13.5H3zM8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21C10 19 2 14 2 8.5A5.4 5.4 0 0 1 12 5.7a5.4 5.4 0 0 1 10 2.8C22 14 14 19 12 21Z"/></symbol>
+ <symbol id="i-arr" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="i-open" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="2"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16m-8-8v16"/></symbol>
+ <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+ <symbol id="i-van" viewBox="0 0 24 24"><path d="M4 17H2V6h12v11H8m6-8h4l4 5v3h-2m-4 0h-2"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></symbol>
+</defs></svg>
+<div class="bar">가상 스토어 체험 · 실제 결제 없음 <a href="./guide.pdf" target="_blank" rel="noopener">시안 PDF 보기<svg class="ico" aria-hidden="true"><use href="#i-open"/></svg></a></div>
+<header class="head">
+<a href="#product" class="brand" aria-label="소울더마 상품 보기"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"></svg>SOULDERMA</a>
+<nav aria-label="상품 정보"><button data-viewto="0">세럼</button><button data-viewto="2">용량 비교</button><button data-detail="apply">사용법</button><button data-detail="delivery">배송 안내</button></nav>
+<div class="tools"><button class="heart" aria-label="관심 상품" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button>
+<button class="bag-trigger" aria-label="장바구니 열기" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg><b id="count">0</b></button></div>
+</header>
+<main class="layout" id="product">
+<figure class="photo" aria-label="세럼 이미지 갤러리">
+ <div class="stage" data-view="0" role="img" aria-label="민트색 유리병과 투명한 세럼 한 방울"></div>
+ <p class="shot-caption" aria-live="polite"></p>
+ <div class="pager">
+ <button class="arrow" data-move="-1" aria-label="이전 이미지"><svg class="ico" aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-arr"/></svg></button>
+ <div class="views"><button data-viewto="0" aria-pressed="true">제품</button><button data-viewto="1" aria-pressed="false">확대</button><button data-viewto="2" aria-pressed="false">용량 비교</button></div>
+ <button class="arrow" data-move="1" aria-label="다음 이미지"><svg class="ico" aria-hidden="true"><use href="#i-arr"/></svg></button>
+ </div>
+</figure>
+<section class="info" aria-label="세럼 옵션">
+ <h1 lang="en">Hydra Balance <i>Serum</i></h1>
+ <div class="intro"><strong>하이드라 밸런스 세럼</strong><span id="unitPrice">34,000원</span></div>
+ <p class="copy">물방울처럼 가볍게 펴 발리는 수분 세럼.<br>아침에는 한 겹, 저녁에는 한 번 더 덧발라 보세요.</p>
+ <div class="options">
+ <div class="row"><strong id="ml">용량</strong><button class="more" data-viewto="2">크기 비교하기<svg class="ico" aria-hidden="true"><use href="#i-arr"/></svg></button></div>
+ <div class="choices" role="radiogroup" aria-labelledby="ml">
+ <button class="opt" role="radio" aria-checked="true" data-opt="0"><strong>30 mL</strong><small>34,000원</small><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></button>
+ <button class="opt" role="radio" aria-checked="false" data-opt="1" tabindex="-1"><strong>50 mL</strong><small>48,000원</small><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></button></div>
+ <div class="row qty-row"><strong>수량</strong><div class="step"><button id="minus" aria-label="수량 줄이기" disabled><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button><output id="qty" aria-label="선택 수량">1</output><button id="plus" aria-label="수량 늘리기"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div>
+ <button class="primary" id="add" aria-haspopup="dialog">장바구니 담기<span class="separator"></span><span id="amount" aria-live="polite">34,000원</span></button>
+ <p class="shipping"><svg class="ico" aria-hidden="true"><use href="#i-van"/></svg><span id="shipNote"></span></p>
+ </div>
+ <details id="apply"><summary>사용 순서와 제형<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>토너 다음, 크림 전에 사용해요. 손바닥에 두세 방울을 덜어 얼굴 안쪽에서 바깥쪽으로 가볍게 펴 바르세요. 투명한 젤이 얇게 퍼집니다.</p></details>
+ <details id="delivery"><summary>배송 안내<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>상품 합계가 50,000원 미만이면 배송비 3,000원이 더해집니다. 두 용량을 함께 담으면 합산해 계산합니다. 가상 스토어로 결제와 배송은 진행되지 않습니다.</p></details>
+</section>
+</main>
+<footer class="foot"><span>소울더마는 가상 브랜드입니다. 제품과 가격, 배송 조건은 시연용입니다.</span><a href="./guide.pdf" target="_blank" rel="noopener">시안 PDF 보기</a></footer>
+<dialog id="bag" aria-labelledby="bagtitle">
+<div class="baghead"><h2 id="bagtitle">장바구니</h2><button class="close" aria-label="장바구니 닫기" autofocus><svg class="ico" style="transform:rotate(45deg)" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+<div id="baglist"></div>
+<div id="checkout"></div>
+</dialog><div role="status" id="notify"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+const mark=Array.from({length:8},(_,i)=>'<ellipse cx="30" cy="18" rx="8" ry="16.5" transform="rotate('+i*45+' 30 30)"/>').join('');
+$('.brand svg').innerHTML=mark;
+const products=[30,50].map((ml,i)=>({ml,kind:1,tint:0,price:i?48000:34000,en:'Hydra Balance',act:[['Panthenol','판테놀',5]]}));
+let serial=0;
+function bottle(id,large=false){
+ const item=products[id], serum=item.kind===1,jar=item.kind===2, sun=item.kind===3;
+ const hue=['#6dafa0','#a6be74','#88b1c1','#deae78','#ac9fbd','#8baf91'][item.tint],uid='sd17-'+(++serial)+'-';
+ const url=n=>'url(#'+uid+n+')';
+ const gradient=(n,s,vertical=false)=>'<linearGradient id="'+uid+n+'" '+(vertical?'x2="0" y2="1"':'')+'>'+s.split(' ').map(z=>{const [p,c]=z.split(':');return '<stop offset="'+p+'%" stop-color="#'+c+'"/>'}).join('')+'</linearGradient>';
+ const defs=gradient('bulb','0:a2aba4 5:c5ccc7 13:e8eeea 29:ffffff 48:fafbf7 66:f1f2ed 82:d8ddd7 96:b5bdb7 100:cfd6d0')+
+ gradient('metal','0:657068 1:c5ceca 3:ffffff 5:eff4f2 9:858f8a 11:757d78 15:bac6c1 22:f7faf8 25:ffffff 36:fefffe 42:e7ece9 43:c0c9c5 44:9da6a4 52:acb6b4 61:c9cfce 70:eff5f2 72:f9fcfb 76:979f9b 80:56605e 81:303937 86:242f2c 87:3c4642 90:87928c 91:e2ebe7 96:ffffff 100:7f8b84')+
+ gradient('edge','0:6a7874 2:ebf1ee 7:ffffff 23:7d8d87 44:ffffff 62:aab8b4 70:faffff 85:465b56 96:84968f 100:ffffff')+
+ gradient('frost','0:17392f99 1:426b6499 2:ffffff99 4:ffffffde 6:e7f1e988 9:c8ddd544 14:f4fffaaa 22:ffffff91 33:f3fffc45 57:ffffff14 75:124c3e1d 88:15382d66 92:0e3c334f 96:faffff70 98:f4fffaab 99:28493f81 100:ffffff')+
+ gradient('juice','0:f8fffcdb 5:e8fff6a6 12:f8fff942 52:ffffff0f 74:fbfff640 85:f8fff9a0 91:ffffffce 96:cee3de83 99:123e36b0 100:ffffff',true)+
+ gradient('neck','0:2038319c 3:55726966 7:ffffff00 100:ffffff00',true)+
+ gradient('heel','0:f7fffb00 18:d4e9e680 33:fcfffea0 48:729185a3 54:283d36 61:e2efeb 69:ffffff 74:afc2bb 82:f2fffd 96:617a71 100:c4d6cf',true)+
+ '<radialGradient id="'+uid+'-cap" cx=".34" cy=".14" r=".85"><stop stop-color="#fff"/><stop offset="1" stop-color="#c9d0c9"/></radialGradient>';
+ const shape='M7 358Q7 315 63 298Q82 293 82 280H218Q218 293 237 298Q293 315 293 358V694Q293 723 271 726Q150 737 29 726Q7 723 7 694Z';
+ const body=serum?shape:sun?'M6 62H294L249 561Q247 594 219 599H81Q53 594 51 561Z':jar?'M6 365Q6 341 32 339H268Q294 341 294 365V529Q294 555 273 557Q150 564 27 557Q6 555 6 529Z':'M11 247Q11 226 40 222L260 222Q289 226 289 247V690Q289 710 269 712H31Q11 710 11 690Z';
+ const label=jar?391:serum?404:sun?215:337;
+ let beads='';
+ if(large){
+ let rand=random(777);
+ for(let i=0;i<165;i++){
+  let x=14+272*rand(),y=354+rand()*340,r=.65+Math.pow(rand(),4)*5.5;
+  if(x>48&&x<251&&y>381&&y<672) continue;
+  beads+='<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+r.toFixed(2)+')"><ellipse cy=".21" rx="1" ry="1.08" fill="#163c3030"/><ellipse rx="1" ry="1.09" fill="'+url('bead')+'"/><ellipse cx="-.33" cy="-.56" rx=".36" ry=".16" transform="rotate(-29)" fill="white"/></g>';
+ }}
+ return `<svg class="pack" viewBox="0 ${jar?175:serum?0:35} 300 ${jar?420:serum?740:700}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>${defs}<radialGradient id="${uid}bead" cx=".56" cy=".74" r=".83"><stop stop-color="#ffffffdb"/><stop offset=".5" stop-color="#ffffff27"/><stop offset=".93" stop-color="#06291e85"/><stop offset="1" stop-color="#effffa"/></radialGradient>
+ <clipPath id="${uid}b"><path d="${body}"/></clipPath></defs>
+ <g clip-path="${url('b')}"><rect width="300" height="740" fill="${hue}"/><rect width="300" height="740" fill="#fff" opacity="${serum?.13:.52}"/>
+ ${serum?`<path d="M132 284V607Q150 669 168 607V284" fill="#336c6033"/><path d="M140 284V607Q146 633 153 614V284" fill="#f0fff83d"/>
+ <path d="M11 362Q130 382 289 362" stroke="#f4fffbc9" stroke-width="3" fill="none"/>
+ <path d="M13 372Q158 382 287 372V681Q284 707 266 707H34Q13 707 13 681Z" fill="#00765e2b"/>
+ <rect y="280" width="300" height="454" fill="${url('juice')}"/>
+ <rect y="663" width="300" height="70" fill="${url('heel')}"/>
+ <path d="M18 661Q17 692 44 697Q150 705 256 697Q282 692 282 661L281 704Q148 717 19 704Z" fill="#fbfffc66"/>
+ <path d="M15 348Q24 300 135 300Q59 308 53 336L46 362H16Z" fill="#fff" opacity=".72"/><path d="M204 303Q257 307 280 343Q249 319 204 315Z" fill="#fcfffdb3"/>
+ <rect width="300" height="460" y="283" fill="${url('neck')}"/>` : ''}
+ <rect width="300" height="740" fill="${url('frost')}" opacity="${serum?1:.67}"/>
+ <path d="M29 345H38V678L29 656Z" fill="#fff" opacity=".26"/>
+ ${beads}</g>
+ <path d="${body}" stroke="#effffda1" stroke-width="1.5" fill="none"/>
+ ${serum?`<path d="M102 177Q103 157 106 140L110 47C113 -7 187 -7 190 47L194 140Q197 157 198 177Z" fill="${url('bulb')}" stroke="#ced5cf"/>
+ <path d="M115 53Q122 -5 174 24Q130 13 115 53" fill="white"/>
+ <rect x="101" y="149" width="98" height="30" rx="7" fill="${url('bulb')}"/>
+ <ellipse cx="150" cy="167" rx="91" ry="5" fill="${url('edge')}"/>
+ <rect x="64" y="275" width="172" height="19" rx="6" fill="#233f37"/>
+ <rect x="62" y="278" width="176" height="12" rx="5" fill="${url('edge')}"/>
+ <path d="M56 173Q56 166 63 166Q147 163 237 166Q244 166 244 173V277Q244 282 237 282Q150 288 63 282Q56 282 56 277Z" fill="${url('metal')}"/>
+ <path d="M58 169Q148 165 242 169M59 278Q150 284 241 278" fill="none" stroke="#fff" stroke-width="2"/>
+ <path d="M57 273Q145 278 243 273V280Q140 286 57 280Z" fill="#0b192629"/>`:
+ `${sun?`<rect x="6" y="50" width="288" height="32" rx="3" fill="${hue}"/><path d="M9 66H292" stroke="#fff" stroke-width="28" stroke-dasharray="2 4" opacity=".45"/>
+ <rect x="70" y="591" width="160" height="24" rx="7" fill="${url('metal')}"/>
+ <rect x="56" y="609" width="188" height="101" rx="7" fill="${url('bulb')}"/>`:`<rect x="12" y="${jar?314:208}" width="276" height="31" rx="8" fill="${url('metal')}"/>
+ <rect x="5" y="${jar?230:52}" width="290" height="${jar?105:172}" rx="13" fill="${url('bulb')}"/>`}`}
+ <g transform="translate(150 ${label}) scale(1 ${jar?.63:1})" text-anchor="middle" font-family="Arial,sans-serif" fill="#113d35" color="#113d35">
+ <g transform="translate(-22 -22) scale(.734)" fill="none" stroke="currentColor" stroke-width="1.85">${mark}</g>
+ <text y="56" font-size="29" letter-spacing="-.9">SOULDERMA</text>
+ <path d="M-40 80H40" stroke="#153d338a" stroke-width="1"/>
+ <text y="118" font-size="24" font-family="Georgia,serif">${item.en}</text>
+ <text y="145" font-size="24" font-family="Georgia,serif">${['Toner','Serum','Cream','Sun Fluid'][item.kind]}</text>
+ <text y="183" font-size="10.5" letter-spacing="1.05">${item.act[0][0].toUpperCase()} ${item.act[0][2]}%</text>
+ <text y="248" font-size="12" letter-spacing="1">${item.ml} mL  /  ${(item.ml/29.57).toFixed(2)} FL. OZ.</text></g></svg>`;
+}
+function random(s){return ()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296)}
+
+function water(canvas,sample=false){
+ const ctx=canvas.getContext('2d'),n=canvas.width,k=n/1000;
+ const pixels=ctx.createImageData(n,n),buf=pixels.data;
+ const {sin,cos,sqrt,atan2,abs,exp}=Math;
+ const glint=(v,w)=>1/(1+v*v*w);
+ for(let j=0;j<n;j++){
+  let Y=j/k-500;
+  for(let i=0;i<n;i++){
+   let X=i/k-500;
+   let x=(X*.844-Y*.536)/421,y=(X*.536+Y*.844)/220;
+   if(sample){x=X/396;y=Y/392}
+   let r=sqrt(x*x+y*y);
+   if(r>1.46||(!sample&&r<.39))continue;
+   let a=atan2(y,x),q=sin(3*a+.9),m=sin(5*a+1.1),s=cos(2*a+.5);
+   let edge=sample?1+.051*q+.019*m:1+.062*q+.035*m+.05*s+.009*sin(9*a-.8);
+   let width=.181+.09*sin(2*a-.2)+.058*cos(3*a+1.8)+.035*cos(6*a+2);
+   let d=sample?r/edge:(r-edge+width*.33)/width;
+   if(abs(d)>=1)continue;
+   let z=sqrt(1-d*d);
+   let aa=a+.21*sin(3*a-.8)+.29*cos(a+1)+.2*d*sin(4*a);
+   let u=cos(aa)*d,v=sin(aa)*d;
+   let t=2*z*(v*.85+u*.48)+.24*cos(aa*4)+.18*q+z*.3;
+   let f=2*z*u+.18*sin(4*aa+5*z);
+   let shine=glint(t+.27,92)+glint(t-.62,380)*.93+glint(t+.88,650)+glint(f+.79,180)*.85;
+   let fine=glint(t+.44,7600)+glint(t-.85,4200)+glint(f-.76,2700);
+   let shade=glint(t+.61,100)+.54*glint(t-.93,400)+.74*glint(f+.6,130)+glint(z-.135,1250)+.42*glint(z-.36,850);
+   let light=shine+fine*.83-shade*.76+.18*sin(t*7+f*3)+.36*glint(z-.225,1100);
+   let idx=4*(j*n+i),val=light*104+(Math.random()-.5)*4;
+   buf[idx]=181+val;buf[idx+1]=211+val*.77;buf[idx+2]=199+val*.86;
+   buf[idx+3]=Math.min(1,(1-abs(d))*90)*(100+125*abs(light)+48*(1-z));
+  }
+ }
+ ctx.putImageData(pixels,0,0);
+ ctx.setTransform(k,0,0,k,0,0);
+ let rand=random(49);
+ for(let j=0;j<(sample?130:290);j++){
+  let a=rand()*Math.PI*2,r=sample?sqrt(rand())*.96:1+.062*sin(3*a+.9)+.035*sin(5*a+1.1)+.05*cos(2*a+.5)+.008*sin(9*a-.8)-Math.pow(rand(),2)*.117;
+  let x=cos(a)*r*(sample?390:421),y=sin(a)*r*(sample?390:220);
+  bead(ctx,500+(sample?x:.844*x+.536*y),500+(sample?y:-.536*x+.844*y),rand()**5*9+rand()*2+.55);
+ }
+}
+function bead(c,x,y,r,angle=0,aspect=1){
+ c.save();c.translate(x,y);c.rotate(angle);c.scale(r,r*aspect);
+ let g=c.createRadialGradient(.17,.42,.025,.028,.07,1.075);
+ for(let [t,color] of [[0,'#ffffffd4'],[.23,'#eefff8a1'],[.51,'#97b7a965'],[.69,'#739c8b7a'],[.83,'#244e41ad'],[.88,'#406b60cd'],[.94,'#fefffff8'],[1,'#ffffff00']])g.addColorStop(t,color);
+ c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,Math.PI*2);c.fill();
+ function shine(x,y,w,h,a,color){c.fillStyle=color;c.beginPath();c.ellipse(x,y,w,h,a,0,Math.PI*2);c.fill()}
+ shine(-.36,-.55,.35,.15,-.55,'#fff');shine(.33,.64,.32,.072,-.32,'#fff');shine(-.73,.09,.04,.16,-.17,'#ffffffe8');
+ if(r>12){shine(.54,-.48,.14,.065,.55,'#fff');shine(-.32,-.26,.071,.052,-.4,'#ffffffac');shine(.7,.09,.07,.21,.33,'#36524482')}
+ c.restore();
+}
+function dew(){
+ let canvas=$('.drops'),c=canvas.getContext('2d'),k=canvas.width/1000;
+ c.setTransform(k,0,0,k,0,0);
+ let list=[[219,315,37,-.8,1.05],[275,227,11],[157,405,6],[183,374,9],[313,302,5],[818,142,24],[742,185,8],[829,233,5],[904,515,11],[755,643,15],[741,719,55,.65,.92],[651,804,7],[697,810,16],[247,810,25],[171,761,6],[90,622,14],[303,687,12],[262,638,5],[796,603,6],[235,458,13]];
+ list.forEach(b=>bead(c,...b));
+ let rand=random(17);
+ for(let i=0;i<50;i++){
+  let [x,y,r]=list[i%list.length],a=rand()*Math.PI*2,l=r+rand()*68+10;
+  bead(c,x+l*Math.cos(a),y+l*Math.sin(a),rand()**2*4+.85);
+ }
+}
+
+
+
+const icon=id=>'<svg class="ico" aria-hidden="true"><use href="#i-'+id+'"/></svg>';
+const money=n=>n.toLocaleString('ko-KR')+'원',reduced=matchMedia('(prefers-reduced-motion:reduce)');
+const stage=$('.stage'),bag=$('#bag'),cart=[0,0],max=9,threshold=50000,qtySum=()=>cart[0]+cart[1],total=()=>cart.reduce((s,v,i)=>s+v*products[i].price,0);
+let opt=0,qty=1,view=0,timeout,lastDeleted=null,preview=false;
+function note(s){clearTimeout(timeout);$('#notify').textContent=s;timeout=setTimeout(()=>$('#notify').textContent='',2800)}
+const unit=(i,caption=false)=>'<div class="unit">'+bottle(i,true)+(caption?'<span class="label-size">'+products[i].ml+' mL</span>':'')+'</div>';
+const gel=document.createElement('canvas'),drops=document.createElement('canvas');gel.width=gel.height=drops.width=drops.height=innerWidth>800?1060:800;drops.className='drops';
+function show(which,animate=true){
+ view=(which+3)%3;stage.dataset.view=view;
+ stage.setAttribute('aria-label',['민트색 유리병과 투명한 세럼 한 방울','세럼 병과 라벨 확대','30 mL와 50 mL 세럼 나란히 보기'][view]);
+ stage.innerHTML=view===2?unit(0,true)+unit(1,true):unit(opt);
+ if(view===0){stage.prepend(gel);stage.append(drops)}
+ $('.shot-caption').textContent=[products[opt].ml+' mL','Detail',''][view];
+ all('.views button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===view)));
+ if(!reduced.matches&&animate)stage.animate([{opacity:.35,translate:'8px 0'},{opacity:1,translate:'0 0'}],{duration:380,easing:'cubic-bezier(.16,1,.3,1)'});
+}
+show(0,false);dew();water(gel);
+function reveal(el){el.scrollIntoView({block:'nearest',behavior:reduced.matches||innerWidth<760?'instant':'smooth'})}
+all('[data-viewto]').forEach(b=>b.onclick=()=>{show(+b.dataset.viewto);reveal($('.photo'))});
+all('[data-detail]').forEach(b=>b.onclick=()=>{let d=document.getElementById(b.dataset.detail);d.open=true;reveal(d);d.querySelector('summary').focus({preventScroll:true})});
+all('[data-move]').forEach(b=>b.onclick=()=>show(view+Number(b.dataset.move)));
+let seed;
+stage.addEventListener('touchstart',e=>{seed=e.touches.length===1?e.touches[0]:null},{passive:true});
+stage.addEventListener('touchend',e=>{if(!seed)return;const end=e.changedTouches[0],dx=end.clientX-seed.clientX,dy=end.clientY-seed.clientY;seed=null;if(Math.abs(dx)>Math.max(45,Math.abs(dy)*1.7))show(view+(dx<0?1:-1))},{passive:true});
+$('.heart').onclick=e=>{const b=e.currentTarget,liked=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(liked));note(liked?'관심 상품에 담았습니다.':'관심 상품에서 뺐습니다.')};
+function sync(){
+ const p=products[opt],price=p.price*qty;
+ $('#unitPrice').textContent=money(p.price);
+ $('#qty').textContent=qty;
+ $('#minus').disabled=qty<=1;$('#plus').disabled=qty>=max;
+ $('#amount').textContent=money(price);
+ $('#shipNote').textContent=cart[opt]+qty>max?'한 용량당 9개까지 담을 수 있어요. 장바구니를 확인해 주세요.':total()+price>=threshold?'이대로 담으면 무료배송입니다.':'배송비 3,000원 · 50,000원 이상 무료배송';
+ $('#count').textContent=qtySum();
+ $('.bag-trigger').setAttribute('aria-label','장바구니 열기, '+qtySum()+'개');
+ all('.opt').forEach((b,i)=>{b.setAttribute('aria-checked',String(i===opt));b.tabIndex=i===opt?0:-1})
+}
+all('.opt').forEach((b,i)=>{
+ b.onclick=()=>{opt=i;sync();show(0)};
+ b.onkeydown=e=>{if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();const next=all('.opt')[1-i];next.focus();next.click()}}
+});
+$('#minus').onclick=()=>{qty=Math.max(qty-1,1);sync()};
+$('#plus').onclick=()=>{qty=Math.min(qty+1,max);sync()};
+function draw(msg='',focus=''){
+ let cost=total(),fee=cost&&cost<threshold?3000:0,count=qtySum();
+ $('#bagtitle').textContent=preview?'주문 미리보기':'장바구니 ('+count+')';
+ const list=$('#baglist'),checkout=$('#checkout');
+ list.innerHTML=cart.map((n,i)=>{
+  if(!n)return '';
+  const p=products[i],ml=p.ml+' mL';
+  const step=(d,s)=>'<button data-i="'+i+'" data-change="'+d+'" aria-label="'+ml+' 수량 '+s+'"'+(n+d<1||n+d>max?' disabled':'')+'>'+icon(d===1?'plus':'minus')+'</button>';
+  return '<div class="bagline"><div class="thumb">'+bottle(i)+'</div><div><h3>하이드라 밸런스 세럼</h3><div class="actions"><small>'+ml+'</small>'+(preview?'':'<button data-remove="'+i+'" aria-label="'+ml+' 삭제">삭제</button>')+'</div><div class="line">'+(preview?'<span>'+n+'개</span>':'<div class="step">'+step(-1,'줄이기')+'<output>'+n+'</output>'+step(1,'늘리기')+'</div>')+'<strong>'+money(p.price*n)+'</strong></div></div></div>'
+ }).join('');
+ if(!count)list.innerHTML='<div class="empty">'+icon('bag')+'<h3>장바구니가 비어 있어요.</h3><p class="fine">원하는 용량을 골라 세럼을 담아 보세요.</p><button class="primary" data-back>제품 보러 가기</button></div>';
+ list.insertAdjacentHTML('afterbegin','<div id="feedback" role="status">'+msg+(lastDeleted?'<button data-undo>되돌리기</button>':'')+'</div>');
+ checkout.hidden=!count;
+ checkout.innerHTML=!count?'':'<p class="fine" aria-live="polite">'+(fee?money(threshold-cost)+' 더 담으면 무료배송입니다.':'무료배송이 적용됐습니다.')+'</p><div class="rate"><span style="width:'+Math.min(100,cost/threshold*100)+'%"></span></div><div class="row"><span>상품 합계</span><span>'+money(cost)+'</span></div><div class="row"><span>배송비</span><span>'+money(fee)+'</span></div><div class="subtotal"><span>예상 결제 금액</span><strong aria-live="polite">'+money(cost+fee)+'</strong></div><button class="primary" id="toggle">'+(preview?'장바구니 수정하기':'주문 미리보기 '+icon('arr'))+'</button><p class="fine">시연용으로 결제나 주문이 이루어지지 않습니다.</p>';
+ sync();
+ if(focus){const el=$(focus);(el&&!el.disabled?el:$('.close')).focus({preventScroll:true})}
+}
+function openBag(msg=''){preview=false;lastDeleted=null;draw(msg);bag.showModal();$('#baglist').scrollTop=0}
+$('.bag-trigger').onclick=()=>openBag();
+$('#add').onclick=()=>{
+ const ml=products[opt].ml+' mL';
+ if(cart[opt]+qty>max){openBag(ml+'는 최대 9개까지 담을 수 있어요. 현재 '+cart[opt]+'개가 있어 추가하지 않았습니다. 아래에서 수량을 조절해 주세요.');return}
+ const n=qty;cart[opt]+=qty;qty=1;openBag(ml+' '+n+'개를 담았습니다.')
+};
+bag.onclick=e=>{
+ const b=e.target.closest('button');
+ if(!b){if(e.clientX<bag.getBoundingClientRect().left)bag.close();return}
+ const d=b.dataset;
+ if(b.matches('.close,[data-back]')){bag.close();return}
+ if('remove'in d){const i=+d.remove;lastDeleted={i,n:cart[i]};cart[i]=0;draw(products[i].ml+' mL를 뺐습니다.','[data-undo]');return}
+ if('undo'in d&&lastDeleted){cart[lastDeleted.i]=lastDeleted.n;lastDeleted=null;draw('다시 담았습니다.','.close');return}
+ lastDeleted=null;
+ if('change'in d){const i=+d.i,delta=+d.change;cart[i]=Math.min(max,Math.max(1,cart[i]+delta));const target=cart[i]===max?-1:cart[i]===1?1:delta;draw(cart[i]===max?'용량별 최대 수량인 9개를 담았습니다.':'','[data-i="'+i+'"][data-change="'+target+'"]');return}
+ if(b.id==='toggle'){preview=!preview;draw(preview?'상품과 배송비를 확인해 주세요.':'','#toggle');$('#baglist').scrollTop=0}
+};
+sync();
+</script>
+</body></html>
+
