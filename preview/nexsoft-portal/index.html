@@ -1,568 +1,818 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>넥스소프트 엔지니어링 | 구조·지반 해석 소프트웨어 공식 라이선스 포털 (시안)</title>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #F4F6F9;
-      --surface: #FFFFFF;
-      --surface-alt: #EDF1F6;
-      --ink: #0E1B2A;
-      --ink-secondary: #435368;
-      --ink-muted: #6C7D93;
-      --line: rgba(14, 27, 42, 0.11);
-      --line-strong: rgba(14, 27, 42, 0.22);
-      --accent: #0F4C81;
-      --accent-hover: #0A375F;
-      --accent-soft: #E5EFF8;
-      --ok: #0E6B4E;
-      --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-latin: "Plus Jakarta Sans", "Pretendard Variable", sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, monospace;
-      --radius: 10px;
-      --max-w: 1280px;
-      --ease: cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      line-height: 1.68;
-      word-break: keep-all;
-      text-wrap: pretty;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-    ::selection { background: var(--accent); color: #fff; }
-    a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; cursor: pointer; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-    .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
-    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-    .latin { font-family: var(--font-latin); }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>넥스소프트 엔지니어링 | 토목·구조·지반 해석 소프트웨어 공식 라이선스 포털</title>
+<meta name="description" content="넥스소프트 엔지니어링 소프트웨어 포털 제안 시안. 구조·지반·BIM·유한요소 해석 제품과 라이선스를 비교하고 도입 견적과 회원별 기술자료를 확인하세요.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root{--paper:#f5f4ef;--ink:#0f1419;--blue:#1d4ed8;--red:#d94e1f;--muted:#515a65;--line:#d2d5d6;--sans:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;--display:"Space Grotesk",var(--sans);--mono:"JetBrains Mono",Consolas,monospace;--edge:max(5.55vw,(100vw - 1580px)/2);--head:clamp(74px,6vw,94px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--head)}
+body,h1,h2,h3,h4,p,figure,dl,dd{margin:0}
+body{font:16px/1.6 var(--sans);letter-spacing:-.018em;word-break:keep-all;overflow-wrap:anywhere;background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit;border-radius:0}
+button{padding:0;border:0;cursor:pointer;background:none}
+button:disabled{cursor:default;color:#777e88}
+input,select,textarea{background:#fff;min-width:0;padding:12px;border:1px solid #b9bdc1}
+select{cursor:pointer}
+:focus-visible{outline:3px solid #dc681c;outline-offset:3px}
+::selection{background:#c2d2ff;color:#0c255e}
+[hidden]{display:none!important}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.wrap{margin-inline:var(--edge)}
+.mono{font-family:var(--mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.flex,.btn,.logo,.row,.bar,.tools,.nav,.actions{display:flex;align-items:center}
+.row,.bar{justify-content:space-between;gap:16px}
+.btn{display:inline-flex;justify-content:center;gap:14px;background:var(--blue);color:white;padding:0 23px;min-height:52px;border:1px solid transparent;font-weight:630;letter-spacing:-.025em;transition:background .22s,color .22s,border-color .22s;border-radius:4px}
+.btn .ico{transition:transform .24s}
+.btn:hover{background:#103cae}
+.btn:hover .ico{transform:translate(2px,-2px)}
+.dark{background:var(--ink)}
+.outline{background:transparent;color:var(--ink);border-color:#969b9f}
+.outline:hover{color:var(--blue);background:#fff;border-color:var(--blue)}
+.small{min-height:42px;padding:0 17px;font-size:14px;gap:10px}
+.actions{gap:12px;flex-wrap:wrap}
+header{background:#fff;border-bottom:1px solid #c9cdd1;position:sticky;top:0;z-index:20}
+.bar{height:calc(var(--head) - 1px)}
+.logo{gap:10px;line-height:1}
+.mark{width:46px;height:41px;fill:var(--blue)}
+.logo strong{display:block;font:700 25px/.98 var(--display);letter-spacing:-.055em}
+.logo small{display:block;font:600 10px/1 var(--display);letter-spacing:.27em;margin:5px 0 0 1px}
+.nav{gap:clamp(24px,3.1vw,62px);font-weight:610;font-size:16px;letter-spacing:-.025em}
+.nav a{position:relative;padding:10px 0}
+.nav a:after{content:'';position:absolute;height:2px;bottom:3px;left:0;width:100%;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .22s}
+.nav a:hover:after,.nav a.active:after{transform:scaleX(1)}
+.nav a:hover,.nav a.active,.member:hover{color:var(--blue)}
+.tools{gap:clamp(18px,2vw,35px);position:relative}
+.member{font-size:14px;font-weight:550;gap:7px}
+.member .ico:last-child{width:14px}
+.tools .btn{min-height:44px;font-size:15px;gap:18px;padding:0 18px}
+.pop{position:absolute;top:calc(100% + 13px);right:125px;width:218px;background:white;border:1px solid var(--line);padding:8px;box-shadow:0 12px 32px #0f141916}
+.pop button,.pop a{display:flex;width:100%;padding:9px 12px;justify-content:space-between;font-size:14px}
+.pop a{border-top:1px solid var(--line);margin-top:5px;padding-top:14px}
+.pop button:hover,.pop [aria-pressed=true]{background:#eff4ff;color:var(--blue)}
+#menu{display:none}
+.hero{height:clamp(540px,min(49vw,74vh),810px);background:var(--paper);position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;border-bottom:1px solid #c4c9cc}
+.hero:before{content:'';position:absolute;inset:0;background-image:linear-gradient(#51698d12 1px,transparent 1px),linear-gradient(90deg,#51698d12 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(90deg,transparent 12%,#000 70%);z-index:-2}
+.intro{margin-left:var(--edge);position:relative;pointer-events:none;z-index:2}
+.intro a{pointer-events:auto}
+.overline{gap:13px;color:var(--blue);font:600 clamp(11px,.91vw,15px)/1.4 var(--mono);letter-spacing:.085em}
+.overline:before{content:'';width:32px;height:2px;background:currentColor}
+h1{font-size:clamp(56px,5.2vw,94px);line-height:1.13;letter-spacing:-.05em;font-weight:760;margin:clamp(21px,1.8vw,36px) 0 0 -.05em}
+h1 i{font-style:normal;margin:0 .069em}
+h1 span{display:block;width:fit-content;padding-right:.08em}
+h1 span:last-child:after{content:'';display:inline-block;background:var(--blue);width:.14em;height:.14em;margin-left:.095em}
+.lead{color:#414950;font-size:clamp(16px,1.25vw,21px);line-height:1.7;letter-spacing:-.027em;margin:clamp(18px,1.7vw,34px) 0 clamp(28px,2.6vw,50px)}
+.intro .btn{min-height:clamp(52px,3.9vw,64px);gap:20px}
+.intro .outline{gap:11px}
+.stage{position:absolute;inset:0 0 0 37%;touch-action:pan-y}
+.stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:grab}
+.stage:not(.expanded) canvas{mask-image:linear-gradient(90deg,transparent,#000 5%)}
+.stage canvas:active{cursor:grabbing}
+.stage.expanded{background-color:var(--paper);background-image:linear-gradient(#51698d10 1px,transparent 1px),linear-gradient(90deg,#51698d10 1px,transparent 1px);background-size:44px 44px;touch-action:none}
+body:has(.expanded),body:has(dialog[open]){overflow:hidden}
+body:has(.expanded) .hero{isolation:auto;overflow:visible}
+.stage.expanded{position:fixed;inset:0;z-index:50}
+.stage.expanded canvas{left:275px;width:calc(100% - 275px)}
+.stage.expanded .legend{left:44%}
+.sim{display:none}
+.expanded .sim{display:block;position:absolute;top:50%;transform:translateY(-50%);left:3%;width:260px;background:#fff;border:1px solid #aeb6c3;padding:22px}
+.sim h3{font-size:21px}
+.sim p{font-size:13px;color:var(--muted);margin:8px 0 18px}
+.sim label{font-size:14px;font-weight:600}
+.sim input[type=range]{margin:10px 0 18px}
+.sim ol{padding:0;margin:0 0 16px;list-style:none}
+.sim li{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px;padding:8px 0;border-top:1px solid var(--line)}
+.sim li:before{content:'';width:7px;height:7px;background:#bdc5d0}
+.sim li.done:before{background:var(--blue)}
+.sim li.running:before{background:var(--red)}
+.sim li span{margin-left:auto;font:500 11px var(--mono)}
+.sim .btn{width:100%}
+.sim .btn:disabled{color:#fff;background:#48556d}
+@media(max-width:900px) and (orientation:portrait){
+.stage.expanded canvas{top:0;left:0;height:calc(100% - 290px);width:100%}
+.expanded .sim{left:var(--edge);right:var(--edge);width:auto;top:auto;bottom:16px;transform:none;padding:14px}
+.expanded .live{top:3%}
+.expanded .view-controls,.stage.expanded .legend{bottom:280px}
+.stage.expanded .legend{left:var(--edge)}
+.sim h3{font-size:18px}
+.sim p{margin:2px 0 8px;font-size:12px}
+.sim input[type=range]{margin:3px 0 8px}
+.sim ol{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;margin-bottom:6px}
+.sim li{font-size:12px;gap:5px;padding:5px 0}
+.sim li span{font-size:10px}
+.sim .btn{min-height:36px}
+}
+@media(max-height:550px){
+.expanded .sim{top:8px;left:8px;bottom:8px;width:210px;max-height:calc(100% - 16px);overflow:auto;transform:none;padding:12px}
+.stage.expanded canvas{left:218px;width:calc(100% - 218px);height:100%}
+.stage.expanded .legend{display:none}
+.expanded .view-controls{bottom:12px}
+}
+.view-controls{position:absolute;right:var(--edge);bottom:6%;display:flex;gap:6px}
+.view-controls button,.icon-btn{display:grid;place-items:center;min-width:40px;height:40px;border:1px solid #b7bec4;background:#fdfdfaeb;border-radius:3px;transition:color .2s,background-color .2s}
+.view-controls button:hover,.icon-btn:hover{color:var(--blue);border-color:var(--blue)}
+.view-controls [aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+.view-controls .ico{width:19px}
+.live{position:absolute;top:7%;right:var(--edge);font:500 11px/1.5 var(--mono);color:#3b4b61;letter-spacing:.04em;gap:9px;pointer-events:none}
+.live:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.legend{position:absolute;bottom:6%;left:35%;width:clamp(172px,15vw,260px);color:#34435a;font:500 10px/1.35 var(--mono);pointer-events:none}
+.legend b{font-weight:500;font-size:11px;letter-spacing:.01em}
+.spectrum{height:6px;margin:7px 0 5px;background:linear-gradient(90deg,#102796,#1956ee,#579df6,#c6e4fc,#ffe980,#ffa226,#fa511a,#c72516)}
+.legend .row{gap:0}
+.stats{border-bottom:1px solid var(--line)}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);padding:clamp(29px,4.25vh,56px) 0}
+.stat{display:flex;justify-content:center;gap:clamp(15px,1.65vw,32px);align-items:center;border-left:1px solid var(--line)}
+.stat:first-child{border:0}
+.stat svg{width:clamp(44px,3.75vw,70px);height:auto;fill:none;stroke:var(--blue);stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+.stat b{display:block;font:650 clamp(28px,2.62vw,45px)/1.1 var(--display);letter-spacing:-.055em}
+.stat b small{font-size:.61em;font-weight:570;letter-spacing:-.04em}
+.stat p{color:var(--muted);font-size:14px;margin-top:5px;font-weight:510}
+.stat:last-child b{font-size:clamp(21px,1.9vw,36px);line-height:1.52}
 
-    /* Top utility strip */
-    .util-bar {
-      background: var(--ink);
-      color: rgba(255,255,255,0.82);
-      font-size: 0.78rem;
-      padding: 8px 0;
-    }
-    .util-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .util-right { display: flex; gap: 18px; align-items: center; }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav-inner {
-      height: 70px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      font-size: 1.05rem;
-    }
-    .brand-sq {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      background: var(--accent);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-    .nav-links { display: flex; gap: 28px; font-size: 0.92rem; color: var(--ink-secondary); font-weight: 500; }
-    .nav-links a:hover { color: var(--accent); }
-    .nav-cta {
-      padding: 9px 18px;
-      border-radius: 6px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.875rem;
-      font-weight: 600;
-      transition: background 0.2s var(--ease);
-    }
-    .nav-cta:hover { background: var(--accent-hover); }
-
-    /* Hero with precision blueprint drafting background */
-    .hero {
-      background:
-        linear-gradient(to right, rgba(15, 76, 129, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 76, 129, 0.04) 1px, transparent 1px),
-        var(--surface);
-      background-size: 40px 40px;
-      border-bottom: 1px solid var(--line);
-      padding: clamp(56px, 8vh, 96px) 0;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.95fr);
-      gap: clamp(28px, 4vw, 60px);
-      align-items: center;
-    }
-    .hero h1 {
-      margin: 0;
-      font-size: clamp(2rem, 3.8vw, 3.25rem);
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.032em;
-      text-wrap: balance;
-    }
-    .hero h1 span { color: var(--accent); }
-    .hero-lead {
-      margin: 22px 0 32px;
-      max-width: 58ch;
-      color: var(--ink-secondary);
-      font-size: 1.02rem;
-      line-height: 1.75;
-    }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 13px 24px;
-      border-radius: 6px;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.94rem;
-      border: 1px solid var(--accent);
-      transition: background 0.2s var(--ease);
-    }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 13px 22px;
-      border-radius: 6px;
-      background: var(--surface);
-      color: var(--ink);
-      font-weight: 600;
-      font-size: 0.94rem;
-      border: 1px solid var(--line-strong);
-      transition: border-color 0.2s var(--ease);
-    }
-    .btn-outline:hover { border-color: var(--ink); }
-
-    /* Engineering Solver Spec Telemetry Card */
-    .solver-panel {
-      background: var(--ink);
-      color: #EEF3F8;
-      border-radius: var(--radius);
-      padding: 26px 28px;
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-    .solver-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-      margin-bottom: 16px;
-      font-size: 0.84rem;
-    }
-    .solver-badge {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      padding: 3px 9px;
-      border-radius: 4px;
-      background: rgba(15, 76, 129, 0.55);
-      color: #CBE3F9;
-    }
-    .solver-svg {
-      width: 100%;
-      height: 140px;
-      display: block;
-      margin-bottom: 16px;
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 6px;
-      background: #0A1420;
-    }
-    .solver-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      border-top: 1px solid rgba(255,255,255,0.12);
-      padding-top: 14px;
-    }
-    .sm-k { display: block; font-size: 0.74rem; color: #94A8BE; }
-    .sm-v { display: block; margin-top: 3px; font-family: var(--font-mono); font-size: 0.98rem; font-weight: 600; color: #FFFFFF; }
-
-    /* Sections */
-    section { padding: clamp(56px, 7vh, 88px) 0; border-bottom: 1px solid var(--line); }
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 18px;
-      margin-bottom: 32px;
-    }
-    .sec-title {
-      margin: 0;
-      font-size: clamp(1.5rem, 2.4vw, 2.05rem);
-      font-weight: 700;
-      letter-spacing: -0.028em;
-      text-wrap: balance;
-    }
-    .sec-sub { margin: 8px 0 0; color: var(--ink-secondary); max-width: 60ch; font-size: 0.96rem; }
-
-    /* Suite tabs + product matrix */
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tab-btn {
-      padding: 9px 16px;
-      border-radius: 6px;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--ink-secondary);
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: all 0.2s var(--ease);
-    }
-    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-    .suite-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-    .sw-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .sw-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-    .sw-code { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); font-weight: 600; }
-    .sw-origin { font-size: 0.76rem; color: var(--ink-muted); padding: 2px 8px; border-radius: 4px; background: var(--surface-alt); }
-    .sw-name { margin: 6px 0 8px; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; }
-    .sw-desc { margin: 0; font-size: 0.9rem; color: var(--ink-secondary); line-height: 1.65; }
-    .sw-specs {
-      margin: 0;
-      padding: 12px 0 0;
-      border-top: 1px solid var(--line);
-      list-style: none;
-      font-size: 0.84rem;
-      color: var(--ink-secondary);
-    }
-    .sw-specs li { display: flex; justify-content: space-between; padding: 4px 0; }
-    .sw-specs strong { color: var(--ink); font-family: var(--font-mono); font-weight: 500; }
-    .sw-add {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 6px;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 0.86rem;
-      font-weight: 600;
-      transition: all 0.2s var(--ease);
-    }
-    .sw-add.selected { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-
-    /* License Comparison Table */
-    .billing-toggle {
-      display: inline-flex;
-      background: var(--surface-alt);
-      padding: 4px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-    }
-    .bill-btn {
-      padding: 7px 14px;
-      border-radius: 6px;
-      border: none;
-      background: transparent;
-      color: var(--ink-secondary);
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
-    .bill-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(14,27,42,0.08); }
-    .table-wrap {
-      overflow-x: auto;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-    }
-    table { width: 100%; border-collapse: collapse; min-width: 680px; }
-    th, td { padding: 15px 20px; text-align: left; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
-    th { background: var(--surface-alt); font-weight: 600; color: var(--ink); }
-    tr:last-child td { border-bottom: none; }
-    .price-cell { font-family: var(--font-mono); font-weight: 600; color: var(--accent); font-size: 0.98rem; }
-
-    /* Technical Library + Member Tier Gate */
-    .lib-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr); gap: 28px; align-items: start; }
-    .doc-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding: 16px 20px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      margin-bottom: 10px;
-    }
-    .doc-title { font-weight: 600; font-size: 0.94rem; }
-    .doc-meta { font-size: 0.8rem; color: var(--ink-muted); margin-top: 3px; }
-    .doc-btn {
-      padding: 7px 14px;
-      border-radius: 6px;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      font-size: 0.82rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .doc-btn.locked { background: var(--surface-alt); color: var(--ink-muted); }
-
-    /* Interactive Quote Estimator Box */
-    .quote-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 26px;
-    }
-    .q-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
-    .q-total {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding: 18px 0 14px;
-      font-weight: 700;
-    }
-    .q-amount { font-family: var(--font-mono); font-size: 1.55rem; color: var(--accent); }
-    .seat-ctrl { display: inline-flex; align-items: center; gap: 10px; }
-    .seat-btn { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--surface-alt); font-weight: 700; }
-
-    footer { padding: 44px 0 60px; font-size: 0.85rem; color: var(--ink-muted); }
-    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 18px; }
-
-    @media (max-width: 960px) {
-      .hero-grid, .suite-grid, .lib-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 640px) {
-      .nav-links { display: none; }
-      .doc-row { flex-direction: column; align-items: flex-start; }
-    }
-  </style>
+.section{padding:clamp(78px,7.5vw,130px) 0;border-bottom:1px solid var(--line)}
+.heading{margin-bottom:38px;align-items:end}
+h2{font-size:clamp(36px,3.25vw,64px);font-weight:720;letter-spacing:-.055em;line-height:1.23}
+h3{font-size:24px;line-height:1.3;letter-spacing:-.04em}
+.sub{color:var(--muted);margin-top:13px}
+.search{display:flex;align-items:center;border-bottom:1px solid var(--ink);width:270px}
+.search input{border:0;flex:1;padding:12px 8px;background:none}
+.tabs{display:flex;align-items:center;gap:clamp(22px,2.5vw,48px);flex-wrap:wrap}
+.tabs button{font-weight:600;color:var(--muted);padding:13px 0;position:relative}
+.tabs button:hover,.tabs [aria-pressed=true]{color:var(--blue)}
+.tabs [aria-pressed=true]:after{content:'';height:3px;position:absolute;bottom:-1px;left:0;right:0;background:var(--blue)}
+.tabs sup{font:500 11px var(--mono);margin-left:5px}
+#suiteGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #87909a;column-gap:4vw}
+.product{padding:32px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:21px}
+.product .art{display:grid;grid-template-columns:32% 1fr;gap:5%;align-items:center;flex:1}
+.art>svg{width:100%;background:#f5f6f7;display:block}
+.code{font:600 12px var(--mono);color:var(--blue)}
+.origin{color:var(--muted);font-size:12px;margin-left:12px}
+.product h3{font-size:clamp(19px,1.52vw,28px);margin:9px 0}
+.product p,.note,.doc p,.desc{font-size:14px;line-height:1.65;color:var(--muted)}
+.spec-btn{gap:5px;font-size:14px;font-weight:600}
+.spec-btn .ico{width:16px}
+.spec-btn[aria-expanded=true] .ico{transform:rotate(180deg)}
+.specs{padding:14px 18px;background:var(--paper)}
+.specs .row{font-size:14px;padding:5px 0}
+.product .price{margin-left:auto;font-size:12px;color:var(--muted)}
+.price strong{font:600 16px var(--mono);color:var(--ink);margin-left:6px}
+.product [aria-pressed=true]{color:var(--blue);background:#eef3ff;border-color:#b9caff}
+.empty{grid-column:1/-1;text-align:center;padding:70px 0}
+.cart-link{display:flex;justify-content:end;margin-top:28px}
+#licenses,#library{background:var(--paper)}
+.segment{display:flex;background:#fff;border:1px solid #abb2bc;padding:3px;border-radius:4px}
+.segment button{flex:1 0 auto;min-height:40px;padding:0 18px;font-size:14px;font-weight:620;color:var(--muted);border-radius:2px}
+.segment [aria-pressed=true]{background:var(--ink);color:white}
+.comparison{display:grid;grid-template-columns:1.04fr 1fr;gap:6vw;background:white;border-block:1px solid var(--ink);padding:clamp(22px,3vw,52px)}
+.plan{display:grid;grid-template-columns:1fr auto;align-items:center;width:100%;text-align:left;gap:12px;padding:20px 0}
+.plan b{font:650 clamp(17px,1.4vw,28px) var(--display);letter-spacing:-.03em}
+.plan .mono{font-size:14px}
+.plan b:before{content:'';display:inline-block;width:15px;height:15px;margin-right:10px;border:1px solid #808890;border-radius:50%;vertical-align:0}
+.plan[aria-pressed=true] b:before{background:var(--blue);box-shadow:inset 0 0 0 3px #fff;border-color:var(--blue)}
+.plan[aria-pressed=true],.plan:hover,.textlink{color:var(--blue)}
+.track{grid-column:1/-1;background:#eff0f1}
+.fill{display:block;height:7px;background:#a6afbd;transform-origin:left}
+[aria-pressed=true] .fill{background:var(--blue)}
+.custom .track{background:repeating-linear-gradient(120deg,#ced5dc 0 2px,transparent 2px 6px)}
+.comparison h3{margin-bottom:16px;font-size:20px}
+.detail dl{margin:10px 0 25px}
+.detail dl>div,.summary-row{display:flex;justify-content:space-between;gap:24px;padding:15px 0;font-size:15px;border-bottom:1px solid var(--line)}
+dt{color:var(--muted);flex-shrink:0}
+dd{text-align:right;font-weight:550}
+.terms{margin-top:20px}
+.quote-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:6vw;align-items:start}
+.settings>div,.settings>label{padding:19px 0;border-bottom:1px solid var(--line);font-weight:580}
+.settings{border-top:1px solid var(--ink)}
+.settings select{width:230px;font-size:15px;padding:9px}
+#chosen{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+#chosen button{padding:8px 12px;font:500 13px var(--mono);background:#edf2ff;color:#1341bd}
+#chosen .ico{width:16px;height:16px;margin-left:9px}
+.step{display:flex;align-items:center;gap:8px}
+.step input{padding:0;width:56px;text-align:center;appearance:textfield;border:0}
+.step input::-webkit-inner-spin-button{appearance:none}
+input[type=range]{accent-color:var(--blue);width:100%;padding:0;cursor:pointer;display:block;margin:18px 0 5px}
+.check{gap:8px}
+input[type=checkbox]{accent-color:var(--blue);width:18px;height:18px}
+.sheet{background:var(--blue);color:white;padding:clamp(26px,3.5vw,64px);position:relative}
+.sheet .summary-row{border-color:#ffffff52}
+.sheet h3{font-size:18px}
+.lang{display:flex;gap:10px;font:600 13px var(--mono)}
+.lang button{padding:4px 0;color:#e0e8ff}
+.lang [aria-pressed=true]{color:#fff;box-shadow:inset 0 -2px #fff}
+#confirmation{white-space:pre-line}
+.sheet p{font-size:14px;color:#e4ecff}
+#qAmount{font:600 clamp(30px,3.5vw,65px)/1.25 var(--mono);letter-spacing:-.065em;margin:14px 0 26px;display:block}
+.sheet .btn,.contact .btn{background:white;color:var(--blue);width:100%;margin-top:28px}
+.sheet .btn:hover,.contact .btn:hover{background:#e5edff}
+.exports{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:24px}
+.exports button{font-size:14px;display:flex;align-items:center;gap:7px}
+.exports .ico{width:17px}
+#tierTabs{border-bottom:1px solid var(--ink)}
+.doc{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:20px;border-bottom:1px solid #c7c9c8;padding:23px 10px}
+.doc>.ico{width:31px;height:36px;color:var(--blue);stroke-width:1.3}
+.doc h3{font-size:18px;font-weight:630;margin-bottom:6px}
+.locked{color:var(--muted);font-size:14px;gap:8px}
+.locked:hover,.textlink:hover,.exports button:hover{text-decoration:underline}
+.contact{background:#101c34;color:#fff;position:relative;overflow:hidden;padding:88px 0}
+.contact .wrap{position:relative}
+.contact svg.drawing{position:absolute;right:-1%;width:57%;top:50%;transform:translateY(-50%)}
+.contact .btn{width:auto;color:var(--ink)}
+.contact p{color:#d0d9eb}
+footer{padding:45px 0;font-size:14px;color:var(--muted)}
+footer .row{flex-wrap:wrap}
+footer .mono{font-size:11px;margin-top:18px}
+dialog{padding:0;border:0;width:min(510px,92vw);color:var(--ink);max-height:92dvh}
+dialog::backdrop{background:#0e172880}
+.dialog-head{padding:22px 30px;border-bottom:1px solid var(--line)}
+dialog h2{font-size:25px}
+dialog form,#success{padding:24px 30px 30px}
+dialog label{display:grid;gap:4px;margin:13px 0;font-size:14px;font-weight:600}
+dialog input,dialog select,textarea{padding:9px;font-size:15px;font-weight:430}
+dialog .btn{width:100%;margin-top:18px}
+#success p{margin:16px 0}
+#toast{position:fixed;left:50%;bottom:27px;transform:translateX(-50%);background:var(--ink);color:white;box-shadow:0 5px 30px #14234d29;z-index:100;padding:14px 20px;max-width:90%;width:max-content;font-size:15px;border-radius:4px;gap:12px}
+#toast .ico{color:#a6c5ff}
+#printSheet{display:none}
+@media(max-width:1120px){
+:root{--edge:4vw}
+.nav{gap:20px;font-size:14px}
+.logo strong{font-size:22px}.logo small{font-size:9px}.mark{width:40px}
+.intro .btn{font-size:15px;padding:0 16px;gap:12px}
+.lead{font-size:15px}
+.hero{height:530px}
+.legend{left:33%}
+.art>svg{min-height:130px}
+.product .row{gap:9px}.price strong{font-size:14px}
+.product .price{font-size:11px}
+.comparison,.quote-grid{gap:4vw}
+}
+@media(max-width:960px){
+:root{--head:68px}
+#menu{display:block}
+.nav{display:none;position:absolute;top:100%;left:0;right:0;background:white;border-block:1px solid var(--line);padding:16px var(--edge);box-shadow:0 10px 20px #101c3415}
+.nav.open{display:grid;gap:4px}
+.nav a{width:fit-content;font-size:16px}
+h1{font-size:5.3vw}
+.lead{width:40vw}.lead br{display:none}
+.hero{height:490px}
+.intro .btn{font-size:14px;padding:0 13px;min-height:46px;gap:6px}
+.stat{flex-direction:column;gap:10px;text-align:center}
+.stat svg{width:41px}
+#suiteGrid,.quote-grid{grid-template-columns:1fr}
+.product .art{grid-template-columns:24% 1fr;gap:4%}
+.product p,.price strong{font-size:16px}
+.comparison{grid-template-columns:1fr}
+.plan{padding:12px 0}
+.tabs{gap:18px}
+.heading{align-items:start;flex-direction:column;margin-bottom:24px;gap:24px}
+.search{width:100%}
+.legend{left:28%;width:136px}
+}
+@media(max-width:760px){
+:root{--edge:5.1vw;--head:64px}
+.logo{gap:6px}.mark{width:33px;height:32px}.logo strong{font-size:19px}.logo small{font-size:7.7px;margin-top:4px}
+.bar{gap:5px}.tools{gap:15px}.member{font-size:0;gap:0}.member .ico:last-child{display:none}
+.tools .btn{min-height:36px;font-size:13px;gap:5px;padding:0 10px}
+.tools .ico{width:17px}#menu .ico,.member .ico{width:22px;height:22px}
+.pop{right:30px}
+.hero{display:block;height:auto}
+.hero:before{mask-image:linear-gradient(0deg,black 20%,transparent 96%);background-size:30px 30px}
+.intro{margin:0 var(--edge);padding-top:clamp(39px,6vh,58px)}
+.overline{font-size:10px;gap:10px}.overline:before{width:25px}
+h1{font-size:clamp(36px,11vw,65px);margin-top:16px;line-height:1.12}
+.lead{margin:17px 0 22px;font-size:clamp(14px,3.84vw,17px);line-height:1.6;width:auto;max-width:440px}
+.lead br{display:block}
+.intro .actions{gap:8px}
+.intro .btn{font-size:clamp(12px,3.5vw,16px);padding:0 3.6vw;gap:9px}
+.intro .ico{width:17px}
+.stage{position:relative;inset:auto;width:100%;height:clamp(340px,92vw,480px);margin-top:2px}
+.stage.expanded{height:100%;margin-top:0}
+.legend{left:var(--edge);bottom:6%;width:38%;font-size:8px}
+.legend b{font-size:9px}.spectrum{margin:5px 0 3px}
+.view-controls{gap:4px}
+.view-controls button{min-width:34px;height:36px}
+.live{font-size:9px;top:7%}
+.stat-grid{grid-template-columns:1fr 1fr;row-gap:28px;padding:27px 0}
+.stat{flex-direction:row;text-align:left;gap:12px}
+.stat:nth-child(odd){border:0;justify-content:flex-start;padding-left:1vw}
+.stat svg{width:clamp(31px,9vw,43px)}
+.stat b{font-size:25px}.stat p{font-size:12px;margin-top:2px}.stat:last-child b{font-size:clamp(14px,3.9vw,20px);line-height:1.8}
+.section{padding:58px 0}
+h2{font-size:31px}.sub{font-size:15px}
+.tabs{gap:0 18px}.tabs button{font-size:14px;padding:10px 0}
+.tabs [aria-pressed=true]:after{height:2px;bottom:1px}
+.tabs sup{margin-left:2px}
+.product{padding:24px 0;gap:18px}
+.product .art{grid-template-columns:29% 1fr;align-items:start}
+.art>svg{min-height:95px}
+.product h3{font-size:17px;margin:6px 0}
+.product p,.doc p,.note,.desc{font-size:13px}
+.origin,.code{font-size:10px}.origin{margin-left:6px}
+.product .price{font-size:0}.price strong{font-size:13px;margin:0}
+.product .small{min-height:38px;padding:0 10px;font-size:13px;gap:6px}
+.product .ico{width:16px}
+.comparison{padding:20px 15px;gap:30px}
+.comparison h3{font-size:18px}
+.detail dl>div,.summary-row,.settings>div,.settings>label{font-size:14px;gap:12px}
+.settings select{width:55%;font-size:14px}
+.segment button{padding:0 12px;font-size:13px}
+.plan b{font-size:15px}.plan .mono{font-size:12px}
+.quote-grid{gap:28px}
+.sheet{padding:25px 18px}.exports{gap:14px}.exports button{font-size:13px}
+.doc{grid-template-columns:24px 1fr;gap:12px;padding:20px 0}
+.doc>.ico{width:24px;height:26px}
+.doc h3{font-size:16px}.doc button{grid-column:2;justify-self:start}
+.contact{padding:58px 0 46vw}.contact svg.drawing{width:104%;top:auto;bottom:-4%;transform:none}
+dialog form,#success,.dialog-head{padding:18px}
+}
+@media(max-width:370px){.member{display:none}.lead br{display:none}.intro .btn{padding:0 10px}.stat{gap:6px}.stat svg{width:28px}.exports{gap:8px}.plan{gap:6px}.plan b{font-size:14px}.plan .mono{font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{
+body>*{display:none!important}body{overflow:visible!important}#printSheet{display:block!important;padding:28px}
+#printSheet h1{font-size:30px}#printSheet pre{font:15px/2 var(--sans);white-space:pre-wrap}
+}
+</style>
 </head>
 <body>
-  <div class="util-bar">
-    <div class="wrap util-inner">
-      <div class="mono">NEXSOFT ENGINEERING SOFTWARE PORTAL · PROPOSAL PROTOTYPE</div>
-      <div class="util-right">
-        <span>본 시안은 넥스소프트 엔지니어링 법인 분리 포털 제안용 실동작 데모입니다 (제작: 웹인스튜디오)</span>
-      </div>
-    </div>
-  </div>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></symbol>
+<symbol id="calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.3m3.7 0h.3m3.7 0h.3M8 15h.3m3.7 0h.3m3.7 0v3.5M8 18.5h.3m3.7 0h.3"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18m6-18v18M3 3l18 18M3 15l6 6M15 3l6 6"/></symbol>
+<symbol id="orbit" viewBox="0 0 24 24"><path d="M10 6C5 6 2 8.2 2 11s4.2 5 10 5 10-2.2 10-5c0-2.2-2.6-4-6-4.7M8 12l4 4-4 4"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 5.5 5.5"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M4 2h10l6 6v14H4zM14 2v6h6m-12 5h8m-8 4h6"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="1"/><path d="M15 5V3H4v13h1"/></symbol>
+<symbol id="print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M6 18H2V8h20v10h-4M6 14h12v8H6zm12-3h1"/></symbol>
+</defs></svg>
+<header>
+<div class="bar wrap">
+<a href="#top" class="logo" aria-label="넥스소프트 엔지니어링 홈">
+<svg class="mark" viewBox="0 0 48 40" aria-hidden="true"><path d="M0 38 10 2h10L10 38zm13 0 6.4-23L29 30l-2.3 8zM22.5 2H35l-6 22-9-14zM38 2h10L38 38H28z"/></svg>
+<span><strong>NEXSOFT</strong><small>ENGINEERING</small></span></a>
+<nav class="nav" id="nav" aria-label="주 메뉴">
+<a href="#products">소프트웨어</a><a href="#licenses">라이선스 비교</a><a href="#quote">견적 시뮬레이터</a><a href="#library">기술자료실</a>
+</nav>
+<div class="tools">
+<button class="flex member" id="member" aria-controls="roles" aria-label="회원등급 변경" aria-expanded="false"><svg class="ico"><use href="#person"/></svg><span id="statusName">비회원</span><svg class="ico"><use href="#chev"/></svg></button>
+<div class="pop" id="roles" hidden></div>
+<button class="btn dark" data-consult="도입 상담">도입 상담<svg class="ico"><use href="#up"/></svg></button>
+<button id="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+</div></div>
+</header>
+<main id="top">
+<section class="hero" aria-labelledby="heroTitle">
+<div class="intro">
+<div class="overline flex">ENGINEERING SOFTWARE PORTAL</div>
+<h1 id="heroTitle"><span>토목<i>·</i>구조<i>·</i>지반</span><span>해석 소프트웨어</span></h1>
+<p class="lead">글로벌 해석 솔루션의 공식 라이선스부터 자체 개발 모듈,<br>전문 엔지니어의 기술지원까지 한곳에서 만나보세요.</p>
+<div class="actions">
+<a href="#products" class="btn">소프트웨어 둘러보기<svg class="ico"><use href="#down"/></svg></a>
+<a href="#quote" class="btn outline"><svg class="ico"><use href="#calc"/></svg>실시간 견적 산출</a>
+</div></div>
+<figure class="stage" id="stage" aria-label="교량 유한요소 응력 분포 시뮬레이션">
+<canvas id="bridge" tabindex="0" aria-label="3차원 아치교 응력 예시. 드래그 또는 방향키로 회전하고 홈 키로 초기화하세요.">교량 아치와 상판의 응력 분포 예시</canvas>
+<figcaption class="live flex">LIVE FEM <span>/</span> v2026.4</figcaption>
+<div class="legend"><b>Von Mises Stress (MPa)</b><div class="spectrum"></div><div class="row"><span>0</span><span>75</span><span>150</span><span>225</span><span>300</span></div></div>
+<div class="sim">
+<h3>교량 응력 시뮬레이션</h3>
+<p>하중에 따른 응력 분포를 보여주는 예시입니다. 실제 설계에는 사용할 수 없습니다.</p>
+<label class="row" for="loadFactor">기준 하중 대비 <output id="factor" class="mono">100%</output></label>
+<input type="range" min="10" max="100" step="5" value="100" id="loadFactor">
+<ol id="progress">
+<li>메쉬 생성<span>1,420,000</span></li><li>하중 적용<span>100%</span></li>
+<li>수렴 확인<span>1.0e-07</span></li><li>응력 표시<span>284.6 MPa</span></li>
+</ol>
+<button class="btn small" id="simulate">시뮬레이션 실행</button>
+</div>
+<div class="view-controls" aria-label="교량 모델 보기">
+<button id="wire" title="와이어프레임" aria-label="와이어프레임" aria-pressed="false"><svg class="ico"><use href="#grid"/></svg></button>
+<button id="rotate" title="자동 회전" aria-label="자동 회전" aria-pressed="false"><svg class="ico"><use href="#orbit"/></svg></button>
+<button id="homeView" title="시점 초기화" aria-label="시점 초기화"><svg class="ico"><use href="#reset"/></svg></button>
+<button id="full" title="확대 보기" aria-label="확대 보기" aria-pressed="false"><svg class="ico"><use href="#expand"/></svg></button>
+</div></figure>
+</section>
+<div class="stats">
+<div class="wrap stat-grid">
+<div class="stat"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="m28 4 24 12-24 12L4 16zM4 16v9l24 12 24-12v-9M4 30l24 12 24-12M4 36v4l24 12 24-12v-4M28 28v9m0 5v10M16 10l24 12M16 22l24-12"/></svg><div><b>14 <small>Modules</small></b><p>해석 소프트웨어 모듈</p></div></div>
+<div class="stat"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M3 50h50M8 50V10l22-6v46M30 9l9 4v12M30 21l18 6v23M14 16l10-3m-10 9 10-3m-10 9 10-3m-10 9 10-3m-10 9 10-3m12-6v3m6-1v3m-6 3v3m6-1v3"/></svg><div><b>320<small>+</small></b><p>도입 엔지니어링사</p></div></div>
+<div class="stat"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="31" r="21"/><path d="M28 3v7m-6-7h12m10 12 4-4m-2-2 4 4M28 15v3m16 13h-3M28 47v-3M12 31h3m13-10v10l9 5"/></svg><div><b>&lt; 4 <small>Hours</small></b><p>기술지원 응답 SLA</p></div></div>
+<div class="stat"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="m28 4 20 7v16q-2 16-20 25Q10 43 8 27V11z"/><path d="m28 10 15 5v12q-2 12-15 19-13-7-15-19V15zM20 27l6 6 11-12"/></svg><div><b>KDS <small>/</small> Eurocode</b><p>국내외 설계기준 검증</p></div></div>
+</div></div>
+<section id="products" class="section">
+<div class="wrap">
+<div class="row heading">
+<div><h2>소프트웨어 제품군</h2><p class="sub">해외 파트너의 공식 라이선스와 자체 개발 모듈을 비교하고 견적에 담으세요.</p></div>
+<label class="search"><svg class="ico"><use href="#find"/></svg><input id="search" type="search" aria-label="제품명, 기능 또는 사양 검색" placeholder="제품명, 기능 또는 사양 검색"></label>
+</div>
+<div class="tabs" id="filters" role="group" aria-label="분야별 필터"></div>
+<div id="suiteGrid"></div>
+<div class="cart-link"><a href="#quote" class="btn dark"><span id="cartCount"></span><svg class="ico"><use href="#arrow"/></svg></a></div>
+</div></section>
+<section id="licenses" class="section">
+<div class="wrap">
+<div class="heading row"><div><h2>라이선스 비교</h2><p class="sub">사용 환경에 맞는 유형을 선택하면 상세 사양과 견적이 함께 바뀝니다.</p></div>
+<div class="segment" role="group" aria-label="결제 주기"><button data-bill="annual">연간 구독형</button><button data-bill="perpetual">영구 라이선스</button></div></div>
+<div class="comparison">
+<div><h3>GeoFEM 3D 기준 단가 <span class="desc">/ 1 Seat</span></h3><div id="plans"></div></div>
+<div class="detail"><div id="planDetail"></div><a href="#quote" class="btn small">선택 유형으로 견적 산출<svg class="ico"><use href="#down"/></svg></a></div>
+</div>
+<p class="note terms">제안용 가격 예시입니다. Network Floating은 GeoFEM 3D 외 제품에 연간 1.29배, 영구 1.30배를 적용합니다. Academic은 교육기관 인증 시 기준가의 40%로 가정합니다. Enterprise는 20석 이상 별도 협의입니다.</p>
+</div></section>
+<section class="section" id="quote">
+<div class="wrap"><div class="heading"><h2>실시간 견적 시뮬레이터</h2><p class="sub">제품별 기본 단가에 라이선스 유형과 시트 수를 적용해 예상 도입 비용을 계산합니다.</p></div>
+<div class="quote-grid">
+<div class="settings">
+<div><div class="row"><span>선택 소프트웨어</span><a class="textlink" href="#products">제품 추가 <svg class="ico"><use href="#plus"/></svg></a></div><div id="chosen"></div></div>
+<label class="row">라이선스 유형<select id="planSelect"></select></label>
+<div class="row"><span>결제 주기</span><div class="segment"><button data-bill="annual">연간 구독형</button><button data-bill="perpetual">영구 라이선스</button></div></div>
+<div><div class="row"><label for="seatVal" id="seatLabel">사용자 수량 (Seats)</label><div class="step">
+<button class="icon-btn" id="seatMinus" aria-label="수량 감소"><svg class="ico"><use href="#minus"/></svg></button>
+<input id="seatVal" type="number" class="mono" min="1" max="50" value="3">
+<button class="icon-btn" id="seatPlus" aria-label="수량 증가"><svg class="ico"><use href="#plus"/></svg></button></div></div>
+<input type="range" id="range" min="1" max="50" value="3" aria-label="시트 수량 조절"></div>
+<div><label class="flex check"><input type="checkbox" id="maint">추가 유지보수 1년</label><p class="note" id="maintInfo"></p></div>
+</div>
+<aside class="sheet" aria-label="예상 공급가액">
+<div class="row"><h3 id="sheetTitle">예상 공급가액 <small>(VAT 별도)</small></h3>
+<div class="lang" role="group" aria-label="견적서 언어"><button data-lang="ko" aria-pressed="true">KO</button><button data-lang="en" aria-pressed="false">EN</button></div></div><output id="qAmount" aria-live="polite"></output>
+<div id="summary"></div>
+<button class="btn" data-consult="정식 견적서 요청" id="reqQuoteBtn">선택 구성으로 정식 견적서 요청<svg class="ico"><use href="#up"/></svg></button>
+<div class="exports">
+<button id="copyQuote"><svg class="ico"><use href="#copy"/></svg>견적 복사</button>
+<button id="printQuote"><svg class="ico"><use href="#print"/></svg>인쇄 / PDF</button>
+<button id="csv"><svg class="ico"><use href="#download"/></svg>CSV 저장</button>
+</div>
+</aside></div></div></section>
+<section class="section" id="library">
+<div class="wrap"><div class="heading">
+<h2>기술자료실</h2><p class="sub">아임웹 회원등급에 따른 다운로드 권한을 체험해 보세요. 등급을 바꾸면 열람 가능한 자료가 달라집니다.</p></div>
+<div id="tierTabs" class="tabs" role="group" aria-label="회원등급 권한 체험"></div>
+<div id="docList"></div>
+<p class="note terms">표시 용량은 원본 기준입니다. 데모에서는 기술자료 요약본과 예제 파일을 제공합니다. 실제 패치와 웨비나 영상은 포함되지 않습니다.</p>
+</div></section>
+<section class="contact">
+<svg class="drawing" viewBox="0 0 850 400" fill="none" stroke="#719cfc" aria-hidden="true" id="draft"></svg>
+<div class="wrap"><h2>기업 라이선스 도입 상담</h2><p class="sub">프로젝트에 필요한 해석 모듈과 플로팅 시트 구성을<br>기술지원팀과 함께 검토하세요.</p>
+<button class="btn" data-consult="도입 상담">상담 신청하기<svg class="ico"><use href="#up"/></svg></button></div></section>
+</main>
+<footer class="wrap">
+<div class="row"><strong>넥스소프트 엔지니어링</strong><a href="#top">맨 위로 <svg class="ico" style="transform:rotate(180deg)"><use href="#down"/></svg></a></div>
+<p>넥스소프트 엔지니어링 법인 분리 B2B 소프트웨어 라이선스·기술지원 포털 제안용 실동작 데모입니다. 제작 웹인스튜디오</p>
+<p class="mono">NEXSOFT ENGINEERING SOFTWARE PORTAL · PROPOSAL PROTOTYPE &nbsp; / &nbsp; WEBINSTUDIO · KOSA SW PROVIDER</p>
+</footer>
+<dialog id="consult" aria-labelledby="modalTitle">
+<div class="row dialog-head"><h2 id="modalTitle">도입 상담</h2><button class="icon-btn" aria-label="닫기" data-close><svg class="ico"><use href="#x"/></svg></button></div>
+<form id="request">
+<p class="note" id="requestInfo"></p>
+<label>회사 · 기관명<input required maxlength="60" name="org" placeholder="소속 기관명"></label>
+<label>담당자 이메일<input required type="email" maxlength="100" name="email" placeholder="name@example.com"></label>
+<label>상담 희망 일정<select id="when" name="when"></select></label>
+<label>문의 내용 (선택)<textarea rows="2" maxlength="800" name="memo"></textarea></label>
+<p class="note">제안용 데모입니다. 예시 정보를 입력하세요. 입력한 정보는 저장하거나 외부로 보내지 않습니다.</p>
+<button class="btn" type="submit">신청 내용 확인</button>
+</form>
+<div id="success" hidden><h3>임시 접수되었습니다.</h3><p id="confirmation"></p><p class="note">실제 예약이나 발송은 진행되지 않습니다. 구축 시 관리자 알림톡, PDF 자동견적서 발송 및 아임웹 스토어 결제 모듈과 연동됩니다.</p><button class="btn" data-close>확인</button></div>
+</dialog>
+<div id="toast" class="flex" role="status" hidden><svg class="ico"><use href="#ok"/></svg><span></span></div>
+<div id="printSheet"><h1>넥스소프트 엔지니어링 · 예상 견적서</h1><pre></pre></div>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
+const icon = name => '<svg class="ico" aria-hidden="true"><use href="#'+name+'"/></svg>';
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const canAnimate = () => !!(window.gsap && window.ScrollTrigger && !motion.matches);
+function slide(nodes, distance = 12) {
+  if (canAnimate() && nodes.length) gsap.fromTo(nodes, {x:distance,clipPath:'inset(0 18% 0 0)'},{x:0,clipPath:'inset(0 0% 0 0)', duration:.4,stagger:.034,ease:'power3.out',overwrite:true,clearProps:'transform,clipPath'});
+}
+let toastTimer;
+function toast(msg){
+  const el=$('#toast');
+  el.querySelector('span').textContent=msg;
+  el.hidden=false;
+  if(canAnimate()) gsap.fromTo(el,{y:14},{y:0,duration:.32,ease:'power3.out',overwrite:true});
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,3000);
+}
 
-  <header>
-    <div class="wrap nav-inner">
-      <a href="#top" class="brand">
-        <span class="brand-sq">NX</span>
-        <span class="latin">NEXSOFT</span>
-        <span style="font-weight:500; color:var(--ink-secondary); font-size:0.92rem;">Engineering</span>
-      </a>
-      <nav class="nav-links" aria-label="주 메뉴">
-        <a href="#products">소프트웨어 제품군</a>
-        <a href="#licenses">라이선스 비교</a>
-        <a href="#library">기술자료실 · 회원등급</a>
-        <a href="#quote">맞춤 견적 산출</a>
-      </nav>
-      <a href="#quote" class="nav-cta">기업 라이선스 견적</a>
-    </div>
-  </header>
+// Orthographic drafting view with a shallow perspective correction.
+(function bridgeView(){
+const stage=$('#stage'),canvas=$('#bridge'),ctx=canvas.getContext('2d');
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const palette=['#102c99','#1251ec','#468ffa','#abdafa','#ffe376','#ff9b1a','#fa4716','#c51e11'].map(s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)));
+let multiplier=1,simTimer;
+const colors=new Map();
+function stress(t,b=1){
+ const k=Math.round(clamp(t*multiplier,0,.999)*250),key=k+Math.round(b*100)*300;
+ if(colors.has(key))return colors.get(key);
+ const a=k/251*7,i=Math.floor(a),c=palette[i].map((v,j)=>Math.min(255,Math.round(b*(v+(palette[i+1][j]-v)*(a-i)))));
+ const col='rgb('+c.join(',')+')';colors.set(key,col);return col;
+}
+let w,h,scale,cx,cy,dpr,yaw,pitch,sy,co,si,ce,se,wire=false,auto=false,drag=null,frame=0,visible=true;
+let ang=.61,elev=.39,goal=ang,tilt=elev,dx=0,dy=0,last=0;
+const blue='#164899',ink='#183862',pale='#6685b7';
+function point(x,y,z){
+ const u=x*co+z*si,v=z*co-x*si,d=1/(1-v*.125);
+ return [cx+scale*u*d,cy+sy*(v*se-y*ce)*d];
+}
+function path(points,stroke,width=.7,fill=null){
+ ctx.beginPath();ctx.moveTo(...points[0]);
+ for(let i=1;i<points.length;i++)ctx.lineTo(...points[i]);
+ if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
+ if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}
+}
+function line(a,b,c,l){path([point(...a),point(...b)],c,l)}
+function face(pts,t,b=1,l=.4){
+ path(pts.map(p=>point(...p)),wire?'#194d9cc0':stress(t,.58*b),l,wire?'#f5f4ef24':stress(t,b));
+}
+function bar(a,b,t,r=.012,plain=false){
+ const p=point(...a),q=point(...b),sz=Math.max(.52,r*scale);
+ const c=wire?blue:plain?t:stress(t);
+ path([p,q],wire?'#14408196':plain?ink:stress(t,.52),wire?.68:sz+.7);
+ if(!wire){path([p,q],c,sz);if(sz>2)path([[p[0],p[1]-sz*.26],[q[0],q[1]-sz*.26]],'#ffffff82',sz*.19)}
+}
+function dot(p,size,c,stroke){
+ ctx.beginPath();ctx.arc(...p,size,0,Math.PI*2);ctx.fillStyle=c;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}
+}
+function terrain(){
+ ctx.save();
+ ctx.globalAlpha=.31;
+ for(let j=0;j<49;j++){
+  let pts=[];
+  for(let i=0;i<=120;i++){
+   let x=i/115,y=.87+.005*j+.042*Math.cos(x*10+j*.033)-.32*Math.pow(x,3)+.027*Math.cos(x*24+j*.07)+.009*Math.sin(x*42+j*.08);
+   pts.push([x*w,y*h])
+  }
+  path(pts,'#90a7c1',.52)
+ }
+ ctx.globalAlpha=.4;
+ for(let i=-12;i<=12;i++){
+  let x=i*.14;line([x,-.315,-1.1],[x,-.315,1.1],'#a2b5cb',.55);
+  if(i%2===0)line([-1.8,-.315,x*.5],[1.8,-.315,x*.5],'#a2b5cb',.5)
+ }
+ ctx.setLineDash([4,5]);
+ for(let i of [-1,0,1]){
+  let p=point(i,0,0);
+  path([[p[0],h*.06],[p[0],h*.94]],'#6883a7',.8);
+  line([i,-.315,-1],[i,-.315,1],'#6a87b2',.85)
+ }
+ ctx.setLineDash([]);
+ for(let i=0;i<5;i++)for(let j=0;j<4;j++){
+  let x=w*(.105+.204*i),y=h*(.1+.252*j);
+  path([[x-3.6,y],[x+3.6,y]],'#34557b',1);
+  path([[x,y-3.6],[x,y+3.6]],'#34557b',1);
+ }
+ ctx.restore();
+}
+// Subdivided concrete piers and abutment blocks.
+function block(x,y,z,X,Y,Z,n,m){
+ const A=[x-X,y,z-Z],B=[x+X,y,z-Z],C=[x+X,y,z+Z],D=[x-X,y,z+Z];
+ for(const [u,v,b] of [[A,B,.84],[B,C,.75],[C,D,1],[D,A,.77]]){
+  if((v[0]-u[0])*co+(v[2]-u[2])*si>0)continue;
+  const f=(i,j)=>[u[0]+i*(v[0]-u[0])/n,y-Y*j/m,u[2]+i*(v[2]-u[2])/n];
+  for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+   const pts=[f(i,j),f(i+1,j),f(i+1,j+1),f(i,j+1)];
+   path(pts.map(p=>point(...p)),blue,.48,wire?'#f2f6fd59':b===1?'#afcaf8':b===.77?'#7aa4f1':'#6392ef');
+   if(n>4)line(pts[(i+j)%2],pts[(i+j)%2+2],'#2a65c6',.35);
+  }
+ }
+ path([A,B,C,D].map(p=>point(...p)),blue,.7,wire?'#ffffff50':'#d6e7fe');
+ for(let i=1;i<n;i++){const v=z-Z+2*Z*i/n;line([x-X,y,v],[x+X,y,v],blue,.45)}
+}
+function pier(x){
+ block(x,-.286,0,.084,.041,.238,10,2);
+ for(const z of [-.134,.134]){
+  block(x,-.264,z,.067,.022,.067,4,1);
+  block(x,-.122,z,.043,.142,.045,4,8);
+ }
+ block(x,-.084,0,.072,.042,.224,11,2);
+ for(let z of [-.16,0,.16])block(x,-.064,z,.038,.02,.034,3,1)
+}
+const Z=.169;
+function deck(){
+ const n=72,m=12;
+ function level(x){return -.018*(1-x*x)}
+ function val(x){return .12+.71*Math.pow(Math.max(0,1-x*x),1.65)}
+ function p(x,j){return [x,level(x),-.197+.394*j/m]}
+ for(let i=0;i<n;i++){
+  const x=-1.135+2.78*i/n,x1=x+2.78/n;
+  for(let j=0;j<m;j++){
+   const t=val(x)+.055*Math.cos(j*1.08)-.07*Math.cos(x*7+j*.2);
+   const a=p(x,j),b=p(x1,j),c=p(x1,j+1),d=p(x,j+1);
+   face([a,b,c,d],t,1.035,.38);line(a,c,wire?'#2b54ac87':stress(t,.68),.35)
+  }
+ }
+ for(let j=0;j<m;j++){
+  const a=p(-1.135,j),b=p(-1.135,j+1);face([a,b,[b[0],b[1]-.058,b[2]],[a[0],a[1]-.058,a[2]]],.14,.8)
+ }
+ for(let j of [0,1,5.85,6.15,11,12]){
+  for(let i=0;i<24;i++){
+   const x=-1.135+2.78*i/24;
+   bar(p(x,j),p(x+2.78/24,j),val(x)-.12,.006)
+  }
+ }
+ for(let sign of [-1,1]){
+  const z=sign*.197;
+  for(let i=0;i<n;i++){
+   const x=-1.135+2.78*i/n,u=x+2.78/n,t=val(x);
+   let a=[x,level(x),z],b=[u,level(u),z],c=[u,level(u)-.058,z],d=[x,level(x)-.058,z];
+   face([a,b,c,d],t-.06,.84);
+   bar(a,b,t,.009);bar(c,d,t-.1,.012);bar(a,d,t-.14,.005);bar(i%2?b:a,i%2?d:c,t-.09,.006);
+   let e=[x,level(x)+.018,z],f=[u,level(u)+.018,z];
+   line(a,e,blue,.65);line(e,f,blue,.8)
+  }
+ }
+}
+const rise=x=>.61*(1-x*x);
+const extent=x=>.059+.024*(1-x*x);
+function archPoint(x,z,side=0,top=1){
+ return [x,rise(x)+top*extent(x),z+side*.016]
+}
+function heat(x){return .10+.84*(1-Math.pow(Math.abs(x),1.38))}
+function rib(z){
+ for(let i=1;i<20;i++){
+  const x=i/10-1,t=heat(x);
+  for(let a of [-.006,.006]){
+   const start=archPoint(x+a,z,0,0),end=[x+a,-.018*(1-x*x),z];
+   line(start,end,wire?blue:stress(.08+t*.21,.8),Math.max(.55,scale*.002));
+   bar(end,[x+a,end[1]+.025,z],.13,.007)
+  }
+  dot(point(...archPoint(x,z,0,0)),1.55,ink)
+ }
+ const N=40;
+ for(let i=0;i<N;i++){
+  const x=i*2/N-1,u=x+2/N,t=heat((x+u)/2);
+  for(let a of [-1,1]){
+   const A=archPoint(x,z,a),B=archPoint(u,z,a),C=archPoint(u,z,a,0),D=archPoint(x,z,a,0);
+   bar(A,D,t-.076,.009);bar(i%2?A:B,i%2?C:D,t-.04,.013);
+   bar(A,B,t,.021);bar(D,C,t-.075,.016);
+  }
+  face([archPoint(x,z,-1),archPoint(u,z,-1),archPoint(u,z,1),archPoint(x,z,1)],t,1.04,.6);
+  line(archPoint(x,z,-1),archPoint(u,z,1),stress(t,.69),.46);
+  if(i%2===0)bar(archPoint(x,z,-1,0),archPoint(x,z,1,0),t,.009);
+  dot(point(...archPoint(x,z,1,0)),Math.max(.65,scale*.003),wire?blue:stress(t,.59));
+ }
+}
+function braces(){
+ for(let i=0;i<16;i++){
+  const x=i*.1-.8,u=x+.1,t=heat(x);
+  const a=archPoint(x,Z),b=archPoint(u,Z),c=archPoint(u,-Z),d=archPoint(x,-Z);
+  bar(a,c,t-.21,.009);bar(b,d,t-.21,.009);
+  bar(a,d,t-.09,.014);if(i===15)bar(b,c,t-.09,.014);
+  if(i%2===0){
+   bar(archPoint(x,Z,0,0),archPoint(x,-Z,0,0),t-.15,.01);
+   for(let j=-1;j<1;j+=.5){
+    bar(archPoint(x,j*Z,0,0),archPoint(x,(j+.5)*Z),t-.13,.007)
+   }
+  }
+ }
+}
+function labels(){
+ const small=w<560;
+ const callout=(p,c,s,dir)=>{
+  const size=small?9:11,len=small?19:Math.min(48,w*.052);
+  const x=p[0]+dir*len,y=p[1]-len;
+  ctx.font='500 '+size+'px "JetBrains Mono",monospace';
+  const width=ctx.measureText(s).width+7;
+  if(y<22||x+dir*width<4||x+dir*width>w-6)return;
+  ctx.textAlign=dir===1?'left':'right';
+  path([p,[x,y],[x+dir*width,y]],ink,.85);
+  dot(p,4.1,c,'#fff');dot(p,6.4,'transparent',c);
+  ctx.fillStyle=ink;ctx.fillText(s,x+dir*3,y-6);
+ };
+ if(Math.abs(Math.sin(yaw))<.91&&Math.cos(yaw)>0){
+  callout(point(...archPoint(.08,Z)),wire?blue:'#d94214',wire?'N–1048':(284.6*multiplier).toFixed(1)+' MPa',-1);
+  if(!small)callout(point(-.81,.004,-Z),blue,wire?'N–0280':(62.8*multiplier).toFixed(1)+' MPa',-1);
+ }
+ if(!small){
+  const x=w*.064,y=h*.88;
+  ctx.font='500 10px "JetBrains Mono", monospace';ctx.textAlign='center';
+  for(const [a,b,c,t] of [[-.84,-.34,'#1b55c4','Y'],[.94,-.29,'#b9411c','X'],[0,-1,'#183558','Z']]){
+   path([[x,y],[x+a*27,y+b*27]],c,1.5);dot([x+a*27,y+b*27],1.9,c);
+   ctx.fillStyle=c;ctx.fillText(t,x+a*39,y+b*39+3)
+  }
+  dot([x,y],2,ink)
+ }
+}
+function draw(){
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ let mobile=innerWidth<=760;
+ scale=Math.min(w*.456,h*.726);sy=Math.min(scale*1.17,h*(mobile?.505:.573));
+ cx=w*.564;cy=h*(mobile?.475:.54);
+ if(stage.classList.contains('expanded')){
+  scale=Math.min(w*.329,h*.57);sy=scale*1.12;cx=w*.48;cy=h*.55;
+ }
+ co=Math.cos(yaw);si=Math.sin(yaw);ce=Math.cos(pitch);se=Math.sin(pitch);
+ terrain();
+ pier(si>0?1:-1);pier(si>0?-1:1);
+ const z=co>0?Z:-Z;
+ rib(-z);deck();braces();rib(z);
+ labels()
+}
+function tick(now){
+ frame=0;if(!visible)return;
+ const elapsed=Math.min(45,now-last);last=now;
+ if(auto)goal+=elapsed*.00026;
+ const k=motion.matches?1:1-Math.exp(-Math.max(8,elapsed)*.013);
+ ang+=(goal+dx-ang)*k;elev+=(tilt+dy-elev)*k;
+ yaw=ang;pitch=elev;draw();
+ if(auto||Math.abs(goal+dx-ang)+Math.abs(tilt+dy-elev)>.0003)request()
+}
+function request(){if(!frame&&visible)frame=requestAnimationFrame(tick)}
+new ResizeObserver(()=>{
+ w=canvas.clientWidth;h=canvas.clientHeight;dpr=Math.min(2,window.devicePixelRatio||1);
+ canvas.width=w*dpr;canvas.height=h*dpr;request()
+}).observe(canvas);
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)request()}).observe(stage);
+function turn(on){auto=on;$('#rotate').setAttribute('aria-pressed',on);request()}
+function reset(){goal=.61;tilt=.39;dx=dy=0;turn(false)}
+canvas.onpointerdown=e=>{
+ drag=[e.clientX,e.clientY,ang,elev];dx=dy=0;turn(false);canvas.setPointerCapture(e.pointerId)
+};
+canvas.onpointermove=e=>{
+ if(drag){
+  goal=drag[2]+(e.clientX-drag[0])*3/w;tilt=clamp(drag[3]+(drag[1]-e.clientY)*1.5/h,.08,1.15)
+ }else if(e.pointerType==='mouse'&&!motion.matches&&!auto){
+  dx=(e.offsetX/w-.5)*.22;dy=(e.offsetY/h-.5)*.14
+ }else return;
+ request()
+};
+canvas.onpointerup=canvas.onpointercancel=()=>{drag=null};
+canvas.onpointerleave=()=>{dx=dy=0;request()};
+canvas.onkeydown=e=>{
+ if(e.key==='Home')reset();
+ if(!e.key.startsWith('Arrow'))return;
+ e.preventDefault();turn(false);goal+=(e.key==='ArrowRight')*.12-(e.key==='ArrowLeft')*.12;
+ tilt=clamp(tilt+(e.key==='ArrowUp')*.08-(e.key==='ArrowDown')*.08,.08,1.15)
+};
+$('#wire').onclick=e=>{wire=!wire;e.currentTarget.setAttribute('aria-pressed',wire);request()};
+$('#rotate').onclick=()=>turn(!auto);
+$('#homeView').onclick=reset;
+const load=$('#loadFactor'),run=$('#simulate'),steps=$$('#progress li');
+function applyLoad(){
+ multiplier=+load.value/100;$('#factor').value=load.value+'%';
+ steps[1].lastElementChild.textContent=load.value+'%';
+ steps[3].lastElementChild.textContent=(284.6*multiplier).toFixed(1)+' MPa';
+ steps.forEach(li=>li.className='done');request()
+}
+function finishRun(){
+ clearTimeout(simTimer);
+ load.disabled=run.disabled=false;run.textContent='시뮬레이션 실행';applyLoad()
+}
+load.oninput=applyLoad;
+run.onclick=()=>{
+ load.disabled=run.disabled=true;
+ turn(false);
+ steps.forEach(li=>li.className='');
+ let step=0;
+ function advance(){
+  if(step>0)steps[step-1].className='done';
+  if(step===steps.length){finishRun();return}
+  steps[step].className='running';
+  run.textContent=(step+1)+' / 4   '+steps[step].firstChild.nodeValue;
+  multiplier=[.1,.33,.67,1][step++]*load.value/100;
+  if(wire){wire=false;$('#wire').setAttribute('aria-pressed',false)}
+  request();simTimer=setTimeout(advance,motion.matches?150:530)
+ }
+ advance()
+};
+function expand(on){
+ if(!on)load.value=100;
+ finishRun();
+ stage.classList.toggle('expanded',on);$('#full').setAttribute('aria-pressed',on);
+ $('#full').title=on?'확대 종료':'확대 보기';$('#full').setAttribute('aria-label',$('#full').title);
+ $('#full').innerHTML=icon(on?'x':'expand');
+ for(const el of $$('header,.intro,main > :not(.hero),footer'))el.inert=on;
+ if(on)canvas.focus({preventScroll:true});else $('#full').focus({preventScroll:true})
+}
+$('#full').onclick=()=>expand(!stage.classList.contains('expanded'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stage.classList.contains('expanded'))expand(false)});
+})();
 
-  <main id="top">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <h1>
-            토목·구조·지반 엔지니어링,<br />
-            <span>검증된 해석 SW</span> 단일 포털
-          </h1>
-          <p class="hero-lead">
-            해외 글로벌 해석 솔루션의 공식 공급부터 자체 개발 모듈, 기업 등급별 기술자료실, 플로팅 라이선스 견적 산출과 향후 온라인 스토어 확장까지 하나의 엔지니어링 포털에 통합했습니다.
-          </p>
-          <div class="hero-actions">
-            <a href="#products" class="btn-primary">소프트웨어 라인업 비교</a>
-            <a href="#quote" class="btn-outline">실시간 라이선스 견적 산출</a>
-          </div>
-        </div>
-
-        <aside class="solver-panel" aria-label="해석 솔버 성능 명세">
-          <div class="solver-head">
-            <span class="mono">SOLVER TELEMETRY · v2026.4</span>
-            <span class="solver-badge">KDS / EUROCODE VERIFIED</span>
-          </div>
-          <svg class="solver-svg" viewBox="0 0 420 140" fill="none" aria-hidden="true">
-            <g stroke="rgba(148,168,190,0.22)" stroke-width="1">
-              <line x1="20" y1="28" x2="400" y2="28"/><line x1="20" y1="64" x2="400" y2="64"/><line x1="20" y1="100" x2="400" y2="100"/>
-              <line x1="80" y1="16" x2="80" y2="124"/><line x1="180" y1="16" x2="180" y2="124"/><line x1="280" y1="16" x2="280" y2="124"/><line x1="360" y1="16" x2="360" y2="124"/>
-            </g>
-            <polygon points="40,108 110,48 210,36 310,56 385,108" fill="rgba(15,76,129,0.28)" stroke="#4EA1E8" stroke-width="1.5"/>
-            <polyline points="40,108 110,48 165,78 210,36 260,72 310,56 385,108" stroke="#8CC4F5" stroke-width="1.2" stroke-dasharray="3 3"/>
-            <circle cx="110" cy="48" r="3.5" fill="#FFFFFF"/><circle cx="210" cy="36" r="3.5" fill="#4EA1E8"/><circle cx="310" cy="56" r="3.5" fill="#FFFFFF"/>
-            <text x="24" y="128" fill="#8BA1B9" font-family="JetBrains Mono, monospace" font-size="10">MESH NODES: 1,420,000  |  CONVERGENCE: 1.0e-07  |  64-BIT MULTICORE</text>
-          </svg>
-          <div class="solver-metrics">
-            <div><span class="sm-k">해석 제품 라인업</span><span class="sm-v">14 MODULES</span></div>
-            <div><span class="sm-k">기술지원 SLA</span><span class="sm-v">&lt; 4 HOURS</span></div>
-            <div><span class="sm-k">도입 엔지니어링사</span><span class="sm-v">320+ ORGS</span></div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section id="products">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <h2 class="sec-title">엔지니어링 소프트웨어 제품군</h2>
-            <p class="sec-sub">해외 파트너 공식 라이선스와 자체 개발 모듈을 분야별로 비교하고, 견적 바구니에 담아 즉시 도입 비용을 산출해 보세요.</p>
-          </div>
-          <div class="tabs" role="tablist">
-            <button type="button" class="tab-btn active" data-cat="all">전체 (6)</button>
-            <button type="button" class="tab-btn" data-cat="geo">지반 · 사면</button>
-            <button type="button" class="tab-btn" data-cat="struct">구조 · 내진</button>
-            <button type="button" class="tab-btn" data-cat="own">자체 개발 모듈</button>
-          </div>
-        </div>
-        <div class="suite-grid" id="suiteGrid"></div>
-      </div>
-    </section>
-
-    <section id="licenses">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <h2 class="sec-title">라이선스 유형별 사양 비교</h2>
-            <p class="sec-sub">단일 PC 고정형부터 사내 동시접속 플로팅(Network)과 전사 엔터프라이즈까지 명확한 기준을 제공합니다.</p>
-          </div>
-          <div class="billing-toggle" role="group" aria-label="결제 주기">
-            <button type="button" class="bill-btn active" data-bill="annual">연간 구독형</button>
-            <button type="button" class="bill-btn" data-bill="perpetual">영구 라이선스</button>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>구분 항목</th>
-                <th>Standalone (1인 고정)</th>
-                <th>Floating Network (팀 동시접속)</th>
-                <th>Enterprise Site (전사 무제한)</th>
-              </tr>
-            </thead>
-            <tbody id="licenseBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section id="library">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <h2 class="sec-title">기술자료실 · 회원등급 권한 체험</h2>
-            <p class="sec-sub">아임웹 회원등급 연동 시 일반회원·인증기업·유지보수 고객사별로 기술문서·패치 다운로드 권한을 차등 제어합니다.</p>
-          </div>
-          <div class="tabs" id="tierTabs">
-            <button type="button" class="tab-btn active" data-tier="guest">비회원 · 일반회원</button>
-            <button type="button" class="tab-btn" data-tier="corp">기업 인증회원</button>
-            <button type="button" class="tab-btn" data-tier="vip">유지보수 계약사</button>
-          </div>
-        </div>
-
-        <div class="lib-grid">
-          <div id="docList"></div>
-
-          <aside class="quote-box" id="quote">
-            <h3 style="margin:0 0 6px; font-size:1.15rem; font-weight:700; letter-spacing:-0.02em;">실시간 라이선스 견적 시뮬레이터</h3>
-            <p style="margin:0 0 18px; font-size:0.86rem; color:var(--ink-secondary);">위 제품군에서 항목을 선택하고 시트(Seat) 수량을 조정하세요.</p>
-
-            <div class="q-row">
-              <span>선택 소프트웨어</span>
-              <strong id="qSelectedNames" style="text-align:right; max-width:210px;">NX-GeoFEM 3D</strong>
-            </div>
-            <div class="q-row">
-              <span>라이선스 형태</span>
-              <strong id="qBillLabel">연간 구독형</strong>
-            </div>
-            <div class="q-row">
-              <span>사용자 수량 (Seats)</span>
-              <div class="seat-ctrl">
-                <button type="button" class="seat-btn" id="seatMinus" aria-label="수량 감소">-</button>
-                <span class="mono" id="seatVal" style="min-width:28px; text-align:center; font-weight:600;">3</span>
-                <button type="button" class="seat-btn" id="seatPlus" aria-label="수량 증가">+</button>
-              </div>
-            </div>
-            <div class="q-row">
-              <span>기술지원 · 한국어 교육</span>
-              <span style="color:var(--ok); font-weight:600;">기본 포함</span>
-            </div>
-
-            <div class="q-total">
-              <span>예상 공급가액 (VAT 별도)</span>
-              <span class="q-amount" id="qAmount">₩14,400,000</span>
-            </div>
-
-            <button type="button" class="btn-primary" id="reqQuoteBtn" style="width:100%; justify-content:center;">선택 구성으로 정식 견적서 요청</button>
-            <div id="qMsg" style="margin-top:10px; font-size:0.84rem; color:var(--ok); min-height:20px;"></div>
-          </aside>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap footer-inner">
-      <div><strong>넥스소프트 엔지니어링</strong> · B2B 소프트웨어 라이선스·기술지원 포털 제안 시안</div>
-      <div class="mono">PROTOTYPE CRAFTED BY WEBINSTUDIO · KOSA SW PROVIDER</div>
-    </div>
-  </footer>
-
-  <script>
-    const PRODUCTS = [
+const PRODUCTS = [
       { id: "geofem", cat: "geo", code: "NX-GEO 3D", origin: "글로벌 공식 공급", name: "GeoFEM 3D 지반·터널 유한요소 해석", desc: "복합 지층·연약지반·지하 굴착 및 NATM 터널 시공 단계별 응력·변위를 3차원 비선형 솔버로 정밀 해석합니다.", annual: 4800000, perp: 14500000, specs: [["최대 요소 수", "무제한 (64-bit)"], ["설계 기준", "KDS 11 / Eurocode 7"], ["CAD 연계", "DXF / DWG / IFC"]] },
       { id: "slope", cat: "geo", code: "NX-SLOPE", origin: "글로벌 공식 공급", name: "SlopeLimit 2D/3D 사면안정 해석", desc: "한계평형법(LEM)과 강도감소법(SSR)을 동시 검증해 옹벽·앵커·네일링 보강 안전율을 1분 내 산출합니다.", annual: 2600000, perp: 7800000, specs: [["해석 알고리즘", "Bishop / Morgenstern"], ["지진 해석", "유사정적·응답스펙트럼"], ["보고서 출력", "Word / PDF 자동화"]] },
       { id: "struct", cat: "struct", code: "NX-STRUC PRO", origin: "글로벌 공식 공급", name: "StrucPro 교량·대공간 비선형 내진해석", desc: "시공단계 해석, 프리스트레스 손실, 시간이력 내진해석 및 KDS 교량 설계기준 자동 검토를 지원합니다.", annual: 5400000, perp: 16200000, specs: [["내진 모듈", "시간이력·Pushover"], ["병렬 연산", "32-Core GPU 가속"], ["API 확장", "Python Scripting"]] },
@@ -578,130 +828,410 @@
       { title: "BIM-to-FEM Civil3D 연동 실무 웨비나 녹화본 & 슬라이드", meta: "기업 인증회원 이상 · 기술지원팀 제공", req: "corp" }
     ];
 
-    const state = { cat: "all", bill: "annual", tier: "guest", selected: new Set(["geofem"]), seats: 3 };
 
-    function renderProducts() {
-      const grid = document.getElementById("suiteGrid");
-      const items = state.cat === "all" ? PRODUCTS : PRODUCTS.filter(p => p.cat === state.cat);
-      grid.innerHTML = items.map(p => {
-        const isSel = state.selected.has(p.id);
-        const unit = state.bill === "annual" ? p.annual : p.perp;
-        return `
-          <article class="sw-card">
-            <div>
-              <div class="sw-top">
-                <span class="sw-code">${p.code}</span>
-                <span class="sw-origin">${p.origin}</span>
-              </div>
-              <h3 class="sw-name">${p.name}</h3>
-              <p class="sw-desc">${p.desc}</p>
-            </div>
-            <div>
-              <ul class="sw-specs">
-                ${p.specs.map(([k,v]) => `<li><span>${k}</span><strong>${v}</strong></li>`).join("")}
-                <li><span>1 Seat 기준가</span><strong style="color:var(--accent)">₩${unit.toLocaleString()}</strong></li>
-              </ul>
-              <button type="button" class="sw-add ${isSel ? 'selected' : ''}" data-id="${p.id}" style="margin-top:14px;">
-                ${isSel ? '견적 목록에 포함됨 (선택 해제)' : '견적 시뮬레이터에 추가'}
-              </button>
-            </div>
-          </article>
-        `;
-      }).join("");
-      grid.querySelectorAll(".sw-add").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.id;
-          if (state.selected.has(id) && state.selected.size > 1) state.selected.delete(id);
-          else state.selected.add(id);
-          renderProducts();
-          renderQuote();
-        });
-      });
-    }
+const state={lang:'ko',cat:'all',query:'',bill:'annual',plan:0,tier:'guest',selected:new Set(['geofem']),seats:3,extra:false};
+const money=x=>'₩'+x.toLocaleString('ko-KR');
+const cycle=()=>state.bill==='annual'?'연간 구독형':'영구 라이선스';
+const categories={all:'전체',struct:'구조해석 · 내진',geo:'지반해석 · 사면',bim:'BIM',fem:'유한요소',own:'자체 개발 모듈'};
+const groups={all:()=>true,struct:p=>p.cat==='struct',geo:p=>p.cat==='geo',bim:p=>p.id==='bim',fem:p=>['geofem','bim','struct'].includes(p.id),own:p=>p.cat==='own'||p.id==='bim'};
+const licenses=[
+ {name:'Standalone',label:'1인 고정',annual:'연간 구독 (최신 버전 자동 포함)',perpetual:'영구 보유 (1년차 유지보수 포함)',access:'지정 PC 1대 고정 인증',support:'이메일·원격 8시간 내 응답',store:'카드·계산서 즉시 자동 발급'},
+ {name:'Network Floating',label:'팀 동시접속',annual:'연간 플로팅 풀 구독',perpetual:'영구 플로팅 서버 라이선스',access:'사내 전 PC 설치 · 동시사용 제어',support:'전담 엔지니어 4시간 SLA + 분기 교육',store:'견적 승인 후 온라인 결제 전환'},
+ {name:'Academic',label:'교육·연구용',annual:'교육기관 연간 구독',perpetual:'교육기관 영구 보유',access:'인증된 교육기관 실습실 · 비상업 용도',support:'이메일 지원 · 실습용 한국어 교재',store:'기관 인증 후 교육용 결제'},
+ {name:'Enterprise Site',label:'전사 무제한',annual:'전사 연간 협약',perpetual:'전사 영구 사이트 계약',access:'본사·현장 전 지사 무제한',support:'전담 핫라인 + 맞춤형 커스텀 스크립트',store:'전자계약 및 연간 분할 정산'}
+];
+const unit=(p,i=state.plan)=>{
+ const ann=state.bill==='annual',price=ann?p.annual:p.perp;
+ if(i===3)return null;
+ if(i===1)return p.id==='geofem'?(ann?6200000:18800000):Math.round(price*(ann?1.29:1.30));
+ return i===2?Math.round(price*.4):price;
+};
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+function illustration(id){
+ const path=(d,f='none',s='#1648b3',l=1)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+l+'"/>';
+ const grid=repeat(11,i=>path('M'+i*20+' 0v164M0 '+i*20+'h200','none','#dae1e9',.55));
+ const light='#eff6ff',mid='#94b8fc',blue='#2961e2',navy='#103c9b',hot='#ff6939';
+ function cube(x,y,w,h,d,fill=mid){
+  return '<g transform="translate('+x+' '+y+')">'+path('M0 0l'+w+' '+w*.42+'v'+h+'l-'+w+' -'+w*.42+'z',fill)+
+  path('M0 0l'+d+' -'+d*.42+' '+w+' '+w*.42+' -'+d+' '+d*.42+'z',light)+
+  path('M'+w+' '+w*.42+'l'+d+' -'+d*.42+'v'+h+'l-'+d+' '+d*.42+'z',blue)+'</g>';
+ }
+ let g='';
+ if(id==='geofem'){
+  for(let j=0;j<5;j++)g+=cube(26,104-j*13,82,13,66,[navy,blue,mid,'#bcd6ff','#ddeaff'][j]);
+  g+=repeat(7,i=>path('M'+(26+11*i)+' '+(52+4.62*i)+'l66-27.72M'+(26+i*10)+' '+(52-4.2*i)+'l82 34.44','none',blue,.65));
+  g+=path('M50 127v-23c0-29 37-13 37 13v25Z',navy)+path('M56 130v-24c0-20 25-9 25 10v24',mid,light)+path('M62 131v-21c0-12 13-5 13 5v22',navy,hot,2)
+ }else if(id==='slope'){
+  g+=path('M18 59 49 45 139 115 178 99 178 118 143 136 18 85Z',blue);
+  g+=path('M18 40 55 40 79 65 97 65 127 100 143 100 143 136 18 136Z',mid);
+  g+=path('M18 40 52 24 89 24 113 49 131 49 161 84 178 84 143 100 127 100 97 65 79 65 55 40Z',light)+path('M143 100 178 84V120L143 136Z',blue);
+  g+=repeat(5,i=>path('M18 '+(65+i*14)+'Q60 '+(65+i*16)+' 78 '+(82+i*11)+'T143 '+(107+i*6),'none',navy,.8));
+  g+=path('M39 36Q61 124 140 100','none',hot,2)+repeat(5,i=>path('M'+(62+i*6)+' '+(40+i*6)+'l34-16'))
+ }else if(id==='struct'){
+  g+=cube(40,98,12,38,23)+cube(153,98,12,38,23)+cube(8,91,165,6,22);
+  for(let k of [1,0]){
+   let x=11+22*k,y=91-9*k;
+   g+='<g transform="translate('+x+' '+y+') skewY(5)">';
+   g+=repeat(15,i=>path('M'+i*11+' 0V'+(-62*Math.sin(i/14*Math.PI))));
+   g+=path('M0 0Q75-126 154 0','none',k?blue:hot,3)+path('M0 0h157','none',navy,4)+'</g>'
+  }
+ }else if(id==='bim'){
+  for(let i=0;i<4;i++){
+   for(let j=0;j<4;j++)g+=cube(34+22*j,102-i*19+j*9,4,18,5);
+   g+=cube(28,98-i*19,90,5,54,i===3?hot:mid)
+  }
+  g+=repeat(4,i=>path('M'+(129+11*i)+' '+(34-i*4.6)+'v64','none',navy))
+ }else if(id==='kds'){
+  for(let j=0;j<3;j++)g+=cube(31,94-j*13,88,5,53,j===2?mid:blue);
+  g+=path('M55 64l28-12 59 25-28 12zM71 58l59 25M81 75l28-12')+path('M61 29v21M55 43l6 7 6-7M134 36v21M128 50l6 7 6-7','none',hot,2)
+ }else{
+  for(let i=0;i<5;i++){const ht=[29,51,33,79,96][i];g+=cube(22+i*27,96+i*8-ht,19,ht,21,i===3?hot:mid)}
+  g+=path('M18 49l32-16 29 27 35-32 37-15','none',navy,2)
+ }
+ return '<svg viewBox="0 0 200 164" aria-hidden="true">'+grid+g+'</svg>';
+}
+const arts=Object.fromEntries(PRODUCTS.map(p=>[p.id,illustration(p.id)]));
+$('#filters').innerHTML=Object.entries(categories).map(([key,title])=>'<button data-cat="'+key+'">'+title+'<sup>'+PRODUCTS.filter(groups[key]).length+'</sup></button>').join('');
+function pressed(key,value){
+ $$('[data-'+key+']').forEach(b=>b.setAttribute('aria-pressed',b.dataset[key]===String(value)))
+}
+const expanded=new Set();
+function renderProducts(animate=false){
+ pressed('cat',state.cat);
+ const list=PRODUCTS.filter(p=>groups[state.cat](p)&&[p.code,p.origin,p.name,p.desc,...p.specs.flat()].join(' ').toLowerCase().includes(state.query));
+ $('#suiteGrid').innerHTML=list.map(p=>`
+ <article class="product">
+  <div class="art">${arts[p.id]}<div>
+  <span class="code">${p.code}</span><span class="origin">${p.origin}</span>
+  <h3>${p.name}</h3><p>${p.desc}</p></div></div>
+  <div class="specs" id="spec-${p.id}" ${expanded.has(p.id)?'':'hidden'}>${p.specs.map(([k,v])=>`<div class="row"><span>${k}</span><b>${v}</b></div>`).join('')}<div class="row"><span>1 Seat 기준가</span><b>${cycle()} · ${money(unit(p,0))}</b></div></div>
+  <div class="row">
+   <button class="spec-btn flex" data-spec="${p.id}" aria-expanded="${expanded.has(p.id)}" aria-controls="spec-${p.id}">상세 사양${icon('chev')}</button>
+   <span class="price">1 Seat 기준가 <strong>${money(unit(p,0))}</strong> ${state.bill==='annual'?'/ 년':'영구'}</span>
+   <button class="btn small outline" data-id="${p.id}"></button>
+  </div>
+ </article>`).join('')||'<div class="empty">조건에 맞는 제품이 없습니다. <button class="textlink" id="clearFilter">필터 초기화</button></div>';
+ syncSelection();
+ if(animate)slide($$('.product .art'),-14);
+}
+function syncSelection(){
+ $$('[data-id]').forEach(b=>{
+  const on=state.selected.has(b.dataset.id);
+  b.setAttribute('aria-pressed',on);b.innerHTML=on?icon('ok')+'견적에 담김':icon('plus')+'견적 담기';
+  b.title=on?'견적 목록에서 제외':'견적 시뮬레이터에 추가'
+ });
+ $('#cartCount').textContent='선택한 '+state.selected.size+'개 제품 견적 보기'
+}
+function choose(id){
+ const selected=state.selected,on=selected.has(id);
+ if(on&&selected.size===1)return toast('견적에는 제품이 한 개 이상 필요합니다. 다른 제품을 먼저 담아주세요.');
+ if(on)selected.delete(id);else selected.add(id);
+ syncSelection();renderQuote();toast(PRODUCTS.find(p=>p.id===id).code+(on?' 제품을 견적에서 제외했습니다.':' 제품을 견적에 담았습니다.'))
+}
+$('#filters').onclick=e=>{const b=e.target.closest('button');if(b){state.cat=b.dataset.cat;renderProducts(true)}};
+$('#search').oninput=e=>{state.query=e.target.value.trim().toLowerCase();renderProducts()};
+$('#suiteGrid').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.id)choose(b.dataset.id);
+ if(b.id==='clearFilter'){$('#search').value=state.query='';state.cat='all';renderProducts(true)}
+ const key=b.dataset.spec;
+ if(key){
+  const specs=$('#spec-'+key);
+  if(specs.hidden)expanded.add(key);else expanded.delete(key);
+  specs.hidden=!specs.hidden;b.setAttribute('aria-expanded',!specs.hidden);
+  if(!specs.hidden)slide([specs]);
+ }
+};
+const geo=PRODUCTS[0];
+$('#planSelect').innerHTML=licenses.map((l,i)=>'<option value="'+i+'">'+l.name+'</option>').join('');
+$('#plans').innerHTML=licenses.map((l,i)=>`<button class="plan ${i===3?'custom':''}" data-plan="${i}"><b>${l.name}</b><span class="mono"></span><span class="track"><span class="fill"></span></span></button>`).join('');
+function renderLicenses(animate=true){
+ const ann=state.bill==='annual',l=licenses[state.plan];
+ pressed('bill',state.bill);pressed('plan',state.plan);$('#planSelect').value=state.plan;
+ $$('.plan').forEach((btn,i)=>{
+  const price=unit(geo,i),fill=btn.querySelector('.fill');
+  btn.querySelector('.mono').textContent=price?money(price)+(ann?' /년':' 일시'):'별도 협의';
+  const ratio=(price||0)/18800000;
+  if(canAnimate()&&animate)gsap.fromTo(fill,{scaleX:0},{scaleX:ratio,duration:.72,delay:i*.04,ease:'power3.out',overwrite:true});
+  else fill.style.transform='scaleX('+ratio+')'
+ });
+ const rows=[['과금 방식',l[state.bill]],['설치 · 동시접속',l.access],['기술지원 · 교육',l.support],['향후 온라인 스토어',l.store]];
+ $('#planDetail').innerHTML='<h3>'+l.name+' · '+l.label+'</h3><dl>'+rows.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>';
+ if(animate)slide($$('#planDetail dl>div'));
+}
+function setPlan(i){
+ state.plan=i;
+ if(i===3)state.seats=Math.max(20,state.seats);
+ renderLicenses();renderQuote()
+}
+$('#plans').onclick=e=>{const b=e.target.closest('button');if(b)setPlan(+b.dataset.plan)};
+$('#planSelect').onchange=e=>setPlan(+e.target.value);
+$$('[data-bill]').forEach(b=>b.onclick=()=>{
+ state.bill=b.dataset.bill;renderProducts();renderLicenses();renderQuote()
+});
+function pricing(){
+ const items=PRODUCTS.filter(p=>state.selected.has(p.id));
+ const site=state.plan===3,base=items.reduce((s,p)=>s+unit(p)*state.seats,0);
+ const maintenance=state.extra?Math.round(base*.18):0;
+ const price=n=>site?(state.lang==='en'?'On request':'별도 협의'):money(n);
+ return {items,site,base,maintenance,price,total:price(base+maintenance)}
+}
+$$('[data-lang]').forEach(b=>b.onclick=()=>{
+ state.lang=b.dataset.lang;pressed('lang',state.lang);
+ const en=state.lang==='en';
+ $('.sheet').lang=state.lang;
+ $('#sheetTitle').innerHTML=en?'Estimate <small>(excl. VAT)</small>':'예상 공급가액 <small>(VAT 별도)</small>';
+ $('#reqQuoteBtn').innerHTML=(en?'Request a formal quote':'선택 구성으로 정식 견적서 요청')+icon('up');
+ $('#copyQuote').innerHTML=icon('copy')+(en?'Copy':'견적 복사');
+ $('#printQuote').innerHTML=icon('print')+(en?'Print / PDF':'인쇄 / PDF');
+ $('#csv').innerHTML=icon('download')+(en?'CSV':'CSV 저장');
+ renderQuote();slide($$('#summary .summary-row'))
+});
+const enCycle=()=>state.bill==='annual'?'Annual':'Perpetual';
+function renderQuote(){
+ const {items,site,base,maintenance,price,total}=pricing();
+ const qty=state.seats,min=site?20:1;
+ $('#chosen').innerHTML=items.map(p=>`<button data-remove="${p.id}" aria-label="${p.code} 견적에서 제외">${p.code}${icon('x')}</button>`).join('');
+ $('#seatLabel').textContent=site?'도입 규모 (20석 이상)':state.plan===1?'동시접속 수량 (Seats)':'사용자 수량 (Seats)';
+ for(let input of [$('#seatVal'),$('#range')]){input.min=min;input.value=qty}
+ $('#seatMinus').disabled=qty<=min;$('#seatPlus').disabled=qty>=50;
+ $('#maint').checked=state.extra;
+ $('#maintInfo').textContent=site?'전사 사용권 및 추가 유지보수 비용은 별도 협의합니다.':(state.bill==='annual'?'구독 기간 중 유지보수가 포함됩니다. 추가 지원은 사용권을 연장하지 않습니다.':'영구 라이선스는 1년차 유지보수가 포함됩니다.')+' 추가 1년 비용은 공급가의 18%로 가정합니다.';
+ const summary=state.lang==='en'?
+ [['License',licenses[state.plan].name],['Billing',enCycle()],[items.length+' product(s) · '+qty+' seats',price(base)],['Extra maintenance',state.extra?price(maintenance):'None'],['Support · Korean training','Included']]:
+ [['라이선스',licenses[state.plan].name],['결제 주기',cycle()],['제품 '+items.length+'종 · '+qty+' Seats',price(base)],['추가 유지보수',state.extra?price(maintenance):'선택 안 함'],['기술지원 · 한국어 교육','기본 포함']];
+ $('#summary').innerHTML=summary.map(([k,v])=>'<div class="summary-row"><span>'+k+'</span><strong>'+v+'</strong></div>').join('');
+ if($('#qAmount').textContent!==total){
+  $('#qAmount').textContent=total;
+  if(canAnimate())gsap.fromTo('#qAmount',{y:6},{y:0,ease:'power2.out',duration:.28,overwrite:true})
+ }
+}
+$('#chosen').onclick=e=>{const b=e.target.closest('button');if(b)choose(b.dataset.remove)};
+function quantity(n){state.seats=Math.min(50,Math.max(state.plan===3?20:1,Math.round(n)||1));renderQuote()}
+$('#seatMinus').onclick=()=>quantity(state.seats-1);
+$('#seatPlus').onclick=()=>quantity(state.seats+1);
+$('#range').oninput=e=>quantity(+e.target.value);
+$('#seatVal').oninput=e=>{if(e.target.value&&+e.target.value>=+e.target.min)quantity(+e.target.value)};
+$('#seatVal').onchange=e=>quantity(+e.target.value);
+$('#maint').onchange=e=>{state.extra=e.target.checked;renderQuote()};
+function quoteRows(){
+ const {items,maintenance,price,total}=pricing();
+ if(state.lang==='en')return [['NEXSOFT ENGINEERING','Sample estimate'],['Date',new Date().toLocaleDateString('en-CA')],['License',licenses[state.plan].name,enCycle()],['Product','Seats','Unit price','Subtotal'],...items.map(p=>[p.code,state.seats,price(unit(p)),price(unit(p)*state.seats)]),['Extra maintenance (1 year)',state.extra?price(maintenance):'None'],['Support and Korean training','Included'],['Total (excl. VAT)',total],['Proposal demo only. Final contract prices may vary.']];
+ return [['넥스소프트 엔지니어링','예상 견적 · 제안용 시안'],['산출일',new Date().toLocaleDateString('ko-KR')],['라이선스',licenses[state.plan].name,cycle()],['제품','시트 수','단가','공급가액'],...items.map(p=>[p.code,state.seats,price(unit(p)),price(unit(p)*state.seats)]),['추가 유지보수 1년',state.extra?price(maintenance):'선택 안 함'],['기술지원 · 한국어 교육','기본 포함'],['예상 공급가액 (VAT 별도)',total],['본 견적은 제안용 예시이며 실제 계약 금액과 다를 수 있습니다.']]
+}
+const quoteText=()=>quoteRows().map(row=>row.join('    ')).join('\n');
+function download(data,name,type){
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type}));
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+$('#csv').onclick=()=>{
+ const csv=quoteRows().map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ download('\ufeff'+csv,'NEXSOFT-quote.csv','text/csv;charset=utf-8');toast('견적 CSV 파일을 생성했습니다.')
+};
+$('#copyQuote').onclick=async()=>{
+ const text=quoteText();
+ try{await navigator.clipboard.writeText(text)}
+ catch{
+  const field=document.createElement('textarea');field.value=text;field.style.position='fixed';field.style.top='0';document.body.append(field);field.select();
+  const ok=document.execCommand('copy');field.remove();if(!ok)return toast('복사 권한을 확인하거나 CSV로 저장해 주세요.')
+ }
+ toast('견적 구성을 클립보드에 복사했습니다.')
+};
+window.addEventListener('beforeprint',()=>{$('#printSheet h1').textContent=state.lang==='en'?'NEXSOFT ENGINEERING · Estimate':'넥스소프트 엔지니어링 · 예상 견적서';$('#printSheet pre').textContent=quoteText()});
+$('#printQuote').onclick=()=>window.print();
 
-    function renderLicenses() {
-      const ann = state.bill === "annual";
-      const rows = [
-        ["과금 방식", ann ? "연간 구독 (최신 버전 자동 포함)" : "영구 보유 (1년차 유지보수 포함)", ann ? "연간 플로팅 풀 구독" : "영구 플로팅 서버 라이선스", ann ? "전사 연간 협약" : "전사 영구 사이트 계약"],
-        ["기준 단가 (대표 모듈)", ann ? "₩4,800,000 /년" : "₩14,500,000 (일시)", ann ? "₩6,200,000 /seat·년" : "₩18,800,000 /seat", "별도 협의 (20+ Seats)"],
-        ["설치 · 동시접속", "지정 PC 1대 고정 인증", "사내 전 PC 설치 · 동시사용 제어", "본사·현장 전 지사 무제한"],
-        ["기술지원 · 교육", "이메일·원격 8시간 내 응답", "전담 엔지니어 4시간 SLA + 분기 교육", "전담 핫라인 + 맞춤형 커스텀 스크립트"],
-        ["향후 온라인 스토어", "카드·계산서 즉시 자동 발급", "견적 승인 후 온라인 결제 전환", "전자계약 및 연간 분할 정산"]
-      ];
-      document.getElementById("licenseBody").innerHTML = rows.map((r, idx) => `
-        <tr>
-          <td style="font-weight:600;">${r[0]}</td>
-          <td class="${idx===1?'price-cell':''}">${r[1]}</td>
-          <td class="${idx===1?'price-cell':''}">${r[2]}</td>
-          <td class="${idx===1?'price-cell':''}">${r[3]}</td>
-        </tr>
-      `).join("");
-    }
+// Documents are generated in memory. Only sample content ships in this prototype.
+const tiers={guest:'비회원',member:'일반회원',corp:'기업 인증회원',licensed:'정식 라이선스 회원',vip:'유지보수 계약사'};
+const ranks=Object.keys(tiers);
+DOCS.push({title:'교량 유한요소 해석 기술 백서 · 메쉬와 수렴성 검토',meta:'일반회원 이상 · 기술지원팀 제공',req:'member'},
+{title:'GeoFEM 3D v2026.4 핫픽스 릴리스 노트 및 검증 예제',meta:'정식 라이선스 회원 이상 · 버전별 변경 내역',req:'licensed'});
+const tierButtons=ranks.map(t=>'<button data-tier="'+t+'">'+tiers[t]+'</button>').join('');
+$('#tierTabs').innerHTML=tierButtons;
+$('#roles').innerHTML=tierButtons+'<a href="#library">기술자료실로 이동 '+icon('arrow')+'</a>';
+const hasAccess=d=>ranks.indexOf(state.tier)>=ranks.indexOf(d.req);
+function renderDocs(anim=false){
+ pressed('tier',state.tier);
+ $('#statusName').textContent=state.tier==='licensed'?'정식 회원':tiers[state.tier];
+ $('#docList').innerHTML=DOCS.map((d,i)=>{
+  const ok=hasAccess(d);
+  return `<article class="doc">${icon('file')}<div><h3>${d.title}</h3><p>${d.meta}</p></div>
+   <button data-doc="${i}" class="${ok?'btn small outline':'locked flex'}">${ok?icon('download')+'샘플 다운로드':icon('lock')+tiers[d.req]+(d.req==='vip'?' 전용':' 이상 필요')}</button></article>`
+ }).join('');
+ if(anim)slide($$('.doc button'),26)
+}
+function menus(name=''){
+ const member=name==='member',menu=name==='menu';
+ $('#roles').hidden=!member;$('#member').setAttribute('aria-expanded',member);
+ $('#nav').classList.toggle('open',menu);$('#menu').setAttribute('aria-expanded',menu);
+ $('#menu').setAttribute('aria-label',menu?'메뉴 닫기':'메뉴 열기')
+}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-tier]');
+ if(btn){
+  state.tier=btn.dataset.tier;renderDocs(true);
+  toast(tiers[state.tier]+' · 자료 '+DOCS.filter(hasAccess).length+'건 다운로드 가능')
+ }
+ const toggle=e.target.closest('#menu,#member');
+ menus(toggle?.getAttribute('aria-expanded')==='false'?toggle.id:'')
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menus()});
+const utf=s=>new TextEncoder().encode(s);
+const joinBytes=segments=>{
+ const out=new Uint8Array(segments.reduce((n,p)=>n+p.length,0));let pos=0;
+ for(const bytes of segments){out.set(bytes,pos);pos+=bytes.length}
+ return out
+};
+function pdf(title,lines){
+ const c=document.createElement('canvas');c.width=1200;c.height=1697;
+ const g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,c.width,c.height);
+ function text(s,x,y,size,color='#0f1419',bold=500){
+  g.fillStyle=color;g.font=bold+' '+size+'px "Pretendard Variable",sans-serif';g.fillText(s,x,y,1040)
+ }
+ text('NEXSOFT   /   ENGINEERING',76,115,29,'#1d4ed8',750);
+ text(title,76,224,47,'#0f1419',750);g.fillRect(76,265,1040,3);
+ let y=340;
+ for(const [head,body] of lines){
+  text(head,76,y,32,'#1d4ed8',680);y+=50;
+  let row='';
+  for(const w of body.split(' ')){
+   if(g.measureText(row+w).width>1035){text(row,76,y,27);row='';y+=41}
+   row+=w+' '
+  }
+  text(row,76,y,27);y+=97
+ }
+ text('넥스소프트 엔지니어링   ·   제안용 샘플 문서   /   설계 실무용이 아닙니다.',76,1600,23,'#515a65');
+ const jpg=Uint8Array.from(atob(c.toDataURL('image/jpeg',.92).split(',')[1]),t=>t.charCodeAt(0));
+ const stream='q 595 0 0 842 0 0 cm /I Do Q';
+ const chunks=[utf('%PDF-1.4\n')],offsets=[];
+ function add(bytes){offsets.push(chunks.reduce((n,p)=>n+p.length,0));chunks.push(utf(offsets.length+' 0 obj\n'),bytes,utf('\nendobj\n'))}
+ add(utf('<< /Type /Catalog /Pages 2 0 R >>'));
+ add(utf('<< /Type /Pages /Count 1 /Kids [3 0 R] >>'));
+ add(utf('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /I 4 0 R >> >> /Contents 5 0 R >>'));
+ add(joinBytes([utf('<< /Type /XObject /Subtype /Image /Width 1200 /Height 1697 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n'),jpg,utf('\nendstream')]));
+ add(utf('<< /Length '+stream.length+' >>\nstream\n'+stream+'\nendstream'));
+ chunks.push(utf('xref\n0 6\n0000000000 65535 f \n'+offsets.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+chunks.reduce((n,p)=>n+p.length,0)+'\n%%EOF'));
+ return joinBytes(chunks)
+}
+function zip(files){
+ const parts=[],directory=[];let offset=0;
+ const word=n=>new Uint8Array([n,n>>8]),long=n=>new Uint8Array([n,n>>8,n>>16,n>>24]);
+ for(const [name,data] of files){
+  const filename=utf(name);let crc=-1;
+  for(const n of data){crc^=n;for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+  const common=joinBytes([word(20),word(2048),word(0),word(0),word(33),long(~crc),long(data.length),long(data.length),word(filename.length),word(0)]);
+  const local=joinBytes([long(0x04034b50),common,filename,data]);parts.push(local);
+  directory.push(joinBytes([long(0x02014b50),word(20),common,new Uint8Array(10),long(offset),filename]));
+  offset+=local.length
+ }
+ const dir=joinBytes(directory);
+ return joinBytes([...parts,dir,long(0x06054b50),long(0),word(files.length),word(files.length),long(dir.length),long(offset),word(0)])
+}
+const patchNotes=()=>pdf('GeoFEM 3D   /   v2026.4 변경 내역',[
+ ['01  적용 대상','GeoFEM 3D의 2026.4 버전을 대상으로 하는 데모 릴리스 노트입니다. 이 자료는 실제 업데이트 파일을 포함하지 않습니다.'],
+ ['02  변경 예시','단계별 변위를 CSV로 내보낼 때 열 이름에 단위가 누락되는 현상을 수정한 상황을 가정합니다.'],
+ ['03  검증 예제','시공 단계 1, 2, 3의 예시 변위는 각각 0.2, 0.8, 1.3 mm입니다. 내보낸 표에 단계 번호와 displacement_mm 열이 있는지 확인합니다.']
+]);
+function sample(i){
+ const asPdf=(name,bytes)=>download(bytes,'NX-'+name+'.pdf','application/pdf');
+ const archive=(name,files)=>download(zip(files),'NX-'+name+'.zip','application/zip');
+ switch(i){
+ case 0:return asPdf('2026-Brochure',pdf('2026 엔지니어링 SW 라인업',PRODUCTS.map(p=>[p.name,p.desc])));
+ case 1:return archive('KDS11-Example',[
+  ['KDS11.pdf',pdf('KDS 11 검증 자료 구성 예제',[
+   ['01  검토 대상','예제 표에는 지층 이름과 상단·하단 표고, 자료 출처가 기록되어 있습니다. 모두 시연용 가상 자료입니다.'],
+   ['02  입력 확인','각 지층의 표고 단위와 기록 출처를 대조합니다. 인접 지층의 경계가 연속인지 확인하고 차이가 있다면 원자료와 비교합니다.'],
+   ['03  검토 기록','모델 버전과 적용 기준의 개정 일자, 검토자, 차이 및 조치 결과를 남깁니다. 이 샘플은 기준 적합 판정에 사용할 수 없습니다.']])],
+  ['layers.csv',utf('\ufeff지층,상단(m),하단(m),출처\r\n매립층,0,-3,NX-01\r\n풍화토,-3,-10,NX-01\r\n풍화암,-10,-15,NX-01')] ]);
+ case 2:return archive('GeoFEM-2026.4-Demo',[['release-notes.pdf',patchNotes()],['example.py',utf('# GeoFEM 3D - sample CSV output only\nimport csv, sys\nwriter = csv.writer(sys.stdout)\nwriter.writerow(["step", "displacement_mm"])\nwriter.writerows(enumerate([0.2, 0.8, 1.3], 1))\n')]]);
+ case 3:return asPdf('Civil3D-Webinar',pdf('BIM-to-FEM   /   Civil3D 연동 웨비나',[
+  ['01   모델 교환','IFC 4.3 또는 LandXML 파일을 준비하고 내보낸 좌표계와 단위를 기록합니다.'],
+  ['02   속성 매핑','부재 ID와 해석 요소 ID의 대응표에서 재료와 단면이 연결되어 있는지 비교합니다.'],
+  ['03   변환 결과 검토','중복 절점, 경계조건 누락과 변환 전후의 부재 수 차이를 확인합니다.'],
+  ['Q&A   보고서에 어떤 정보를 남기나요?','사용한 원본 버전과 변환 옵션을 기록하고 자동 검출 항목에 검토 의견을 첨부합니다.']]));
+ case 4:return asPdf('FEM-Paper',pdf('교량 유한요소 해석   /   메쉬와 수렴성',[
+  ['01   비교 기준','메쉬 크기의 영향을 비교하려면 동일한 형상과 재료, 하중 및 경계조건에서 같은 위치의 결과를 비교해야 합니다.'],
+  ['02   예시 데이터','요소 수가 1만, 4만, 16만 개인 예시 모델의 중앙 변위는 각각 6.24, 6.51, 6.55 mm입니다. 마지막 두 단계의 변위 차이는 0.04 mm입니다.'],
+  ['03   결과 해석','관찰 지점의 변위 변화가 작더라도 응력 집중부의 결과가 같은 속도로 수렴한다고 볼 수 없습니다. 결과량별 변화 추세를 구분해 기록합니다.']]));
+ case 5:return asPdf('Hotfix-Notes',patchNotes())
+ }
+}
+$('#docList').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const i=+b.dataset.doc,d=DOCS[i];
+ if(!hasAccess(d))return toast(tiers[d.req]+' 이상 등급을 선택하면 열람할 수 있습니다.');
+ sample(i);toast('제안용 샘플 자료를 생성했습니다.')
+};
+const consult=$('#consult'),form=$('#request');
+function dates(){
+ const date=new Date();let options='';
+ for(let i=0;i<5;){
+  date.setDate(date.getDate()+1);if(!date.getDay()||date.getDay()===6)continue;
+  const day=date.toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'short'});
+  options+='<option>'+day+' 10:00 KST</option><option>'+day+' 15:00 KST</option>';i++
+ }
+ return options
+}
+$$('[data-consult]').forEach(b=>b.onclick=()=>{
+ form.reset();form.hidden=false;$('#success').hidden=true;$('#when').innerHTML=dates();
+ $('#modalTitle').textContent=b.dataset.consult;
+ $('#requestInfo').textContent=pricing().items.map(p=>p.code).join(', ')+' · '+licenses[state.plan].name+' · '+cycle()+' · '+state.seats+' Seats · '+pricing().total;
+ consult.showModal();
+ if(canAnimate())gsap.fromTo(consult,{y:24,scale:.98},{y:0,scale:1,duration:.36,ease:'power3.out'})
+});
+$$('[data-close]').forEach(b=>b.onclick=()=>consult.close());
+consult.onclose=()=>{form.reset();$('#confirmation').textContent=''};
+consult.onclick=e=>{if(e.target===consult){const r=consult.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)consult.close()}};
+form.onsubmit=e=>{
+ e.preventDefault();
+ const org=form.elements.org;
+ if(!org.value.trim()){org.value='';org.reportValidity();return}
+ $('#confirmation').textContent=org.value.trim()+' · '+$('#when').value+' 상담 희망\n'+$('#requestInfo').textContent;
+ form.hidden=true;$('#success').hidden=false;$('#success button').focus();slide([$('#success')])
+};
+renderProducts();renderLicenses(false);renderQuote();renderDocs();
 
-    function renderDocs() {
-      const rank = { guest: 0, corp: 1, vip: 2 };
-      const curRank = rank[state.tier];
-      document.getElementById("docList").innerHTML = DOCS.map(d => {
-        const ok = curRank >= rank[d.req];
-        return `
-          <div class="doc-row">
-            <div>
-              <div class="doc-title">${d.title}</div>
-              <div class="doc-meta">${d.meta}</div>
-            </div>
-            <button type="button" class="doc-btn ${ok ? '' : 'locked'}" ${ok ? '' : 'disabled'}>
-              ${ok ? '자료 다운로드' : (d.req === 'corp' ? '기업회원 인증 필요' : '유지보수 고객사 전용')}
-            </button>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderQuote() {
-      const picked = PRODUCTS.filter(p => state.selected.has(p.id));
-      const names = picked.map(p => p.code).join(", ");
-      const sumUnit = picked.reduce((a, p) => a + (state.bill === "annual" ? p.annual : p.perp), 0);
-      const total = sumUnit * state.seats;
-      document.getElementById("qSelectedNames").textContent = names;
-      document.getElementById("qBillLabel").textContent = state.bill === "annual" ? "연간 구독형" : "영구 라이선스";
-      document.getElementById("seatVal").textContent = String(state.seats);
-      document.getElementById("qAmount").textContent = "₩" + total.toLocaleString();
-    }
-
-    document.querySelectorAll("#products .tab-btn").forEach(b => b.addEventListener("click", () => {
-      document.querySelectorAll("#products .tab-btn").forEach(x => x.classList.remove("active"));
-      b.classList.add("active");
-      state.cat = b.dataset.cat;
-      renderProducts();
-    }));
-    document.querySelectorAll(".bill-btn").forEach(b => b.addEventListener("click", () => {
-      document.querySelectorAll(".bill-btn").forEach(x => x.classList.remove("active"));
-      b.classList.add("active");
-      state.bill = b.dataset.bill;
-      renderProducts();
-      renderLicenses();
-      renderQuote();
-    }));
-    document.querySelectorAll("#tierTabs .tab-btn").forEach(b => b.addEventListener("click", () => {
-      document.querySelectorAll("#tierTabs .tab-btn").forEach(x => x.classList.remove("active"));
-      b.classList.add("active");
-      state.tier = b.dataset.tier;
-      renderDocs();
-    }));
-    document.getElementById("seatMinus").addEventListener("click", () => {
-      if (state.seats > 1) { state.seats--; renderQuote(); }
-    });
-    document.getElementById("seatPlus").addEventListener("click", () => {
-      if (state.seats < 50) { state.seats++; renderQuote(); }
-    });
-    document.getElementById("reqQuoteBtn").addEventListener("click", () => {
-      document.getElementById("qMsg").textContent = "견적 구성이 임시 접수되었습니다. 실제 구축 시 관리자 알림톡·PDF 자동견적서 발송 및 아임웹 스토어 결제 모듈과 연동됩니다.";
-    });
-
-    renderProducts();
-    renderLicenses();
-    renderDocs();
-    renderQuote();
-  </script>
+// Elevation drawing, dimension lines, and truss connections.
+const truss=(x,h)=>'M'+x+' 308V'+h+'L'+(x+34)+' 308';
+$('#draft').innerHTML='<defs><pattern id="lines" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#39557e" stroke-width=".8"/></pattern></defs><rect width="850" height="400" fill="url(#lines)" stroke="none"/>'+
+ '<path d="M6 308H850M6 324H850M64 10V396M744 10V396M404 10V396" stroke-dasharray="6 5"/>'+
+ '<g id="truss"><path d="M64 308Q404 -168 744 308M64 308Q404 -124 744 308M0 309H850V323H0" stroke="#b6ceff" stroke-width="2"/>'+
+ repeat(20,i=>'<path d="'+truss(64+34*i,308-952*(i/20)*(1-i/20))+'"/>')+
+ '<path d="M64 308H744M55 343H753M60 347l8-8M740 347l8-8M49 381v-58h30v58M729 381v-58h30v58"/></g>'+
+ '<g stroke="none" fill="#e0e9ff" font-family="monospace" font-size="12"><text x="330" y="367">SPAN   /   240 000 mm</text><text x="85" y="52">SOLVER TELEMETRY · v2026.4</text><text x="85" y="73">MESH NODES   1,420,000</text><text x="85" y="94">CONVERGENCE   1.0e-07</text><text x="85" y="115">64-BIT MULTICORE</text></g>';
+window.addEventListener('DOMContentLoaded',()=>{
+ if(!canAnimate())return;
+ gsap.registerPlugin(ScrollTrigger);
+ const mm=gsap.matchMedia();
+ mm.add('(prefers-reduced-motion: no-preference)',()=>{
+  gsap.timeline({defaults:{ease:'power4.out'}})
+    .fromTo('h1 span',{clipPath:'inset(0% 0% 100% 0%)',y:25},{clipPath:'inset(0% 0% 0% 0%)',y:0,stagger:.12,duration:.86,clearProps:'clipPath,transform'})
+    .fromTo('.overline',{x:-14},{x:0,duration:.73},0)
+    .fromTo('.intro .btn',{y:12},{y:0,duration:.55,stagger:.08,clearProps:'transform'},.15);
+  const lines=$$('#truss path');
+  lines.forEach(p=>{p.style.strokeDasharray=p.getTotalLength()+' '+p.getTotalLength()});
+  gsap.fromTo(lines,{strokeDashoffset:(i,p)=>p.getTotalLength()},{strokeDashoffset:0,stagger:.045,ease:'none',immediateRender:false,scrollTrigger:{trigger:'.contact',start:'top bottom',end:'center 74%',scrub:.55}});
+  gsap.from('.stat svg',{scale:.94,transformOrigin:'center',stagger:.1,immediateRender:false,scrollTrigger:{trigger:'.stats',start:'top 97%',end:'top 65%',scrub:.4}});
+  ScrollTrigger.create({trigger:'.comparison',start:'top 86%',once:true,onEnter:()=>renderLicenses()});
+  const resize=new ResizeObserver(()=>ScrollTrigger.refresh());
+  resize.observe($('main'));
+  document.fonts.ready.then(()=>ScrollTrigger.refresh());
+  return ()=>resize.disconnect()
+ });
+ mm.add('(hover: hover) and (pointer: fine) and (min-width: 970px) and (prefers-reduced-motion: no-preference)',()=>{
+  const target=$('.intro .btn'),x=gsap.quickTo(target,'x',{duration:.35}),y=gsap.quickTo(target,'y',{duration:.35});
+  target.onpointermove=e=>{const rect=target.getBoundingClientRect();x((e.clientX-rect.left-rect.width/2)*.06);y((e.clientY-rect.top-rect.height/2)*.15)};
+  target.onpointerleave=()=>{x(0);y(0)};
+  return ()=>{target.onpointermove=target.onpointerleave=null}
+ })
+});
+const navObserver=new IntersectionObserver(entries=>{
+ for(const e of entries){
+  const link=$('.nav a[href="#'+e.target.id+'"]');
+  if(link)link.classList.toggle('active',e.isIntersecting)
+ }
+},{rootMargin:'-22% 0px -62% 0px'});
+$$('main .section').forEach(s=>navObserver.observe(s));
+</script>
 </body>
 </html>

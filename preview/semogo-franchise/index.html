@@ -1,411 +1,1067 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>세모고 (SEMOGO) | 족발·보쌈 프랜차이즈 가맹 수익·창업 시뮬레이터 시안</title>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #F8F5EE;
-      --surface: #FFFFFF;
-      --surface-warm: #EFE9DD;
-      --ink: #221A14;
-      --ink-sec: #5B4E44;
-      --ink-muted: #85766A;
-      --line: rgba(34, 26, 20, 0.12);
-      --line-strong: rgba(34, 26, 20, 0.26);
-      --accent: #A04124;
-      --accent-hover: #7D3018;
-      --accent-soft: #F9E9E2;
-      --ok: #1B5E42;
-      --font-sans: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
-      --font-serif: "Noto Serif KR", Georgia, serif;
-      --font-mono: "JetBrains Mono", ui-monospace, monospace;
-      --max-w: 1240px;
-      --ease: cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      line-height: 1.68;
-      word-break: keep-all;
-      text-wrap: pretty;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; cursor: pointer; }
-    .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
-    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-    .tnum { font-variant-numeric: tabular-nums; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>세모고 SEMOGO | 족발·보쌈 가맹 창업비용과 수익 시뮬레이터</title>
+<meta name="description" content="세모고 족발·보쌈 프랜차이즈의 5분 원팩 조리 시스템을 살펴보고, 매장 평수와 상권별 창업 비용, 월 예상 순수익, 투자 회수 기간을 계산해 보세요.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Noto+Serif+KR:wght@700;900&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root{--paper:#fdfbf7;--ink:#171412;--red:#c83e1b;--gold:#b47b15;--muted:#675e54;--wheat:#f5f0e6;--line:#d9d1c4;--serif:"Noto Serif KR",Batang,serif;--sans:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;--en:"Space Grotesk",var(--sans);--num:"JetBrains Mono",monospace;--nav:clamp(74px,9.4vh,90px);--gap:clamp(22px,6.25vw,108px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav);font-variant-numeric:tabular-nums}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 var(--sans);letter-spacing:-.025em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,dl,dd,fieldset{margin:0}
+svg{display:block}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}
+button{border:0;background:none;cursor:pointer;padding:0}
+button,a,input,summary{-webkit-tap-highlight-color:transparent}
+button,a{transition:color .24s,background-color .24s,border-color .24s,transform .24s}
+:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+::selection{color:white;background:var(--red)}
+.wrap{width:min(calc(100% - 2 * var(--gap)),1350px);margin:auto}
+.icon{width:1.32em;height:1.32em;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.mono{font-family:var(--num);letter-spacing:-.05em}
+.red{color:var(--red)}
+.header{height:var(--nav);z-index:12;position:sticky;top:0;background:var(--paper);border-bottom:1px solid #34221521}
+.head{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo,.nav,.btn,.action,.actions,.textlink,.tools,.row{display:flex;align-items:center}
+.logo{font-size:32px;font-weight:950;letter-spacing:-.082em;gap:9px;line-height:1}
+.logo svg{width:47px;height:46px;color:var(--red)}
+.logo small{color:var(--ink);font:700 14px var(--en);letter-spacing:.02em;align-self:center;margin-top:9px}
+.nav{gap:clamp(26px,3.6vw,64px);font-size:16px;font-weight:600;margin-right:2vw}
+.nav a{position:relative;padding:10px 0}
+.nav a:after{content:"";position:absolute;bottom:4px;height:1.5px;left:0;right:0;background:var(--red);transform:scaleX(0);transform-origin:0 0;transition:transform .27s}
+.nav a:hover:after,.nav a.here:after{transform:scaleX(1)}
+.nav a:hover,.textlink:hover,.action:hover,.nav a.here{color:var(--red)}
+.btn{border-radius:100px;background:var(--ink);color:white;gap:12px;justify-content:center;font-weight:650;line-height:1.3;padding:0 24px;min-height:48px;white-space:nowrap}
+.btn .icon,.action .icon{transition:transform .3s}
+.btn:hover .icon:last-child,.action:hover .icon{transform:translate(3px,-2px)}
+.btn:hover,.btn.primary{background:var(--red)}
+.btn.primary:hover{background:#ab3215;transform:translateY(-2px)}
+.head .btn{font-size:15px;min-height:46px;padding:0 21px}
+.menu{display:none}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(104deg,#fdfbf7 10%,#fcf7eb)}
+.grain{pointer-events:none;position:absolute;inset:0;mix-blend-mode:multiply;z-index:3;opacity:.44}
+.stage{height:clamp(535px, min(69vh,48vw),735px);display:flex;align-items:center;position:relative}
+.copy{z-index:2;position:relative;padding-bottom:.45vw}
+.edition{display:flex;align-items:center;gap:14px;font:700 13px/1.3 var(--en);letter-spacing:.19em;color:#ae3319;margin-bottom:clamp(21px,3vh,32px)}
+.edition:before{content:"";width:42px;height:2px;background:var(--red)}
+h1,h2,.serif{font-family:var(--serif);font-weight:900;letter-spacing:-.075em}
+h1{font-size:clamp(55px,min(5.85vw,9.9vh),93px);line-height:1.24;margin-left:-.046em}
+h1 span{display:block;width:max-content;white-space:nowrap}
+h1 em{font-style:normal;color:var(--red)}
+.lead{color:#504941;margin:clamp(20px,2.9vh,30px) 0 clamp(28px,4.4vh,46px);font-size:clamp(16px,1.3vw,19px);font-weight:500;line-height:1.75;letter-spacing:-.032em}
+.actions{gap:clamp(24px,2.4vw,44px)}
+.actions .btn{min-height:60px;padding:0 29px;font-size:17px;gap:11px}
+.action{font-weight:650;gap:10px}
+.action svg{width:30px;height:30px;stroke-width:1.3}
+.art{width:min(58.6vw,938px);height:100%;position:absolute;right:calc(-1 * min(var(--gap),6.25vw));bottom:0;display:flex;justify-content:center;align-items:center;perspective:1150px}
+#scene{overflow:visible;height:100%;width:100%;transform-style:preserve-3d}
+#land{position:absolute;bottom:0;right:0;width:116%;height:100%;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 32%)}
+#steam{transform-origin:410px 266px}
+#pot{transform-origin:410px 469px}
+.facts{position:relative;background:#f8f4eb;border-block:1px solid #d8cebd}
+.facts-grid{min-height:clamp(150px,21.5vh,205px);display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center}
+.fact{display:flex;align-items:center;justify-content:center;gap:clamp(20px,2vw,36px);position:relative}
+.fact+.fact:before{content:"";height:82%;position:absolute;top:9%;left:0;width:1px;background:#d6cebf}
+.fact>svg{width:clamp(53px,4.8vw,80px);height:auto;stroke-width:1.65;stroke:var(--ink);fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fact h3{font-size:16px;font-weight:650}
+.fact strong{font:600 clamp(40px,3.6vw,56px)/1.15 var(--en);letter-spacing:-.06em}
+.fact b{font-weight:700;font-size:23px;margin-left:6px}
+.fact b.percent{font:600 32px var(--en);margin-left:3px}
+.fact p{color:var(--muted);font-size:14px;letter-spacing:-.025em;margin-top:4px}
 
-    .strip { background: var(--ink); color: #EAE1D5; font-size: 0.78rem; padding: 8px 0; text-align: center; }
+.row,.intro{justify-content:space-between;gap:16px}
+.textlink{gap:7px;font-weight:650;font-size:15px;width:fit-content}
+.ticker,#ops{background:#201c19;color:var(--paper)}
+.ticker .row{min-height:64px;gap:3.4vw}
+.live{font-weight:600;font-size:15px;display:flex;gap:10px;align-items:center}
+.live:before{content:"";width:8px;height:8px;background:#ed6741;border-radius:50%}
+.tape{flex:1;min-width:0;overflow:hidden}
+#tapeData{display:flex;align-items:center;justify-content:space-between;gap:20px;white-space:nowrap;font-size:14px;color:#e1d7c9}
+#tapeData b{font:500 15px var(--num);letter-spacing:-.04em;margin-left:10px;color:#fff}
+#tapeData span:last-child b{color:#ff9672}
+.ticker .textlink{font-size:14px}
+.block{padding-block:clamp(76px,8.2vw,135px)}
+.intro{display:flex;align-items:end;margin-bottom:44px}
+h2{font-size:clamp(33px,3.35vw,54px);line-height:1.38}
+.intro p,.inquire h2+p,dialog p{font-size:17px;color:var(--muted);margin-top:14px}
+.intro .textlink{padding:8px 0;border-bottom:1px solid}
+.simulation{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(36px,5.2vw,92px);margin-bottom:36px}
+.fields{display:flex;flex-direction:column;justify-content:space-between;gap:21px;border-top:2px solid;padding:24px 0 5px;font-weight:650;min-width:0}
+.seg,.sizes,.switch{display:flex;gap:6px}
+.seg{margin-top:11px}
+.seg button,.sizes button{flex:1;background:transparent;border:1px solid #c9c0b4;font-size:15px;line-height:1.3;min-height:46px;border-radius:6px;color:#4d463f}
+.seg button:hover,.sizes button:hover{border-color:var(--ink)}
+.seg button[aria-pressed=true],.sizes button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.sizes{margin-right:auto}
+.sizes button{font-size:13px;min-height:30px;padding:0 10px;white-space:nowrap}
+.fields output{font-size:18px;color:var(--red);letter-spacing:-.02em;font-weight:750}
+.fields .row{gap:10px}
+input[type=range]{appearance:none;display:block;width:100%;background:transparent;height:26px;margin:7px 0 0;cursor:pointer;--track:linear-gradient(90deg,var(--red) var(--v),#e0d9ce var(--v))}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--track);border-radius:4px}
+input[type=range]::-moz-range-track{height:4px;background:var(--track)}
+input[type=range]::-webkit-slider-thumb{appearance:none;margin-top:-7px;width:18px;height:18px;background:var(--paper);border:5px solid var(--red);border-radius:50%;box-shadow:0 1px 5px #17141227}
+input[type=range]::-moz-range-thumb{width:10px;height:10px;background:var(--paper);border:5px solid var(--red);border-radius:50%}
+small,.endpoints,.fine,#inqMsg{font:500 14px/1.55 var(--sans);letter-spacing:-.023em;color:var(--muted)}
+.endpoints{font-size:13px}
+.switch{align-items:center;gap:12px}
+.switch button{color:var(--muted);border-bottom:1px solid transparent}
+.switch button[aria-pressed=true]{color:var(--ink);border-color:currentColor}
+.report{background:var(--wheat);padding:clamp(26px,2.7vw,44px);min-width:0;border-radius:12px;display:flex;flex-direction:column}
+.net{align-items:end;padding-bottom:18px;margin-bottom:14px;border-bottom:1px solid #aea394;font-size:21px;font-weight:700}
+.net h3,.chart-title h3{font-size:17px;font-weight:650}
+.net small,.return small{margin-left:6px}
+.net strong{font:600 clamp(38px,4vw,62px)/1.3 var(--en);letter-spacing:-.065em;margin-right:6px}
+.rate{text-align:right}
+.rate strong{font-size:clamp(30px,2.9vw,44px);margin:0 2px 0 0}
+.return{font-weight:550;padding-block:4px}
+.return strong{font-size:18px}
+.chart-title{margin-top:26px}
+#chart{position:relative;display:grid;grid-template-columns:repeat(6,1fr);margin:49px 0 42px;flex:1;min-height:142px;border-bottom:1px solid #afa693;background:repeating-linear-gradient(0deg,transparent 0 calc(25% - 1px),#dfd7ca calc(25% - 1px) 25%)}
+.column{position:relative}
+.column span,.column b{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+.column span{top:calc(100% + 8px);font-size:14px;font-weight:600}
+.column b{font:600 clamp(12px,1.09vw,16px) var(--num);letter-spacing:-.06em;bottom:calc(100% + 6px)}
+.bar{width:56%;left:22%;position:absolute;background:#c39a58;border-radius:3px 3px 0 0}
+.bar:after{content:"";left:100%;position:absolute;width:79%;bottom:0;border-bottom:1px dashed #8d8478}
+.column:first-child .bar{background:var(--ink)}
+.column:first-child .bar:after{top:0;bottom:auto}
+.column:last-child .bar{background:var(--red);color:var(--red)}
+.column:last-child .bar:after{display:none}
+.tools{gap:22px;justify-content:flex-end;padding:17px 0 23px}
+.tools button{font-size:14px}
+.report>.btn,form .btn{min-height:56px}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:24px 0;cursor:pointer;font-size:18px;font-weight:650}
+summary::-webkit-details-marker{display:none}
+summary svg{transition:transform .35s}
+details[open] summary svg,.close svg{transform:rotate(45deg)}
+details[open] summary{color:var(--red)}
+details>p,.method{color:var(--muted);max-width:850px;line-height:1.85;padding-bottom:32px}
+.method{max-width:none;display:grid;grid-template-columns:.85fr 1.15fr;gap:8%}
+.method p+p{margin-top:12px}
+.method h3{color:var(--ink);margin-bottom:12px}
+dl div{display:flex;gap:12px;justify-content:space-between;font-size:15px;border-bottom:1px solid var(--line);padding:9px 0}
+dt{color:var(--muted)}
+dd{font-weight:650;text-align:right;max-width:65%;overflow-wrap:anywhere}
+.fine{margin-top:19px}
+#ops .intro p{color:#e0d7cc}
+#ops .textlink:hover,.ticker a:hover{color:#ff916e}
+.process,.inquire{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}
+.process figure{max-width:605px}
+#kitchen{width:100%}
+.steps{position:relative}
+.rail{position:absolute;left:4px;top:13%;height:65%;background:#ffffff38;width:2px}
+.steps button{position:relative;display:grid;grid-template-columns:auto 1fr;gap:24px;text-align:left;color:#d1c7bc;padding:25px 0 25px 36px;align-items:baseline;line-height:1.68;width:100%}
+.steps button:before{content:"";position:absolute;left:0;top:calc(25px + 1em);background:#a79c90;border-radius:100%;width:10px;height:10px;box-shadow:0 0 0 6px #201c19}
+.steps button[aria-pressed=true]:before{background:#f56a40}
+.steps span:first-child{font:500 15px var(--num)}
+.steps b{display:block;font-size:clamp(20px,1.8vw,30px);margin-bottom:6px;color:var(--paper)}
+.steps [aria-pressed=true] b,.steps [aria-pressed=true] span:first-child,.steps button:hover b{color:#ff916e}
+.price{border-collapse:collapse;width:100%;margin-bottom:54px;table-layout:fixed}
+.price caption{text-align:left;font-weight:700;font-size:18px;padding:0 0 12px}
+.price caption span{font-size:14px;font-weight:500;float:right;color:var(--muted)}
+.price th,.price td{border-bottom:1px solid var(--line);padding:21px 15px;text-align:center}
+.price th:first-child{text-align:left;width:26%}
+.price td{font:500 18px var(--num);letter-spacing:-.05em}
+.price thead{border-top:2px solid;background:var(--wheat)}
+.price .selected{color:var(--red);font-weight:600}
+#inquiry{background:var(--wheat)}
+.inquire{align-items:start}
+.inquire h2+p{max-width:370px}
+#summary{margin:30px 0 20px;border-block:1px solid #d1c5b3;padding:20px 0;line-height:1.9}
+#summary strong{display:block;font-size:19px}
+form label{display:block;font-weight:650;margin-bottom:21px}
+form input{width:100%;display:block;border:0;border-bottom:1px solid #958b7b;line-height:1.4;padding:11px 0 14px;background:transparent;border-radius:0;font-size:19px;font-weight:500}
+form input::placeholder{color:#716754}
+form input:focus{outline:0;border-color:var(--red);box-shadow:0 1px var(--red)}
+form .btn{width:100%;margin-top:18px}
+footer{padding-block:56px;color:var(--muted);font-size:13px}
+footer strong{display:block;margin-bottom:10px;color:var(--ink);font-size:16px}
+.top{transform:rotate(-90deg);border:1px solid var(--line);border-radius:50%;padding:14px}
+body:has(dialog[open]){overflow:hidden}
+#received div{padding:5px 0}
+dialog{padding:28px;border:0;color:var(--ink);width:min(480px,92%);border-radius:12px;background:var(--paper);max-height:90dvh}
+dialog::backdrop{background:#17141299}
+dialog h2{font-size:30px}
+dialog p{font-size:14px;margin-top:8px}
+.close{position:absolute;right:20px;top:20px;padding:5px}
+.confirm{background:var(--red);color:white;border-radius:100px;width:40px;height:40px;padding:8px;margin-bottom:12px}
+#received{margin:18px 0}
+.done{width:100%;margin-top:22px}
+#notice{position:fixed;z-index:30;bottom:3vh;left:50%;transform:translate(-50%,calc(100% + 5vh));transition:transform .35s;background:var(--ink);border:1px solid #fff5;color:white;padding:14px 24px;border-radius:12px;white-space:nowrap;pointer-events:none;font-size:15px}
+#notice.show{transform:translate(-50%,0)}
+#sheet{display:none}
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(248, 245, 238, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav-inner { height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: inline-flex; align-items: baseline; gap: 10px; }
-    .brand-kr { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
-    .brand-sub { font-size: 0.82rem; color: var(--ink-muted); font-weight: 500; }
-    .nav-links { display: flex; gap: 26px; font-size: 0.92rem; color: var(--ink-sec); font-weight: 500; }
-    .nav-links a:hover { color: var(--accent); }
-    .nav-cta {
-      padding: 10px 20px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-    .nav-cta:hover { background: var(--accent-hover); }
-
-    /* Hero */
-    .hero { padding: clamp(52px, 8vh, 96px) 0; border-bottom: 1px solid var(--line); }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.85fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
-    .hero h1 {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-size: clamp(2.05rem, 3.8vw, 3.35rem);
-      font-weight: 600;
-      line-height: 1.24;
-      letter-spacing: -0.028em;
-      text-wrap: balance;
-    }
-    .hero h1 em { font-style: normal; color: var(--accent); }
-    .hero-lead { margin: 24px 0 32px; color: var(--ink-sec); max-width: 54ch; font-size: 1.02rem; line-height: 1.78; }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn-primary {
-      padding: 14px 26px;
-      border-radius: 999px;
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.94rem;
-      font-weight: 600;
-    }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-ghost {
-      padding: 14px 24px;
-      border-radius: 999px;
-      border: 1px solid var(--line-strong);
-      background: transparent;
-      color: var(--ink);
-      font-size: 0.94rem;
-      font-weight: 600;
-    }
-
-    /* 3 Pillars Ledger */
-    .pillars {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 26px 28px;
-    }
-    .pillar-row { padding: 15px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-    .pillar-row:first-child { padding-top: 0; }
-    .pillar-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .p-q { font-size: 0.88rem; color: var(--ink-sec); font-weight: 500; }
-    .p-a { font-family: var(--font-mono); font-size: 1.15rem; font-weight: 600; color: var(--accent); text-align: right; }
-    .p-note { display: block; font-family: var(--font-sans); font-size: 0.76rem; color: var(--ink-muted); font-weight: 400; margin-top: 2px; }
-
-    /* Sections */
-    section { padding: clamp(56px, 7vh, 92px) 0; border-bottom: 1px solid var(--line); }
-    .sec-head { margin-bottom: 34px; }
-    .sec-title { margin: 0; font-family: var(--font-serif); font-size: clamp(1.55rem, 2.5vw, 2.2rem); font-weight: 600; letter-spacing: -0.025em; }
-    .sec-sub { margin: 8px 0 0; color: var(--ink-sec); max-width: 58ch; font-size: 0.96rem; }
-
-    /* Interactive Profit & Startup Simulator */
-    .sim-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr); gap: 32px; align-items: start; }
-    .sim-controls, .sim-result {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 28px;
-    }
-    .ctrl-grp { margin-bottom: 24px; }
-    .ctrl-grp:last-child { margin-bottom: 0; }
-    .ctrl-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
-    .ctrl-label { font-weight: 600; font-size: 0.92rem; }
-    .ctrl-val { font-family: var(--font-mono); font-weight: 600; color: var(--accent); font-size: 1rem; }
-    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
-    .seg-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .seg-btn {
-      padding: 10px 8px;
-      border-radius: 8px;
-      border: 1px solid var(--line-strong);
-      background: var(--bg);
-      color: var(--ink-sec);
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-    .seg-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-
-    .net-box {
-      background: var(--ink);
-      color: #F8F5EE;
-      border-radius: 10px;
-      padding: 22px 24px;
-      margin-bottom: 20px;
-    }
-    .net-label { font-size: 0.84rem; color: #CBBDB0; }
-    .net-val { margin-top: 6px; font-family: var(--font-mono); font-size: clamp(1.85rem, 3vw, 2.4rem); font-weight: 600; color: #F7C5A8; }
-    .net-rate { margin-top: 6px; font-size: 0.84rem; color: #EAE1D5; }
-    .bd-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
-    .bd-row:last-of-type { border-bottom: none; }
-
-    /* Operations & Multi-Brand Expansion */
-    .ops-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-    .ops-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
-    .ops-num { font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); font-weight: 600; }
-    .ops-h { margin: 8px 0 10px; font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; }
-    .ops-p { margin: 0; font-size: 0.9rem; color: var(--ink-sec); line-height: 1.7; }
-
-    /* Inquiry form */
-    .inq-bar {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 28px;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      align-items: end;
-    }
-    .inq-bar label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--ink-sec); margin-bottom: 6px; }
-    .inq-bar input, .inq-bar select { width: 100%; padding: 11px 12px; border-radius: 8px; border: 1px solid var(--line-strong); font-size: 0.9rem; }
-
-    footer { padding: 44px 0 60px; font-size: 0.84rem; color: var(--ink-muted); }
-
-    @media (max-width: 960px) {
-      .hero-grid, .sim-grid, .ops-grid, .inq-bar { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 640px) { .nav-links { display: none; } }
-  </style>
+@media(min-width:1580px){.art{right:calc(675px - 50vw);width:calc(50vw + 138px)}#scene{max-width:1040px;margin-right:auto}}
+@media(max-height:779px) and (min-width:1000px){
+.stage{height:clamp(465px,68.5vh,535px)}
+.edition{margin-bottom:17px}
+.lead{margin:18px 0 27px;font-size:16px}
+.actions .btn{min-height:54px}
+.facts-grid{min-height:152px}
+.fact strong{font-size:42px}
+}
+@media(max-width:1100px){
+:root{--gap:4vw}
+.art{right:-4vw;width:54vw}
+.nav{gap:2.5vw;margin:0}
+.nav a{font-size:15px}
+.logo{font-size:29px}
+.lead{font-size:16px}
+.actions .btn{padding:0 21px;font-size:16px;min-height:54px}
+.action{font-size:15px;gap:7px}
+.fact{gap:15px}
+.fact p{font-size:13px}
+.fact h3{font-size:15px}
+.simulation{gap:3.2vw;grid-template-columns:.85fr 1.15fr}
+.seg button{font-size:14px}
+.report{padding:25px}
+.ticker .row{gap:2vw}
+#tapeData{gap:16px}
+}
+@media(max-width:940px){
+:root{--nav:68px}
+.menu{display:block;padding:8px;margin-right:-8px}
+.menu svg{width:25px;height:25px}
+.head .btn{margin-left:auto;margin-right:16px;min-height:40px;font-size:14px;padding:0 17px}
+.nav{display:none;position:absolute;left:0;right:0;top:100%;padding:12px var(--gap) 24px;background:var(--paper);border-bottom:1px solid var(--line)}
+.nav.open{display:grid;gap:0}
+.nav a{padding:14px 0}
+.stage{height:460px}
+h1{font-size:6.05vw}
+.edition{margin-bottom:19px;font-size:12px}
+.lead{font-size:15px;max-width:350px;margin:19px 0 28px}
+.actions{gap:15px}
+.actions .btn{padding:0 17px;min-height:50px;font-size:14px;gap:8px}
+.action{font-size:14px}
+.action svg{width:25px}
+.fact>svg{width:40px}
+.fact{gap:10px}
+.fact p{max-width:160px}
+.fact b{font-size:19px}
+.fact strong{font-size:36px}
+.fact b.percent{font-size:24px}
+.tape{mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+#tapeData{width:max-content;gap:35px;animation:roll 18s linear infinite}
+@keyframes roll{from{transform:translateX(70vw)}to{transform:translateX(-100%)}}
+.simulation{grid-template-columns:1fr;gap:30px}
+.fields{gap:24px}
+.process,.inquire{gap:5%}
+.intro p,.inquire h2+p{font-size:16px}
+.intro .textlink{flex:none}
+.steps button{gap:15px;padding-left:26px;font-size:15px}
+.chart-title{margin-top:18px}
+#chart{min-height:174px}
+.method{grid-template-columns:1fr;gap:25px}
+}
+@media(max-width:740px){
+:root{--nav:64px;--gap:5.5vw}
+.logo{font-size:26px;gap:4px}
+.logo small{display:none}
+.logo svg{width:35px;height:37px}
+.head .btn{min-height:37px;padding:0 14px;font-size:13px;gap:7px;margin-right:12px}
+.stage{display:block;height:auto}
+.copy{padding-top:clamp(34px,4.35vh,55px);padding-bottom:0}
+h1{font-size:clamp(39px,11.48vw,65px);line-height:1.27}
+.edition{font-size:11px;gap:10px;margin-bottom:16px}
+.edition:before{width:29px;height:1.5px}
+.lead{font-size:clamp(14px,3.86vw,17px);line-height:1.65;margin:17px 0 23px;max-width:none}
+.art{position:relative;right:auto;margin:4px calc(-1 * var(--gap)) 0;width:100vw;height:min(76vw,440px)}
+#land{width:114%}
+.actions{gap:5vw}
+.actions .btn{padding:0 4.4vw;min-height:48px}
+.action{gap:6px}
+.fact{flex-direction:column;gap:5px;text-align:center}
+.fact>svg{width:34px}
+.fact h3{font-size:13px}
+.fact strong{font-size:clamp(23px,6.8vw,34px)}
+.fact b{font-size:13px;margin-left:3px}
+.fact b.percent{font-size:17px}
+.facts-grid{width:100%;padding:16px 0;min-height:0}
+.fact .base{display:none}
+.fact p{font-size:11px;max-width:105px;line-height:1.45;margin:5px auto 0;min-height:32px}
+.fact+.fact:before{height:61%;top:17%}
+.ticker .row{min-height:51px;gap:15px}
+.live,.ticker .textlink{font-size:13px}
+#tapeData{font-size:13px;animation-duration:15s}
+.ticker .textlink{gap:3px}
+.intro{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:26px}
+h2{font-size:clamp(26px,7.3vw,38px)}
+.intro p,.inquire h2+p{font-size:15px;margin-top:11px}
+.textlink{font-size:14px}
+.block{padding-block:64px}
+.fields{font-size:15px;gap:21px}
+.sizes{gap:4px}
+.sizes button{font-size:12px;padding:0 8px}
+.fields output{font-size:16px}
+.seg button{font-size:clamp(12px,3.5vw,15px)}
+.endpoints,.fine,#inqMsg,small{font-size:13px}
+.report{margin-inline:calc(-1 * var(--gap));border-radius:0;padding:28px var(--gap)}
+.net h3,.chart-title h3,.return{font-size:15px}
+.net{font-size:16px}
+.net strong{font-size:clamp(29px,9.8vw,44px)}
+.rate strong{font-size:28px}
+.return strong{font-size:16px}
+.column span{font-size:12px}
+.column b{font-size:clamp(10px,2.95vw,14px)}
+#chart{min-height:140px;margin:38px 0 34px}
+.tools button{font-size:13px}
+summary{font-size:16px;padding:20px 0}
+details>p,.method{font-size:15px}
+.process,.inquire{display:flex;flex-direction:column;gap:26px;align-items:stretch}
+.process figure{width:87%;margin:auto}
+.steps button{padding-block:18px;gap:15px}
+.steps button:before{top:34px}
+.price caption{font-size:15px}
+.price caption span{font-size:12px}
+.price td,.price th{padding:15px 2px;font-size:clamp(11px,3.4vw,15px)}
+.price th:first-child{width:26%}
+.price{margin-bottom:30px}
+dialog{padding:24px}
+dl div{font-size:14px}
+footer{font-size:12px;padding-block:40px}
+}
+@media(max-width:380px){
+.actions{gap:13px}
+.action,.actions .btn{font-size:13px}
+.actions .btn{padding-inline:12px}
+.actions .icon{max-width:18px}
+.switch{gap:7px;font-size:14px}
+.fact p{max-width:93px}
+.net small{display:none}
+.price th:first-child{width:24%}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*:before,*:after{animation:none!important;transition:none!important}
+.tape{overflow-x:auto;mask-image:none}
+}
+@media print{
+@page{size:A4;margin:16mm}
+body{background:white;font-size:11pt}
+body>*:not(#sheet),dialog[open]{display:none!important}
+dialog::backdrop{display:none}
+#sheet{display:block}
+#sheet h2{font-size:23pt;margin:10mm 0}
+#sheet h3{margin:9mm 0 3mm}
+#sheet p{margin-top:6mm}
+#sheet dl div{padding:5px 0;font-size:11pt}
+}
+</style>
 </head>
 <body>
-  <div class="strip">세모고(SEMOGO) 족발·보쌈 프랜차이즈 가맹 홈페이지 제안 시안 · 수익 시뮬레이터 실동작 데모 (제작: 웹인스튜디오)</div>
-
-  <header>
-    <div class="wrap nav-inner">
-      <a href="#top" class="brand">
-        <span class="brand-kr">세모고</span>
-        <span class="brand-sub">SEMOGO · 육류 외식 가맹본부</span>
-      </a>
-      <nav class="nav-links" aria-label="주 메뉴">
-        <a href="#simulator">예상 수익 시뮬레이터</a>
-        <a href="#ops">초보 운영 시스템</a>
-        <a href="#inquiry">가맹 개설 상담</a>
-      </nav>
-      <a href="#inquiry" class="nav-cta">1분 가맹 상담 신청</a>
-    </div>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <h1>
-            얼마를 벌고, 얼마나 쉬운지<br />
-            <em>숫자로 증명하는</em> 족발·보쌈
-          </h1>
-          <p class="hero-lead">
-            화려한 미사여구 대신 예비 점주님이 가장 먼저 묻는 세 가지 — 예상 월 순수익, 원팩 조리 동선, 투명한 창업 개설 비용을 데이터 시뮬레이터로 투명하게 공개합니다.
-          </p>
-          <div class="hero-actions">
-            <a href="#simulator" class="btn-primary">내 매장 예상 수익 계산하기</a>
-            <a href="#ops" class="btn-ghost">5분 원팩 조리 구조 보기</a>
-          </div>
-        </div>
-
-        <aside class="pillars" aria-label="예비 가맹점주 3대 핵심 지표">
-          <div class="pillar-row">
-            <span class="p-q">1. 얼마나 버는가 (평균 순수익률)</span>
-            <span class="p-a">24.8%<span class="p-note">배달·포장 복합 매장 시뮬레이션 기준</span></span>
-          </div>
-          <div class="pillar-row">
-            <span class="p-q">2. 얼마나 쉬운가 (조리 숙련 시간)</span>
-            <span class="p-a">5 MIN<span class="p-note">CK 본사 삶음 원팩 납품 · 주방장 불필요</span></span>
-          </div>
-          <div class="pillar-row">
-            <span class="p-q">3. 초기 개설 비용 (15평 기준)</span>
-            <span class="p-a">₩4,850만<span class="p-note">가맹비·교육비·주방설비 투명 정찰제</span></span>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section id="simulator">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2 class="sec-title">평수 · 상권별 예상 순수익 &amp; 창업비용 시뮬레이터</h2>
-          <p class="sec-sub">희망 매장 유형과 평수, 월 예상 매출을 조절하면 식자재 원가·인건비·임대료를 제외한 예상 순수익과 투자 회수 기간을 즉시 산출합니다.</p>
-        </div>
-
-        <div class="sim-grid">
-          <div class="sim-controls">
-            <div class="ctrl-grp">
-              <div class="ctrl-top"><span class="ctrl-label">운영 형태 선택</span></div>
-              <div class="seg-row" id="modeBtns">
-                <button type="button" class="seg-btn active" data-mode="delivery">배달·포장 특화</button>
-                <button type="button" class="seg-btn" data-mode="hybrid">홀 + 배달 복합</button>
-                <button type="button" class="seg-btn" data-mode="hall">중대형 홀 중심</button>
-              </div>
-            </div>
-
-            <div class="ctrl-grp">
-              <div class="ctrl-top">
-                <span class="ctrl-label">예상 매장 평수</span>
-                <span class="ctrl-val" id="pyeongVal">15평</span>
-              </div>
-              <input type="range" id="pyeongRange" min="10" max="40" step="1" value="15" />
-            </div>
-
-            <div class="ctrl-grp">
-              <div class="ctrl-top">
-                <span class="ctrl-label">목표 월 매출 (부가세 제외)</span>
-                <span class="ctrl-val" id="salesVal">4,800만 원</span>
-              </div>
-              <input type="range" id="salesRange" min="2500" max="9000" step="100" value="4800" />
-            </div>
-
-            <div class="ctrl-grp">
-              <div class="ctrl-top">
-                <span class="ctrl-label">예상 월 임대료 + 관리비</span>
-                <span class="ctrl-val" id="rentVal">220만 원</span>
-              </div>
-              <input type="range" id="rentRange" min="100" max="600" step="10" value="220" />
-            </div>
-          </div>
-
-          <aside class="sim-result" aria-live="polite">
-            <div class="net-box">
-              <div class="net-label">예상 월 세전 순수익 (시뮬레이션 참고치)</div>
-              <div class="net-val" id="netProfit">₩1,248만 원</div>
-              <div class="net-rate tnum" id="netRate">예상 수익률 26.0% · 예상 개설비 회수 약 4.1개월</div>
-            </div>
-            <div class="bd-row"><span>식자재 · CK 원팩 물류 원가 (36%)</span><strong class="mono" id="bdCogs">₩1,728만</strong></div>
-            <div class="bd-row"><span>배달앱 수수료 · 결제 · 포장재</span><strong class="mono" id="bdFee">₩624만</strong></div>
-            <div class="bd-row"><span>인건비 (점주 직접 운영 기준)</span><strong class="mono" id="bdLabor">₩780만</strong></div>
-            <div class="bd-row"><span>임대료 · 공과금 · 기타</span><strong class="mono" id="bdRent">₩420만</strong></div>
-            <div class="bd-row" style="border-top:1px solid var(--line-strong); margin-top:6px; padding-top:14px;">
-              <strong>예상 초기 개설 비용 (임대보증금 제외)</strong>
-              <strong class="mono" style="color:var(--accent);" id="bdStartup">₩5,150만 원</strong>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section id="ops">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2 class="sec-title">초보 점주도 바로 돌리는 3단계 운영 구조</h2>
-          <p class="sec-sub">족발·보쌈 1호 브랜드를 시작으로 향후 추가 육류 브랜드까지 손쉽게 확장 가능한 멀티 브랜드 플랫폼 구조로 설계됩니다.</p>
-        </div>
-        <div class="ops-grid">
-          <article class="ops-card">
-            <div class="ops-num">SYSTEM 01</div>
-            <h3 class="ops-h">본사 CK 원팩 · 5분 컷팅</h3>
-            <p class="ops-p">새벽 4시간씩 족발을 직접 삶고 육수를 관리하는 중노동을 없앴습니다. 본사 중앙주방에서 1차 숙성·조리된 원팩을 공급해 초보자도 5분 내 균일한 맛을 출고합니다.</p>
-          </article>
-          <article class="ops-card">
-            <div class="ops-num">SYSTEM 02</div>
-            <h3 class="ops-h">소자본 업종변경 · 최소 인테리어</h3>
-            <p class="ops-p">기존 주방 설비와 홀 집기를 최대한 재활용하는 업종변경 표준 매뉴얼을 적용해 불필요한 인테리어 평당 마진을 덜어냈습니다.</p>
-          </article>
-          <article class="ops-card">
-            <div class="ops-num">SYSTEM 03</div>
-            <h3 class="ops-h">멀티 육류 브랜드 확장 아키텍처</h3>
-            <p class="ops-p">1호 족발·보쌈 브랜드 런칭 이후 2호·3호 육류 외식 브랜드가 추가되어도 동일한 CMS에서 브랜드별 랜딩과 수익 시뮬레이터를 즉시 복제·확장할 수 있습니다.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="inquiry">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2 class="sec-title">현재 시뮬레이션 조건으로 가맹 상담 요청</h2>
-          <p class="sec-sub">상담 신청 시 위에서 설정한 평수·매출 시뮬레이션 값이 함께 전달되어 맞춤형 상권 분석을 빠르게 받아보실 수 있습니다.</p>
-        </div>
-        <form id="inqForm" class="inq-bar">
-          <div><label>성함</label><input required placeholder="홍길동" /></div>
-          <div><label>연락처</label><input required placeholder="010-0000-0000" /></div>
-          <div><label>희망 창업 지역</label><input required placeholder="예: 서울 마포 / 부산 해운대" /></div>
-          <div><button type="submit" class="btn-primary" style="width:100%;">맞춤 상권·개설 상담 신청</button></div>
-        </form>
-        <div id="inqMsg" style="margin-top:12px; font-size:0.88rem; color:var(--ok); font-weight:600; min-height:22px;"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-      <div><strong>세모고(SEMOGO)</strong> · 프랜차이즈 가맹 홈페이지 제안 시안</div>
-      <div class="mono">CRAFTED BY WEBINSTUDIO · KOSA SW PROVIDER</div>
-    </div>
-  </footer>
-
-  <script>
-    const st = { mode: "delivery", pyeong: 15, sales: 4800, rent: 220 };
-    const MODE_CFG = {
-      delivery: { feeRate: 0.14, laborBase: 320, laborRate: 0.08, startupPerP: 140, baseStartup: 2750 },
-      hybrid:   { feeRate: 0.10, laborBase: 450, laborRate: 0.10, startupPerP: 175, baseStartup: 3100 },
-      hall:     { feeRate: 0.06, laborBase: 580, laborRate: 0.12, startupPerP: 210, baseStartup: 3400 }
-    };
-
-    function calc() {
-      const c = MODE_CFG[st.mode];
-      const cogs = Math.round(st.sales * 0.36);
-      const fee = Math.round(st.sales * c.feeRate);
-      const labor = Math.round(c.laborBase + st.sales * c.laborRate);
-      const rentMisc = st.rent + Math.round(st.sales * 0.04);
-      const net = Math.max(0, st.sales - cogs - fee - labor - rentMisc);
-      const rate = ((net / st.sales) * 100).toFixed(1);
-      const startup = c.baseStartup + st.pyeong * c.startupPerP;
-      const payback = net > 0 ? (startup / net).toFixed(1) : "-";
-
-      document.getElementById("pyeongVal").textContent = st.pyeong + "평";
-      document.getElementById("salesVal").textContent = st.sales.toLocaleString() + "만 원";
-      document.getElementById("rentVal").textContent = st.rent.toLocaleString() + "만 원";
-      document.getElementById("netProfit").textContent = "₩" + net.toLocaleString() + "만 원";
-      document.getElementById("netRate").textContent = `예상 수익률 ${rate}% · 예상 개설비 회수 약 ${payback}개월`;
-      document.getElementById("bdCogs").textContent = "₩" + cogs.toLocaleString() + "만";
-      document.getElementById("bdFee").textContent = "₩" + fee.toLocaleString() + "만";
-      document.getElementById("bdLabor").textContent = "₩" + labor.toLocaleString() + "만";
-      document.getElementById("bdRent").textContent = "₩" + rentMisc.toLocaleString() + "만";
-      document.getElementById("bdStartup").textContent = "₩" + startup.toLocaleString() + "만 원";
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<symbol id="brand" viewBox="0 0 52 50">
+<g fill="currentColor">
+<path d="M23 1C27 9 15 10 22 17C21 10 34 9 23 1M33 3C37 9 26 11 31 17C31 11 43 10 33 3M14 6Q16 9 13 12Q10 16 16 19Q14 16 17 13Q20 9 14 6"/>
+<path d="M2 29Q3 25 10 25Q14 19 22 19L23 17H29L30 19Q38 19 42 25Q49 25 50 29ZM3 32H49L49 35L45 36Q44 44 36 46Q26 49 16 46Q8 44 7 36L3 35Z"/>
+</g><path d="M13 36Q14 41 21 43" fill="none" stroke="#fdfbf7" stroke-width="2" stroke-linecap="round"/>
+</symbol>
+<symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+<symbol id="calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M8 6h8M8 11h.1m3.9 0h.1m3.9 0h.1M8 15h.1m3.9 0h.1m3.9 0v3M8 18h.1m3.9 0h.1"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="print" viewBox="0 0 24 24"><path d="M6 8V2h12v6M6 17H2V8h20v9h-4M6 14h12v8H6zM17 11h1"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m3 12 6 6L21 5"/></symbol>
+</defs></svg>
+<header class="header">
+<div class="wrap head">
+<a class="logo" href="#top" aria-label="세모고 홈"><svg aria-hidden="true"><use href="#brand"/></svg>세모고<small>SEMOGO</small></a>
+<nav class="nav" id="nav" aria-label="주 메뉴">
+<a href="#top">브랜드 소개</a><a href="#simulator">수익 시뮬레이터</a><a href="#ops">운영 시스템</a><a href="#startup">창업 안내</a>
+</nav>
+<a href="#inquiry" class="btn">가맹 상담 신청<svg class="icon"><use href="#ne"/></svg></a>
+<button class="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><svg class="icon" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
+</div>
+</header>
+<main id="top">
+<section class="hero" aria-label="브랜드 소개">
+<div class="wrap stage">
+<div class="copy">
+<div class="edition" lang="en">SEMOGO FRANCHISE</div>
+<h1><span>숫자로 증명하는</span><span><em>족발·보쌈</em> 창업.</span></h1>
+<p class="lead">주방장 없이 5분 만에 완성하는 족발·보쌈.<br>내 매장의 창업 비용과 예상 순수익을 직접 계산해 보세요.</p>
+<div class="actions">
+<a href="#simulator" class="btn primary"><svg class="icon"><use href="#calc"/></svg>내 매장 수익 계산하기</a>
+<a href="#ops" class="action"><svg viewBox="0 0 28 28" class="icon"><circle cx="14" cy="14" r="12.5"/><path d="m11.7 9.6 7 4.4-7 4.4z" fill="currentColor" stroke-width="1"/></svg>5분 조리 과정 보기</a>
+</div>
+</div>
+<figure class="art" aria-label="붉은 해와 산을 배경으로 김이 피어오르는 세모고 무쇠 가마솥">
+<canvas id="land" aria-hidden="true"></canvas>
+<svg id="scene" viewBox="0 0 800 620" aria-hidden="true">
+<defs>
+<linearGradient id="iron" x1="0" y1="0" x2=".85" y2=".44">
+<stop stop-color="#14110f"/><stop offset=".17" stop-color="#3b3731"/><stop offset=".26" stop-color="#292622"/><stop offset=".53" stop-color="#1e1b18"/><stop offset="1" stop-color="#131210"/>
+</linearGradient>
+<linearGradient id="rim" x2="0" y2="1">
+<stop stop-color="#191614"/><stop offset=".54" stop-color="#29231e"/><stop offset=".6" stop-color="#eee2c7"/><stop offset=".64" stop-color="#484037"/><stop offset="1" stop-color="#0d0c0a"/>
+</linearGradient>
+<linearGradient id="bronze"><stop stop-color="#715539"/><stop offset=".22" stop-color="#f7ecd5"/><stop offset=".62" stop-color="#a99372"/><stop offset="1" stop-color="#584935"/></linearGradient>
+<linearGradient id="sun" x1=".5" x2=".5" y2="1"><stop stop-color="#cf401c"/><stop offset="1" stop-color="#df5228"/></linearGradient>
+<path id="belly" d="M176 323C186 362 170 450 257 494C328 530 490 530 563 494C650 450 634 362 644 323Z"/>
+<path id="dome" d="M174 310C248 304 267 251 354 238Q410 230 466 238C553 251 572 304 646 310Q694 331 410 342Q126 331 174 310"/>
+<clipPath id="clipPot"><use href="#belly"/></clipPath>
+<clipPath id="clipLid"><use href="#dome"/></clipPath>
+<path id="cloud" d="M0 26h82c16 0 16-11 0-11H54c-16 0-14-11 1-11h87c15 0 14 11 0 11h-18c-15 0-16 11 0 11h88M21 33h121m10 0h25M86-4h90M111 1h18"/>
+<path id="bird" d="M0 0Q6-2 15 5Q21-3 37-4Q24-1 17 8L13 9Q9 4 0 0"/>
+<g id="leaf"><path d="M0 0C23-6 19-31 60-33C54-27 57-4 0 0Z" fill="#201f18"/><path d="M2-1Q27-8 53-28M22-9l16-16m-5 9 10-9m-18 14 16-3m-6-4 11-3" stroke="#eee1c1" fill="none" stroke-width="1"/></g>
+</defs>
+<g id="dusk">
+<circle cx="409" cy="286" r="229" fill="url(#sun)"/>
+<g stroke="#a86f17" stroke-width="1" fill="none">
+<circle cx="409" cy="286" r="243" stroke-opacity=".52" stroke-dasharray="350 58 264 304 320 47 126 58"/>
+<use href="#cloud" transform="translate(42 193) scale(1.08)" />
+<use href="#cloud" transform="translate(761 234) scale(-.91 .91)"/>
+<path d="M64 245h65m-11 5h37m447 27h78m7 0h32M499 35h44m8 0h11"/>
+</g>
+<g fill="#26211c"><use href="#bird" transform="translate(139 137) rotate(8) scale(.76)"/><use href="#bird" transform="translate(187 109) rotate(-12) scale(.55)"/><use href="#bird" transform="translate(192 154) rotate(11) scale(.37)"/></g>
+</g>
+<g transform="translate(673 108) rotate(4)" fill="#c03a1b">
+<path fill-rule="evenodd" d="M0 3L5 0L37 1L39 87L35 90L1 89ZM3 5L4 86L36 87L34 4Z"/>
+<path d="M6 6H33V85H6Z"/>
+<text x="19.4" y="28" fill="#fff2d5" font-size="21" font-family="Noto Serif KR,serif" font-weight="900" text-anchor="middle"><tspan>세</tspan><tspan x="19.4" dy="25">모</tspan><tspan x="19.4" dy="25">고</tspan></text>
+</g>
+<g id="inkShadow"></g>
+<g id="steam" fill="#fff6e4">
+<path d="M287 279C314 231 241 226 278 182C303 153 388 153 368 116C357 95 270 94 320 41C310 58 312 68 347 78C438 105 400 155 328 176C236 204 344 227 287 279Z"/>
+<path d="M364 260C382 207 299 210 369 174C474 122 396 116 425 65C438 42 489 37 454 -7C511 39 453 55 451 81C445 106 527 140 418 177C318 211 408 210 364 260Z"/>
+<path d="M511 262C544 224 434 214 486 172C518 147 596 144 538 96C628 150 513 169 495 193C480 214 558 217 511 262Z"/>
+<g stroke="#fff2d4" fill="none" stroke-linecap="round">
+<path stroke-width="2.4" d="M277 259C281 229 227 208 272 174C303 150 390 143 347 117M400 226C379 192 480 202 495 145M528 260C569 233 492 204 521 188"/>
+<path d="M266 243Q231 202 257 180M306 261C333 222 265 213 327 187C388 162 451 136 392 93M384 255C409 221 328 211 405 179M566 110C629 164 506 165 515 202"/>
+</g>
+</g>
+<g id="pot">
+<use href="#belly" fill="url(#iron)" stroke="#15110d" stroke-width="5"/>
+<g clip-path="url(#clipPot)">
+<g id="bodyHatch"></g>
+<path d="M161 330Q410 389 659 330L652 363Q410 415 174 361" fill="#0f0e0c"/>
+<path d="M182 367Q410 415 639 367M186 375Q410 422 632 375" stroke="#c3ac89" fill="none" stroke-width="1.3"/>
+<path d="M187 370Q410 420 630 370" stroke="#080705" fill="none" stroke-width="4"/>
+<path d="M190 373Q410 422 630 373" stroke="url(#bronze)" fill="none" stroke-width="1.6"/>
+<path d="M225 469Q410 546 595 469M242 482Q410 546 578 482" fill="none" stroke="#938064" stroke-width=".9"/>
+</g>
+<path d="M139 318C139 271 681 271 681 318L678 331C669 383 151 383 142 331Z" fill="#15120f" stroke="#15120f" stroke-width="3"/>
+<ellipse cx="410" cy="316" rx="270" ry="40" fill="url(#rim)" stroke="#16130f" stroke-width="4"/>
+<ellipse cx="410" cy="315" rx="264" ry="38" stroke="url(#bronze)" stroke-width="2" fill="none"/>
+<path d="M143 325C162 375 658 375 677 325M147 332C188 379 632 379 673 332" fill="none" stroke="url(#bronze)" stroke-width="1.5"/>
+<use href="#dome" fill="url(#iron)" stroke="#13110f" stroke-width="4"/>
+<g clip-path="url(#clipLid)" id="lidHatch"></g>
+<g fill="none" stroke="url(#bronze)" stroke-width="2">
+<path d="M175 310C155 349 665 349 645 310M176 316C184 353 636 353 644 316M211 302Q410 355 609 302"/>
+<path d="M237 292Q410 337 583 292M278 273Q410 304 542 273" stroke-width="1"/>
+<path d="M214 302C262 292 286 249 359 241"/>
+</g>
+<ellipse cx="410" cy="240" rx="70" ry="12" fill="#14110f"/>
+<ellipse cx="410" cy="237" rx="62" ry="10" fill="url(#iron)" stroke="url(#bronze)" stroke-width="1.4"/>
+<path d="M369 237Q390 229 373 207H447Q430 229 451 237Q410 248 369 237" fill="url(#iron)" stroke="#15120e" stroke-width="2"/>
+<path d="M379 209Q390 231 379 236M384 212Q392 230 385 237M389 210Q395 229 390 238M394 210Q400 233 396 238" stroke="#bcaa8d" fill="none"/>
+<path d="M361 197C355 177 465 177 459 197L456 208C451 222 369 222 364 208Z" fill="#171412" stroke="#100f0d" stroke-width="3"/>
+<ellipse cx="410" cy="195" rx="46" ry="11.5" fill="#38322b" stroke="url(#bronze)" stroke-width="2"/>
+<ellipse cx="410" cy="195" rx="37" ry="7" fill="#191614" stroke="#8b7b64"/>
+<path d="M366 202C375 215 446 215 454 202M371 208C388 217 429 217 447 210" fill="none" stroke="url(#bronze)"/>
+</g>
+<g id="spice"></g>
+</svg>
+</figure>
+</div>
+<div class="grain"></div>
+</section>
+<section class="facts" aria-label="예비 점주가 궁금한 세 가지">
+<div class="wrap facts-grid">
+<article class="fact">
+<svg viewBox="0 0 68 68" aria-hidden="true">
+<path d="M5 56h58M9 50V37h9v13zm18 0V30h9v20zm18 0V22h9v28z"/>
+<path stroke="var(--red)" stroke-width="2.4" d="m6 27 17-11 9 4L55 5m-12 0h12v11"/>
+</svg>
+<div><h3>평균 순수익률</h3><div class="red"><strong>24.8</strong><b class="percent">%</b></div><p>배달·포장 복합 매장 시뮬레이션 기준</p></div>
+</article>
+<article class="fact">
+<svg viewBox="0 0 68 68" aria-hidden="true">
+<path d="M6 34h56v5H6zM10 39q0 18 14 19h20q14-1 14-19M11 34Q14 23 30 23v-4h8v4Q54 23 57 34M19 57v4m30-4v4M16 44q1 7 6 8"/>
+<path stroke="var(--red)" stroke-width="2.2" d="M23 17c-6-7 6-7 1-13m10 10c-6-7 6-7 1-13m10 16c-6-7 6-7 1-13"/>
+</svg>
+<div><h3>원팩 조리 시간</h3><div><strong>5</strong><b>분</b></div><p>본사 CK 원팩 공급 · 주방장 불필요</p></div>
+</article>
+<article class="fact">
+<svg viewBox="0 0 68 68" aria-hidden="true">
+<path d="M10 32v27h48V32M5 59h58M17 39h14v20H17zM38 39h13v12H38zM12 15V8h44v7"/>
+<path stroke="var(--red)" d="M12 15h44l6 10a7 7 0 0 1-14 0 7 7 0 0 1-14 0 7 7 0 0 1-14 0 7 7 0 0 1-14 0zM23 15l-3 10m14-10v10m11-10 3 10"/>
+</svg>
+<div><h3>초기 개설 비용 <span class="base">(15평 기준)</span></h3><div><strong>4,850</strong><b>만 원</b></div><p>가맹비·교육비·주방 설비 정찰제</p></div>
+</article>
+</div>
+</section>
+<div class="ticker">
+<div class="wrap row">
+<span class="live">실시간 예상 손익</span>
+<div class="tape"><div id="tapeData"></div></div>
+<a href="#simulator" class="textlink">조건 변경<svg class="icon"><use href="#ne"/></svg></a>
+</div></div>
+<section id="simulator" class="block wrap">
+<div class="intro">
+<div><h2>내 매장 수익 시뮬레이터</h2>
+<p>평수와 상권을 선택하고 한 달에 얼마가 남는지 확인해 보세요.</p></div>
+<button class="textlink" id="reset"><svg class="icon" viewBox="0 0 24 24"><path d="M4 11a8.5 8.5 0 1 1 2 7M4 4v7h7"/></svg>기본값으로 초기화</button>
+</div>
+<div class="simulation">
+<div class="fields">
+<div role="group" aria-labelledby="modeLabel"><span id="modeLabel">운영 형태</span>
+<div class="seg" id="modeBtns">
+<button data-mode="delivery">배달·포장 특화</button>
+<button data-mode="hybrid">홀 + 배달 복합</button>
+<button data-mode="hall">중대형 홀 중심</button>
+</div></div>
+<div>
+<div class="row"><label for="pyeongRange">매장 평수</label>
+<div class="sizes"><button data-size="10">10평</button><button data-size="15">15평</button><button data-size="25">25평</button></div>
+<output id="pyeongVal" for="pyeongRange"></output></div>
+<input type="range" id="pyeongRange" min="10" max="40" step="1" value="15">
+<div class="row endpoints"><span>10평</span><span>40평</span></div>
+</div>
+<div role="group" aria-labelledby="areaLabel">
+<div class="row"><span id="areaLabel">희망 상권</span><small id="ticket"></small></div>
+<div class="seg" id="areaBtns">
+<button data-area="office">오피스</button><button data-area="home">주거</button><button data-area="app">배달특화</button>
+</div></div>
+<div>
+<div class="row"><div class="switch"><button data-input="orders" aria-controls="orders">일 평균 주문 수</button><button data-input="sales" aria-controls="sales">목표 월 매출</button></div>
+<output id="salesVal" for="ordersRange salesRange"></output></div>
+<div id="orders">
+<input type="range" aria-label="일 평균 주문 수" min="20" max="120" value="50" id="ordersRange">
+<div class="row endpoints"><span>20건</span><span id="fromOrders"></span><span>120건</span></div></div>
+<div id="sales" hidden>
+<input type="range" aria-label="목표 월 매출 (부가세 제외, 만 원)" min="2500" max="9000" step="100" value="4800" id="salesRange">
+<div class="row endpoints"><span>2,500만 원</span><span>부가세 제외</span><span>9,000만 원</span></div></div>
+</div>
+<div>
+<div class="row"><label for="shareRange">배달 비중</label><output for="shareRange" id="shareVal"></output></div>
+<input type="range" id="shareRange" min="0" max="100" step="1" value="90">
+<div class="row endpoints"><span>0%</span><span id="feeLabel"></span><span>100%</span></div>
+</div>
+<div>
+<div class="row"><label for="rentRange">월 임대료 + 관리비</label><output for="rentRange" id="rentVal"></output></div>
+<input type="range" id="rentRange" min="100" max="600" step="10" value="220">
+<div class="row endpoints"><span>100만 원</span><span>600만 원</span></div>
+</div>
+</div>
+<div class="report">
+<div class="row net"><div><h3>월 예상 순수익 <small>세전 기준</small></h3>
+<div class="red" aria-live="polite" aria-atomic="true"><strong id="netProfit"></strong>만 원</div></div>
+<div class="rate"><h3>예상 수익률</h3><strong id="netRate"></strong>%</div>
+</div>
+<div class="row return"><span>초기 개설 비용 <small>임대보증금 제외</small></span><strong id="bdStartup"></strong></div>
+<div class="row return"><span>예상 투자 회수 기간</span><strong id="payback"></strong></div>
+<div class="row chart-title"><h3>월 손익 흐름</h3><small>부가세 제외 · 단위 만 원</small></div>
+<div id="chart" role="img" aria-label="월 손익 폭포 차트"></div>
+<div class="tools">
+<button id="printBtn" class="textlink"><svg class="icon"><use href="#print"/></svg>견적서 인쇄 / PDF</button>
+<button id="csv" class="textlink"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg>CSV 저장</button>
+</div>
+<a class="btn primary" href="#inquiry" id="carry">이 조건으로 가맹 상담 요청<svg class="icon"><use href="#right"/></svg></a>
+</div>
+</div>
+<details id="formula">
+<summary>수익과 개설 비용은 어떻게 계산하나요?<svg class="icon"><use href="#plus"/></svg></summary>
+<div class="method">
+<div>
+<h3>현재 조건의 월 손익</h3>
+<dl id="breakdown"></dl>
+</div>
+<div>
+<h3>시뮬레이션 산출 기준</h3>
+<p>월매출은 하루 주문 수에 30일과 상권별 가정 객단가를 곱합니다. 오피스는 32,000원, 주거는 30,000원, 배달특화는 28,000원입니다. 목표 월 매출을 직접 입력하면 그 금액을 우선합니다.</p>
+<p>배달앱 수수료·결제·포장재는 매출의 5%에 배달 매출의 10%를 더합니다. 운영 형태를 바꾸면 배달 비중이 각각 90%, 50%, 10%로 설정됩니다. 비중은 직접 조정할 수 있습니다.</p>
+<p id="laborRule"></p><p id="capexRule"></p>
+<p>비용은 만 원 단위로 반올림합니다. 월 순수익은 0원 이상으로 표시하며, 적자는 차트에 별도로 표시합니다. 회수 기간은 초기 개설 비용을 월 순수익으로 나눈 값입니다.</p>
+</div>
+</div>
+</details>
+<p class="fine">상권별 객단가와 배달 비중에 따른 수수료는 시연용 가정입니다. 결과는 점주 직접 운영을 전제로 한 추정치이며 실제 수익을 보장하지 않습니다.</p>
+</section>
+<section id="ops" class="block">
+<div class="wrap">
+<div class="intro"><div><h2>주방장 없이, 5분 원팩 조리</h2>
+<p>새벽부터 4시간씩 족발을 삶고 육수를 관리하는 일은 본사 중앙주방에서 맡습니다.</p></div>
+<button id="play" class="textlink"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path id="playIcon" d="m10 8 6 4-6 4z"/></svg><span>조리 과정 재생</span></button>
+</div>
+<div class="process">
+<figure>
+<svg viewBox="0 0 520 385" id="kitchen" role="img" aria-label="중앙주방에서 삶은 족발 원팩을 매장에서 썰어 담는 과정">
+<circle r="164" cx="260" cy="195" fill="#bf3c1c"/>
+<circle r="177" cx="260" cy="195" fill="none" stroke="#b47b15" stroke-dasharray="230 42 90 16"/>
+<g stroke="#e5b76d" fill="none"><use href="#cloud" transform="translate(0 120) scale(.67)"/><use href="#cloud" transform="translate(503 214) scale(-.75 .75)"/></g>
+<g class="phase" transform="translate(14 0) scale(.60)">
+<use href="#inkShadow"/><use href="#steam"/><use href="#pot"/>
+</g>
+<defs>
+<g id="meat" stroke="#211a16" stroke-width="3" stroke-linejoin="round">
+<path d="M-44 5C-55-35 14-47 39-24C64 11 29 33-13 29Q-42 24-44 5" fill="#9b4529"/>
+<path d="M-42 0C-54-38 17-55 40-28C64 3 24 26-11 21Q-42 18-42 0" fill="#fbe3b6"/>
+<path d="M-26-5C-16-22 4-28 13-24Q28-19 29-7C16 3 15 7-5 10Q-32 8-26-5" fill="#b47250" stroke-width="1.5"/>
+<path d="M-15-14l-6 15m19-19L-11 6M7-17 0 4m16-18L12 1" stroke="#f6cba2" stroke-width="1.2"/>
+</g>
+</defs>
+<g class="phase" visibility="hidden">
+<path d="M104 162 329 97 465 218 213 305 75 194Z" stroke="#191611" stroke-width="5" fill="#a26a43"/>
+<path d="M75 181 342 92 466 205 211 291Z" stroke="#191611" stroke-width="4" fill="#eac48b"/>
+<path d="M110 179 335 105M200 266l230-76m-267 48 62-24m88 2 89-32" stroke="#82502e" fill="none"/>
+<g transform="translate(270 175) rotate(-19)">
+<use href="#meat" x="-95"/><use href="#meat" x="-65"/><use href="#meat" x="-35"/><use href="#meat" x="0"/><use href="#meat" x="35"/><use href="#meat" x="70"/>
+</g>
+<g id="knife" stroke="#191611" stroke-width="4"><path d="m303 150 9-70 83 57-16 63Z" fill="#fff2d7"/><path d="m316 94-72-48-12 10 81 54Z" fill="#201c18"/></g>
+</g>
+<g class="phase" visibility="hidden">
+<ellipse cx="260" cy="208" rx="188" ry="86" fill="#fdf2db" stroke="#171412" stroke-width="5"/>
+<ellipse cx="260" cy="196" rx="196" ry="85" fill="#fff9eb" stroke="#171412" stroke-width="4"/>
+<ellipse cx="260" cy="197" rx="171" ry="68" fill="none" stroke="#ad844f" stroke-width="2"/>
+<g transform="translate(142 166) scale(1.35)"><use href="#leaf" transform="rotate(-30)"/><use href="#leaf"/><use href="#leaf" x="32"/><use href="#leaf" x="66" transform="rotate(-9)"/><use href="#leaf" x="87"/></g>
+<g transform="translate(245 171) rotate(-7)"><use href="#meat" x="-72"/><use href="#meat" x="-35"/><use href="#meat"/><use href="#meat" x="35"/><use href="#meat" x="72"/></g>
+<g transform="translate(274 214) rotate(-4)"><use href="#meat" x="-89"/><use href="#meat" x="-56"/><use href="#meat" x="-23"/><use href="#meat" x="10"/><use href="#meat" x="43"/><use href="#meat" x="76"/></g>
+<path d="M211 187q55 23 110-10m-112 12q70-18 82-40m-59 56q37 0 65-34m-73-12q20 23 58 41" stroke="#505932" stroke-width="5" fill="none"/>
+</g>
+</svg>
+</figure>
+<div class="steps">
+<svg class="rail" width="4" height="100%" viewBox="0 0 4 300" preserveAspectRatio="none" aria-hidden="true"><path id="trace" d="M2 0V300" stroke="#e46741" stroke-width="4" pathLength="1"/></svg>
+<button data-step="0" aria-pressed="true"><span>01</span><span><b>본사 CK 숙성·조리</b>중앙주방에서 족발과 보쌈을 1차 숙성한 뒤 삶아 원팩으로 공급합니다.</span></button>
+<button data-step="1" aria-pressed="false"><span>02</span><span><b>매장에서 원팩 커팅</b>주문에 맞춰 준비한 원팩을 매뉴얼에 따라 일정한 두께로 썰어냅니다.</span></button>
+<button data-step="2" aria-pressed="false"><span>03</span><span><b>담음새와 포장</b>홀 주문은 접시에 정갈하게 담고, 배달·포장 주문은 곁들임과 함께 준비합니다. 초보 점주도 5분 안에 한 상을 완성합니다.</span></button>
+</div>
+</div>
+</div>
+</section>
+<section id="startup" class="block wrap">
+<div class="intro"><div><h2>창업 비용과 매장 운영</h2><p>운영 형태별 개설 비용을 비교해 보세요. 기존 매장도 업종을 전환할 수 있습니다.</p></div>
+<a class="textlink" href="#simulator">내 조건으로 계산하기<svg class="icon"><use href="#ne"/></svg></a></div>
+<table class="price"><caption>기본 개설 비용 <span>단위 만 원 · 임대보증금 제외</span></caption>
+<thead><tr><th scope="col">운영 형태</th><th scope="col">10평</th><th scope="col">15평</th><th scope="col">25평</th><th scope="col" id="customSize"></th></tr></thead>
+<tbody id="prices"></tbody></table>
+<details><summary>가맹비·교육비·주방 설비 비용은 어떻게 정해지나요?<svg class="icon"><use href="#plus"/></svg></summary>
+<p>세모고는 가맹비, 교육비, 주방 설비 등을 포함한 개설 비용을 정찰제로 안내합니다. 배달·포장 특화는 기본 2,750만 원에 평당 140만 원, 홀 + 배달 복합은 3,100만 원에 평당 175만 원, 중대형 홀 중심은 3,400만 원에 평당 210만 원을 더합니다.</p></details>
+<details><summary>기존 주방을 살려 소자본으로 업종을 바꿀 수 있나요?<svg class="icon"><use href="#plus"/></svg></summary>
+<p>기존 주방 설비와 홀 집기를 최대한 재활용하는 업종변경 표준 매뉴얼을 적용합니다. 불필요한 평당 인테리어 마진을 줄이고 새로 필요한 설비를 상담에서 확인합니다.</p></details>
+<details><summary>첫 브랜드 이후 다른 육류 브랜드로도 확장하나요?<svg class="icon"><use href="#plus"/></svg></summary>
+<p>족발·보쌈을 1호 브랜드로 시작합니다. 향후 2호·3호 육류 외식 브랜드가 추가되면 동일한 CMS에서 각 브랜드의 소개 페이지와 수익 시뮬레이터를 복제하고 확장할 수 있도록 설계한 제안입니다.</p></details>
+</section>
+<section id="inquiry" class="block">
+<div class="wrap inquire">
+<div><h2>1분 가맹 상담 신청</h2>
+<p>계산한 조건을 바탕으로 희망 지역에 맞는 상권 분석과 개설 상담을 요청하세요.</p>
+<div id="summary"></div>
+<a class="textlink" href="#simulator">시뮬레이션 조건 수정<svg class="icon"><use href="#ne"/></svg></a></div>
+<form id="inqForm" method="post" novalidate>
+<label>성함<input name="contactName" autocomplete="name" placeholder="홍길동" maxlength="30" required></label>
+<label>연락처<input name="phone" autocomplete="tel" type="tel" placeholder="010-0000-0000" maxlength="18" required></label>
+<label>희망 창업 지역<input name="region" placeholder="예) 서울 마포 / 부산 해운대" maxlength="60" required></label>
+<p id="inqMsg" role="status">제안 시안입니다. 입력 내용은 외부로 전송되거나 저장되지 않습니다.</p>
+<button type="submit" class="btn primary">맞춤 상권·개설 상담 신청<svg class="icon"><use href="#right"/></svg></button>
+</form>
+</div>
+</section>
+</main>
+<footer class="wrap row"><div><strong>세모고(SEMOGO) · 육류 외식 가맹본부</strong><p>족발·보쌈 프랜차이즈 가맹 홈페이지 제안 시안 · 수익 시뮬레이터 실동작 데모</p><p>제작 웹인스튜디오 · CRAFTED BY WEBINSTUDIO · KOSA SW PROVIDER</p></div><a class="top" href="#top" aria-label="맨 위로"><svg class="icon"><use href="#right"/></svg></a></footer>
+<dialog id="receipt" aria-labelledby="receiptTitle">
+<button class="close" aria-label="닫기"><svg class="icon"><use href="#plus"/></svg></button>
+<svg class="icon confirm"><use href="#check"/></svg>
+<h2 id="receiptTitle">상담 신청 확인서</h2>
+<p>가맹 상담 신청이 데모에서 접수되었습니다. 실제 본사로 전송되지 않습니다.</p>
+<dl id="received"></dl>
+<button class="textlink" id="printReceipt"><svg class="icon"><use href="#print"/></svg>확인서 인쇄 / PDF</button>
+<button class="btn done">확인</button>
+</dialog>
+<div id="notice" role="status"></div>
+<section id="sheet" aria-label="인쇄용 문서"></section>
+<script>
+"use strict";
+// Layered ink illustration. The fixed seed keeps the engraved marks in register.
+const $=id=>document.getElementById(id), all=sel=>[...document.querySelectorAll(sel)];
+function landscape(){
+  let seed=8935;
+  const rand=()=> (seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296;
+  const paper=document.createElement('canvas');
+  paper.width=paper.height=200;
+  const pg=paper.getContext('2d'),dust=pg.createImageData(200,200);
+  for(let i=0;i<dust.data.length;i+=4){
+    dust.data[i]=63;dust.data[i+1]=43;dust.data[i+2]=21;dust.data[i+3]=rand()**4*30;
+  }
+  pg.putImageData(dust,0,0);
+  document.querySelector('.grain').style.backgroundImage='url('+paper.toDataURL()+')';
+  const land=$('land'),ctx=land.getContext('2d');
+  land.width=2000;land.height=1240;ctx.scale(2,2);
+  function pine(x,y,h){
+    ctx.save();ctx.translate(x,y);
+    ctx.rotate((rand()-.5)*.48);ctx.scale(h/40,h/40);
+    ctx.fillStyle='#453f33';ctx.fillRect(-.7,-36,1.4,38);
+    for(let a=0;a<29;a++){
+      let t=rand(),w=(1-t)*13,dx=(rand()-.5)*w*1.8,dy=-10-t*29;
+      ctx.beginPath();ctx.moveTo(0,dy+5);ctx.lineTo(dx,dy);
+      ctx.lineTo(dx-4,dy);ctx.lineTo(dx,dy-2-rand()*4);ctx.lineTo(dx+4,dy);ctx.fill();
     }
+    ctx.restore();
+  }
+  function ridge(points,color,base,trees){
+    let heights=[],j=1,n=0;
+    for(let x=0;x<=1000;x++){
+      if(x>points[j][0])j++;
+      const [x1,y1]=points[j-1],[x2,y2]=points[j];
+      n=n*.94+(rand()-.5)*4.5;
+      heights.push(y1+(y2-y1)*(x-x1)/(x2-x1)+n+Math.sin(x/6)*2);
+    }
+    const ink=ctx.createLinearGradient(0,Math.min(...heights),0,base);
+    ink.addColorStop(0,color);ink.addColorStop(1,'#fbf5e900');
+    ctx.fillStyle=ink;ctx.beginPath();ctx.moveTo(0,620);
+    heights.forEach((h,x)=>ctx.lineTo(x,h));ctx.lineTo(1000,620);ctx.fill();
+    for(let x=0;x<1000;x++){
+      let y=heights[x];
+      ctx.globalAlpha=.05+rand()*.088;ctx.strokeStyle=color;
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-5-rand()*25,y+rand()*64);ctx.stroke();
+      ctx.globalAlpha=trees;
+      if(trees && rand()>.74)pine(x,y+3,rand()**3*32+4);
+    }
+    ctx.globalAlpha=1;
+  }
+  ridge([[0,406],[78,380],[145,408],[212,348],[235,355],[317,288],[514,455],[701,337],[781,369],[930,285],[965,300],[1000,261]],'#ac9981',454,0);
+  ridge([[0,459],[85,410],[157,433],[242,377],[262,391],[363,339],[659,461],[787,354],[843,371],[884,337],[943,348],[1000,322]],'#9b8d77',473,0);
+  ridge([[0,492],[127,473],[203,422],[225,427],[325,363],[622,550],[809,426],[852,418],[927,375],[959,393],[1000,382]],'#837867',505,.22);
+  ridge([[0,519],[197,488],[283,439],[421,519],[680,536],[846,461],[914,455],[1000,416]],'#685f51',523,.45);
+  const ground=$('inkShadow'),pot=$('bodyHatch'),lid=$('lidHatch');
+  const path=(d,fill,attr='')=>'<path fill="'+fill+'" d="'+d+'" '+attr+'/>';
+  const line=(d,c,w,o=1)=>path(d,'none','stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'"');
+  const gold='#f5e3bb',ink='#171410';
+  let s='',h='',l='';
+  for(let i=0;i<360;i++){
+    const y=rand()*94+456,x=410+(rand()-.5)*700,w=rand()*132+7;
+    s+=line('M'+x+' '+y+'l'+(x<410?w:-w)+' '+(rand()*4-2),ink,rand()*1.65,.38*rand());
+  }
+  for(let i=0;i<124;i++){
+    let y=rand()*62-31, r=(1-y*y/961)*(122+rand()*128);
+    s+=path('M'+(410-r)+' '+(y+501)+'l'+r+' -4 '+r+' 5 -'+r+' 3Z',ink,'opacity=".62"');
+  }
+  for(let i=0;i<750;i++){
+    let t=rand()*2-1,x=410+246*t;
+    let a=.08+.75*Math.exp(-((t+.73)**2)*24)+.22*Math.pow(t,8);
+    let yy=353+rand()*150;
+    h+=line('M'+x+' '+yy+'q'+(-t*7)+' 44 '+(-t*52)+' 79',rand()>.19?gold:'#020201',rand()*1.6,rand()*a*.53);
+    l+=line('M'+(410+t*38)+' 230Q'+(410+t*110)+' 290 '+(410+t*260)+' 327',gold,rand()*1.9,rand()*a*.46);
+  }
+  for(let i=0;i<125;i++){
+    let y=300+rand()*198;
+    h+=line('M164 '+y+'q246 '+(35+(y-300)*.43)+' 492 0',gold,.6,rand()*.27);
+    let b=230+rand()*83;
+    l+=line('M165 '+b+'q245 '+(rand()*6+41)+' 490 0',gold,.65,rand()*.25);
+  }
+  for(let i=0;i<1650;i++){
+    const x=170+rand()*470,y=208+rand()*300;
+    const a=line('M'+x+' '+y+'l'+(rand()*2+.5)+' -.5',gold,rand()*1.4,rand()*.55);
+    if(y<352)l+=a;else h+=a;
+  }
+  // Combine strokes with similar widths and tones into a single path per ink.
+  function engrave(source){
+    const strokes=new Map();
+    for(const [,d,color,width,alpha] of source.matchAll(/d="(M[^"]+)" stroke="([^"]+)" stroke-width="([^"]+)" opacity="([^"]+)"/g)){
+      const a=Math.round(alpha*24)/24;
+      if(!a)continue;
+      const key=[color,Math.max(.25,Math.round(width*4)/4),a].join('|');
+      strokes.set(key,(strokes.get(key)||'')+d);
+    }
+    return Array.from(strokes,([key,d])=>line(d,...key.split('|'))).join('');
+  }
+  ground.innerHTML=s;pot.innerHTML=engrave(h);lid.innerHTML=engrave(l);
+  const group=(x,y,r,k,content)=>'<g transform="translate('+x+' '+y+') rotate('+r+') scale('+k+')">'+content+'</g>';
+  function anise(x,y,k,r){
+    let flower='';
+    for(let i=0;i<8;i++)flower+=group(0,0,i*45,.8+rand()*.3,
+      path('M0 0Q-12-10 -1-30Q13-10 0 0Z','#97512a','stroke="#2b1b0f" stroke-width="1.5"')+
+      path('M0-3Q-6-12 -1-25Q6-12 0-3','#2b1a12')+
+      line('M-4-5Q-8-14-2-25M-1-9q-3-4 0-8',gold,1.1));
+    return group(x,y,r,k,flower);
+  }
+  function bark(x,y,r,k){
+    let v=path('M0-11L98-10Q109-2 99 11L0 12Z','#9a4c25','stroke="#25160c" stroke-width="2"');
+    for(let i=0;i<60;i++){
+      const a=rand()*80;
+      v+=line('M'+a+' '+(rand()*21-10)+'l'+rand()*(99-a)+' -1',rand()>.2?ink:gold,rand()*1.2,.75);
+    }
+    v+='<ellipse rx="8" ry="12" fill="#321b11" stroke="#241611" stroke-width="2"/>'+line('M7-5C-3-22-11-1-2 9C4 14 10-3 1-5Q-5-6 0 5','#e2aa68',2);
+    return group(x,y,r,k,v);
+  }
+  let spices='';
+  for(let i=0;i<38;i++){
+    let x=rand()>.47?553+rand()*158:110+rand()*136,y=489+rand()*63;
+    spices+=group(x,y,rand()*360,.4+rand()*.64,'<circle r="5" fill="#2a1c11"/>'+line('M-3 0q2-5 5-2M-2 2h2','#d3ac7c',1));
+  }
+  for(let j=0;j<2;j++){
+    let branch=line('M0 0Q59-13 134-81',ink,2);
+    for(let i=0;i<7;i++){
+      let t=i/7;
+      branch+=group(111*t,-t*(24+36*t),i%2?-35:24,1.1-t*.3,'<use href="#leaf"/>');
+    }
+    spices+=group(j?588:235,488,j?-6:7,j?'1.04':'-.83 .83',branch);
+  }
+  spices+=bark(535,497,-19,1.2)+bark(557,509,-14,1.18)+bark(524,481,-9,1.1);
+  spices+=group(150,467,5,1.02,
+    path('M0 14Q4 4 28 5C67 2 82 50 163 28Q122 58 57 39Q-4 32 0 14','#be3216','stroke="#3c160e" stroke-width="2"')+
+    path('M4 22Q74 50 121 40Q54 56 4 22M0 17Q-7 7-24 3L-23 0Q-6-1 6 8L23 7L10 13L16 21L6 18L6 26Z','#24170e')+
+    line('M19 10Q33 8 62 24M63 25l7 3M9 24Q62 47 106 41',gold,1.8));
+  spices+=anise(277,511,1.15,12)+anise(223,534,.76,65)+anise(621,522,.95,32)+anise(496,528,.62,77);
+  $('spice').innerHTML=spices;
+}
+landscape();
 
-    document.querySelectorAll("#modeBtns .seg-btn").forEach(b => b.addEventListener("click", () => {
-      document.querySelectorAll("#modeBtns .seg-btn").forEach(x => x.classList.remove("active"));
-      b.classList.add("active");
-      st.mode = b.dataset.mode;
-      calc();
-    }));
-    document.getElementById("pyeongRange").addEventListener("input", e => { st.pyeong = Number(e.target.value); calc(); });
-    document.getElementById("salesRange").addEventListener("input", e => { st.sales = Number(e.target.value); calc(); });
-    document.getElementById("rentRange").addEventListener("input", e => { st.rent = Number(e.target.value); calc(); });
-    document.getElementById("inqForm").addEventListener("submit", e => {
-      e.preventDefault();
-      document.getElementById("inqMsg").textContent = `상담 신청이 시뮬레이션 조건(${st.pyeong}평 · 목표매출 ${st.sales.toLocaleString()}만 원)과 함께 정상 접수되었습니다. 실제 구축 시 본사 카카오톡·문자 알림과 자동 연동됩니다.`;
-    });
-    calc();
-  </script>
+const defaults={mode:'delivery',area:'office',pyeong:15,share:90,orders:50,rent:220,sales:4800,input:'orders'};
+const modes={
+  delivery:{name:'배달·포장 특화',feeRate:.14,laborBase:320,laborRate:.08,startupPerP:140,baseStartup:2750,share:90},
+  hybrid:{name:'홀 + 배달 복합',feeRate:.10,laborBase:450,laborRate:.10,startupPerP:175,baseStartup:3100,share:50},
+  hall:{name:'중대형 홀 중심',feeRate:.06,laborBase:580,laborRate:.12,startupPerP:210,baseStartup:3400,share:10}
+};
+const areas={office:['오피스',32000],home:['주거',30000],app:['배달특화',28000]};
+const st={...defaults};
+let motion=false,toastTimer,reportData,ledger,settings;
+const nf=new Intl.NumberFormat('ko-KR');
+const fmt=n=>nf.format(n), won=n=>fmt(n)+'만 원';
+const set=(id,v)=>$(id).textContent=v;
+const startup=(mode,p)=>mode.baseStartup+mode.startupPerP*p;
+function toast(message){
+  clearTimeout(toastTimer);set('notice',message);
+  $('notice').classList.add('show');
+  toastTimer=setTimeout(()=>$('notice').classList.remove('show'),2900);
+}
+function calc(s){
+  const c=modes[s.mode], [area,avg]=areas[s.area];
+  const sales=s.input==='sales'?s.sales:Math.round(avg*s.orders*30/10000);
+  const feeRate=s.share===c.share?c.feeRate:(50+s.share)/1000;
+  const cogs=Math.round(sales*.36),fee=Math.round(sales*feeRate);
+  const labor=Math.round(c.laborBase+sales*c.laborRate),rentMisc=s.rent+Math.round(sales*.04);
+  const balance=sales-cogs-fee-labor-rentMisc,net=Math.max(0,balance);
+  const rate=(net/sales*100).toFixed(1),capex=startup(c,s.pyeong);
+  const payback=net>0?'약 '+(capex/net).toFixed(1)+'개월':'회수 불가';
+  return {c,area,avg,sales,feeRate,cogs,fee,labor,rentMisc,net,rate,capex,payback,balance};
+}
+const labels=['월매출','원가','수수료 등','인건비','임대·기타','순수익'];
+$('chart').innerHTML=labels.map(label=>'<div class="column"><div class="bar"><b></b></div><span>'+label+'</span></div>').join('');
+const bars=all('.bar');
+function waterfall(d){
+  const values=[d.sales,-d.cogs,-d.fee,-d.labor,-d.rentMisc,d.balance];
+  const min=Math.min(0,d.balance),scale=100/(d.sales-min);
+  let v=0;
+  const names=[...labels];
+  if(min<0)names[5]='적자';
+  bars.forEach((el,i)=>{
+    const a=i===5?0:v;
+    v=a+values[i];
+    const bottom=(Math.min(a,v)-min)*scale+'%',height=Math.abs(values[i])*scale+'%';
+    el.nextElementSibling.textContent=names[i];
+    el.firstElementChild.textContent=fmt(values[i]);
+    if(motion)gsap.to(el,{bottom,height,duration:.46,ease:'power3.out',overwrite:'auto'});
+    else Object.assign(el.style,{bottom,height});
+  });
+  $('chart').setAttribute('aria-label',names.map((l,i)=>l+' '+won(values[i])).join(', '));
+}
+function fillList(el,rows){
+  const parts=rows.map(([k,v])=>{
+    const pair=document.createElement('div');
+    for(const [tag,content] of [['dt',k],['dd',v]]){
+      const n=document.createElement(tag);n.textContent=content;pair.append(n);
+    }
+    return pair;
+  });
+  el.replaceChildren(...parts);
+}
+function render(){
+  const d=reportData=calc(st);
+  const {c,area,avg,sales,feeRate,cogs,fee,labor,rentMisc,net,rate,capex,payback,balance}=d;
+  for(const key of ['mode','area','input','size']){
+    all('[data-'+key+']').forEach(b=>b.setAttribute('aria-pressed',String(key==='size'?st.pyeong:st[key])===b.dataset[key]));
+  }
+  for(const k of ['pyeong','orders','sales','share','rent']){
+    let el=$(k+'Range');el.value=st[k];
+    el.style.setProperty('--v',100*(st[k]-el.min)/(el.max-el.min)+'%');
+  }
+  const manual=st.input==='sales';
+  $('orders').hidden=manual;$('sales').hidden=!manual;
+  set('pyeongVal',st.pyeong+'평');set('salesVal',manual?won(sales):st.orders+'건');
+  set('ticket',manual?'매출 직접 입력 중':'객단가 '+fmt(avg)+'원');
+  set('fromOrders','월매출 '+won(sales));
+  set('shareVal',st.share+'%');set('rentVal',won(st.rent));
+  const pct=(feeRate*100).toFixed(1)+'%';
+  set('feeLabel','수수료·포장 등 '+pct);
+  set('netProfit',fmt(net));set('netRate',rate);
+  set('bdStartup',won(capex));set('payback',payback);
+  waterfall(d);
+  $('tapeData').innerHTML=[['희망 매장',area+' '+st.pyeong+'평'],['월매출',won(sales)],['세전 순수익',won(net)],['수익률',rate+'%']].map(([k,v])=>'<span>'+k+'<b>'+v+'</b></span>').join('');
+  set('laborRule','점주 직접 운영 기준으로 인건비는 '+c.name+'의 기본 '+won(c.laborBase)+'에 매출의 '+Math.round(c.laborRate*100)+'%를 더합니다. 공과금과 잡비는 매출의 4%입니다.');
+  set('capexRule','초기 개설 비용은 기본 '+won(c.baseStartup)+'에 평당 '+won(c.startupPerP)+'을 더합니다. 임대보증금은 제외합니다.');
+  settings=[['운영 형태',c.name],['상권 · 평수',area+' · '+st.pyeong+'평'],['매출 산정',manual?'목표 월 매출 직접 입력':st.orders+'건 × '+fmt(avg)+'원 × 30일'],['배달 비중',st.share+'%'],['월 임대료 + 관리비',won(st.rent)]];
+  ledger=[['월매출 (부가세 제외)',won(sales)],['식자재 · CK 원팩 물류 원가 (36%)',won(cogs)],['배달앱 수수료 · 결제 · 포장재 ('+pct+')',won(fee)],['인건비 (점주 직접 운영)',won(labor)],['임대료 · 공과금 · 기타',won(rentMisc)],['월 예상 세전 순수익',won(net)],['예상 수익률',rate+'%'],['예상 초기 개설 비용 (보증금 제외)',won(capex)],['예상 투자 회수 기간',payback]];
+  if(balance<0)ledger.splice(5,0,['예상 월 적자',won(-balance)]);
+  fillList($('breakdown'),ledger);
+  $('summary').innerHTML=c.name+' · '+area+' · '+st.pyeong+'평<br>'+ (manual?'목표 월매출 직접 입력':'하루 '+st.orders+'건')+' · 배달 '+st.share+'% · 임대료 '+won(st.rent)+'<br>월매출 '+won(sales)+' · 개설 비용 '+won(capex)+'<strong>월 예상 순수익 '+won(net)+' ('+rate+'%)</strong>';
+  const sizes=[10,15,25],other=!sizes.includes(st.pyeong);
+  $('customSize').hidden=!other;set('customSize',st.pyeong+'평');
+  if(other)sizes.push(st.pyeong);
+  $('prices').innerHTML=Object.values(modes).map(m=>'<tr><th scope="row">'+m.name+'</th>'+sizes.map(p=>'<td class="'+(c===m&&p===st.pyeong?'selected':'')+'">'+fmt(startup(m,p))+'</td>').join('')+'</tr>').join('');
+  makeSheet();
+}
+function update(key,value){
+  if(key==='mode')st.share=modes[value].share;
+  if(key==='input'&&value!==st.input){
+    if(value==='sales')st.sales=Math.min(9000,Math.max(2500,Math.round(reportData.sales/100)*100));
+    else st.orders=Math.min(120,Math.max(20,Math.round(st.sales*10000/(30*areas[st.area][1]))));
+  }
+  st[key]=value;render();
+}
+for(const k of ['mode','area','size','input']){
+  all('[data-'+k+']').forEach(b=>b.addEventListener('click',()=>{
+    if(b.getAttribute('aria-pressed')==='true')return;
+    if(k==='size')update('pyeong',+b.dataset.size);
+    else update(k,b.dataset[k]);
+    if(motion)gsap.fromTo(b,{scale:.94},{scale:1,duration:.4,ease:'back.out(2)',overwrite:true});
+  }));
+}
+for(const key of ['pyeong','orders','sales','share','rent']){
+  $(key+'Range').oninput=e=>update(key,+e.target.value);
+}
+$('reset').onclick=()=>{Object.assign(st,defaults);render();toast('기본 시뮬레이션 조건으로 돌아왔습니다.')};
+$('carry').onclick=()=>{
+  toast('현재 조건을 상담 신청서에 담았습니다.');
+  if(motion)gsap.fromTo('#summary',{backgroundColor:'#f1d7be'},{backgroundColor:'transparent',duration:1.3,delay:.5});
+};
+function makeSheet(person){
+  const title=person?'가맹 상담 신청 확인서':'예상 창업 비용 및 월 손익 견적서';
+  $('sheet').innerHTML='<b>세모고 SEMOGO　 /　'+new Date().toLocaleDateString('ko-KR')+'</b><h2>'+title+'</h2><dl></dl><h3>월 손익 및 투자 회수</h3><dl></dl><p>상권별 객단가 및 수수료는 데모용 가정입니다. 이 문서는 가맹 제안 시안으로 실제 계약 금액이나 수익을 보장하지 않습니다. 본사에 전송되지 않습니다.</p>';
+  const lists=all('#sheet dl');fillList(lists[0],[...(person||[]),...settings]);fillList(lists[1],ledger);
+}
+$('printBtn').onclick=()=>{makeSheet();window.print()};
+$('csv').onclick=()=>{
+  let data=[['세모고 가맹 시뮬레이션','참고용 추정치'],...settings,...ledger].map(row=>row.map(x=>'"'+x.replaceAll('"','""')+'"').join(',')).join('\r\n');
+  const link=document.createElement('a');
+  link.download='세모고_예상손익_'+st.pyeong+'평.csv';
+  link.href=URL.createObjectURL(new Blob(['\uFEFF',data],{type:'text/csv;charset=utf-8'}));
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+  toast('CSV 파일 다운로드를 시작했습니다.');
+};
+const form=$('inqForm'),receipt=$('receipt');
+const closeReceipt=()=>receipt.close();
+receipt.querySelector('.close').onclick=receipt.querySelector('.done').onclick=closeReceipt;
+receipt.onclose=()=>{makeSheet();$('received').replaceChildren()};
+$('printReceipt').onclick=()=>window.print();
+form.onsubmit=e=>{
+  e.preventDefault();
+  const [name,phone,region]=[...form.querySelectorAll('input')];
+  const fail=(input,msg)=>{input.focus();toast(msg)};
+  if(!name.value.trim())return fail(name,'성함을 입력해 주세요.');
+  if(!/^[0-9 -]+$/.test(phone.value)||!/^0\d{8,10}$/.test(phone.value.replace(/[- ]/g,'')))return fail(phone,'지역번호를 포함한 연락처를 확인해 주세요.');
+  if(!region.value.trim())return fail(region,'희망 창업 지역을 입력해 주세요.');
+  const person=[['신청인',name.value.trim()],['연락처',phone.value.trim()],['희망 창업 지역',region.value.trim()]];
+  fillList($('received'),[...person,...settings,ledger[0],...ledger.slice(-4)]);
+  makeSheet(person);$('notice').classList.remove('show');
+  receipt.showModal();receipt.scrollTop=0;
+  if(motion)gsap.fromTo('.confirm',{scale:.6},{scale:1,duration:.48,ease:'back.out(2)'});
+  set('inqMsg','데모 접수가 완료되었습니다. 실제 구축 시 본사 카카오톡·문자 알림과 자동 연동됩니다.');
+};
+form.oninput=()=>{ $('notice').classList.remove('show');set('inqMsg','제안 시안입니다. 입력 내용은 외부로 전송되거나 저장되지 않습니다.') };
+render();
+
+const menu=document.querySelector('.menu');
+function menuState(open){
+  $('nav').classList.toggle('open',open);
+  menu.setAttribute('aria-expanded',open);
+  menu.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');
+  menu.querySelector('path').setAttribute('d',open?'M4 4L20 20M20 4L4 20':'M2 8h20M2 16h20');
+}
+menu.onclick=()=>menuState(!$('nav').classList.contains('open'));
+document.addEventListener('click',e=>{if(!menu.contains(e.target))menuState(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){menuState(false);menu.focus()}});
+const phases=all('.phase'),stepBtns=all('[data-step]'),play=$('play');
+let current=0,playTimer=0,scrollStep=-1;
+function phase(index){
+  if(current===index)return;
+  current=index;
+  phases.forEach((el,i)=>{
+    el.setAttribute('visibility',i===index?'visible':'hidden');
+    stepBtns[i].setAttribute('aria-pressed',i===index);
+  });
+  if(motion){
+    gsap.fromTo('#kitchen',{scale:.93,rotation:-2},{scale:1,rotation:0,duration:.62,ease:'power3.out',overwrite:true});
+    if(index===1)gsap.fromTo('#knife',{y:-18},{y:0,repeat:5,yoyo:true,duration:.28,ease:'sine.inOut',overwrite:true});
+  }
+}
+function stop(){
+  clearInterval(playTimer);playTimer=0;
+  play.querySelector('span').textContent='조리 과정 재생';
+  $('playIcon').setAttribute('d','m10 8 6 4-6 4z');
+}
+function run(){
+  if(playTimer)return stop();
+  phase(0);
+  play.querySelector('span').textContent='재생 정지';
+  $('playIcon').setAttribute('d','M10 8v8m4-8v8');
+  playTimer=setInterval(()=>{if(current===2)stop();else phase(current+1)},2400);
+}
+play.onclick=run;
+document.querySelector('.action').onclick=()=>{stop();run()};
+stepBtns.forEach((el,i)=>el.onclick=()=>{stop();phase(i)});
+
+function choreography(){
+  if(!(window.gsap&&window.ScrollTrigger))return;
+  gsap.registerPlugin(ScrollTrigger);
+  const mm=gsap.matchMedia();
+  mm.add('(prefers-reduced-motion: no-preference)',()=>{
+    motion=true;
+    gsap.timeline({defaults:{ease:'power4.out'}})
+      .from('h1 span',{clipPath:'inset(0 0 100% 0)',y:42,rotation:1.3,duration:1.04,stagger:.14,immediateRender:false})
+      .from('#dusk',{scale:.79,transformOrigin:'50% 60%',duration:1.3,immediateRender:false},0)
+      .from('#pot',{y:26,duration:1.3,immediateRender:false},0)
+      .from('.edition',{x:-24,duration:.8,immediateRender:false},.1)
+      .from('.fact strong',{y:10,duration:.6,stagger:.1,immediateRender:false},.35);
+    const waves=gsap.timeline({repeat:-1,yoyo:true,defaults:{ease:'sine.inOut'}})
+      .to('#steam',{skewX:-4,scaleY:1.06,x:4,duration:3.4},0)
+      .to('#steam>path:nth-child(2)',{x:-9,scaleX:.92,transformOrigin:'center bottom',duration:3.4},0)
+      .to('#steam>path:nth-child(3)',{x:7,rotation:-4,transformOrigin:'center bottom',duration:3.4},0);
+    ScrollTrigger.create({trigger:'.hero',start:'top bottom',end:'bottom top',onToggle:self=>self.isActive?waves.play():waves.pause()});
+    gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.6}})
+      .to('#land',{y:44,ease:'none'},0).to('#dusk',{y:68,ease:'none'},0)
+      .to('#spice',{y:-14,ease:'none'},0);
+    gsap.timeline({scrollTrigger:{trigger:'.steps',start:'top 72%',end:'bottom 66%',scrub:.35,
+      onUpdate:self=>{
+        const i=Math.min(2,Math.floor(self.progress*3));
+        if(i!==scrollStep){scrollStep=i;if(!playTimer)phase(i)}
+      }}})
+      .fromTo('#trace',{strokeDasharray:'1 1',strokeDashoffset:1},{strokeDashoffset:0,ease:'none',immediateRender:false},0)
+      .to('#kitchen>circle:nth-child(2)',{rotation:135,svgOrigin:'260 195',ease:'none'},0);
+    const refresh=()=>ScrollTrigger.refresh();
+    for(const detail of all('details'))detail.addEventListener('toggle',refresh);
+    document.fonts.ready.then(()=>ScrollTrigger.refresh());
+    return ()=>{motion=false;for(const detail of all('details'))detail.removeEventListener('toggle',refresh)};
+  });
+  mm.add('(min-width: 941px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)',()=>{
+    const box=document.querySelector('.art');
+    const tiltX=gsap.quickTo('#scene','rotationX',{duration:.85,ease:'power3.out'});
+    const tiltY=gsap.quickTo('#scene','rotationY',{duration:.85,ease:'power3.out'});
+    const steam=gsap.quickTo('#steam','rotation',{duration:1.2,ease:'power3.out'});
+    const near=gsap.quickTo('#spice','x',{duration:.8,ease:'power2.out'});
+    const far=gsap.quickTo('#dusk','x',{duration:1,ease:'power2.out'});
+    function position(x,y){tiltX(-y*4);tiltY(x*6);near(x*13);far(-x*10);steam(x*7)}
+    box.onpointermove=e=>{let r=box.getBoundingClientRect();position(2*(e.clientX-r.left)/r.width-1,2*(e.clientY-r.top)/r.height-1)};
+    box.onpointerleave=()=>position(0,0);
+    return ()=>{box.onpointermove=box.onpointerleave=null};
+  });
+}
+document.addEventListener('DOMContentLoaded',choreography);
+</script>
 </body>
 </html>
