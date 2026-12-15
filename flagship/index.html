@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<title>2027 플래그십 인터랙티브 포트폴리오 20선 | 웹인스튜디오</title>
+<meta name="description" content="실사 투명 알파 모션, PBR 3D 건축·제조 디지털 트윈, Raw WebGL2 GLSL 셰이더, React 19로 제작한 웹인스튜디오 2027 플래그십 웹사이트 20종 라이브 컬렉션.">
+<link rel="canonical" href="https://webinstudio.co.kr/demos/flagship/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 플래그십 인터랙티브 포트폴리오 20선 | 웹인스튜디오">
+<meta property="og:description" content="브랜드·커머스·CRM·ERP·건축·리조트·메디컬·딥테크 20개 업종 플래그십 웹사이트를 로그인 없이 즉시 체험하세요.">
+<meta property="og:image" content="https://webinstudio.co.kr/demos/showcase/thumbs/fs_11.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<style>
+  :root { --bg:#060914; --surf:#0e1322; --line:rgba(255,255,255,0.10); --txt:#f4f6fa; --muted:#9aa5bc; --blue:#0054FE; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(ellipse at 80% 0%,rgba(0,84,254,.18),transparent 52%),var(--bg); color:var(--txt); font-family:'Wanted Sans Variable',-apple-system,sans-serif; padding:32px clamp(18px,4.5vw,68px) 96px; word-break:keep-all; }
+  .topbar { max-width:1420px; margin:0 auto 42px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+  .brand { display:inline-flex; align-items:center; gap:10px; font-weight:800; font-size:19px; color:#fff; text-decoration:none; letter-spacing:-.04em; }
+  .navlinks { display:flex; gap:10px; flex-wrap:wrap; }
+  .navlinks a { padding:10px 18px; border-radius:999px; font-size:13.5px; font-weight:700; text-decoration:none; border:1px solid var(--line); color:#e2e8f5; background:rgba(255,255,255,.04); transition:all .2s; }
+  .navlinks a.cta { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .navlinks a:hover { background:#fff; color:#060914; border-color:#fff; }
+  .head { max-width:1420px; margin:0 auto 38px; }
+  .eyebrow { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; background:rgba(0,84,254,.16); border:1px solid rgba(99,155,255,.45); color:#8ec0ff; font-size:12px; font-weight:700; letter-spacing:.08em; }
+  h1 { font-size:clamp(30px,4.4vw,58px); margin:16px 0 14px; letter-spacing:-.045em; line-height:1.12; }
+  .sub { color:var(--muted); font-size:16px; line-height:1.68; max-width:74ch; margin:0 0 26px; }
+  .filters { display:flex; flex-wrap:wrap; gap:9px; }
+  .fbtn { appearance:none; border:1px solid var(--line); background:var(--surf); color:var(--txt); padding:9px 17px; border-radius:999px; font-size:13.5px; font-weight:650; cursor:pointer; transition:all .18s; }
+  .fbtn.active, .fbtn:hover { background:#fff; color:#060914; border-color:#fff; }
+  .grid { max-width:1420px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+  .card { display:flex; flex-direction:column; border-radius:20px; overflow:hidden; background:var(--surf); border:1px solid var(--line); color:inherit; text-decoration:none; transition:transform .24s, border-color .24s, box-shadow .24s; }
+  .card:hover { transform:translateY(-5px); border-color:rgba(130,175,255,.55); box-shadow:0 24px 52px rgba(0,0,0,.55); }
+  .shot { aspect-ratio:16/10; overflow:hidden; background:#090d19; border-bottom:1px solid var(--line); }
+  .shot img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .55s cubic-bezier(.2,.7,.25,1); }
+  .card:hover .shot img { transform:scale(1.045); }
+  .body { padding:20px 22px 22px; display:flex; flex-direction:column; gap:10px; flex:1; }
+  .card-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .num { font-family:ui-monospace,Consolas,monospace; font-size:12px; font-weight:700; color:#7fb2ff; letter-spacing:.06em; }
+  .cat { font-size:12px; color:var(--muted); font-weight:600; }
+  .card h3 { margin:0; font-size:20px; letter-spacing:-.035em; line-height:1.28; }
+  .desc { margin:0; font-size:13.5px; color:var(--muted); line-height:1.58; flex:1; }
+  .meta { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:8px; padding-top:12px; border-top:1px solid rgba(255,255,255,.07); }
+  .badge { font-size:11px; font-weight:700; padding:5px 10px; border-radius:8px; }
+  .b-cutout { background:rgba(255,84,40,.16); color:#ff9678; border:1px solid rgba(255,84,40,.35); }
+  .b-portal { background:rgba(74,124,89,.20); color:#92e6ab; border:1px solid rgba(74,124,89,.45); }
+  .b-react { background:rgba(199,222,100,.16); color:#ddf08c; border:1px solid rgba(199,222,100,.35); }
+  .b-webgl2 { background:rgba(242,78,155,.16); color:#ff90c6; border:1px solid rgba(242,78,155,.35); }
+  .b-cutaway { background:rgba(34,211,238,.14); color:#74eafb; border:1px solid rgba(34,211,238,.35); }
+  .go { font-size:13px; font-weight:700; color:#fff; }
+  .card.hidden { display:none; }
+  footer { max-width:1420px; margin:64px auto 0; padding-top:28px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; color:var(--muted); font-size:13.5px; }
+  footer a { color:#cbd6ec; text-decoration:none; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="https://webinstudio.co.kr/">웹인스튜디오 · FLAGSHIP 20</a>
+    <div class="navlinks">
+      <a href="../showcase/">전체 126종 쇼케이스 ↗</a>
+      <a class="cta" href="https://webinstudio.co.kr/#contact" target="_blank" rel="noopener noreferrer">프로젝트 문의 ↗</a>
+    </div>
+  </header>
+  <section class="head">
+    <span class="eyebrow">WEBIN STUDIO · 2027 FLAGSHIP COLLECTION (20 LIVE WORKS)</span>
+    <h1>2027 플래그십 인터랙티브 포트폴리오 20선</h1>
+    <p class="sub">브랜드·하이엔드 커머스·CRM·ERP·건축·리조트·메디컬·로보틱스·우주항공까지 20개 업종을 각기 다른 비주얼 시스템과 기술 스택(실사 알파 모션 · PBR 3D 절단면 · Raw WebGL2 GLSL · React 19)으로 직접 제작한 대표작 컬렉션입니다.</p>
+    <div class="filters">
+      <button class="fbtn active" data-f="all">전체 20종</button>
+      <button class="fbtn" data-f="cutout">실사 알파 모션 × 3D (8종)</button>
+      <button class="fbtn" data-f="cutaway">PBR 3D 건축 절단면·채광 (3종)</button>
+      <button class="fbtn" data-f="webgl2">Raw WebGL2 · GLSL (4종)</button>
+      <button class="fbtn" data-f="react">React 19 · PBR 3D 트윈 (3종)</button>
+      <button class="fbtn" data-f="portal">알파 모션 × 3D 포털 (2종)</button>
+    </div>
+  </section>
+  <main class="grid">
+    
+        <a class="card" data-group="cutout" href="./01-hwadamro-franchise/" target="_blank" rel="noopener noreferrer">
+          <div class="shot"><img src="../showcase/thumbs/fs_01.webp" alt="화담로 (HWADAMRO) | 프리미엄 다이닝·가맹 브랜드 인터랙티브 웹" loading="lazy" width="960" height="600"></div>
+          <div class="body">
+            <div class="card-top">
+              <span class="num">FLAGSHIP 01</span>
+              <span class="cat">프랜차이즈 · F&B 브랜드</span>
+            </div>
+            <h3>화담로 (HWADAMRO)</h3>
+            <p class="desc">52프레임 실사 알파 모션 랜턴 × 3D 공간 레이어 × 가맹 수익 시뮬레이터</p>
+            <div class="meta">
+              <span class="badge b-cutout">실사 알파 모션 × 3D 레이어</span>
+              <span class="go">라이브 체험 ↗</span>
+            </div>
+          </div>
+        </a>
+        <a class="card" data-group="cutout" href="./02-maison-solaire-jewelry/" target="_blank" rel="noopener noreferrer">
+          <div class="shot"><img src="../showcase/thumbs/fs_02.webp" alt="메종 솔레르 (MAISON SOLAIRE) | 하이엔드 주얼리 360° 플래그십 커머스" loading="lazy" width="960" height="600"></div>
+          <div class="body">
+            <div class="card-top">
+              <span class="num">FLAGSHIP 02</span>
+              <span class="cat">하이엔드 주얼리 쇼핑몰</span>
+            </div>
+            <h3>메종 솔레르 (MAISON SOLAIRE)</h3>
+            <p class="desc">52프레임 360° 루비 링 실사 모션 × 크림슨 실크 3D × 부티크 프라이빗 예약</p>
+            <div class="meta">
+              <span class="badge b-cutout">실사 알파 모션 × 3D 레이어</span>
+              <span class="go">라이브 체험 ↗</span>
+            </div>
+          </div>
+        </a>
+        <a class="card" data-group="portal" href="./03-seorokwon-teahouse/" target="_blank" rel="noopener noreferrer">
+          <div class="shot"><img src="../showcase/thumbs/fs_03.webp" alt="설록원 다실 (SEOROKWON) | 프리미엄 녹차 브랜드·다실 예약 커머스" loading="lazy" width="960" height="600"></div>
+          <div class="body">
+            <div class="card-top">
+              <span class="num">FLAGSHIP 03</span>
+              <span class="cat">로컬 브랜드 · 티 커머스</span>
+            </div>
+            <h3>설록원 다실 (SEOROKWON)</h3>
+            <p class="desc">52프레임 실사 녹차 추출 알파 모션 × 3D 노렌 공간 포털 × 찻잎 블렌딩 자사몰</p>
+            <div class="meta">
+              <span class="badge b-portal">실사 알파 모션 × 3D 포털</span>
+              <span class="go">라이브 체험 ↗</span>
+            </div>
+          </div>
+        </a>
+        <a class="card" data-group="react" href="./04-vortex-enterprise-erp/" target="_blank" rel="noopener noreferrer">
+          <div class="shot"><img src="../showcase/thumbs/fs_04.webp" alt="볼텍스 원 (VORTEX ONE ERP) | 3D 스마트팩토리 트윈 통합 ERP 플랫폼" loading="lazy" width="960" height="600"></div>
+          <div class="body">
+            <div class="card-top">
+              <span class="num">FLAGSHIP 04</span>
+              <span class="cat">엔터프라이즈 ERP · 제조 SaaS</span>
+            </div>
+            <h3>볼텍스 원 (VORTEX ONE ERP)</h3>
+            <p class="desc">React 19 × 4층 PBR 3D 스마트팩토리 절단면 트윈 × 실시간 생산·재고·ROI 시뮬레이터</p>
+            <div class="meta">
+              <span class="badge b-react">React 19 · PBR 3D 트윈</span>
+              <span class="go">라이브 체험 ↗</span>
+            </div>
+          </div>
+        </a>
+        <a class="card" data-group="webgl2" href="./05-pulsegrid-b2b-crm/" target="_blank" rel="noopener noreferrer">
+          <div class="shot"><img src="../showcase/thumbs/fs_05.webp" alt="펄스그리드 (PULSEGRID CRM) | WebGL2 4만 파티클 리본 B2B 매출 CRM" loading="lazy" width="960" height="600"></div>
+          <div class="body">
+            <div class="card-top">
+              <span class="num">FLAGSHIP 05</span>
+              <span class="cat">B2B 세일즈 CRM · SaaS</span>
+            </div>
+            <h3>펄스그리드 (PULSEGRID CRM)</h3>
+            <p class="desc">Raw WebGL2 GLSL 40,000 파티클 골든 리본 × 파이프라인 예측 시뮬레이터</p>
+            <div class="meta">
+              <span class="badge b-webgl2">Raw WebGL2 · GLSL 셰이더</span>
+              <span class="go">라이브 체험 ↗</span>
+            </div>
+          </div>
+        </a>
+        <a class="card" data-group="cutout" href="./06-soundwave-festival-2027/" target="_blank" rel="noopener noreferrer">
+          <div class="shot"><img src="../showcase/thumbs/fs_06.webp" alt="서울 사운드웨이브 2027 | 3D 음향 오브젝트·BPM 오디오 페스티벌 웹" loading="lazy" width="960" height="600"></div>
+          <div class="body">
+            <div class="card-top">
+              <span class="num">FLAGSHIP 06</span>
+              <span class="cat">뮤직·아트 페스티벌</span>
+            </div>
+            <h3>서울 사운드웨이브 2027 (SOUNDWAVE 2027)</h3>
+            <p class="desc">52프레임 티타늄 혼 실사 모션 × 인터랙티브 Web Audio BPM 신스 × NFC 패스 예매</p>
+            <div class="meta">
+              <span class="badge b-cutout">실사 알파 모션 × 3D 레이어</span>
+              <span class="go">라이브 체험 ↗</span>
+            </div>
+          </div>
+        </a>
+        <a class="card" data-group="cutout" href="./07-aerova-ev-mobility/" target="_blank" rel="noopener noreferrer">
+          <div class="shot"><img src="../showcase/thumbs/fs_07.webp" alt="에어로바 모터스 (AEROVA GT-01) | 하이퍼 EV 360° 쇼룸·풍동 시뮬레이션 웹" loading="lazy" width="960" height="600"></div>
+          <div class="body">
+            <div class="card-top">
+              <span class="num">FLAGSHIP 07</span>
+              <span class="cat">기업홈페이지 · EV 모빌리티</span>
+            </div>
+            <h3>에어로바 모터스 (AEROVA GT-01)</h3>
+            <p class="desc">52프레임 360° EV 하이퍼세단 실사 모션 × 에어로 풍동 스트림 × 트림·컬러 컨피규레이터</p>
+            <div class="meta">
+              <span class="badge b-cutout">실사 알파 모션 × 3D 레이어</span>
+              <span class="go">라이브 체험 ↗</span>
+            </div>
+          </div>
+        </a>
+        <a class="card" data-group="cutaway" href="./08-monolith-architects/" target="_blank" rel="noopener noreferrer">
+          <div class="shot"><img src="../showcase/thumbs/fs_08.webp" alt="모노리스 아키텍츠 (MONOLITH) | 7층 PBR 3D 건축 절단면·채광 시뮬레이션 웹" loading="lazy" width="960" height="600"></div>
+          <div class="body">
+            <div class="card-top">
+              <span class="num">FLAGSHIP 08</span>
+              <span class="cat">기업홈페이지 · 건축 설계</span>
+            </div>
+            <h3>모노리스 아키텍츠 (MONOLITH)</h3>
+            <p class="desc">7층 PBR 3D 한남 테라스 건축 절단면 × 16:30 태양 고도 채광 슬라이더 × 작품 아카이브</p>
+            <div class="meta">
+              <span class="badge b-cutaway">PBR 3D 건축 절단면·채광</span>
+              <span class="go">라이브 체험 ↗</span>
+            </div>
+          </div>
+        </a>
+        <a class="card" data-group="cutout" href="./09-lumina-derm-clinic/" target="_blank" rel="noopener noreferrer">
+          <div class="shot"><img src="../showcase/thumbs/fs_09.webp" alt="루미나 클리닉 청담 | 실사 알파 모션·피부 자가진단 프리미엄 병원 웹" loading="lazy" width="960" height="600"></div>
+          <div class="body">
+            <div class="card-top">
+              <span class="num">FLAGSHIP 09</span>
+              <span class="cat">프리미엄 메디컬 · 피부과</span>
+            </div>
+            <h3>루미나 클리닉 청담 (LUMINA DERM)</h3>
+            <p class="desc">52프레임 실사 앰버 세럼 알파 모션 × 3D 쿼츠 디스크 × 맞춤 피부 진단·예약</p>
+            <div class="meta">
+              <span class="badge b-cutout">실사 알파 모션 × 3D 레이어</span>
+              <span class="go">라이브 체험 ↗</span>
+            </div>
+          </div>
+        </a>
+        <a class="card" data-group="webgl2" href="./10-aether-robotics/" target="_blank" rel="noopener noreferrer">
+          <div class="shot"><img src="../showcase/thumbs/fs_10.webp" alt="에테르 로보틱스 (AETHER DYNAMICS) | 7축 PBR 로봇암·GLSL X-Ray 스캔 기업 웹" loading="lazy" width="960" height="600"></div>
+          <div class="body">
+            <div class="card-top">
+              <span class="num">FLAGSHIP 10</span>
+              <span class="cat">기업홈페이지 · AI 로보틱스</span>
+            </div>
+            <h3>에테르 로보틱스 (AETHER DYNAMICS)</h3>
+            <p class="desc">실시간 7축 PBR 협동로봇 암 × GLSL 와이어프레임 X-Ray 투시 스캔 × 정밀 스펙 검증</p>
+            <div class="meta">
+              <span class="badge b-webgl2">Raw WebGL2 · GLSL 셰이더</span>
+              <span class="go">라이브 체험 ↗</span>
+            </div>
+          </div>
+        </a>
+        <a class="card" data-group="cutout" href="./11-velour-beauty-lab/" target="_blank" rel="noopener noreferrer">
+          <div class="shot"><img src="../showcase/thumbs/fs_11.webp" alt="벨루어 아포테케리 (VELOUR LAB) | 360° 퍼퓸 모션·3D 실크 리본 뷰티 자사몰" loading="lazy" width="960" height="600"></div>
+          <div class="body">
+            <div class="card-top">
+              <span class="num">FLAGSHIP 11</span>
+              <span class="cat">뷰티 · 니치 향수 자사몰</span>
+            </div>
+            <h3>벨루어 아포테케리 (VELOUR LAB)</h3>
+            <p class="desc">52프레임 실사 앰버 퍼퓸 360° 회전 × 3D 실크 리본 궤적 × 센트 파인더 커머스</p>
+            <div class="meta">
+              <span class="badge b-cutout">실사 알파 모션 × 3D 레이어</span>
+              <span class="go">라이브 체험 ↗</span>
+            </div>
+          </div>
+        </a>
+        <a class="card" data-group="react" href="./12-nova-wealth-fintech/" target="_blank" rel="noopener noreferrer">
+          <div class="shot"><img src="../showcase/thumbs/fs_12.webp" alt="노바 웰스 (NOVA TREASURY) | 3D 옵시디언 볼트·법인 환헤지 핀테크 플랫폼" loading="lazy" width="960" height="600"></div>
+          <div class="body">
+            <div class="card-top">
+              <span class="num">FLAGSHIP 12</span>
+              <span class="cat">핀테크 · 법인 자산관리 SaaS</span>
+            </div>
+            <h3>노바 웰스 (NOVA TREASURY)</h3>
+            <p class="desc">React 19 × PBR 골드·옵시디언 3D 금고 볼트 × 다통화 환헤지·자금 운용 시뮬레이터</p>
+            <div class="meta">
+              <span class="badge b-react">React 19 · PBR 3D 트윈</span>
+              <span class="go">라이브 체험 ↗</span>
+            </div>
+          </div>
+        </a>
+        <a class="card" data-group="webgl2" href="./13-orbit-exhibition-museum/" target="_blank" rel="noopener noreferrer">
+          <div class="shot"><img src="../showcase/thumbs/fs_13.webp" alt="특별전 《빛의 궤적 2027》 | WebGL2 프리즘 분광·포스터 생성 전시 웹" loading="lazy" width="960" height="600"></div>
+          <div class="body">
+            <div class="card-top">
+              <span class="num">FLAGSHIP 13</span>
+              <span class="cat">문화 · 전시 · 미디어아트</span>
+            </div>
+            <h3>특별전 《빛의 궤적 2027》 (TRACE OF LIGHT)</h3>
+            <p class="desc">Raw WebGL2 크로마틱 프리즘 GLSL × 전시 챕터 도슨트 × 나만의 PNG 포스터 합성기</p>
+            <div class="meta">
+              <span class="badge b-webgl2">Raw WebGL2 · GLSL 셰이더</span>
+              <span class="go">라이브 체험 ↗</span>
+            </div>
+          </div>
+        </a>
+        <a class="card" data-group="webgl2" href="./14-orbitx-aerospace/" target="_blank" rel="noopener noreferrer">
+          <div class="shot"><img src="../showcase/thumbs/fs_14.webp" alt="오르빗엑스 에어로스페이스 (ORBITX) | WebGL2 지구 대기권·LEO 위성 관제 웹" loading="lazy" width="960" height="600"></div>
+          <div class="body">
+            <div class="card-top">
+              <span class="num">FLAGSHIP 14</span>
+              <span class="cat">기업홈페이지 · 우주·위성테크</span>
+            </div>
+            <h3>오르빗엑스 에어로스페이스 (ORBITX)</h3>
+            <p class="desc">Raw WebGL2 지구 대기권 산란 셰이더 × LEO 궤도 위성 트윈 × 부산항 SAR 관측 시뮬레이터</p>
+            <div class="meta">
+              <span class="badge b-webgl2">Raw WebGL2 · GLSL 셰이더</span>
+              <span class="go">라이브 체험 ↗</span>
+            </div>
+          </div>
+        </a>
+        <a class="card" data-group="cutaway" href="./15-kanso-jeju-resort/" target="_blank" rel="noopener noreferrer">
+          <div class="shot"><img src="../showcase/thumbs/fs_15.webp" alt="칸소 제주 프라이빗 빌라 | 3D 지붕 리프트 절단면·일몰 채광 리조트 웹" loading="lazy" width="960" height="600"></div>
+          <div class="body">
+            <div class="card-top">
+              <span class="num">FLAGSHIP 15</span>
+              <span class="cat">럭셔리 호텔 · 프라이빗 리조트</span>
+            </div>
+            <h3>칸소 제주 프라이빗 빌라 (KANSO JEJU)</h3>
+            <p class="desc">PBR 3D 제주 현무암 빌라 지붕 리프트 절단면 × 18:30 일몰·달빛 조명 × 객실·온천 예약</p>
+            <div class="meta">
+              <span class="badge b-cutaway">PBR 3D 건축 절단면·채광</span>
+              <span class="go">라이브 체험 ↗</span>
+            </div>
+          </div>
+        </a>
+        <a class="card" data-group="cutout" href="./16-chronos-zero-game/" target="_blank" rel="noopener noreferrer">
+          <div class="shot"><img src="../showcase/thumbs/fs_16.webp" alt="크로노스: 제로 (CHRONOS: ZERO) | 56F 도약 모션·0.01초 반사 미니게임 AAA 웹" loading="lazy" width="960" height="600"></div>
+          <div class="body">
+            <div class="card-top">
+              <span class="num">FLAGSHIP 16</span>
+              <span class="cat">AAA 게임 · e스포츠 런칭</span>
+            </div>
+            <h3>크로노스: 제로 (CHRONOS: ZERO)</h3>
+            <p class="desc">56프레임 실사 도약·착지 알파 모션 × 캐릭터 도시에 × 0.01초 타임프리즈 반사 미니게임</p>
+            <div class="meta">
+              <span class="badge b-cutout">실사 알파 모션 × 3D 레이어</span>
+              <span class="go">라이브 체험 ↗</span>
+            </div>
+          </div>
+        </a>
+        <a class="card" data-group="react" href="./17-meridian-global-scm/" target="_blank" rel="noopener noreferrer">
+          <div class="shot"><img src="../showcase/thumbs/fs_17.webp" alt="메리디안 로지스 (MERIDIAN SCM) | 3D 지구 항로·선박 컨테이너 베이 절단면 ERP" loading="lazy" width="960" height="600"></div>
+          <div class="body">
+            <div class="card-top">
+              <span class="num">FLAGSHIP 17</span>
+              <span class="cat">글로벌 해운 · 물류 SCM ERP</span>
+            </div>
+            <h3>메리디안 로지스 (MERIDIAN SCM)</h3>
+            <p class="desc">React 19 × 3D 글로벌 해운 항로 지구본 × 컨테이너 선박 베이 절단면 × 운임·ETA 관제</p>
+            <div class="meta">
+              <span class="badge b-react">React 19 · PBR 3D 트윈</span>
+              <span class="go">라이브 체험 ↗</span>
+            </div>
+          </div>
+        </a>
+        <a class="card" data-group="cutout" href="./18-stratos-running-d2c/" target="_blank" rel="noopener noreferrer">
+          <div class="shot"><img src="../showcase/thumbs/fs_18.webp" alt="스트라토스 랩 (STRATOS LAB) | 360° 카본 러닝화 분해도·스토어 D2C 자사몰" loading="lazy" width="960" height="600"></div>
+          <div class="body">
+            <div class="card-top">
+              <span class="num">FLAGSHIP 18</span>
+              <span class="cat">스포츠 퍼포먼스 쇼핑몰</span>
+            </div>
+            <h3>스트라토스 랩 (STRATOS LAB)</h3>
+            <p class="desc">52프레임 360° 카본 러닝화 실사 모션 × 4단 레이어 분해 조립 × 사이즈·주법 스토어</p>
+            <div class="meta">
+              <span class="badge b-cutout">실사 알파 모션 × 3D 레이어</span>
+              <span class="go">라이브 체험 ↗</span>
+            </div>
+          </div>
+        </a>
+        <a class="card" data-group="portal" href="./19-brewarc-roastery/" target="_blank" rel="noopener noreferrer">
+          <div class="shot"><img src="../showcase/thumbs/fs_19.webp" alt="브루아크 로스터리 (BREWARC) | 실사 원두 모션·추출 타이머 정기구독 커머스" loading="lazy" width="960" height="600"></div>
+          <div class="body">
+            <div class="card-top">
+              <span class="num">FLAGSHIP 19</span>
+              <span class="cat">스페셜티 F&B · 정기구독몰</span>
+            </div>
+            <h3>브루아크 로스터리 (BREWARC)</h3>
+            <p class="desc">52프레임 구리 캐니스터·원두 알파 모션 × 3D 공간 포털 × 핸드드립 타이머·정기구독몰</p>
+            <div class="meta">
+              <span class="badge b-portal">실사 알파 모션 × 3D 포털</span>
+              <span class="go">라이브 체험 ↗</span>
+            </div>
+          </div>
+        </a>
+        <a class="card" data-group="cutaway" href="./20-nexus-space-os/" target="_blank" rel="noopener noreferrer">
+          <div class="shot"><img src="../showcase/thumbs/fs_20.webp" alt="넥서스 스페이스 OS (NEXUS OS) | 3층 3D 공간 절단면·실시간 좌석예약 SaaS" loading="lazy" width="960" height="600"></div>
+          <div class="body">
+            <div class="card-top">
+              <span class="num">FLAGSHIP 20</span>
+              <span class="cat">올인원 예약 · 매장 관리 SaaS</span>
+            </div>
+            <h3>넥서스 스페이스 OS (NEXUS OS)</h3>
+            <p class="desc">3층 PBR 3D 스튜디오 절단면 × 주간·야간 조명 전환 × 실시간 좌석·회의실 예약 OS</p>
+            <div class="meta">
+              <span class="badge b-cutaway">PBR 3D 건축 절단면·채광</span>
+              <span class="go">라이브 체험 ↗</span>
+            </div>
+          </div>
+        </a>
+  </main>
+  <footer>
+    <div>웹인스튜디오 · KOSA 공식 SW사업자 · 중소기업확인서 보유 · 사업자등록번호 145-65-00656</div>
+    <div><a href="tel:01027891093">010-2789-1093</a> · <a href="mailto:webinstudio@naver.com">webinstudio@naver.com</a></div>
+  </footer>
+  <script>
+    const btns = document.querySelectorAll('.fbtn');
+    const cards = document.querySelectorAll('.card');
+    btns.forEach(b => b.addEventListener('click', () => {
+      btns.forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      const f = b.dataset.f;
+      cards.forEach(c => c.classList.toggle('hidden', f !== 'all' && c.dataset.group !== f));
+    }));
+  </script>
+</body>
+</html>

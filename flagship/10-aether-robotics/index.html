@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AX-7 | Aether Dynamics · 에테르 로보틱스</title>
+<meta name="description" content="AX-7 7축 자율 협동로봇. 관절의 구조를 살펴보고 AetherOS 4.0에서 작업 경로를 설계하세요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 45'%3E%3Cpath fill='%23ff5a18' d='M0 42L22 3H32L10 42ZM16 42L34 10L50 42H39L33 30L27 42Z'/%3E%3C/svg%3E">
+<link rel="preload" as="font" href="./fonts/6.ttf" crossorigin>
+<link rel="preload" as="font" href="./fonts/PretendardVariable.woff2" crossorigin>
+  <script type="module" crossorigin src="./assets/index-CMI7ZUNj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DYG_WTdG.css">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol viewBox="0 0 50 40" id="mark"><path fill="currentColor" stroke="none" d="M0 39 21.5 1H32L10.5 39ZM16 39 34.5 6 51 39H40L34 26 27 39Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="arrow"><path d="M4 12H20M13 5l7 7-7 7"/></symbol>
+<symbol viewBox="0 0 24 24" id="cube"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></symbol>
+<symbol viewBox="0 0 24 24" id="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></symbol>
+<symbol viewBox="0 0 24 24" id="dusk"><path d="M6 15a6 6 0 0112 0M12 3v3m9 0-3 3M3 6l3 3M1 16h22m-19 4h16"/></symbol>
+<symbol viewBox="0 0 24 24" id="moon"><path d="M20.5 14.8A9 9 0 019.2 3.5 9 9 0 1020.5 14.8Z"/></symbol>
+</defs></svg>
+<header>
+<a href="#hero" class="brand" aria-label="Aether Dynamics 홈"><svg><use href="#mark"/></svg><span>AETHER<small>DYNAMICS</small></span></a>
+<nav><a href="#hero">AX-7</a><a href="#vision">기술 비전</a><a href="#hardware">하드웨어</a><a href="#deployments">산업 적용</a><a href="#sdk">개발자</a><a href="#safety">안전 설계</a></nav>
+<div class="actions"><button class="pill contact" data-poc>도입 문의 <svg class="ne"><use href="#arrow"/></svg></button><button id="menu" aria-label="전체 메뉴" aria-expanded="false"><i></i><i></i></button></div>
+</header>
+<dialog id="drawer" aria-labelledby="panelTitle"><button class="close" aria-label="닫기">×</button><div class="content"></div></dialog>
+<main>
+<div id="hero">
+<div class="stage" data-act="1" data-light="0">
+<div class="lab"></div>
+<div class="ghost" aria-hidden="true">AX-7</div>
+<img class="poster" src="./assets/ax7.webp" alt="" fetchpriority="high">
+<canvas id="world" aria-label="드래그로 AX-7 시점 회전"></canvas>
+<section class="act one">
+<div class="eyebrow"><i></i> AETHER ROBOTICS <b>/</b> SERIES 01</div>
+<h1 aria-label="AX-7"><span>A</span><span>X</span><span>-</span><span>7</span></h1>
+<h2>7축 자율 협동로봇</h2>
+<p>시각과 촉각으로 작업 환경을 읽고,<br>일곱 개의 관절로 정밀하게 움직입니다.</p>
+<button class="pill explore" data-joint="3"><svg><use href="#cube"/></svg>3D 관절 탐색<svg><use href="#arrow"/></svg></button>
+</section>
+<button class="pin" data-joint="3" aria-label="J4 팔꿈치 관절 열기"><i></i><span>J4 <b>Elbow</b> ＋</span></button>
+<section class="act two">
+<div class="eyebrow"><i></i>02 &nbsp;/&nbsp; MATERIAL SCAN</div>
+<h2>Under <br>the skin.</h2>
+<p>티타늄 외피 아래로 힘이 흐릅니다.<br>청록색 삼각망이 주황색으로 짙어질수록<br>관절에 걸리는 부하가 커집니다.</p>
+<div class="legend">LOW <i></i> HIGH &nbsp; · &nbsp; 모의 부하</div>
+</section>
+<section class="act three">
+<div class="eyebrow"><i></i>03 &nbsp;/&nbsp; JOINT INSPECTION</div>
+<h2 id="jointName"></h2>
+<p id="jointCopy"></p>
+<div class="joints"></div>
+<dl><dt>모의 토크</dt><dd id="torque"></dd><dt>반복 정밀도 목표</dt><dd>±0.008 mm</dd><dt>하모닉 감속비</dt><dd id="ratio"></dd></dl>
+<label class="angle">관절 각도 <output id="degrees"></output><input aria-label="관절 회전 각도" type="range" id="angle" min="-45" max="45" value="0"></label>
+<button id="reset">↺ &nbsp; 초기 자세</button>
+</section>
+<section class="act four">
+<div class="eyebrow"><i></i>04 &nbsp;/&nbsp; CLEANROOM</div><h2>Into <br>the lab.</h2>
+<p>웨이퍼 가장자리를 따라 손목을 돌리고,<br>트레이에 닿는 순간 힘을 줄입니다.</p>
+<label class="labAxis"><span id="labJoint">J4</span><input type="range" id="labAngle" aria-label="작업 자세 미세 조정" min="-45" max="45" value="0"><output id="labValue"></output></label>
+<a class="pill" href="#vision">체화 AI 알아보기 <svg class="down"><use href="#arrow"/></svg></a>
+</section>
+<div class="stageTools">
+<button id="next" aria-label="다음 장면"><span><svg class="down"><use href="#arrow"/></svg></span><b>SCROLL TO EXPLORE</b></button>
+<div class="lights" role="group" aria-label="스튜디오 조명">
+<button aria-label="낮" aria-pressed="true"><svg><use href="#sun"/></svg></button>
+<button aria-label="해 질 녘" aria-pressed="false"><svg><use href="#dusk"/></svg></button>
+<button aria-label="밤" aria-pressed="false"><svg><use href="#moon"/></svg></button>
+</div>
+<button id="sound" aria-label="사운드" aria-pressed="false"><i><b></b><b></b><b></b><b></b><b></b></i><span>SOUND OFF</span></button>
+</div>
+</div>
+</div>
+<div id="editorial"></div>
+</main>
+</body>
+</html>
