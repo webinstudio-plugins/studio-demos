@@ -1,167 +1,36 @@
 <!doctype html>
 <html lang="ko">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#050508" />
-    <title>크로노스: 제로 | CHRONOS: ZERO</title>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>CHRONOS: ZERO | 크로노스: 제로</title>
     <meta
       name="description"
-      content="자정이 오면 1분 전으로 돌아가는 서울 7구역. 두 시간대의 기록을 비교하고 루프 탈출에 도전하세요."
+      content="서울 7구역. 자정까지 남은 60초를 달리는 시간 운반자 이안의 이야기. 인물과 장비를 살펴보고 균열 동기화에 도전하세요."
     />
-    <link rel="icon" href="./assets/cz.svg" />
-    <link rel="preload" href="./assets/pretendard.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="./assets/district.png" as="image" />
-    <link rel="stylesheet" href="./assets/typography.css"  />
-    <script type="module" crossorigin src="./assets/index-Dji1_YUX.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C--cJVwd.css">
+    <meta name="theme-color" content="#050508" />
+    <link rel="icon" href="./mark.svg" />
+    <link
+      rel="preload"
+      href="./assets/motion/frames/f_000.webp"
+      as="image"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      href="./fonts/Anton.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="preload" href="./assets/env_seoul_rooftop.webp" as="image" />
+    <script type="module" crossorigin src="./assets/index-BQUKYvDH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DVySsKLi.css">
   </head>
   <body>
-    <header>
-      <a class="brand" href="#intro" aria-label="크로노스 제로 처음으로"
-        ><img src="./assets/cz.svg" alt="" /><b>CHRONOS<span>:</span> ZERO</b></a
-      >
-      <nav id="nav" aria-label="주 메뉴">
-        <a href="#intro" aria-current="location">게임 소개</a>
-        <a href="#world">세계관</a>
-        <a href="#archive">사건 기록</a>
-        <a href="#gear">장비 도감</a>
-      </nav>
-      <div class="actions">
-        <button class="sound" aria-pressed="false" aria-label="배경음">
-          <i><s></s><s></s><s></s><s></s><s></s></i><span>SOUND OFF</span>
-        </button>
-        <button class="cta" data-play>
-          루프 체험 <svg viewBox="0 0 20 20"><path d="M4 16 16 4M4 4h12v12" /></svg>
-        </button>
-        <button id="menu" aria-label="메뉴" aria-expanded="false" aria-controls="nav">
-          <i></i><i></i>
-        </button>
-      </div>
-    </header>
-    <main>
-      <section id="intro" aria-label="게임 소개">
-        <div class="stage">
-          <div class="scenery" aria-hidden="true">
-            <div id="fallback"></div>
-            <canvas id="city"></canvas>
-            <div class="shade"></div>
-            <div class="seam"></div>
-            <canvas id="trails"></canvas>
-          </div>
-          <div class="ring" aria-hidden="true"><img src="./assets/16-dial.png" alt="" /></div>
-          <div class="poster">
-            <div class="eyebrow"><i class="slashes"></i>크로노스 : 제로</div>
-            <h1 aria-label="CHRONOS: ZERO">
-              <svg class="chronos" aria-hidden="true"></svg>
-              <svg class="zero" aria-hidden="true"></svg>
-            </h1>
-            <div class="pitch">
-              <p>자정이 오면, 도시는 1분 전으로 돌아간다.</p>
-              <button id="trailer">
-                <svg viewBox="0 0 24 24"><path d="M6 3 21 12 6 21Z" /></svg>시네마틱 보기
-              </button>
-            </div>
-          </div>
-          <div class="art" aria-hidden="true">
-            <div id="runner">
-              <img src="./assets/16-traveler.png" alt="" fetchpriority="high" /><i></i>
-            </div>
-            <div class="ring front"><img src="./assets/16-dial.png" alt="" /></div>
-            <canvas id="sparks"></canvas>
-          </div>
-          <article id="world" inert>
-            <div class="kicker">SEOUL &nbsp; / &nbsp; SECTOR 07</div>
-            <h2>사라진 1분</h2>
-            <p>
-              서울 7구역의 시계는 자정을 넘기지 못한다. 거리는 같은 1분을 되풀이하고, 시간 배달원 이안만이
-              어제의 기억을 간직한다.
-            </p>
-            <p>
-              오늘 밤 그에게 도착한 건 자기 이름이 적힌 소포. 안에는 부서진 시계와 쪽지 한 장이 들어 있다.
-            </p>
-            <blockquote>“창문이 다시 켜지기 전에 뛰어.”</blockquote>
-            <a href="#archive" class="text-link">사건 기록 열기 <span>↓</span></a>
-          </article>
-          <div class="incident" aria-live="polite"></div>
-          <div class="stage-foot">
-            <div class="location">
-              <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="7.5" />
-                <path d="M12 0v7m0 10v7M0 12h7m10 0h7" /></svg
-              >SEOUL <span>/</span> SECTOR 07
-            </div>
-            <a class="down" href="#world" aria-label="세계관으로 이동"
-              ><span>SCROLL</span><svg viewBox="0 0 24 24"><path d="m4 6 8 8 8-8m-16 6 8 8 8-8" /></svg
-            ></a>
-            <div class="switcher"></div>
-          </div>
-        </div>
-      </section>
-      <section class="section" id="archive">
-        <div class="kicker">INCIDENT ARCHIVE</div>
-        <div class="section-head">
-          <h2>사건 기록</h2>
-          <div class="switcher"></div>
-        </div>
-        <div class="files">
-          <div class="photo">
-            <img src="./assets/district.png" alt="서울 7구역의 고층 건물 사이를 잇는 보행교" /><span
-              >SECTOR 07</span
-            >
-          </div>
-          <div id="reports"></div>
-        </div>
-      </section>
-      <section class="section" id="gear">
-        <div class="kicker">FIELD EQUIPMENT</div>
-        <h2>장비 도감</h2>
-        <div class="exhibit">
-          <div class="specimen" role="img" aria-label="균열 시계">
-            <img alt="" src="./assets/16-dial.png" />
-            <img alt="" src="./assets/16-traveler.png" hidden />
-          </div>
-          <div class="spec">
-            <div class="tabs" role="group" aria-label="장비 선택">
-              <button aria-pressed="true">시계</button><button aria-pressed="false">바이저</button
-              ><button aria-pressed="false">코트</button>
-            </div>
-            <div id="description" aria-live="polite"></div>
-            <button class="cta" data-play>
-              루프 체험 <svg viewBox="0 0 20 20"><path d="M4 16 16 4M4 4h12v12" /></svg>
-            </button>
-          </div>
-        </div>
-      </section>
-    </main>
-    <footer>
-      <a class="brand" href="#intro"
-        ><img src="./assets/cz.svg" alt="" /><b>CHRONOS<span>:</span> ZERO</b></a
-      ><a href="#intro">처음으로 ↑</a>
-    </footer>
-    <dialog id="film" aria-label="크로노스 제로 시네마틱">
-      <div class="movie" aria-hidden="true">
-        <div class="film-city"></div>
-        <img class="film-ring" src="./assets/16-dial.png" alt="" />
-        <img class="film-hero" src="./assets/16-traveler.png" alt="" />
-        <div class="film-text"></div>
-      </div>
-      <button class="close" aria-label="시네마틱 닫기"></button>
-      <div class="controls">
-        <button id="pause">일시 정지</button><button class="sound" aria-pressed="false">SOUND OFF</button
-        ><button data-play>루프 체험 ↗</button>
-      </div>
-    </dialog>
-    <dialog id="game" aria-label="루프 체험">
-      <button class="close" aria-label="루프 체험 닫기"></button>
-      <div class="kicker">TIME LOOP</div>
-      <h2>자정 탈출</h2>
-      <p id="prompt"></p>
-      <div class="clock" aria-hidden="true">
-        <img src="./assets/16-dial.png" alt="" /><i></i><b></b><strong></strong>
-      </div>
-      <button class="cta" id="hit">시작</button>
-      <p id="score" role="status"></p>
-    </dialog>
+    <div id="root"></div>
   </body>
 </html>

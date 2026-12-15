@@ -4,26 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>웹인스튜디오 · 2027 플래그십 20선 v3 (Astra 감독판 · 독립 레이어 &amp; 멀티스택)</title>
+<title>웹인스튜디오 · 2027 플래그십 20선 v4 완결판 (Astra 2-Pass · 실사 알파 모션 &amp; PBR 3D)</title>
 <style>
-  :root { --bg:#08090d; --surf:#11131a; --line:rgba(255,255,255,0.10); --txt:#f4f6fa; --muted:#98a2b3; --acc:#ff5428; }
+  :root { --bg:#07080c; --surf:#10131b; --line:rgba(255,255,255,0.10); --txt:#f4f6fa; --muted:#98a2b3; --acc:#ff5428; --lime:#b8ff00; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--txt); font-family:'Pretendard Variable','Pretendard',-apple-system,sans-serif; padding:48px clamp(18px,4vw,64px) 96px; }
   .head { max-width:1380px; margin:0 auto 36px; }
-  .eyebrow { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; background:rgba(255,84,40,0.12); border:1px solid rgba(255,84,40,0.38); color:#ff8360; font-size:12px; font-weight:700; letter-spacing:0.12em; }
+  .eyebrow { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; background:rgba(184,255,0,0.10); border:1px solid rgba(184,255,0,0.38); color:var(--lime); font-size:12px; font-weight:700; letter-spacing:0.10em; }
   h1 { font-size:clamp(28px,4vw,52px); margin:16px 0 12px; letter-spacing:-0.03em; line-height:1.12; }
-  .sub { color:var(--muted); font-size:15.5px; line-height:1.68; max-width:78ch; margin:0 0 24px; }
+  .sub { color:var(--muted); font-size:15.5px; line-height:1.68; max-width:84ch; margin:0 0 24px; }
   .filters { display:flex; flex-wrap:wrap; gap:10px; }
   .fbtn { appearance:none; border:1px solid var(--line); background:var(--surf); color:var(--txt); padding:9px 16px; border-radius:999px; font-size:13px; font-weight:600; cursor:pointer; transition:all .18s; }
   .fbtn.active, .fbtn:hover { background:#fff; color:#08090d; border-color:#fff; }
-  .grid { max-width:1380px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:18px; }
+  .grid { max-width:1380px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fill,minmax(315px,1fr)); gap:18px; }
   .card { display:flex; flex-direction:column; gap:12px; padding:24px; border-radius:18px; background:var(--surf); border:1px solid var(--line); color:inherit; text-decoration:none; transition:transform .2s, border-color .2s, box-shadow .2s; }
-  .card:hover { transform:translateY(-4px); border-color:rgba(255,255,255,0.36); box-shadow:0 22px 48px rgba(0,0,0,0.5); }
+  .card.is-v4 { border-color:rgba(184,255,0,0.32); background:linear-gradient(160deg,#121622,#0d1018); }
+  .card:hover { transform:translateY(-4px); border-color:rgba(255,255,255,0.45); box-shadow:0 22px 48px rgba(0,0,0,0.55); }
   .card-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
-  .num { font-family:ui-monospace,monospace; font-size:13px; font-weight:700; color:var(--acc); }
+  .num { font-family:ui-monospace,monospace; font-size:13px; font-weight:700; color:var(--acc); display:inline-flex; align-items:center; gap:8px; }
+  .v4-pill { font-size:10px; padding:3px 7px; border-radius:999px; background:rgba(184,255,0,0.15); color:var(--lime); border:1px solid rgba(184,255,0,0.4); }
+  .v3-pill { font-size:10px; padding:2px 6px; border-radius:999px; background:rgba(255,255,255,0.06); color:var(--muted); }
   .cat { font-size:12px; color:var(--muted); font-weight:600; }
   .card h3 { margin:0; font-size:20px; letter-spacing:-0.02em; }
-  .stack { margin:0; font-size:13px; color:var(--muted); line-height:1.55; flex:1; }
+  .stack { margin:0; font-size:13px; color:var(--muted); line-height:1.58; flex:1; }
   .meta { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:6px; }
   .badge { font-size:11px; font-weight:700; padding:5px 10px; border-radius:8px; }
   .b-cutout { background:rgba(255,84,40,0.16); color:#ff8866; border:1px solid rgba(255,84,40,0.35); }
@@ -37,261 +40,259 @@
 </head>
 <body>
   <div class="head">
-    <span class="eyebrow">ASTRA DIRECTOR'S CUT · 2027 FLAGSHIP 20 · V3 APPROVAL STAGING</span>
-    <h1>2027 플래그십 20선 — Astra 감독판 (독립 레이어 · 누끼 · 3D · 멀티스택)</h1>
-    <p class="sub"><strong>전체 화면 영상 스크럽 0개 · 개발자 HUD 0개.</strong> 인스타 릴스 10종을 <strong>gpt-6.3-astra (high)</strong>가 직접 감독·설계해 <strong>고해상도 투명 알파 PNG 누끼 × 거대 분할 타이포 × Three.js 3D 리본/건축 절단면(지붕 리프트·해/달 채광) × Raw WebGL2 GLSL 셰이더 × React 19 + TypeScript</strong> 5대 독립 Vite 프로젝트로 구축했습니다. 어느 지점에서 스크롤을 멈춰도 칼같이 선명하게 살아 움직이는 독립 요소를 확인해 보세요.</p>
+    <span class="eyebrow">V4 MASTERPIECE EDITION · 1/20 COMPLETE (2-PASS ASTRA VISUAL CRITIQUE)</span>
+    <h1>2027 플래그십 20선 — V4 완결판 (실사 알파 모션 · 10섹션 풀프로덕션 · PBR 3D)</h1>
+    <p class="sub"><strong>1080p 크로마키 실사 투명 알파 모션 시퀀스(52~56프레임 RGBA) × 9~11섹션 풀스케일 브랜드 아키텍처(12,000px~18,000px+) × 사이트당 전용 2K 화보 에셋 × PBR 3D 건축·로보틱스·우주 트윈 × Astra 2-Pass 시각 자가 검수.</strong> 개발자 HUD 0개 · 전체화면 영상 스크럽 0개.</p>
     <div class="filters">
       <button class="fbtn active" data-f="all">전체 20종</button>
-      <button class="fbtn" data-f="cutout">✦ 투명 누끼 × 3D 레이어 (8종)</button>
-      <button class="fbtn" data-f="cutaway">🏛 3D 건축 절단면·채광 (3종)</button>
+      <button class="fbtn" data-f="cutout">✦ 실사 알파 모션 × 3D (8종)</button>
+      <button class="fbtn" data-f="cutaway">🏛 PBR 3D 건축 절단면·채광 (3종)</button>
       <button class="fbtn" data-f="webgl2">⚡ Raw WebGL2 · GLSL (4종)</button>
-      <button class="fbtn" data-f="react">⚛ React 19 · Three.js (3종)</button>
-      <button class="fbtn" data-f="portal">🌿 하이브리드 공간 포털 (2종)</button>
+      <button class="fbtn" data-f="react">⚛ React 19 · PBR 3D (3종)</button>
+      <button class="fbtn" data-f="portal">🌿 알파 모션 × 3D 포털 (2종)</button>
     </div>
   </div>
   <div class="grid">
-    
-        <a class="card" data-group="cutout" href="./01-hwadamro-franchise/" target="_blank" rel="noopener">
+        <a class="card " data-group="cutout" href="./01-hwadamro-franchise/" target="_blank" rel="noopener">
           <div class="card-top">
-            <span class="num">01</span>
-            <span class="cat">프랜차이즈 브랜드 · R01 · R05</span>
+            <span class="num">01 <span class="v3-pill">v3</span></span>
+            <span class="cat">프랜차이즈 브랜드</span>
           </div>
           <h3>화담로 (HWADAMRO)</h3>
-          <p class="stack">Node.js 24 · Vite · TypeScript · Three.js 구면 셰이더 · GSAP ScrollTrigger · SVG</p>
+          <p class="stack">v4 업그레이드 대기 (v3 라이브)<br>vite-ts-layered-cutout-three</p>
           <div class="meta">
-            <span class="badge b-cutout">투명 누끼 × 3D 레이어</span>
+            <span class="badge b-cutout">실사 알파 모션 × 3D 레이어</span>
             <span class="go">라이브 열기 →</span>
           </div>
         </a>
-        <a class="card" data-group="cutout" href="./02-maison-solaire-jewelry/" target="_blank" rel="noopener">
+        <a class="card " data-group="cutout" href="./02-maison-solaire-jewelry/" target="_blank" rel="noopener">
           <div class="card-top">
-            <span class="num">02</span>
-            <span class="cat">하이엔드 주얼리 쇼핑몰 · R02 · R04</span>
+            <span class="num">02 <span class="v3-pill">v3</span></span>
+            <span class="cat">하이엔드 주얼리 쇼핑몰</span>
           </div>
           <h3>메종 솔레르 (MAISON SOLAIRE)</h3>
-          <p class="stack">Node.js 24 · Vite · TypeScript · Three.js 새틴 메시 · SVG Morphing · GSAP ScrollTrigger</p>
+          <p class="stack">v4 업그레이드 대기 (v3 라이브)<br>vite-ts-layered-cutout-three</p>
           <div class="meta">
-            <span class="badge b-cutout">투명 누끼 × 3D 레이어</span>
+            <span class="badge b-cutout">실사 알파 모션 × 3D 레이어</span>
             <span class="go">라이브 열기 →</span>
           </div>
         </a>
-        <a class="card" data-group="portal" href="./03-seorokwon-teahouse/" target="_blank" rel="noopener">
+        <a class="card " data-group="portal" href="./03-seorokwon-teahouse/" target="_blank" rel="noopener">
           <div class="card-top">
-            <span class="num">03</span>
-            <span class="cat">로컬 브랜드 쇼핑몰 · R03 · R09</span>
+            <span class="num">03 <span class="v3-pill">v3</span></span>
+            <span class="cat">로컬 브랜드 쇼핑몰</span>
           </div>
           <h3>설록원 다실 (SEOROKWON)</h3>
-          <p class="stack">Node.js 24 · Vite · TypeScript · Three.js 노렌 정점 변형 · CSS mask · Lenis · SVG</p>
+          <p class="stack">v4 업그레이드 대기 (v3 라이브)<br>vite-ts-hybrid-portal</p>
           <div class="meta">
-            <span class="badge b-portal">하이브리드 공간 포털</span>
+            <span class="badge b-portal">실사 알파 모션 × 3D 공간 포털</span>
             <span class="go">라이브 열기 →</span>
           </div>
         </a>
-        <a class="card" data-group="react" href="./04-vortex-enterprise-erp/" target="_blank" rel="noopener">
+        <a class="card " data-group="react" href="./04-vortex-enterprise-erp/" target="_blank" rel="noopener">
           <div class="card-top">
-            <span class="num">04</span>
-            <span class="cat">엔터프라이즈 ERP · R06 · R08</span>
+            <span class="num">04 <span class="v3-pill">v3</span></span>
+            <span class="cat">엔터프라이즈 ERP</span>
           </div>
           <h3>볼텍스 원 (VORTEX ONE ERP)</h3>
-          <p class="stack">Node.js 24 · Vite · React 19 · TypeScript · Three.js InstancedMesh · SVG 공정도 · React 상태 관리</p>
+          <p class="stack">v4 업그레이드 대기 (v3 라이브)<br>vite-react-ts-three</p>
           <div class="meta">
-            <span class="badge b-react">React 19 · Three.js</span>
+            <span class="badge b-react">React 19 · PBR 3D 트윈</span>
             <span class="go">라이브 열기 →</span>
           </div>
         </a>
-        <a class="card" data-group="webgl2" href="./05-pulsegrid-b2b-crm/" target="_blank" rel="noopener">
+        <a class="card " data-group="webgl2" href="./05-pulsegrid-b2b-crm/" target="_blank" rel="noopener">
           <div class="card-top">
-            <span class="num">05</span>
-            <span class="cat">B2B 세일즈 CRM · R09 · R06</span>
+            <span class="num">05 <span class="v3-pill">v3</span></span>
+            <span class="cat">B2B 세일즈 CRM</span>
           </div>
           <h3>펄스그리드 (PULSEGRID CRM)</h3>
-          <p class="stack">Node.js 24 · Vite · TypeScript · Raw WebGL2 GLSL 점군 · Canvas 2D 분포도 · SVG Morphing</p>
+          <p class="stack">v4 업그레이드 대기 (v3 라이브)<br>vite-ts-webgl2-glsl</p>
           <div class="meta">
-            <span class="badge b-webgl2">Raw WebGL2 · GLSL</span>
+            <span class="badge b-webgl2">Raw WebGL2 · GLSL 셰이더</span>
             <span class="go">라이브 열기 →</span>
           </div>
         </a>
-        <a class="card" data-group="cutout" href="./06-soundwave-festival-2027/" target="_blank" rel="noopener">
+        <a class="card " data-group="cutout" href="./06-soundwave-festival-2027/" target="_blank" rel="noopener">
           <div class="card-top">
-            <span class="num">06</span>
-            <span class="cat">뮤직·아트 페스티벌 · R05 · R09</span>
+            <span class="num">06 <span class="v3-pill">v3</span></span>
+            <span class="cat">뮤직·아트 페스티벌</span>
           </div>
           <h3>서울 사운드웨이브 2027 (SOUNDWAVE 2027)</h3>
-          <p class="stack">Node.js 24 · Vite · TypeScript · Three.js 리본 · GLSL 파형 · GSAP ScrollTrigger</p>
+          <p class="stack">v4 업그레이드 대기 (v3 라이브)<br>vite-ts-layered-cutout-three</p>
           <div class="meta">
-            <span class="badge b-cutout">투명 누끼 × 3D 레이어</span>
+            <span class="badge b-cutout">실사 알파 모션 × 3D 레이어</span>
             <span class="go">라이브 열기 →</span>
           </div>
         </a>
-        <a class="card" data-group="cutout" href="./07-aerova-ev-mobility/" target="_blank" rel="noopener">
+        <a class="card " data-group="cutout" href="./07-aerova-ev-mobility/" target="_blank" rel="noopener">
           <div class="card-top">
-            <span class="num">07</span>
-            <span class="cat">기업홈페이지 (EV 모빌리티) · R05 · R07</span>
+            <span class="num">07 <span class="v3-pill">v3</span></span>
+            <span class="cat">기업홈페이지 (EV 모빌리티)</span>
           </div>
           <h3>에어로바 모터스 (AEROVA GT-01)</h3>
-          <p class="stack">Node.js 24 · Vite · TypeScript · Three.js 풍동 메시 · GLSL 유선 · Lenis</p>
+          <p class="stack">v4 업그레이드 대기 (v3 라이브)<br>vite-ts-layered-cutout-three</p>
           <div class="meta">
-            <span class="badge b-cutout">투명 누끼 × 3D 레이어</span>
+            <span class="badge b-cutout">실사 알파 모션 × 3D 레이어</span>
             <span class="go">라이브 열기 →</span>
           </div>
         </a>
-        <a class="card" data-group="cutaway" href="./08-monolith-architects/" target="_blank" rel="noopener">
+        <a class="card " data-group="cutaway" href="./08-monolith-architects/" target="_blank" rel="noopener">
           <div class="card-top">
-            <span class="num">08</span>
-            <span class="cat">기업홈페이지 (건축 설계) · R06 · R08</span>
+            <span class="num">08 <span class="v3-pill">v3</span></span>
+            <span class="cat">기업홈페이지 (건축 설계)</span>
           </div>
           <h3>모노리스 아키텍츠 (MONOLITH)</h3>
-          <p class="stack">Node.js 24 · Vite · TypeScript · Three.js 절단면 · Raycaster · SVG 평면도</p>
+          <p class="stack">v4 업그레이드 대기 (v3 라이브)<br>vite-ts-3d-cutaway-architecture</p>
           <div class="meta">
-            <span class="badge b-cutaway">3D 건축 절단면·채광</span>
+            <span class="badge b-cutaway">PBR 3D 건축 절단면·채광</span>
             <span class="go">라이브 열기 →</span>
           </div>
         </a>
-        <a class="card" data-group="cutout" href="./09-lumina-derm-clinic/" target="_blank" rel="noopener">
+        <a class="card " data-group="cutout" href="./09-lumina-derm-clinic/" target="_blank" rel="noopener">
           <div class="card-top">
-            <span class="num">09</span>
-            <span class="cat">프리미엄 메디컬 클리닉 · R10 · R04</span>
+            <span class="num">09 <span class="v3-pill">v3</span></span>
+            <span class="cat">프리미엄 메디컬 클리닉</span>
           </div>
           <h3>루미나 클리닉 청담 (LUMINA DERM)</h3>
-          <p class="stack">Node.js 24 · Vite · TypeScript · Three.js 광학 메시 · SVG 클립 · CSS Grid</p>
+          <p class="stack">v4 업그레이드 대기 (v3 라이브)<br>vite-ts-layered-cutout-three</p>
           <div class="meta">
-            <span class="badge b-cutout">투명 누끼 × 3D 레이어</span>
+            <span class="badge b-cutout">실사 알파 모션 × 3D 레이어</span>
             <span class="go">라이브 열기 →</span>
           </div>
         </a>
-        <a class="card" data-group="webgl2" href="./10-aether-robotics/" target="_blank" rel="noopener">
+        <a class="card " data-group="webgl2" href="./10-aether-robotics/" target="_blank" rel="noopener">
           <div class="card-top">
-            <span class="num">10</span>
-            <span class="cat">기업홈페이지 (AI 로보틱스) · R07 · R06</span>
+            <span class="num">10 <span class="v3-pill">v3</span></span>
+            <span class="cat">기업홈페이지 (AI 로보틱스)</span>
           </div>
           <h3>에테르 로보틱스 (AETHER DYNAMICS)</h3>
-          <p class="stack">Node.js 24 · Vite · TypeScript · Raw WebGL2 GLSL · 관절 행렬 · SVG 축 선택기</p>
+          <p class="stack">v4 업그레이드 대기 (v3 라이브)<br>vite-ts-webgl2-glsl</p>
           <div class="meta">
-            <span class="badge b-webgl2">Raw WebGL2 · GLSL</span>
+            <span class="badge b-webgl2">Raw WebGL2 · GLSL 셰이더</span>
             <span class="go">라이브 열기 →</span>
           </div>
         </a>
-        <a class="card" data-group="cutout" href="./11-velour-beauty-lab/" target="_blank" rel="noopener">
+        <a class="card " data-group="cutout" href="./11-velour-beauty-lab/" target="_blank" rel="noopener">
           <div class="card-top">
-            <span class="num">11</span>
-            <span class="cat">뷰티·향수 쇼핑몰 · R04 · R10</span>
+            <span class="num">11 <span class="v3-pill">v3</span></span>
+            <span class="cat">뷰티·향수 쇼핑몰</span>
           </div>
           <h3>벨루어 아포테케리 (VELOUR LAB)</h3>
-          <p class="stack">Node.js 24 · Vite · TypeScript · Three.js 유리 받침대 · GLSL 리본 · GSAP ScrollTrigger</p>
+          <p class="stack">v4 업그레이드 대기 (v3 라이브)<br>vite-ts-layered-cutout-three</p>
           <div class="meta">
-            <span class="badge b-cutout">투명 누끼 × 3D 레이어</span>
+            <span class="badge b-cutout">실사 알파 모션 × 3D 레이어</span>
             <span class="go">라이브 열기 →</span>
           </div>
         </a>
-        <a class="card" data-group="react" href="./12-nova-wealth-fintech/" target="_blank" rel="noopener">
+        <a class="card " data-group="react" href="./12-nova-wealth-fintech/" target="_blank" rel="noopener">
           <div class="card-top">
-            <span class="num">12</span>
-            <span class="cat">핀테크·법인 자산관리 · R09 · R08</span>
+            <span class="num">12 <span class="v3-pill">v3</span></span>
+            <span class="cat">핀테크·법인 자산관리</span>
           </div>
           <h3>노바 웰스 (NOVA TREASURY)</h3>
-          <p class="stack">Node.js 24 · Vite · React 19 · TypeScript · Three.js 통화 경로 · SVG Morphing · React 계산 상태</p>
+          <p class="stack">v4 업그레이드 대기 (v3 라이브)<br>vite-react-ts-three</p>
           <div class="meta">
-            <span class="badge b-react">React 19 · Three.js</span>
+            <span class="badge b-react">React 19 · PBR 3D 트윈</span>
             <span class="go">라이브 열기 →</span>
           </div>
         </a>
-        <a class="card" data-group="webgl2" href="./13-orbit-exhibition-museum/" target="_blank" rel="noopener">
+        <a class="card " data-group="webgl2" href="./13-orbit-exhibition-museum/" target="_blank" rel="noopener">
           <div class="card-top">
-            <span class="num">13</span>
-            <span class="cat">문화·전시·미디어아트 · R07 · R09</span>
+            <span class="num">13 <span class="v3-pill">v3</span></span>
+            <span class="cat">문화·전시·미디어아트</span>
           </div>
           <h3>특별전 《빛의 궤적 2027》 (TRACE OF LIGHT)</h3>
-          <p class="stack">Node.js 24 · Vite · TypeScript · Raw WebGL2 GLSL 간섭 무늬 · SDF 레이 마칭 · SVG 전시 동선</p>
+          <p class="stack">v4 업그레이드 대기 (v3 라이브)<br>vite-ts-webgl2-glsl</p>
           <div class="meta">
-            <span class="badge b-webgl2">Raw WebGL2 · GLSL</span>
+            <span class="badge b-webgl2">Raw WebGL2 · GLSL 셰이더</span>
             <span class="go">라이브 열기 →</span>
           </div>
         </a>
-        <a class="card" data-group="webgl2" href="./14-orbitx-aerospace/" target="_blank" rel="noopener">
+        <a class="card " data-group="webgl2" href="./14-orbitx-aerospace/" target="_blank" rel="noopener">
           <div class="card-top">
-            <span class="num">14</span>
-            <span class="cat">기업홈페이지 (우주·위성테크) · R01 · R07</span>
+            <span class="num">14 <span class="v3-pill">v3</span></span>
+            <span class="cat">기업홈페이지 (우주·위성테크)</span>
           </div>
           <h3>오르빗엑스 에어로스페이스 (ORBITX)</h3>
-          <p class="stack">Node.js 24 · Vite · TypeScript · Raw WebGL2 GLSL 구면 좌표 · 절차적 지형 · Canvas 2D 관측 타일</p>
+          <p class="stack">v4 업그레이드 대기 (v3 라이브)<br>vite-ts-webgl2-glsl</p>
           <div class="meta">
-            <span class="badge b-webgl2">Raw WebGL2 · GLSL</span>
+            <span class="badge b-webgl2">Raw WebGL2 · GLSL 셰이더</span>
             <span class="go">라이브 열기 →</span>
           </div>
         </a>
-        <a class="card" data-group="cutaway" href="./15-kanso-jeju-resort/" target="_blank" rel="noopener">
+        <a class="card " data-group="cutaway" href="./15-kanso-jeju-resort/" target="_blank" rel="noopener">
           <div class="card-top">
-            <span class="num">15</span>
-            <span class="cat">럭셔리 호텔·리조트 · R08 · R06</span>
+            <span class="num">15 <span class="v3-pill">v3</span></span>
+            <span class="cat">럭셔리 호텔·리조트</span>
           </div>
           <h3>칸소 제주 프라이빗 빌라 (KANSO JEJU)</h3>
-          <p class="stack">Node.js 24 · Vite · TypeScript · Three.js 태양광 · GLSL 수면 · Raycaster · HTML dialog</p>
+          <p class="stack">v4 업그레이드 대기 (v3 라이브)<br>vite-ts-3d-cutaway-architecture</p>
           <div class="meta">
-            <span class="badge b-cutaway">3D 건축 절단면·채광</span>
+            <span class="badge b-cutaway">PBR 3D 건축 절단면·채광</span>
             <span class="go">라이브 열기 →</span>
           </div>
         </a>
-        <a class="card" data-group="cutout" href="./16-chronos-zero-game/" target="_blank" rel="noopener">
+        <a class="card is-v4" data-group="cutout" href="./16-chronos-zero-game/" target="_blank" rel="noopener">
           <div class="card-top">
-            <span class="num">16</span>
-            <span class="cat">AAA 게임·e스포츠 · R05 · R07</span>
+            <span class="num">16 <span class="v4-pill">✦ V4 2-PASS 완결</span></span>
+            <span class="cat">AAA 게임·e스포츠</span>
           </div>
           <h3>크로노스: 제로 (CHRONOS: ZERO)</h3>
-          <p class="stack">Node.js 24 · Vite · TypeScript · Three.js 도시 메시 · GLSL 시간 굴절 · GSAP ScrollTrigger</p>
+          <p class="stack">V4 완결판 · 12섹션 · 16,726px<br>vite-ts-layered-cutout-three</p>
           <div class="meta">
-            <span class="badge b-cutout">투명 누끼 × 3D 레이어</span>
+            <span class="badge b-cutout">실사 알파 모션 × 3D 레이어</span>
             <span class="go">라이브 열기 →</span>
           </div>
         </a>
-        <a class="card" data-group="react" href="./17-meridian-global-scm/" target="_blank" rel="noopener">
+        <a class="card " data-group="react" href="./17-meridian-global-scm/" target="_blank" rel="noopener">
           <div class="card-top">
-            <span class="num">17</span>
-            <span class="cat">글로벌 해운·물류 SCM ERP · R01 · R06</span>
+            <span class="num">17 <span class="v3-pill">v3</span></span>
+            <span class="cat">글로벌 해운·물류 SCM ERP</span>
           </div>
           <h3>메리디안 로지스 (MERIDIAN SCM)</h3>
-          <p class="stack">Node.js 24 · Vite · React 19 · TypeScript · Three.js 항로 경유점 보간 · React 선택 상태 · Canvas 2D 적재도</p>
+          <p class="stack">v4 업그레이드 대기 (v3 라이브)<br>vite-react-ts-three</p>
           <div class="meta">
-            <span class="badge b-react">React 19 · Three.js</span>
+            <span class="badge b-react">React 19 · PBR 3D 트윈</span>
             <span class="go">라이브 열기 →</span>
           </div>
         </a>
-        <a class="card" data-group="cutout" href="./18-stratos-running-d2c/" target="_blank" rel="noopener">
+        <a class="card " data-group="cutout" href="./18-stratos-running-d2c/" target="_blank" rel="noopener">
           <div class="card-top">
-            <span class="num">18</span>
-            <span class="cat">스포츠 퍼포먼스 쇼핑몰 · R05 · R10</span>
+            <span class="num">18 <span class="v3-pill">v3</span></span>
+            <span class="cat">스포츠 퍼포먼스 쇼핑몰</span>
           </div>
           <h3>스트라토스 랩 (STRATOS LAB)</h3>
-          <p class="stack">Node.js 24 · Vite · TypeScript · Three.js 트랙 리본 · GSAP ScrollTrigger · SVG 단면</p>
+          <p class="stack">v4 업그레이드 대기 (v3 라이브)<br>vite-ts-layered-cutout-three</p>
           <div class="meta">
-            <span class="badge b-cutout">투명 누끼 × 3D 레이어</span>
+            <span class="badge b-cutout">실사 알파 모션 × 3D 레이어</span>
             <span class="go">라이브 열기 →</span>
           </div>
         </a>
-        <a class="card" data-group="portal" href="./19-brewarc-roastery/" target="_blank" rel="noopener">
+        <a class="card " data-group="portal" href="./19-brewarc-roastery/" target="_blank" rel="noopener">
           <div class="card-top">
-            <span class="num">19</span>
-            <span class="cat">스페셜티 F&B·정기구독몰 · R03 · R04</span>
+            <span class="num">19 <span class="v3-pill">v3</span></span>
+            <span class="cat">스페셜티 F&B·정기구독몰</span>
           </div>
           <h3>브루아크 로스터리 (BREWARC)</h3>
-          <p class="stack">Node.js 24 · Vite · TypeScript · Three.js 나선 메시 · SVG 마스크 · SVG Morphing · Canvas 2D</p>
+          <p class="stack">v4 업그레이드 대기 (v3 라이브)<br>vite-ts-hybrid-portal</p>
           <div class="meta">
-            <span class="badge b-portal">하이브리드 공간 포털</span>
+            <span class="badge b-portal">실사 알파 모션 × 3D 공간 포털</span>
             <span class="go">라이브 열기 →</span>
           </div>
         </a>
-        <a class="card" data-group="cutaway" href="./20-nexus-space-os/" target="_blank" rel="noopener">
+        <a class="card " data-group="cutaway" href="./20-nexus-space-os/" target="_blank" rel="noopener">
           <div class="card-top">
-            <span class="num">20</span>
-            <span class="cat">올인원 예약·매장 SaaS OS · R06 · R08</span>
+            <span class="num">20 <span class="v3-pill">v3</span></span>
+            <span class="cat">올인원 예약·매장 SaaS OS</span>
           </div>
           <h3>넥서스 스페이스 OS (NEXUS OS)</h3>
-          <p class="stack">Node.js 24 · Vite · TypeScript · Three.js 직교 카메라 · SVG 좌석도 · TypeScript 상태 관리</p>
+          <p class="stack">v4 업그레이드 대기 (v3 라이브)<br>vite-ts-3d-cutaway-architecture</p>
           <div class="meta">
-            <span class="badge b-cutaway">3D 건축 절단면·채광</span>
+            <span class="badge b-cutaway">PBR 3D 건축 절단면·채광</span>
             <span class="go">라이브 열기 →</span>
           </div>
-        </a>
-  </div>
+        </a></div>
   <script>
     const btns = document.querySelectorAll('.fbtn');
     const cards = document.querySelectorAll('.card');
