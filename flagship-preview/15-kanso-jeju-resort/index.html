@@ -1,209 +1,92 @@
 <!doctype html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#151718" />
-    <title>칸소 제주 | KANSO JEJU 프라이빗 빌라</title>
-    <meta
-      name="description"
-      content="제주 바닷가의 독채 빌라 열두 채. 빌라를 고르고 거실과 침실, 전용 온천을 둘러보세요."
-    />
-    <link rel="icon" href="./mark.svg" />
-    <link rel="preload" href="./assets/coast.webp" as="image" />
-    <link rel="preload" href="./assets/cormorant.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="./fonts.css" />
-    <script type="module" crossorigin src="./assets/index-qpFUrJ40.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-core-Bt2jYa8q.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DJJ1zYnJ.css">
-  </head>
-  <body>
-    <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
-      <symbol id="mark" viewBox="0 0 52 44">
-        <path
-          d="M5 25a21 21 0 0 1 42 0M17 21a9 9 0 0 1 18 0M1 24q11-6 25 0t25 0M2 29q11-6 24 0t24 0M6 34q8-5 20 0t20 0M13 38q5-2 13 1t12 1"
-        />
-      </symbol>
-      <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
-      <symbol id="down" viewBox="0 0 24 24"><path d="M12 1v21m-7-7 7 7 7-7" /></symbol>
-      <symbol id="sun" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="4.8" />
-        <path
-          d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.4 2.4m11.2 11.2L20 20M4 20l2.4-2.4M17.6 6.4 20 4"
-        />
-      </symbol>
-      <symbol id="moon" viewBox="0 0 24 24">
-        <path d="M21 14A9.6 9.6 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z" />
-      </symbol>
-      <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></symbol>
-    </svg>
-    <main>
-      <div id="stage">
-        <div id="cover">
-          <img
-            id="horizon"
-            alt="노을이 지는 제주 현무암 해안가와 독채 빌라"
-            src="./assets/coast.webp"
-            fetchpriority="high"
-          />
-          <div class="title">
-            <h1 lang="en">KANSO JEJU</h1>
-            <p>칸소 제주 프라이빗 빌라</p>
-          </div>
-          <canvas id="shore" aria-hidden="true"></canvas>
-        </div>
-        <canvas id="world" aria-label="해안 빌라 배치와 실내 입체도"></canvas>
-        <div id="shade"></div>
-        <header>
-          <button class="logo" data-to="0" aria-label="칸소 제주 첫 화면">
-            <svg><use href="#mark" /></svg><span>KANSO<small>JEJU</small></span>
-          </button>
-          <nav id="nav">
-            <button data-to=".17">빌라 배치도</button>
-            <button data-to=".57">공간 둘러보기</button>
-            <button data-room="2">프라이빗 온천</button>
-            <button data-open="guide">이용 안내</button>
-          </nav>
-          <div class="tools">
-            <button id="sound" aria-label="파도 소리" aria-pressed="false">
-              <i></i><i></i><i></i><i></i><i></i>
-            </button>
-            <button class="reserve" data-open="booking">
-              예약하기 <svg><use href="#ne" /></svg>
-            </button>
-            <button id="menu" aria-label="메뉴" aria-controls="nav" aria-expanded="false"></button>
-          </div>
-        </header>
-        <button id="heroPin" data-to=".57" aria-label="선택한 빌라 둘러보기">
-          <span>Villa 01</span> <svg><use href="#ne" /></svg>
-        </button>
-        <div id="caption">
-          <h2></h2>
-          <p></p>
-        </div>
-        <div id="pins"></div>
-        <div id="switcher">
-          <button id="prev" aria-label="이전 빌라">
-            <svg><use href="#down" /></svg>
-          </button>
-          <button id="pick" aria-label="빌라 선택">Villa 01</button>
-          <button id="next" aria-label="다음 빌라">
-            <svg><use href="#down" /></svg>
-          </button>
-        </div>
-        <div class="location">
-          <svg viewBox="0 0 46 46">
-            <circle cx="23" cy="23" r="18" />
-            <path d="M23 1v6m0 32v6M1 23h6m32 0h6" />
-            <path fill="currentColor" d="m30 11-5 14-4-3z" />
-            <path d="m16 35 5-13 4 3z" />
-          </svg>
-          <div>JEJU ISLAND<span>33° N &nbsp; 126° E</span></div>
-        </div>
-        <button id="explore" data-to=".17">
-          <span>스크롤하여 둘러보기</span><svg><use href="#down" /></svg>
-        </button>
-        <div id="rotate">
-          <button aria-label="왼쪽으로 회전">←</button>드래그하여 회전<button
-            aria-label="오른쪽으로 회전"
-          >
-            →
-          </button>
-        </div>
-        <div class="light">
-          <button aria-label="낮">
-            <svg><use href="#sun" /></svg>
-          </button>
-          <input
-            id="time"
-            type="range"
-            aria-label="낮과 밤 채광 조절"
-            min="0"
-            max="100"
-            value="48"
-          />
-          <button aria-label="밤">
-            <svg><use href="#moon" /></svg>
-          </button>
-        </div>
-      </div>
-    </main>
-    <dialog id="room" aria-labelledby="roomTitle">
-      <div class="media">
-        <img alt="" />
-        <video
-          muted
-          playsinline
-          loop
-          preload="none"
-          poster="./assets/onsen.webp"
-          src="./assets/15-onsen.mp4"
-          aria-label="돌담에 둘러싸인 온천"
-        ></video>
-        <button id="play" aria-label="온천 영상 재생"></button>
-      </div>
-      <section>
-        <small></small>
-        <h2 id="roomTitle"></h2>
-        <p></p>
-        <div class="actions">
-          <button class="link" id="another"></button
-          ><button data-open="booking" class="dark">
-            숙박 일정 선택 <svg><use href="#ne" /></svg>
-          </button>
-        </div>
-      </section>
-    </dialog>
-    <dialog id="guide" aria-labelledby="guideTitle">
-      <section>
-        <small>KANSO JEJU</small>
-        <h2 id="guideTitle">이용 안내</h2>
-        <details open>
-          <summary>빌라를 어떻게 고르나요?</summary>
-          배치도에서 바다와 가까운 동이나 안쪽에 자리한 동을 선택해 보세요. 열두 채 모두 거실과
-          침실, 전용 온천이 있습니다.
-        </details>
-        <details>
-          <summary>실내를 둘러보고 싶어요.</summary>
-          빌라 안에서 좌우로 드래그하면 보는 각도가 달라집니다. 해와 달 사이의 조절점을 움직여 낮과
-          밤의 풍경을 비교해 보세요.
-        </details>
-        <details>
-          <summary>온천은 어디에서 볼 수 있나요?</summary>
-          실내의 03번을 누르면 전용 온천이 보입니다. 재생 버튼을 누르면 영상으로도 볼 수 있습니다.
-        </details>
-        <details>
-          <summary>숙박 일정을 저장하면 예약되나요?</summary>
-          이곳에서는 여행 계획을 이 브라우저에 저장할 수 있습니다. 실시간 빈방 조회와 예약 확정,
-          결제는 지원하지 않습니다.
-        </details>
-        <button class="dark" data-to=".17">
-          빌라 배치도 보기 <svg><use href="#ne" /></svg>
-        </button>
-      </section>
-    </dialog>
-    <dialog id="booking" aria-labelledby="bookTitle">
-      <section>
-        <small>PLAN YOUR STAY</small>
-        <h2 id="bookTitle">숙박 일정</h2>
-        <form>
-          <div class="row">
-            <label>체크인<input type="date" required name="arrival" /></label>
-            <label>체크아웃<input type="date" required name="departure" /></label>
-          </div>
-          <div class="row">
-            <label>빌라<select name="villa"></select></label>
-            <label>인원<input type="number" min="1" required name="guests" value="2" /></label>
-          </div>
-          <output aria-live="polite"></output>
-          <p>이 브라우저에만 일정을 저장합니다. 실제 예약이나 결제는 진행되지 않습니다.</p>
-          <button class="dark" type="submit">일정 저장하기</button>
-        </form>
-        <div id="saved" hidden>
-          <p></p>
-          <button class="link">일정 수정</button> <button class="link">삭제</button>
-        </div>
-      </section>
-    </dialog>
-  </body>
-</html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141513">
+<meta name="description" content="칸소 제주 프라이빗 빌라. 제주 바다가 보이는 독채 세 곳과 편백 노천탕, 제철 다이닝을 둘러보세요.">
+<title>KANSO JEJU — 칸소 제주 프라이빗 빌라</title>
+<link rel="icon" href="./icon.svg">
+<link rel="preload" href="./fonts/light.ttf" as="font" crossorigin>
+<link rel="preload" href="./assets/coast.webp" as="image">
+<link rel="stylesheet" href="./style.css">
+  <script type="module" crossorigin src="./assets/index-Cyi9LvaP.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+<defs>
+<symbol id="crest" viewBox="0 0 60 48"><g fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M8 29a22 22 0 0 1 44 0M14 29a16 16 0 0 1 32 0M20 29a10 10 0 0 1 20 0M26 28a4 4 0 0 1 8 0"/>
+<path d="M1 30q11-5 29 0t29 0M4 36q11-5 26 0t26 0M10 42q9-4 20 0t20 0"/></g></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.25"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM2 13l10 5 10-5M2 17l10 5 10-5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<a href="#sanctuary" class="skip">빌라 소개로 건너뛰기</a>
+<header><a class="brand" href="#hero"><svg><use href="#crest"/></svg>KANSO</a>
+<nav><a href="#sanctuary">건축</a><a href="#villas">빌라</a><a href="#dining">다이닝</a><a href="#wellness">웰니스</a><a href="#location">오시는 길</a></nav>
+<div class="actions"><button id="sound" aria-pressed="false" aria-label="파도 소리 켜기"><i></i><i></i><i></i><i></i><i></i></button>
+<a href="#concierge" class="book">예약하기 <svg><use href="#arr"/></svg></a><button id="menu" aria-label="메뉴 열기"><span></span><span></span></button></div></header>
+<dialog id="navigation" aria-label="메뉴"><button class="close" aria-label="닫기"></button><div class="eyebrow">Kanso Jeju</div><nav></nav></dialog>
+<main>
+<div id="hero">
+<div class="stage">
+<div id="coast"></div>
+<div inert id="world" tabindex="0" role="group" aria-label="빌라 모형. 드래그하거나 좌우 방향키로 회전하세요."></div>
+<div class="shade"></div><div id="dragCue" aria-hidden="true">↔</div>
+<section class="title" aria-label="해안 전경"><h1 aria-label="Kanso Jeju"><span>KANSO</span> <span>JEJU</span></h1>
+<div class="tagline">PRIVATE VILLAS <b></b> JEJU ISLAND</div></section>
+<button id="enter"><span><svg><use href="#layers"/></svg>지붕 열기</span><i></i></button>
+<div id="act">
+<section aria-label="지붕과 처마"><small></small><h2>The canopy</h2></section>
+<section aria-label="빌라 내부"><small></small><h2>Inside Kanso</h2></section>
+<section aria-label="빛의 변화"><small></small><h2>After dusk</h2></section>
+</div>
+<div id="spots"></div><div id="estates"></div>
+<div class="roofActions" inert><button id="roof"><svg><use href="#layers"/></svg><span>지붕 열기</span></button><button id="site">단지 배치도</button></div>
+<div class="stageFoot">
+<button id="down"><span class="circle"><svg><use href="#arr"/></svg></span><span class="mono">Scroll to explore</span></button>
+<div class="light">
+<button aria-label="아침" id="day"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<input id="time" type="range" min="0" max="960" value="630" aria-label="빌라의 시간">
+<button aria-label="한밤" id="night"><svg viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3a9.1 9.1 0 1 0 10.5 11Z"/></svg></button><output for="time">18:30</output>
+</div>
+<div class="chapters"><span id="num">01</span><div></div><span>04</span><button class="circle" id="prev" aria-label="이전 장면"><svg><use href="#arr"/></svg></button><button class="circle" id="next" aria-label="다음 장면"><svg><use href="#arr"/></svg></button></div>
+</div>
+</div>
+
+</div>
+<section id="sanctuary">
+<div class="arrivalView"><figure class="spread elevation"><img src="./assets/ed_jeju_exterior_dusk.webp" loading="eager" decoding="async" alt="해질녘 현무암 벽을 따라 길게 뻗은 처마와 바다 쪽 수영장"><div><div class="eyebrow">The sanctuary</div><h2>Stone <em>&</em><br>Horizon</h2></div>
+<figcaption>South elevation <span>Jeju, Korea</span></figcaption></figure>
+</div>
+<div class="essay wrap">
+<div><div class="eyebrow">Architecture</div><h3>수평선과 나란한 지붕</h3></div><div><p>바다로 내려가는 길에 낮은 돌담이 이어집니다. 담을 따라 한 번 꺾어 들어서면 길에서 보이지 않던 수평선이 거실 한쪽 벽을 가득 채웁니다.</p><p>칸소 제주의 지붕은 그 선과 나란합니다. 창 너머로 처마를 길게 뻗어 한낮의 빛을 덜고, 해 질 무렵에는 낮게 기운 햇살이 방 안쪽까지 닿도록 했습니다.</p></div>
+</div>
+<div class="materials wrap"><div class="eyebrow">Material studies</div><div id="studies"></div></div>
+</section>
+<section id="villas">
+<div class="collectionView"><div class="wrap intro"><div class="eyebrow">Private collection</div><h2>The <em>Villas</em></h2><p>눈을 뜨면 바다가 보이는 침실, 소나무에 둘러싸인 노천탕, 늦도록 이야기를 나눌 거실. 머물고 싶은 공간을 중심으로 독채를 골라보세요.</p></div></div>
+<div class="gallery"><div class="galleryPin"><div class="galleryRail"></div><div class="tabs" id="suiteTabs"></div></div></div>
+<div id="plans" class="wrap"><div><div class="eyebrow">Villa floor plan</div><div id="switchPlan"></div><h3></h3><p></p><dl></dl><a class="lineLink" href="#concierge">이 빌라로 견적 보기 <svg><use href="#arr"/></svg></a></div><div id="drawing"></div></div>
+</section>
+<section id="dining">
+<figure class="spread"><img src="./assets/ed_jeju_dining.webp" loading="eager" decoding="async" alt="저녁 바다를 향해 차린 촛불 아래의 제주 가이세키"><div><div class="eyebrow">In-villa dining</div><h2>Jeju <em>at</em> dusk</h2><h3>우리만의 식탁에 오르는 제주의 사계</h3></div></figure>
+<div class="menu wrap"><div><div class="eyebrow">Seasonal kaiseki</div><h3>계절별 차림표</h3><p>셰프가 빌라로 찾아와 저녁을 준비합니다. 첫 접시는 가볍게, 마지막 한 숟갈에는 그 계절 제주에서 맛이 든 과일을 담습니다.</p><div id="season"></div><div class="tableDetail" aria-hidden="true"></div></div><div id="course" aria-live="polite"></div></div>
+</section>
+<section id="wellness">
+<div class="wellIntro wrap"><div class="eyebrow">Wellness rituals</div><h2>A day <em>by the sea</em></h2><p>해안 산책으로 하루를 열고 따뜻한 물에 몸을 맡깁니다.<br>물소리가 잦아들면 낮은 싱잉볼 소리가 이어집니다.</p></div>
+<div id="ritual" class="wrap"><div class="ritualMedia"><img loading="eager" decoding="async" alt=""><button class="lineLink" id="film">온천 영상 보기 <svg><use href="#arr"/></svg></button></div><div id="rituals"></div></div>
+<figure class="spread bath"><img src="./assets/onsen.webp" loading="eager" decoding="async" alt="현무암 돌담 안쪽에 등불을 밝힌 밤의 노천탕"><div><div class="eyebrow">Volcanic stone bath</div><h3>돌담 너머, 파도 소리</h3><p>해가 진 뒤에는 물가에 작은 등만 남겨 둡니다. 편백 향이 퍼지는 동안 돌담 너머에서 밀려오는 파도 소리에 귀를 기울여 보세요.</p></div></figure>
+</section>
+<section id="concierge" class="wrap">
+<div class="stayIntro"><div><div class="eyebrow">Private concierge</div><h2>Plan <em>your stay</em></h2>
+<p>원하는 일정과 서비스를 고르면 예상 요금을 바로 확인할 수 있습니다.</p></div><div class="stayView" aria-hidden="true"></div></div>
+<form id="stay"></form>
+</section>
+<section id="location">
+<div class="wrap journey"><div><div class="eyebrow">Arrival</div><h2>Finding<br><em>Kanso</em></h2><h3>제주 서쪽 해안을 따라</h3><p>제주공항에서 애월을 지나 중문으로 이어지는 해안 길을 따라오세요. 일행과 따로 도착하실 때는 각자 도착 시간을 미리 알려주세요.</p><p>투숙객의 사생활을 위해 빌라별 진입로와 주차 위치는 예약한 분께만 안내합니다.</p></div><div id="island"></div></div>
+<div class="wrap faq"><div><div class="eyebrow">Guest information</div><h3>머무시기 전에</h3></div><div id="questions"></div></div>
+<footer><div><a class="brand" href="#hero" aria-label="맨 위로"><svg><use href="#crest"/></svg></a><nav></nav><a href="#hero" class="circle" aria-label="맨 위로"><svg><use href="#arr"/></svg></a></div><div class="mega">KANSO JEJU</div><div class="mono">© Kanso Jeju <span>Private Villas · Jeju Island</span></div></footer>
+</section></main>
+<dialog id="detail" aria-labelledby="roomTitle"><button class="close" aria-label="닫기"></button><div id="room"></div></dialog>
+<dialog id="receipt" aria-labelledby="confirmTitle"><button class="close" aria-label="닫기"></button><div></div></dialog></body></html>
