@@ -204,6 +204,12 @@ dialog[open]{animation:v-in .35s ease-out}
 @media(max-width:359px){.v-logo{font-size:21px}.v-tools{gap:8px}.v-campaign h1{font-size:52px}.v-questions h2{font-size:42px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<style id="webin-v2-override">
+html, body, main, #app-root { overflow-x: clip !important; overflow-y: visible !important; }
+section.wc-cinema-stage, section.ws-stage, #app-root section.wc-cinema-stage, #app-root section.ws-stage { overflow: visible !important; }
+header, nav { z-index: 95 !important; }
+#home { display: none !important; }
+</style>
 </head>
 <body id="app-root">
 <svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
@@ -223,6 +229,8 @@ dialog[open]{animation:v-in .35s ease-out}
 </div><div id="v-progress"></div>
 </header>
 <main>
+<section class="wc-cinema-stage" id="wc-cinema-11a"></section>
+
 <section id="home" class="v-hero" aria-label="벨루어 컬렉션">
 <div class="v-photo"><img id="v-heroimg" alt="노을빛을 머금은 앰버 향수와 동백 앰플" fetchpriority="high">
 <div aria-hidden="true" class="v-vertical">VELOUR LAB</div>
@@ -569,6 +577,8 @@ magnet.addEventListener('pointermove',e=>{
 magnet.onpointerleave=()=>magnet.style.transform='';
 })();
 </script>
+<script>window.__WEBIN_CINEMA__ = [{"id": "wc-cinema-11a", "framesDir": "./frames/11a_velour_perfume", "frameCount": 84, "accent": "#D49B6A", "bg": "#1C1310", "heightVh": 300, "eyebrow": "VEO 3.1 BOTANICAL CINEMA · VELOUR APOTHECARY", "chapters": [{"start": 0.0, "end": 0.38, "kicker": "VELOUR LAB · BIO-FERMENTED AMBER", "title": "호박빛 유리병 속 72시간 저온 발효의 광채", "desc": "트래버틴 원석 위에 놓인 스모크 앰버 플라콩과 앰플 주변으로 따뜻한 햇살과 보태니컬 미스트가 피어오릅니다.", "align": "left"}, {"start": 0.44, "end": 0.76, "kicker": "SILK MIST & AMBER ESSENCE", "title": "피부에 닿기 직전, 빛으로 번지는 향기의 결", "desc": "스크롤로 유리병 내부의 앰버 오일 파동과 은은하게 솟아오르는 향의 궤적을 정밀하게 제어해 보세요.", "align": "right"}, {"start": 0.8, "end": 1.0, "kicker": "BESPOKE ROUTINE & BOUTIQUE", "title": "나만의 피부 결을 설계하는 벨루어 컬렉션", "desc": "아래에서 바이오 앰플·니치 오드퍼퓸 라인업과 피부 타입별 맞춤 루틴 파인더를 체험해 보세요.", "align": "left"}]}];</script>
+<script src="../_engines/scroll-cinema.js?v=20261215v2" defer></script>
 </body>
 <!--
 Embedded font subsets

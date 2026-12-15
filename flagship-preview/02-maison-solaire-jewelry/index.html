@@ -311,6 +311,12 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style id="webin-v2-override">
+html, body, main, #app-root { overflow-x: clip !important; overflow-y: visible !important; }
+section.wc-cinema-stage, section.ws-stage, #app-root section.wc-cinema-stage, #app-root section.ws-stage { overflow: visible !important; }
+header, nav { z-index: 95 !important; }
+.ms-hero { display: none !important; }
+</style>
 </head>
 <body id="app-root">
 <svg aria-hidden="true" style="position:absolute;width:0;height:0">
@@ -341,6 +347,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <div class="ms-meter"></div>
 </header>
 <main>
+<section class="wc-cinema-stage" id="wc-cinema-02a"></section>
+<section class="wc-cinema-stage" id="wc-cinema-02b"></section>
+
 <div class="ms-opening">
 <div class="ms-stage">
 <section class="ms-hero" aria-label="루즈 솔레르 컬렉션">
@@ -626,4 +635,6 @@ function jewel(){
 }
 document.addEventListener('DOMContentLoaded',()=>{motion();header();jewel()});
 </script>
+<script>window.__WEBIN_CINEMA__ = [{"id": "wc-cinema-02a", "framesDir": "./frames/02a_maison_ring", "frameCount": 84, "accent": "#CC0018", "bg": "#08080A", "heightVh": 300, "eyebrow": "VEO 3.1 MACRO CINEMA · PIGEON-BLOOD RUBY RING", "chapters": [{"start": 0.0, "end": 0.38, "kicker": "MAISON SOLAIRE · HAUTE JOAILLERIE", "title": "빛의 각도가 완성하는 피전블러드 루비", "desc": "마우스 휠을 천천히 굴려 어둠 속 루비와 바게트 다이아몬드의 굴절 스펙트럼을 직접 회전시켜 보세요.", "align": "left"}, {"start": 0.42, "end": 0.76, "kicker": "CAUSTIC REFRACTION · 3.84 CT", "title": "단 1도의 기울기에 터져 나오는 크림슨 섬광", "desc": "파리 방돔 공방의 48면 핸드 커팅이 만들어내는 극한의 내부 반사를 1:1 프레임 스크럽으로 구현했습니다.", "align": "right"}, {"start": 0.78, "end": 1.0, "kicker": "CHAPTER 02 · SOLAIRE PENDANT", "title": "팔각 골드 프레임 속 불멸의 태양", "desc": "다음 씬에서 공중에 부유하는 솔레르 옥타곤 펜던트의 360° 리플렉션을 이어서 감상하세요.", "align": "left"}]}, {"id": "wc-cinema-02b", "framesDir": "./frames/02b_maison_pendant", "frameCount": 84, "accent": "#D96827", "bg": "#08080A", "heightVh": 270, "eyebrow": "VEO 3.1 MACRO CINEMA · OCTAGONAL RUBY PENDANT", "chapters": [{"start": 0.0, "end": 0.48, "kicker": "SOLAIRE ARCHIVE · 18K CHAMPAGNE GOLD", "title": "화산암 위로 떠오른 황금빛 솔레르 펜던트", "desc": "18K 브러시드 골드 베젤과 천연 버마산 루비가 만들어내는 중후한 광채를 스크롤로 제어합니다.", "align": "left"}, {"start": 0.54, "end": 1.0, "kicker": "PRIVATE SALON · COLLECTION", "title": "하이주얼리 컬렉션 & 프라이빗 뷰잉", "desc": "아래 크림슨 커튼 트랜지션 너머에서 메종 솔레르의 전체 컬렉션과 온라인 부티크를 만나보세요.", "align": "right"}]}];</script>
+<script src="../_engines/scroll-cinema.js?v=20261215v2" defer></script>
 </body></html>

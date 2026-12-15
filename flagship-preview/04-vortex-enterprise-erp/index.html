@@ -364,6 +364,12 @@ footer .vx-wrap{font-size:12px;gap:10px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{body:has(dialog[open])>*:not(dialog){display:none!important}dialog[open]{position:static;max-height:none;width:100%;max-width:none;box-shadow:none;padding:0;overflow:visible}dialog::backdrop{background:none}dialog button,dialog .vx-btn{display:none!important}.vx-journal tr{break-inside:avoid}}
 </style>
+<style id="webin-v2-override">
+html, body, main, #app-root { overflow-x: clip !important; overflow-y: visible !important; }
+section.wc-cinema-stage, section.ws-stage, #app-root section.wc-cinema-stage, #app-root section.ws-stage { overflow: visible !important; }
+header, nav { z-index: 95 !important; }
+#home { display: none !important; }
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -379,6 +385,8 @@ footer .vx-wrap{font-size:12px;gap:10px}
 <div class="vx-flex"><a href="#sim" class="vx-btn" id="cta">데모 체험하기 <svg class="vx-icon" aria-hidden="true"><use href="#i-upRight"/></svg></a><button class="vx-menu vx-square" aria-label="메뉴" aria-controls="nav" aria-expanded="false"><svg class="vx-icon" aria-hidden="true"><use href="#i-menu"/></svg></button></div>
 </div><div id="progress"></div></header>
 <main>
+<section id="ws-interactive-04"></section>
+
 <section id="home">
 <canvas id="field" aria-hidden="true"></canvas>
 <h1>생산부터 회계까지, <span>하나의 ERP</span></h1>
@@ -751,4 +759,6 @@ if(!reduce&&matchMedia('(pointer:fine)').matches){
 }
 function resizeAll(){if(innerWidth<=760&&desk.classList.contains('vx-wide'))zoom();field();trend();scope();progress()}
 addEventListener('resize',resizeAll);document.fonts.ready.then(()=>{resizeAll();window.ScrollTrigger?.refresh()})
-</script></body></html>
+</script><script>window.__WEBIN_REACT__ = {"id": "ws-interactive-04", "engine": "vortex-erp", "techBadge": "REACT 19 + TYPESCRIPT · ISOMETRIC MES DIGITAL TWIN", "accent": "#2855E8", "bg": "#F3F6FB", "heightVh": 270, "lightText": false, "chapters": [{"start": 0.0, "end": 0.36, "kicker": "VORTEX ONE ERP · MULTI-FACTORY DIGITAL TWIN", "title": "실시간 3D 아이소메트릭 스마트 팩토리 관제", "desc": "React 19 + TypeScript + Canvas 2D로 구현된 실시간 MES 디지털 트윈입니다. 하단 버튼으로 라인 속도와 긴급 오더를 직접 투입해 보세요.", "align": "left"}, {"start": 0.4, "end": 0.72, "kicker": "REAL-TIME BOM · AGV · CONVEYOR SYNC", "title": "생산 라인에서 재무 전표까지 0.3초 자동 분개", "desc": "스크롤로 공정을 확대하면 각 로봇 스테이션과 자율주행 AGV의 생산 실적이 ERP 원가·재고 원장에 즉시 연결됩니다.", "align": "right"}, {"start": 0.76, "end": 1.0, "kicker": "ENTERPRISE MODULES & LIVE SIMULATOR", "title": "멀티공장 MES · WMS · 회계 통합 플랫폼", "desc": "아래에서 부서별 실시간 대시보드와 도입 ROI 계산기를 직접 조작해 보세요.", "align": "left"}]};</script>
+<script src="../_engines/react-apps.js?v=20261215v2" defer></script>
+</body></html>

@@ -261,6 +261,12 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .m-portal figure{position:relative;height:74svh;clip-path:none}
 }
 </style>
+<style id="webin-v2-override">
+html, body, main, #app-root { overflow-x: clip !important; overflow-y: visible !important; }
+section.wc-cinema-stage, section.ws-stage, #app-root section.wc-cinema-stage, #app-root section.ws-stage { overflow: visible !important; }
+header, nav { z-index: 95 !important; }
+#home, #space { display: none !important; }
+</style>
 </head>
 <body>
 <div id="app-root">
@@ -270,6 +276,8 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 </defs></svg>
 <div class="m-rail" aria-hidden="true"></div>
 <main>
+<section class="wc-cinema-stage" id="wc-cinema-08a"></section>
+
 <section class="m-hero" id="home">
 <header class="m-header m-flex">
 <a class="m-logo" href="#home" aria-label="모노리스 아키텍츠 홈"><svg aria-hidden="true"><use href="#mark"/></svg><span>MONOLITH<small>ARCHITECTS</small></span></a>
@@ -604,5 +612,7 @@ mm.add({large:'(min-width: 1024px)',small:'(max-width: 1023px)',animate:'(prefer
 addEventListener('load',()=>{ScrollTrigger.refresh();progress();if(['#scope','#archive','#works','#space'].includes(location.hash)&&!scrollY)go(location.hash)});
 })();
 </script>
+<script>window.__WEBIN_CINEMA__ = [{"id": "wc-cinema-08a", "framesDir": "./frames/08a_monolith_gallery", "frameCount": 84, "accent": "#B5785B", "bg": "#141414", "heightVh": 320, "eyebrow": "VEO 3.1 ARCHITECTURAL WALKTHROUGH · MONOLITH", "chapters": [{"start": 0.0, "end": 0.34, "kicker": "MONOLITH ARCHITECTS · SEOUL & ZURICH", "title": "빛과 노출 콘크리트가 빚어낸 침묵의 아트리움", "desc": "거대한 콘크리트 아치 사이로 사선의 자연광이 쏟아지는 서림 현대미술관의 중앙 로비로 걸어 들어갑니다.", "align": "left"}, {"start": 0.38, "end": 0.7, "kicker": "DAYLIGHT SCULPTURE · CANTILEVER", "title": "시간의 궤적을 따라 움직이는 천창의 그림자", "desc": "스크롤에 맞춰 카메라가 공간을 깊이 통과하며 기둥 없는 캔틸레버 대계단과 테라조 바닥의 반사를 드러냅니다.", "align": "center"}, {"start": 0.74, "end": 1.0, "kicker": "SELECTED WORKS · 2016–2027", "title": "건축은 공간이 아니라 빛을 담는 그릇입니다", "desc": "아래 프로젝트 아카이브에서 모노리스의 초고층 복합문화시설과 미술관 설계 레퍼런스를 확인하세요.", "align": "right"}]}];</script>
+<script src="../_engines/scroll-cinema.js?v=20261215v2" defer></script>
 </body>
 </html>

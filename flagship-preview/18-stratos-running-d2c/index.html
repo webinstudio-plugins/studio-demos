@@ -294,6 +294,12 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 -->
+<style id="webin-v2-override">
+html, body, main, #app-root { overflow-x: clip !important; overflow-y: visible !important; }
+section.wc-cinema-stage, section.ws-stage, #app-root section.wc-cinema-stage, #app-root section.ws-stage { overflow: visible !important; }
+header, nav { z-index: 95 !important; }
+#home, #tech { display: none !important; }
+</style>
 </head>
 <body id="app-root">
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -314,6 +320,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div id="progress"></div>
 </header>
 <main>
+<section class="wc-cinema-stage" id="wc-cinema-18a"></section>
+
 <section id="home">
 <h1 aria-label="STRATOS APEX"><span>STRATOS</span> <span>APEX</span></h1>
 <div id="shadow"></div>
@@ -616,4 +624,6 @@ try{
  }
 }catch{controller=null}
 </script>
+<script>window.__WEBIN_CINEMA__ = [{"id": "wc-cinema-18a", "framesDir": "./frames/18a_stratos_shoe", "frameCount": 84, "accent": "#B9F527", "bg": "#0B0D11", "heightVh": 320, "eyebrow": "VEO 3.1 HARDWARE EXPLODED VIEW · STRATOS APEX", "chapters": [{"start": 0.0, "end": 0.32, "kicker": "STRATOS LAB · 178G MARATHON RACER", "title": "178g 초경량, 공기 위를 달리는 추진력", "desc": "마우스 휠을 내리면 완벽히 결합된 에이펙스 레이싱화가 애플 키노트처럼 공중에서 레이어별로 분해됩니다.", "align": "left"}, {"start": 0.36, "end": 0.68, "kicker": "FULL-LENGTH CARBON PLATE + NITROGEN FOAM", "title": "니트 어퍼 · 질소폼 · 풀카본 플레이트의 완전 분해", "desc": "에너지 리턴율 89.4%를 만드는 곡면 카본 플레이트와 초임계 질소 미드솔의 내부 구조를 1:1 스크롤로 해부하세요.", "align": "center"}, {"start": 0.72, "end": 1.0, "kicker": "SUB-3 PACE ENGINE · D2C STORE", "title": "기록을 2분 앞당기는 마라톤 퍼포먼스", "desc": "아래에서 목표 완주 기록별 페이스 계산기와 사이즈·컬러별 공식 스토어 주문을 바로 경험해 보세요.", "align": "right"}]}];</script>
+<script src="../_engines/scroll-cinema.js?v=20261215v2" defer></script>
 </body></html>

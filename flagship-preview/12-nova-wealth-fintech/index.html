@@ -422,6 +422,12 @@ h2{font-size:clamp(32px,9vw,42px)}
 @media(max-width:370px){.n-logo span{display:none}.n-currency{padding:9px 8px}.n-currency strong{font-size:13px}.n-intro .n-cta{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style id="webin-v2-override">
+html, body, main, #app-root { overflow-x: clip !important; overflow-y: visible !important; }
+section.wc-cinema-stage, section.ws-stage, #app-root section.wc-cinema-stage, #app-root section.ws-stage { overflow: visible !important; }
+header, nav { z-index: 95 !important; }
+#hero { display: none !important; }
+</style>
 </head>
 <body id="app-root">
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -437,6 +443,8 @@ h2{font-size:clamp(32px,9vw,42px)}
 <div class="n-actions"><button class="n-text" data-bal="0">데모 체험</button><button class="n-cta" data-start>시작하기 <svg aria-hidden="true"><use href="#i-diag"/></svg></button><button id="menuBtn" aria-expanded="false" aria-controls="links" aria-label="메뉴"><svg aria-hidden="true"><use href="#i-menu"/></svg></button></div>
 <div id="progress"></div></nav>
 <main>
+<section id="ws-interactive-12"></section>
+
 <section id="hero">
 <div class="n-intro">
 <h1>글로벌 자금 관리, <span>노바 하나로</span></h1>
@@ -849,5 +857,7 @@ if(!reduced&&matchMedia('(pointer:fine)').matches)all('.n-cta').forEach(el=>{
  el.onpointerleave=()=>el.style.transform=''
 });
 </script>
+<script>window.__WEBIN_THREE__ = {"id": "ws-interactive-12", "engine": "nova", "techBadge": "THREE.JS METALLIC 3D · MULTI-CURRENCY TREASURY", "accent": "#7B4CE2", "bg": "#0B1020", "heightVh": 280, "lightText": true, "chapters": [{"start": 0.0, "end": 0.34, "kicker": "NOVA TREASURY · GLOBAL CORPORATE VAULT", "title": "하나의 브러시드 티타늄 카드로 38개국 법인 결제", "desc": "Three.js 메탈릭 PBR 셰이딩으로 구현된 KRW · USD · EUR 멀티통화 법인카드가 스크롤과 마우스에 맞춰 360° 회전합니다.", "align": "left"}, {"start": 0.38, "end": 0.7, "kicker": "ZERO FX SPREAD · AUTO HEDGE ENGINE", "title": "실시간 환헤지 유동성 파이프라인", "desc": "서울·뉴욕·프랑크푸르트 법인 계좌를 실시간 연결해 환전 수수료를 최대 92% 절감합니다.", "align": "center"}, {"start": 0.74, "end": 1.0, "kicker": "SOC2 TYPE II · ENTERPRISE TREASURY", "title": "글로벌 CFO를 위한 차세대 자금 운용 OS", "desc": "아래에서 실시간 환율 절감 계산기와 법인카드 통제 보안 아키텍처를 체험하세요.", "align": "right"}]};</script>
+<script src="../_engines/three-engines.js?v=20261215v2" defer></script>
 </body>
 </html>

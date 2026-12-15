@@ -263,6 +263,12 @@ dialog{padding:28px 21px}
 }
 @media(prefers-reduced-motion:reduce){#app-root *,#app-root *:before,#app-root *:after{animation:none!important;transition:none!important}.av-beam{display:none}}
 </style>
+<style id="webin-v2-override">
+html, body, main, #app-root { overflow-x: clip !important; overflow-y: visible !important; }
+section.wc-cinema-stage, section.ws-stage, #app-root section.wc-cinema-stage, #app-root section.ws-stage { overflow: visible !important; }
+header, nav { z-index: 95 !important; }
+#avHome { display: none !important; }
+</style>
 </head>
 <body>
 <div id="app-root">
@@ -281,6 +287,8 @@ dialog{padding:28px 21px}
 <div class="av-progress"></div>
 </header>
 <main>
+<section class="wc-cinema-stage" id="wc-cinema-07a"></section>
+
 <section class="av-hero" id="avHome" aria-label="GT-01 갤러리">
 <div class="av-scene">
 <div class="av-pics">
@@ -748,5 +756,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 -->
+<script>window.__WEBIN_CINEMA__ = [{"id": "wc-cinema-07a", "framesDir": "./frames/07a_aerova_ev", "frameCount": 84, "accent": "#1F7A7E", "bg": "#090B0E", "heightVh": 320, "eyebrow": "VEO 3.1 WIND-TUNNEL CINEMA · 0.19Cd · AEROVA GT-01", "chapters": [{"start": 0.0, "end": 0.32, "kicker": "AEROVA GT-01 · 800V HYPER SEDAN", "title": "공기저항계수 0.19Cd, 바람을 조각한 실루엣", "desc": "매트 티타늄 차체의 완벽한 측면 프로파일에서 스크롤을 시작하면 풍동 실험실의 기류가 깨어납니다.", "align": "left"}, {"start": 0.36, "end": 0.68, "kicker": "ACTIVE AERO STREAMLINES", "title": "차체를 감싸 흐르는 틸(Teal) 에어로 기류", "desc": "시속 280km 고속 주행 시 루프라인과 리어 디퓨저를 매끄럽게 타고 흐르는 실시간 공력 흐름을 직접 스크럽하세요.", "align": "center"}, {"start": 0.72, "end": 1.0, "kicker": "3/4 HERO STANCE · 1,120 HP", "title": "제로백 2.1초, 800V 초급속 하이퍼 EV", "desc": "아래에서 퍼포먼스 텔레메트리, 파노라믹 콕핏, 트림별 맞춤형 컨피규레이터를 직접 구성해 보세요.", "align": "right"}]}];</script>
+<script src="../_engines/scroll-cinema.js?v=20261215v2" defer></script>
 </body>
 </html>

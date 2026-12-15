@@ -325,6 +325,12 @@ dialog{padding:24px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<style id="webin-v2-override">
+html, body, main, #app-root { overflow-x: clip !important; overflow-y: visible !important; }
+section.wc-cinema-stage, section.ws-stage, #app-root section.wc-cinema-stage, #app-root section.ws-stage { overflow: visible !important; }
+header, nav { z-index: 95 !important; }
+main > section:nth-of-type(2) { display: none !important; }
+</style>
 </head>
 <body id="app-root">
 <svg class="pg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -355,6 +361,8 @@ dialog{padding:24px}
 <button class="pg-menu" aria-label="메뉴" aria-expanded="false"><svg><use href="#menu"/></svg></button>
 </header>
 <main>
+<section id="ws-interactive-05"></section>
+
 <div class="pg-act" id="home">
 <section class="pg-hero">
 <div class="pg-intro">
@@ -791,4 +799,6 @@ addEventListener('scroll',start,{passive:true});document.addEventListener('visib
 resize();new ResizeObserver(resize).observe(root);setPlay(playing)
 })();
 </script>
+<script>window.__WEBIN_WEBGL2__ = {"id": "ws-interactive-05", "engine": "pulsegrid", "techBadge": "RAW WEBGL2 + GLSL · 24,000 GPU PARTICLE FUNNEL", "accent": "#C7DE64", "bg": "#0A0C10", "heightVh": 290, "lightText": true, "chapters": [{"start": 0.0, "end": 0.3, "kicker": "PULSEGRID B2B CRM · GPU REVENUE ENGINE", "title": "24,000개의 잠재 리드가 수익으로 수렴하다", "desc": "순수 WebGL2 GLSL 셰이더로 24,000개 GPU 파티클을 실시간 연산합니다. 마우스를 움직이고 스크롤해 퍼널 변형을 확인하세요.", "align": "left"}, {"start": 0.34, "end": 0.66, "kicker": "AI SCORING VORTEX → DEAL VELOCITY BEAMS", "title": "AI 리드 스코어링이 고확률 딜만 정밀 압축", "desc": "스크롤에 따라 흩어진 리드 구름이 회전하는 AI 스코어링 볼텍스를 거쳐 4단계 파이프라인 빔으로 정렬됩니다.", "align": "center"}, {"start": 0.7, "end": 1.0, "kicker": "CLOSED-WON REVENUE CRYSTAL", "title": "예측 정확도 96.4% · 분기 매출 자동 포캐스팅", "desc": "아래 인터랙티브 딜 파이프라인 보드와 매출 예측 시뮬레이터를 바로 체험해 보세요.", "align": "right"}]};</script>
+<script src="../_engines/webgl2-engines.js?v=20261215v2" defer></script>
 </body></html>
