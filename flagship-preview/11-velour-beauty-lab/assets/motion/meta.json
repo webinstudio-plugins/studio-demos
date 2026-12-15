@@ -1,0 +1,17 @@
+{
+  "frameCount": 52,
+  "width": 1024,
+  "height": 896,
+  "sourceSize": [
+    1920,
+    1080
+  ],
+  "unionBBox": [
+    361,
+    34,
+    1478,
+    1013
+  ],
+  "totalKB": 3611.0,
+  "pattern": "f_{index:03d}.webp"
+}

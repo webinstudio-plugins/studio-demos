@@ -1,145 +1,23 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#f5e9db" />
-    <title>벨루어 아포테케리 | VELOUR LAB</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f3ec" />
+    <title>VELOUR APOTHECARY | 벨루어 아포테케리 · Paris & Seoul</title>
     <meta
       name="description"
-      content="벨루어 아포테케리의 피브완 오 드 퍼퓸과 앰버 앰플을 만나보세요. 향과 제형을 살펴보고 용량을 고를 수 있어요."
+      content="벨루어의 2027 향수 컬렉션. 일곱 가지 향조를 따라 나만의 향을 고르고 한남동 조향실을 둘러보세요."
     />
-    <link rel="icon" href="./assets/bloom.svg" />
-    <link rel="preload" href="./assets/bodoni.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="preload" href="./assets/pretendard.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="./assets/fonts.css"  />
-    <script type="module" crossorigin src="./assets/index-7G5nnoV6.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/motion-F1Znv8SK.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-core-CkN0Hx4P.js">
-    <link rel="modulepreload" crossorigin href="./assets/webgl-D1_utpQW.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-B5edt86U.css">
+    <link rel="icon" href="./mark.svg" />
+    <link rel="preload" as="image" href="./assets/motion/frames/f_049.webp" fetchpriority="high" />
+    <link rel="preload" href="./fonts/2.ttf" as="font" type="font/ttf" crossorigin />
+    <script type="module" crossorigin src="./assets/index-DZmBSZvl.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-core-4OeVBd4t.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-renderer-CvyBmHWw.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Wz9vir_4.css">
   </head>
-  <body>
-    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-      <symbol id="bag" viewBox="0 0 24 24">
-        <path d="M4.5 7.5h15l1.2 14H3.3l1.2-14Z M8 9V6a4 4 0 1 1 8 0v3" />
-      </symbol>
-      <symbol id="right" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7" /></symbol>
-      <symbol id="close" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4" /></symbol>
-      <symbol id="search" viewBox="0 0 24 24">
-        <circle cx="10.4" cy="10.4" r="7.7" />
-        <path d="m16 16 5.5 5.5" />
-      </symbol>
-    </svg>
-    <header>
-      <button class="mobile menu" data-action="menu" aria-label="메뉴 열기">
-        <svg><path d="M1 8h22M1 16h22" /></svg>
-      </button>
-      <a class="logo" href="#home" aria-label="벨루어 아포테케리 처음으로"
-        ><img src="./assets/bloom.svg" alt="" />VELOUR LAB</a
-      >
-      <nav aria-label="주요 메뉴">
-        <a href="#collection">컬렉션</a>
-        <button data-show="0">향수</button>
-        <button data-show="1">스킨케어</button>
-        <a href="#maison">브랜드</a>
-      </nav>
-      <div class="tools">
-        <button data-action="search" aria-label="제품 검색">
-          <svg><use href="#search" /></svg>
-        </button>
-        <button data-action="cart" aria-label="장바구니">
-          <svg><use href="#bag" /></svg><span id="count">0</span>
-        </button>
-      </div>
-    </header>
-    <main>
-      <section id="home" aria-label="벨루어 아포테케리 대표 제품">
-        <div class="stage">
-          <div class="set" aria-hidden="true">
-            <div class="floor"></div>
-            <div class="sun"></div>
-            <div class="grain"></div>
-            <div class="cast"></div>
-            <div class="stand"></div>
-            <svg class="fallback" viewBox="0 0 1000 700" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="satin">
-                  <stop stop-color="#53111e" />
-                  <stop offset=".17" stop-color="#b43c54" />
-                  <stop offset=".4" stop-color="#5d0e20" />
-                  <stop offset=".7" stop-color="#992744" />
-                  <stop offset=".94" stop-color="#470716" />
-                  <stop offset="1" stop-color="#ae3751" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M-30 130C260 84 290 560 624 476S960 350 1030 390L1030 310C875 300 755 515 580 460S176 4 -30 85Z"
-                fill="url(#satin)"
-              />
-            </svg>
-            <canvas id="behind"></canvas>
-            <h1 aria-label="VELOUR">
-              <svg viewBox="0 0 1000 200" preserveAspectRatio="none">
-                <text id="ve" x="0" y="177" lengthAdjust="spacingAndGlyphs">VE</text>
-                <text id="lour" y="177" lengthAdjust="spacingAndGlyphs">LOUR</text>
-              </svg>
-            </h1>
-            <div class="reflections"></div>
-          </div>
-          <div class="bottles"></div>
-          <canvas id="ahead" aria-hidden="true"></canvas>
-          <div class="petals" aria-hidden="true"></div>
-          <div class="caption" aria-live="polite"></div>
-          <div class="switcher" aria-label="제품 선택">
-            <span class="index">01</span><i></i><span>02</span>
-            <button class="circle prev" aria-label="이전 제품">
-              <svg><use href="#right" /></svg>
-            </button>
-            <button class="circle" aria-label="다음 제품">
-              <svg><use href="#right" /></svg>
-            </button>
-          </div>
-          <button class="down" aria-label="제품 옵션으로 이동">
-            <svg><use href="#right" /></svg>
-          </button>
-        </div>
-      </section>
-      <section id="collection">
-        <div class="section-title">
-          <h2>Collection</h2>
-          <span>전체 제품</span>
-        </div>
-        <div class="list"></div>
-      </section>
-      <section id="maison">
-        <div class="study"><img src="./assets/11-petal.png" alt="겹겹이 주름진 작약 꽃잎" /></div>
-        <div class="story">
-          <img src="./assets/bloom.svg" alt="" />
-          <h2>Velour Lab</h2>
-          <h3>벨루어 아포테케리</h3>
-          <p>
-            벨루어의 첫 컬렉션은 작약 한 송이에서 시작했어요. 막 핀 꽃에 코를 대면 푸른 줄기 향이 먼저
-            나요. 손끝으로 꽃잎을 쓸어 보면 벨벳처럼 잔결이 느껴지고요.
-          </p>
-          <p>피브완에는 꽃에서 줄기로 이어지는 향을, 앰버에는 꽃잎을 만졌을 때의 촉감을 담았어요.</p>
-          <a href="#collection" class="line-link"
-            >컬렉션 보기 <svg><use href="#right" /></svg
-          ></a>
-        </div>
-      </section>
-    </main>
-    <footer>
-      <a class="logo" href="#home">VELOUR LAB</a><small>© VELOUR LAB</small><a href="#home">맨 위로 ↑</a>
-    </footer>
-    <dialog aria-labelledby="dialog-title">
-      <div class="bar">
-        <h2 id="dialog-title"></h2>
-        <button data-action="close" aria-label="닫기">
-          <svg><use href="#close" /></svg>
-        </button>
-      </div>
-      <div id="content"></div>
-    </dialog>
+  <body style="margin: 0; background: #f7f3ec">
+    <div id="root"></div>
   </body>
 </html>
