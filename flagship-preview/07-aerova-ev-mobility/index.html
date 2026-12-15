@@ -1,150 +1,23 @@
-<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b0e">
-  <title>에어로바 모터스 | AEROVA GT-01</title>
-  <meta name="description" content="전기 그랜드 투어러 에어로바 GT-01의 공력 설계와 터빈 휠을 살펴보고 외장 색상과 휠을 조합해 보세요.">
-  <link rel="icon" href="./assets/mark.svg">
-  <link rel="stylesheet" href="./assets/fonts.css" >
-  <link rel="preload" href="./assets/07-sedan.png" as="image">
-  <link rel="preload" href="./assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="module" crossorigin src="./assets/index-BeYzmiJc.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/motion-Dv2SUwAs.js">
-  <link rel="modulepreload" crossorigin href="./assets/three-vSjhpnLj.js">
-  <link rel="modulepreload" crossorigin href="./assets/three-BJ_DcusB.js">
-  <link rel="stylesheet" crossorigin href="./assets/motion-fOJvfYOR.css">
-  <link rel="stylesheet" crossorigin href="./assets/index-BxYSdTe7.css">
-</head>
-<body>
-  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs>
-      <symbol id="wordmark" viewBox="0 0 216 28">
-        <path fill="currentColor" d="M0 26 22 2h8l13 24h-9L25 9 9 26zm16 0 6.5-7H26l3.7 7z"/>
-        <path stroke="currentColor" stroke-width="3.5" fill="none" d="M54 22 63 6h2l9 16m-15-5h10M99 7H83v14h16M83 14h15M110 22V7h12c6 0 6 7 0 7h-11m8 0 8 8M142 7h7q6 0 6 6v2q0 6-6 6h-7q-6 0-6-6v-2q0-6 6-6ZM164 6l9 15h2l9-15m8 16 9-16h2l9 16m-15-5h10"/>
-      </symbol>
-      <symbol id="arrow" viewBox="0 0 24 24">
-        <path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/>
-      </symbol>
-      <clipPath id="shell" clipPathUnits="objectBoundingBox">
-        <path transform="scale(.000794281 .00228833)" d="M0 0H1259V437H1079V348H1076V304a91 91 0 0 0-182 0V350H887V437H341V352H336V304a91 91 0 0 0-182 0V353H150V437H0Z"/>
-      </clipPath>
-      <clipPath id="window" clipPathUnits="objectBoundingBox">
-        <path transform="scale(.000794281 .00228833)" d="M490 139Q571 74 694 71L664 149 495 155Z M698 71L717 71L706 149H672Z M720 71Q820 70 881 90L904 137 710 149Z M887 91L977 115Q969 129 911 136Z"/>
-      </clipPath>
-      <filter id="paint" color-interpolation-filters="sRGB">
-        <feComponentTransfer>
-          <feFuncR type="table"/><feFuncG type="table"/><feFuncB type="table"/>
-          <feFuncA type="linear" slope="1.15" intercept="-.15"/>
-        </feComponentTransfer>
-      </filter>
-    </defs>
-  </svg>
-  <a class="skip" href="#studio">차량 구성으로 건너뛰기</a>
-  <header>
-    <a class="brand" href="#overview" aria-label="에어로바 홈"><svg><use href="#wordmark"/></svg></a>
-    <nav aria-label="주요 메뉴">
-      <a href="#overview" aria-current="location">모델 소개</a>
-      <a href="#aero">공력 설계</a>
-      <a href="#wheel">휠 디자인</a>
-      <a href="#charging">충전</a>
-    </nav>
-    <a class="build" href="#studio">내 차 만들기 <svg><use href="#arrow"/></svg></a>
-    <button id="menuToggle" aria-label="전체 메뉴 열기" aria-haspopup="dialog" aria-controls="menu"><i></i><i></i></button>
-  </header>
-  <dialog id="menu" aria-label="전체 메뉴" data-lenis-prevent>
-    <div class="menu-top"><svg><use href="#wordmark"/></svg><button aria-label="메뉴 닫기">×</button></div>
-    <nav aria-label="전체 메뉴">
-      <a href="#overview">모델 소개</a><a href="#aero">공력 설계</a><a href="#wheel">휠 디자인</a>
-      <a href="#charging">충전구 위치</a><a href="#studio">내 차 만들기</a><a href="#calculator">충전 시간 계산</a>
-    </nav>
-  </dialog>
-  <main>
-    <section class="journey" id="overview" aria-label="GT-01 디자인">
-      <div class="stage">
-        <div class="set" aria-hidden="true">
-          <div class="wall"></div><div class="lamps"></div>
-          <div class="floor"></div><div class="grain"></div>
-        </div>
-        <h1 aria-label="GT-01">
-          <svg class="badge" viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="alloy" gradientUnits="userSpaceOnUse" x2="0" y2="258">
-                <stop stop-color="#ffffff"/><stop offset=".31" stop-color="#e5eaee"/>
-                <stop offset=".65" stop-color="#acb9c2"/><stop offset="1" stop-color="#51616a"/>
-              </linearGradient>
-            </defs>
-            <g fill="url(#alloy)" stroke="#f2fcff" stroke-width=".85" transform="translate(54 1) skewX(-12)">
-              <path id="gt" d="M251 82H179V71Q179 58 163 58H93Q72 58 72 79V179Q72 200 93 200H164Q182 200 182 182V158H121V108H251V191Q251 258 180 258H73Q0 258 0 187V71Q0 0 73 0H180Q251 0 251 67Z M268 0H516V62H428V258H356V62H268Z"/>
-              <path id="dash" d="M462 101H574V150H462Z"/>
-              <path id="digits" fill-rule="evenodd" d="M668 0H764Q837 0 837 73V185Q837 258 764 258H668Q595 258 595 185V73Q595 0 668 0ZM689 60Q666 60 666 84V174Q666 198 689 198H743Q766 198 766 174V84Q766 60 743 60Z M854 42L907 0H944V258H873V96L854 109Z"/>
-            </g>
-          </svg>
-        </h1>
-        <div class="ground" aria-hidden="true"><div class="reflection vehicle"></div></div>
-        <div class="air" aria-hidden="true"></div>
-        <div class="car vehicle" role="img" aria-label="에어로바 GT-01 측면">
-        </div>
-        <div class="captions">
-          <div class="intro">
-            <small>Electric Grand Tourer</small>
-            <h2>에어로바 <span>GT-01</span></h2>
-          </div>
-          <div class="detail" hidden>
-            <div class="tabs" role="group" aria-label="기술 선택">
-              <button data-mode="aero">공력</button><button data-mode="charging">충전</button>
-            </div>
-            <h2></h2><p></p>
-          </div>
-          <a class="next" href="#aero" aria-label="공력 설계 보기"><svg><use href="#arrow"/></svg></a>
-          <div class="paints"><span class="paintName"></span><div class="swatches" role="group" aria-label="외장 색상"></div></div>
-        </div>
-      </div>
-    </section>
-    <section id="studio" class="panel" tabindex="-1">
-      <div class="preview">
-        <div class="studio-car vehicle" role="img" aria-label="선택한 GT-01 외장"></div>
-      </div>
-      <div class="choices">
-        <small>GT-01 Design Studio</small>
-        <h2>내 차 만들기</h2>
-        <div class="selection">
-          <h3>외장 색상</h3><span class="paintName"></span>
-          <div class="swatches" role="group" aria-label="내 차 외장 색상"></div>
-        </div>
-        <div class="selection">
-          <h3>터빈 휠</h3><div class="rims" role="group" aria-label="터빈 휠 마감">
-            <button aria-pressed="true">틸 포인트</button><button aria-pressed="false">다크 크롬</button>
-          </div>
-        </div>
-        <button id="save">내 구성 저장 <svg><use href="#arrow"/></svg></button>
-        <div class="saved"><span role="status"></span><button hidden>불러오기</button></div>
-      </div>
-    </section>
-    <section id="calculator" class="panel" tabindex="-1">
-      <div class="estimate">
-        <small>Charging</small>
-        <h2>충전 시간 계산</h2>
-        <output id="time" aria-live="polite"></output>
-        <p id="energy"></p>
-      </div>
-      <form>
-        <div class="fields">
-          <label>배터리 용량 <span>kWh</span><input type="number" id="capacity" min="1" max="250" step="0.1" required value="80" inputmode="decimal"></label>
-          <label>평균 충전 전력 <span>kW</span><input type="number" id="power" min="0.1" max="500" step="0.1" required value="60" inputmode="decimal"></label>
-        </div>
-        <label>현재 잔량 <output for="start"></output><input type="range" id="start" min="0" max="99" value="20"></label>
-        <label>목표 잔량 <output for="end"></output><input type="range" id="end" min="1" max="100" value="80"></label>
-        <p>초기값은 계산 예시입니다. 배터리에 들어가는 평균 전력을 기준으로 계산하며, 실제 충전 시간은 배터리 온도와 충전 상태에 따라 달라집니다.</p>
-        <button type="reset">예시값으로 초기화</button>
-      </form>
-    </section>
-  </main>
-  <footer>
-    <a class="brand" href="#overview" aria-label="에어로바 홈"><svg><use href="#wordmark"/></svg></a>
-    <span>© AEROVA Motors</span>
-    <a href="#overview">맨 위로 <svg><use href="#arrow"/></svg></a>
-  </footer>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07090d" />
+    <title>AEROVA GT-01 | 에어로바 모터스</title>
+    <meta
+      name="description"
+      content="에어로바의 전기 하이퍼 세단 GT-01. 공력 설계와 트리플 모터를 살펴보고, 나만의 GT-01을 구성하세요."
+    />
+    <link rel="icon" href="./assets/mark.svg" />
+    <link rel="preload" as="image" href="./assets/motion/frames/f_000.webp" fetchpriority="high" />
+    <link rel="preload" as="font" href="./assets/space-BhU9QXUp.woff2" type="font/woff2" crossorigin />
+    <script type="module" crossorigin src="./assets/index-D_rhU7ZK.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/geometry-DPDEHft-.js">
+    <link rel="modulepreload" crossorigin href="./assets/renderer-D5KitPbs.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CmhufPjx.css">
+  </head>
+  <body style="margin: 0; background: #07090d">
+    <div id="root"></div>
+  </body>
 </html>
