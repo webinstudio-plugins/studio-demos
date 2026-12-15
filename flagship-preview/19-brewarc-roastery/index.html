@@ -1,117 +1,27 @@
 <!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#16100E">
-  <title>브루아크 로스터리 | BREWARC Coffee Roasters</title>
-  <meta name="description" content="브루아크의 원두를 비교하고 내리는 방법과 마시는 속도에 맞춰 원두 구독을 구성해 보세요.">
-  <link rel="icon" href="./assets/arc.svg">
-  <link rel="preload" href="./assets/bodoni.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="module" crossorigin src="./assets/index-FDO9XyGe.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/scroll-F1Znv8SK.js">
-  <link rel="modulepreload" crossorigin href="./assets/three-core-DzK33sPR.js">
-  <link rel="modulepreload" crossorigin href="./assets/three-renderer-DjHEuyZk.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-DkW1PBR0.css">
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol viewBox="0 0 44 44" id="mark" fill="none" stroke="currentColor" stroke-width="1.65">
-      <path d="M2 40V23a20 20 0 0 1 40 0v17M6.5 40V23a15.5 15.5 0 0 1 31 0v17M11 40V23a11 11 0 0 1 22 0v17M15.5 40V23a6.5 6.5 0 0 1 13 0v17M20 40V23a2 2 0 0 1 4 0v17"/>
-    </symbol>
-    <symbol id="arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.35">
-      <path d="M2 12h19m-8-8 8 8-8 8"/>
-    </symbol>
-    <symbol id="close" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-      <path d="M4 4l16 16M4 20 20 4"/>
-    </symbol>
-    <clipPath id="port"><circle id="aperture" r="0"/></clipPath><clipPath id="folds" clipPathUnits="objectBoundingBox"><path d="M.096 .04H.9L.912 .09H.093Z M.1 .1L.22 .11L.16 .87L.09 .95Z M.82 .11L.9 .1L.916 .91L.83 .83Z"/></clipPath>
-  </defs>
-</svg>
-<main id="journey">
-  <div id="stage">
-    <div class="backdrop"></div>
-    <div id="drum" aria-hidden="true"></div>
-    <canvas id="grounds" aria-hidden="true"></canvas>
-    <canvas id="helix" aria-hidden="true"></canvas>
-    <header>
-      <button class="brand" aria-label="브루아크 첫 화면" data-step="0">
-        <svg><use href="#mark"/></svg>BREWARC
-      </button>
-      <nav aria-label="메인 메뉴">
-        <button data-panel="story">로스터리</button>
-        <button data-panel="collection">원두 컬렉션</button>
-        <button data-panel="guide">브루 가이드</button>
-      </nav>
-      <div class="actions">
-        <button class="pill" data-step="1">정기구독<svg><use href="#arrow"/></svg></button>
-        <button class="bag" aria-label="장바구니" data-panel="basket">
-          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M5 9h18l1.2 16H3.8Z"/><path d="M10 12V7a4 4 0 0 1 8 0v5"/></svg>
-          <b hidden></b>
-        </button>
-        <button class="menu" aria-label="메뉴 열기" data-panel="menu"><svg viewBox="0 0 26 26" stroke="currentColor" stroke-width="1.6"><path d="M2 9h22M2 17h22"/></svg></button>
-      </div>
-    </header>
-    <div id="identity">
-      <div class="kicker">Specialty Coffee Roasters</div>
-      <h1 aria-label="BREWARC"><span>BREW</span><span>ARC</span></h1>
-    </div>
-    <div id="portal" style="visibility:hidden">
-      <div id="pouch">
-        <img src="./assets/19-pouch.png" alt="브루아크 원두 200g">
-        <div class="glint"></div>
-        <svg viewBox="0 0 240 355" class="label" aria-hidden="true">
-          <path id="edge" fill="none" stroke="#9a542d" stroke-width="2"/>
-          <use href="#mark" width="55" height="55" x="92.5" y="36" color="#90451e"/>
-          <g text-anchor="middle" fill="#351d13">
-            <text x="120" y="132" font-family="Bodoni" font-size="36" letter-spacing="-1.6">BREWARC</text>
-            <text x="120" y="157" font-size="12" letter-spacing="4">ROASTERY</text>
-            <path d="M36 182H204M36 266H204" stroke="#90451e"/>
-            <text x="120" y="218" font-size="24" font-family="Bodoni" id="label-name"></text>
-            <text x="120" y="246" font-size="14" letter-spacing="1" id="label-roast"></text>
-            <text x="120" y="300" font-size="18" id="label-plan"></text>
-            <text x="120" y="329" font-size="14" letter-spacing="3">200 g</text>
-          </g>
-        </svg>
-      </div>
-    </div>
-    <img id="bean" style="visibility:hidden" src="./assets/19-bean.png" alt="" fetchpriority="high">
-    <canvas id="strand" aria-hidden="true"></canvas>
-    <div id="intro">
-      <p>원두 한 알에서 한 잔의 커피까지</p>
-      <button class="down" data-step=".43" aria-label="로스팅한 원두 보기"><svg><use href="#arrow"/></svg></button>
-    </div>
-    <button class="continue" data-step=".72">분쇄도 고르기 <svg><use href="#arrow"/></svg></button>
-    <section class="featured" aria-label="추천 원두">
-      <div class="switch">
-        <button aria-label="이전 원두" data-change="-1"><svg><use href="#arrow"/></svg></button>
-        <button aria-label="다음 원두" data-change="1"><svg><use href="#arrow"/></svg></button>
-      </div>
-      <button class="current" data-panel="collection" aria-live="polite"><span></span><small></small></button>
-    </section>
-    <button id="sound" aria-pressed="false" aria-label="로스터리 소리">
-      <span class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span>
-    </button>
-    <section id="config" aria-labelledby="plan-title" inert>
-      <div class="eyeline">Coffee subscription</div>
-      <h2 id="plan-title">나의 원두 구독</h2>
-      <button id="selected" data-panel="collection"><span></span><small>원두 변경 <svg><use href="#arrow"/></svg></small></button>
-      <fieldset id="grind"><legend>분쇄도</legend></fieldset>
-      <div id="shipping">
-        <fieldset id="cycle"><legend>배송 주기</legend></fieldset>
-        <div class="total"><div class="quantity"><button data-qty="-1" aria-label="한 봉 줄이기">−</button><span></span><button data-qty="1" aria-label="한 봉 추가">+</button></div>
-        <div class="amount" aria-live="polite"></div></div>
-        <button class="primary" id="add">구독 구성 담기<svg><use href="#arrow"/></svg></button>
-        <p class="note">예시 가격으로 구성해 보는 구독입니다. 실제 결제나 배송은 진행되지 않습니다.</p>
-      </div>
-      <button class="primary" id="next" data-step="1">배송 주기 선택 <svg><use href="#arrow"/></svg></button>
-    </section>
-  </div>
-</main>
-<dialog aria-labelledby="panel-title">
-  <div class="sheet-head"><svg><use href="#mark"/></svg><button aria-label="닫기" id="dismiss" autofocus><svg><use href="#close"/></svg></button></div>
-  <article></article>
-</dialog>
-
-</body></html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BREWARC ROASTERY · 브루아크 로스터리</title>
+    <meta
+      name="description"
+      content="브루아크의 2027 시즌 마이크로랏 커피. 산지별 원두와 로스팅 기록, 정기구독과 성수 커핑 클래스."
+    />
+    <link rel="icon" href="./arc.svg" />
+    <link rel="preload" href="./assets/motion/frames/f_000.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="./fonts/bodoni.ttf" as="font" type="font/ttf" crossorigin />
+    <link
+      rel="preload"
+      href="./fonts/PretendardVariable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script type="module" crossorigin src="./assets/index-Cv-w-uH5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BpQUo5f7.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
