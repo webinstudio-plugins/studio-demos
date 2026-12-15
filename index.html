@@ -3,206 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2313221d'/%3E%3Cpath d='M7 10h4l-2 12H5zm7 0h4l-2 12h-4zm7 0h4l-2 12h-4z' fill='%23168360'/%3E%3C/svg%3E">
-<title>직접 써보는 웹앱 · 커머스 데모 26종 | 웹인스튜디오 포트폴리오</title>
-<link rel="canonical" href="https://webinstudio-plugins.github.io/studio-demos/">
-<meta name="description" content="테니스장 예약, 인테리어 CRM, 원두 ERP부터 카페24 골프 투어·인플루언서 정산 ERP·알림톡 시리얼·정상가 쿠폰 자동화까지. 로그인 없이 PC와 모바일에서 체험하는 웹인스튜디오 자체 제작 데모 26종입니다.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="웹인스튜디오 체험실">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="직접 써보는 웹앱 · 커머스 데모 26종 | 웹인스튜디오 포트폴리오">
-<meta property="og:description" content="로그인 없이 PC와 휴대폰에서 직접 눌러보는 웹인스튜디오 자체 제작 웹앱·CRM·ERP·카페24 커스텀 데모 26종입니다.">
-<meta property="og:url" content="https://webinstudio-plugins.github.io/studio-demos/">
-<meta property="og:image" content="https://webinstudio-plugins.github.io/studio-demos/assets/rally.webp">
-<meta property="og:image:type" content="image/webp">
-<meta property="og:image:width" content="960">
-<meta property="og:image:height" content="720">
-<meta property="og:image:alt" content="테니스 코트 예약과 시간 선택을 보여주는 RALLY 데모">
-<meta name="twitter:card" content="summary_large_image">
-
+<meta http-equiv="refresh" content="0;url=./showcase/">
+<link rel="canonical" href="https://webinstudio-plugins.github.io/studio-demos/showcase/">
+<title>웹인스튜디오 통합 쇼케이스 106종으로 이동 중</title>
 <style>
-@font-face{font-family:P;src:url('assets/type.woff2') format('woff2');font-weight:100 950;font-display:swap}
-*{box-sizing:border-box}
-body{margin:0;background:#f8f9f6;color:#13221d;font:500 16px/1.5 P,'Malgun Gothic',sans-serif;letter-spacing:-.025em;word-break:keep-all;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1580px;margin:auto;padding:0 clamp(22px,5.4vw,94px)}
-header,.meta,.bottom,footer,.note{display:flex;align-items:center;justify-content:space-between;gap:14px}
-header{height:78px;border-bottom:1px solid #d9ded9;font-size:14px;letter-spacing:0;font-weight:650}
-.logo{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:810;letter-spacing:-.04em}
-.logo i{display:inline-block;width:27px;height:21px;background:repeating-linear-gradient(90deg,#15271f 0 7px,transparent 7px 10px);transform:skew(-17deg);margin-left:3px}
-.note{gap:8px;color:#475d54;font-size:14px;white-space:nowrap}
-.dot{width:8px;height:8px;border-radius:100%;background:#159964;flex-shrink:0}
-.intro{padding-block:clamp(32px,3.6vw,60px) clamp(27px,2.6vw,45px)}
-h1,h2,h3,p{margin:0}
-body h1,body h2{letter-spacing:-.04em;text-wrap:balance}
-.intro h1{font-size:clamp(42px,4.15vw,68px);font-weight:780;line-height:1.17}
-h1 em{font-style:normal;color:#168360}
-.intro p{font-size:clamp(16px,1.3vw,21px);line-height:1.6;color:#4e6158;letter-spacing:-.035em;margin-top:12px}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.badges span{font-size:12.5px;font-weight:660;color:#2c473d;background:#eaf1ec;border:1px solid #d3dfd7;border-radius:999px;padding:5px 12px;letter-spacing:-.01em}
-.direct{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;margin-top:21px}
-.direct a{display:inline-flex;flex-direction:row;align-items:center;gap:6px;font-size:15.5px;font-weight:680;min-height:44px}
-.more20{display:inline-flex;align-items:center;background:#143e32;color:white;border-radius:11px;font:inherit;font-size:15px;font-weight:680;margin:0 6px 0 0;padding:13px 19px}
-.more20:hover{background:#076748}
-.direct a:not(.more20){text-decoration:underline;text-decoration-color:#92b1a3;text-underline-offset:5px;text-decoration-thickness:1px}
-.direct a:not(.more20):hover{color:#075d40;text-decoration-thickness:2px}
-.direct svg{width:18px;height:18px}
-.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.15vw,40px)}
-a{display:flex;flex-direction:column;text-decoration:none;color:inherit}
-a:focus-visible{outline:3px solid #02724e;outline-offset:6px;border-radius:14px}
-.art{aspect-ratio:4/3;overflow:hidden;border-radius:18px;background:#e9ede7;border:1px solid #e1e6e1}
-.art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 350ms ease}
-a:hover img{transform:scale(1.035)}
-.meta{padding:23px 0 12px;color:var(--accent);font-size:14px;font-weight:750;letter-spacing:.015em}
-.meta small{font-size:12px;letter-spacing:.04em;color:#68736f;font-weight:540}
-h2{font-size:clamp(23px,1.98vw,34px);line-height:1.28;font-weight:740;letter-spacing:-.05em}
-a p{font-size:clamp(16px,1.18vw,20px);line-height:1.6;color:#4b5753;margin:10px 0 24px}
-.bottom{border-top:1px solid #d4dbd6;padding:16px 0 0;margin-top:auto;font-size:17px;font-weight:720}
-.bottom span{background:#15251e;color:white;border-radius:50%;width:38px;height:38px;text-align:center;display:grid;place-items:center;transition:background .2s,transform .25s}
-a:hover .bottom span{background:var(--accent);transform:translate(2px,-2px)}
-.sec-head{margin:clamp(46px,5vw,76px) 0 clamp(22px,2.4vw,34px);padding-top:clamp(28px,3.2vw,44px);border-top:1px solid #d9ded9;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.sec-head h2{font-size:clamp(25px,2.3vw,38px);letter-spacing:-.045em}
-.sec-head p{font-size:15.5px;color:#52645c;margin-top:6px}
-.shortcuts{display:flex;align-items:center;gap:11px;flex-wrap:wrap;border-radius:16px;background:#e8efe9;padding:16px 22px;margin-top:34px}
-.shortcuts span{margin-right:auto;font-weight:720;font-size:15.5px}
-.shortcuts a{display:inline-flex;flex-direction:row;align-items:center;font-size:14px;font-weight:670;background:white;border-radius:30px;padding:10px 18px}
-.shortcuts a:hover{background:#15352a;color:white}
-.shortcuts.dark{background:#15271f;color:#f3f6f3;margin-top:14px}
-.shortcuts.dark a{background:#233d32;color:#ffffff}
-.shortcuts.dark a:hover{background:#168360}
-footer{border-top:1px solid #d9ded9;margin-top:36px;padding:24px 0 38px;font-size:14px;line-height:1.65;color:#536159;align-items:start;flex-wrap:wrap}
-footer b{font-weight:700;color:#263b31}
-@media(max-width:960px){.wrap{padding:0 3.5vw}.apps{gap:18px}h2{font-size:22px}a p{font-size:15px}.meta{font-size:13px}.meta small{font-size:11px}}
-@media(max-width:800px){
-  .wrap{max-width:560px;padding:0 22px}
-  header{height:auto;min-height:65px;padding:12px 0}
-  .intro{padding:29px 0 20px}
-  .intro h1{font-size:clamp(29px,7vw,40px)}
-  .intro p{font-size:15px;margin-top:12px}
-  .direct{gap:5px 14px;justify-content:space-between;margin-top:17px}
-  .direct .more20{margin:0;width:100%;justify-content:center}
-  .direct a{font-size:14px}
-  .apps{grid-template-columns:1fr;gap:38px}
-  .logo{font-size:14px}
-  .note{font-size:12px}
-  .meta{padding:17px 0 9px;font-size:14px}
-  h2{font-size:24px}
-  a p{font-size:15.5px;margin-bottom:16px}
-  .art{border-radius:14px}
-  .bottom{padding-top:12px}
-  .shortcuts span{width:100%}
-  .shortcuts{gap:10px;padding:18px}
-  .shortcuts a{font-size:13px;padding:9px 13px}
-  footer{font-size:13px}
-}
-@media(max-width:364px){.direct{gap:3px 7px}.direct a{font-size:13px}.intro h1{font-size:27px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#060B1E;color:#fff;font:600 16px/1.6 'Pretendard','Malgun Gothic',sans-serif;text-align:center;padding:24px}
+.box{max-width:460px;padding:34px 28px;border-radius:20px;background:#0c1738;border:1px solid rgba(255,255,255,.15)}
+h1{margin:0 0 10px;font-size:22px;letter-spacing:-.04em}
+p{margin:0 0 22px;color:#b8caed;font-size:14.5px;font-weight:500}
+a{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;background:#0054FE;color:#fff;text-decoration:none;font-weight:700}
 </style>
-<!--
-Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
-with Reserved Font Name Pretendard. Licensed under SIL Open Font License 1.1 (https://scripts.sil.org/OFL).
--->
+<script>location.replace('./showcase/');</script>
 </head>
-<body><div class="wrap">
-<header>
-  <span class="logo"><i></i>웹인스튜디오 체험실</span>
-  <span class="note"><span class="dot"></span>로그인 없이 체험</span>
-</header>
-<main>
-<div class="intro">
-  <h1>직접 써보는 웹앱 26종<em>.</em></h1>
-  <p>예약·CRM·ERP부터 카페24 커스텀·자동화까지, 내 업무와 비슷한 화면을 골라 직접 눌러 보세요.</p>
-  <div class="badges" aria-label="공식 파트너 및 사업자 인증">
-    <span>아임웹 공식 전문가</span>
-    <span>카페24 공식 전문가</span>
-    <span>식스샵 공식 파트너</span>
-    <span>KOSA 정식 SW사업자</span>
-    <span>중소기업확인서 보유</span>
-  </div>
-  <nav class="direct" aria-label="업종별 데모와 업무 자동화 바로가기">
-    <a class="more20" href="./showcase/index.html">전체 포트폴리오 101종 쇼케이스<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-    <a href="./volume2/index.html">업종별 웹앱 20종</a>
-    <a href="#commerce">카페24 커스텀 3종</a>
-    <a href="./volume2/OCR/index.html">영수증 검수</a>
-    <a href="./volume2/PRICE/index.html">가격 비교</a>
-    <a href="./volume2/INBOX/index.html">상담 자동화</a>
-  </nav>
+<body>
+<div class="box">
+  <h1>전체 106종 통합 쇼케이스로 통합되었습니다</h1>
+  <p>웹앱 체험실 26종 · 인터랙티브 웹 50종 · 맞춤 시안 30종을 쇼케이스 한곳에서 바로 체험하실 수 있습니다.</p>
+  <a href="./showcase/">통합 쇼케이스 바로 열기 →</a>
 </div>
-
-<section class="apps" aria-label="자체 제작 핵심 웹앱 세 가지">
-<a href="./RALLY/index.html" style="--accent:#076744">
-<div class="art"><img src="assets/rally.webp" alt="코트 선택, 이용 시간과 예약 확인을 보여주는 모바일 화면" width="960" height="720"></div>
-<div class="meta">RALLY <small>01 / 예약 플랫폼</small></div>
-<h2>코트 예약부터 운영자 시간표까지</h2>
-<p>코트를 골라 예약한 뒤 시간을 바꿔 보세요. 운영자 시간표에 새 예약과 라켓 대여료까지 반영됩니다.</p>
-<div class="bottom">코트 예약해 보기 <span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 16 16 4M5 4h11v11"/></svg></span></div></a>
-
-<a href="./CRM/index.html" style="--accent:#ac501b">
-<div class="art"><img src="assets/crm.webp" alt="인테리어 프로젝트를 상담 단계별로 나눈 보드" width="960" height="720"></div>
-<div class="meta">온결 &nbsp;ONGYEOL <small>02 / 고객 관리</small></div>
-<h2>마감재 선택부터 견적서까지</h2>
-<p>한남 리버하우스의 바닥재를 오크에서 월넛으로 바꿔 보세요. 견적과 예산 차이를 바로 확인할 수 있습니다.</p>
-<div class="bottom">마감재 바꿔 보기 <span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 16 16 4M5 4h11v11"/></svg></span></div></a>
-
-<a href="./ERP/index.html" style="--accent:#1e43c6">
-<div class="art"><img src="assets/erp.webp" alt="원두별 재고와 주문, 생산량을 함께 보는 운영 현황" width="960" height="720"></div>
-<div class="meta">LOT FLOW <small>03 / 생산·재고</small></div>
-<h2>원두 주문부터 생산과 출고까지</h2>
-<p>부족한 원두 6kg을 생산 입고하고 주문을 출고해 보세요. 남은 재고와 오늘 출고액이 함께 바뀝니다.</p>
-<div class="bottom">주문 처리해 보기 <span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 16 16 4M5 4h11v11"/></svg></span></div></a>
-</section>
-
-<section id="commerce" aria-label="카페24 이커머스 및 운영 자동화 데모">
-<div class="sec-head">
-  <div>
-    <h2>카페24 커스텀 · 커머스 자동화 3종</h2>
-    <p>해외 골프 예약·백오피스, 인플루언서 매출 귀속·정산 ERP, 상품권 알림톡 시리얼 및 정상가 쿠폰 엔진입니다.</p>
-  </div>
-</div>
-<div class="apps">
-<a href="./cafe24-golf-tour/index.html" style="--accent:#135d42">
-<div class="art"><img src="assets/cafe24-golf.webp" alt="태국, 베트남, 일본 해외 골프 패키지 예약 및 관리자 백오피스 화면" width="960" height="720"></div>
-<div class="meta">GREENROUTE <small>04 / 여행 예약·관리자</small></div>
-<h2>해외 골프 투어 예약과 견적 백오피스</h2>
-<p>국가별 패키지와 일정표를 확인해 예약 신청을 접수해 보세요. 관리자 탭에서 실시간 견적·확정 상태를 처리할 수 있습니다.</p>
-<div class="bottom">투어 예약해 보기 <span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 16 16 4M5 4h11v11"/></svg></span></div></a>
-
-<a href="./cafe24-influencer-erp/index.html" style="--accent:#1f4b99">
-<div class="art"><img src="assets/cafe24-erp.webp" alt="인플루언서별 유입 주문 귀속과 수수료 정산 현황 대시보드" width="960" height="720"></div>
-<div class="meta">CREATOR FLOW <small>05 / 어트리뷰션 ERP</small></div>
-<h2>인플루언서 매출 귀속·자동 정산 ERP</h2>
-<p>크리에이터 추천 링크로 발생한 주문의 매출 귀속과 수수료를 자동 계산하고, 인플루언서 전용 정산 포털로 전환해 보세요.</p>
-<div class="bottom">정산 흐름 보기 <span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 16 16 4M5 4h11v11"/></svg></span></div></a>
-
-<a href="./cafe24-serial-coupon/index.html" style="--accent:#8f3d16">
-<div class="art"><img src="assets/cafe24-coupon.webp" alt="상품권 시리얼 알림톡 자동발급 및 정상가 기준 쿠폰 할인 엔진 화면" width="960" height="720"></div>
-<div class="meta">MARGIN &amp; SERIAL <small>06 / 알림톡·쿠폰 엔진</small></div>
-<h2>상품권 시리얼 알림톡 · 정상가 쿠폰 엔진</h2>
-<p>결제 완료 즉시 시리얼 번호를 차감해 알림톡으로 발송하고, 할인가 중복 손실을 막는 정상가 기준 쿠폰을 시뮬레이션해 보세요.</p>
-<div class="bottom">엔진 체험해 보기 <span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 16 16 4M5 4h11v11"/></svg></span></div></a>
-</div>
-</section>
-
-<nav class="shortcuts" aria-label="테니스 예약 체험 바로가기">
-  <span>RALLY &nbsp;/&nbsp; 화면별로 바로 보기</span>
-  <a href="./RALLY/index.html#phone">폰으로 보기 ↗</a>
-  <a href="./RALLY/index.html#ops">운영자 시간표 ↗</a>
-  <a href="./cafe24-serial-coupon/index.html#serial">시리얼 알림톡 ↗</a>
-  <a href="./cafe24-serial-coupon/index.html#coupon">정상가 쿠폰 ↗</a>
-</nav>
-
-<nav class="shortcuts dark" aria-label="웹인스튜디오 공식 채널 및 전체 포트폴리오">
-  <span>웹인스튜디오 공식 채널 &amp; 전체 쇼케이스</span>
-  <a href="./showcase/index.html">전체 라이브 101종 쇼케이스 ↗</a>
-  <a href="./volume2/index.html">업종별 웹앱 20종 ↗</a>
-  <a href="https://imweb.me/expert/profile/y1k75wj2" target="_blank" rel="noopener noreferrer">아임웹 공식 전문가 프로필 ↗</a>
-  <a href="https://webinstudio.co.kr" target="_blank" rel="noopener noreferrer">공식 홈페이지 ↗</a>
-</nav>
-</main>
-<footer>
-  <div><b>자체 제작 데모 · 가상 데이터</b><br>실제 개인정보는 입력하지 마세요. 예약, 계약, 결제, 출고, 알림톡 시뮬레이션은 모두 브라우저 안에서만 처리됩니다.<br>온결의 변경 내역은 이 브라우저에 남습니다. 시연 후 ‘데모 초기화’를 눌러 주세요.</div>
-  <div><b>웹인스튜디오 (Webin Studio) · 대표 이주한 · 사업자 145-65-00656</b><br>통신판매업 제 2026-경남김해-1621 호 · 경남 김해시 구지로 26, 6층 602-D003호<br>KOSA SW사업자 · 중소기업확인서 보유 · 아임웹·카페24·식스샵 공식 파트너</div>
-</footer>
-</div></body></html>
+</body>
+</html>

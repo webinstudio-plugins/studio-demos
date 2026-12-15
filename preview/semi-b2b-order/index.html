@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<title>SEMI PARTS · 부품 수주·재고 배정 ERP 시연</title>
+<style>
+/* Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
+with Reserved Font Name Pretendard.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE. */
+@font-face{font-family:IndexKR;src:url('../../assets/type.woff2') format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#112344;--blue:#154fd6;--line:#d7dfeb;--gray:#4e607a;--fog:#f3f6fa;--wash:#eaf1ff;--brown:#8f4b00;--green:#00634d;color:var(--ink);background:var(--fog);font:16px/1.5 IndexKR,Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.018em;word-break:keep-all}
+body,h1,h2,p,ol,dl,dd{margin:0}::selection{background:#c9dcff}strong,h2,b{font-weight:700}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;background:white;color:var(--ink);border:1px solid #aebcd2;border-radius:7px;font:inherit;font-size:.93rem;letter-spacing:inherit;font-weight:650;padding:9px 15px;cursor:pointer;transition:background .16s,border-color .16s}
+button:hover{background:var(--wash);border-color:var(--blue)}button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visible{outline:3px solid #608efe;outline-offset:3px}
+button:disabled{cursor:default;color:var(--gray);background:var(--fog);border-color:var(--line)}button.primary{background:var(--blue);border-color:var(--blue);color:white}button.primary:hover{background:#123ea3}
+svg{display:block}button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.wrap{width:min(1160px,calc(100% - 72px));margin-inline:auto}
+header{background:#0d203f;color:white}.head,.brand,.row,.actions,.item,.legend,.unit,.tools{display:flex;align-items:center}.head,.row,.tools{justify-content:space-between;gap:14px}
+.head{min-height:63px}.brand{gap:12px;font-size:1.04rem;font-weight:730}.brand svg{width:32px}.brand span{font-weight:450;color:#cbd8ed;padding-left:14px;border-left:1px solid #496080;font-size:.94rem}
+.demo{color:#d2e2ff;font-size:.87rem;font-weight:550}.head .demo{display:flex;align-items:center;gap:8px}.head .demo:before{content:"";width:7px;height:7px;background:#8eb8ff;border-radius:50%}
+.intro{padding:33px 0 24px}.intro h1{font-size:1.9rem;letter-spacing:-.037em;line-height:1.23}.intro p{color:var(--gray);margin-top:6px}.reset{min-height:40px;font-size:.875rem;background:transparent}
+.sheet{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.main{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(375px,1fr)}
+.stock,.orders{padding:27px 30px}.orders{border-left:1px solid var(--line);display:flex;flex-direction:column}
+.item{gap:18px}.chip{width:84px;height:84px;flex:none;background:#f3f6fb;border-radius:8px}.item h2{font-size:1.58rem;letter-spacing:-.026em}.spec,small,.hint,footer{color:var(--gray);font-size:.875rem}
+.spec{margin-top:2px}.item .spec{font-size:.94rem}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);margin:23px 0 22px;border-block:1px solid var(--line);padding:16px 0}
+.numbers div{padding-left:20px;border-left:1px solid var(--line)}.numbers div:first-child{padding-left:0;border:0}
+dt{font-size:.875rem;color:var(--gray)}.numbers dd{font-size:1.05rem;font-weight:600;line-height:1.3}.numbers dd b{font-size:1.85rem;margin-right:4px}.numbers div:last-child dd,.blue{color:var(--blue)}
+.legend{gap:14px;font-size:.8rem;color:var(--gray)}.unit{gap:5px}.unit i{width:11px;height:11px;border-radius:2px;background:var(--blue)}.unit i.held{background:#f4cf89;border:1px solid #a46000}.unit i.out{background:#eff3f8;border:1px dashed #778aa7}
+.warehouse{display:grid;grid-template-columns:90px minmax(0,1fr) 62px;align-items:center;gap:15px;margin-top:19px}
+.whname{font-size:1rem;line-height:1.3}.whname small{display:block;font-size:.78rem;letter-spacing:0;margin-top:4px}.warehouse>strong{text-align:right;font-size:1.05rem}
+.rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.slot{height:48px;display:flex;align-items:center;justify-content:center;background:#2157cb;border:1px solid #164bbf;border-radius:4px;color:#fff;transition:background .22s ease-out,color .22s}
+.slot svg{width:25px;max-width:80%;fill:none;stroke:currentColor;stroke-width:1.5}.slot.held{background:#ffe5b1;color:#8b4d00;border-color:#d19936}.slot.out{background:#eff3f8;border:dashed 1px #9eacc1;color:#677a98}
+.hint{margin-top:20px}.orders h2,.tools h2,.stock .row h2,.audit h2{font-size:1.12rem;line-height:1.4}
+.orders .mode{font-size:.86rem;color:var(--blue);font-weight:650}
+.order{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center;border-bottom:1px solid var(--line);padding:16px 0}
+.order small{display:block;font-size:.79rem}.order strong{font-size:.99rem}.order .status{width:83px;text-align:right;font-size:.88rem;color:var(--gray);font-weight:650}
+.status[data-state=warn]{color:var(--brown)}.status[data-state=ok]{color:var(--green)}
+#feedback{margin-top:19px;background:var(--wash);padding:16px 17px;border-radius:8px;min-height:105px}
+#feedback b{display:block;font-size:1rem;color:#153e92}#feedback p{margin-top:5px;font-size:.92rem;color:#344e79}
+.actions{gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:18px}.actions button{flex:1 1 auto}.actions .primary{flex:1 1 100%;height:49px;font-size:1rem}.actions .danger{color:#9b331d}
+.side{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-top:1px solid var(--line)}
+.side section{padding:22px 30px}.side section+section{border-left:1px solid var(--line)}.side .spec{margin-top:9px}#po,#total{font-size:1rem}
+.file{border-top:1px solid var(--line);padding:0 30px}summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;min-height:58px;font-weight:650}summary::-webkit-details-marker{display:none}summary svg{width:20px;fill:none;stroke:var(--ink);stroke-width:1.7;transition:transform .18s}details[open] summary svg{transform:rotate(180deg)}
+.file .tools{padding:0 0 14px}.file table{width:100%;border-collapse:collapse;font-size:.91rem;margin-bottom:14px}.file td,.file th{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line)}.file td:first-child,.file th:first-child{text-align:left}.file th{background:var(--fog);font-weight:600;color:var(--gray)}
+.audit{margin:26px 0}.audit .row{margin-bottom:12px}.audit ol{list-style:none;padding:0}.audit li{display:flex;gap:16px;border-top:1px solid var(--line);padding:11px 0;font-size:.93rem}.audit li span{color:var(--gray);font-size:.85rem;padding:1px 0;flex:none}.audit li:first-child{color:var(--blue);font-weight:600}
+footer{padding:0 0 30px}
+@media(max-width:1000px){.wrap{width:calc(100% - 40px)}.stock,.orders,.side section{padding:22px 20px}.warehouse{grid-template-columns:66px 1fr 43px;gap:10px}.rail{gap:4px}.slot{height:42px}.numbers div{padding-left:13px}.main{grid-template-columns:1.25fr 1fr}}
+@media(max-width:820px){.wrap{max-width:620px}.main{display:block}.orders,.side section+section{border-left:none;border-top:1px solid var(--line)}.side{display:block}.stock,.orders,.side section{padding:19px 22px}.file{padding-inline:22px}.intro h1{font-size:1.56rem}.intro{padding:23px 0 18px}.intro p{font-size:.92rem}.file .tools{align-items:start;flex-wrap:wrap}.file th,.file td{padding:9px 6px}.brand span{display:none}.order{padding:10px 0}.order small{display:inline;margin-left:10px}.hint{margin-top:15px}.numbers{margin:17px 0;padding:10px 0}.warehouse{margin-top:13px}.actions{padding-top:12px}#feedback{margin-top:12px;min-height:auto}.actions .primary{height:46px}.numbers dd b{font-size:1.6rem}}
+@media(max-width:540px){.wrap{width:calc(100% - 26px)}.head{min-height:52px}.brand{font-size:.95rem;gap:7px}.brand svg{width:26px}.demo{font-size:.77rem}.intro{align-items:flex-start;position:relative;padding:17px 0 14px}.intro h1{font-size:1.36rem;line-height:35px}.intro p{font-size:.87rem;margin-top:4px}.reset{position:absolute;right:0;top:13px;padding:6px 8px;gap:4px;font-size:.8rem;border-color:transparent}.stock,.orders,.side section{padding:16px}.file{padding-inline:16px}.chip{height:54px;width:54px}.item{gap:12px}.item h2{font-size:1.22rem}.item .spec{font-size:.82rem}.numbers{margin:13px 0}.numbers dd b{font-size:1.44rem}.numbers dt,.hint,.legend{font-size:.79rem}.legend{gap:9px}.stock .row h2,.tools h2,.orders h2{font-size:1.01rem}.warehouse{grid-template-columns:50px 1fr 38px;gap:7px;margin-top:10px}.whname{font-size:.9rem}.whname small{font-size:.71rem;margin-top:2px}.slot{height:34px}.slot svg{width:20px}.order{gap:8px;padding:10px 0}.order small{font-size:.75rem;margin-left:6px}.order .status{width:73px;font-size:.82rem}#feedback{padding:12px 13px}#feedback p{font-size:.86rem}.file table{font-size:.78rem}.file th,.file td{padding:8px 3px}.side section{padding-block:16px}.side .spec{font-size:.84rem}.side .tools{flex-wrap:wrap;gap:6px}.audit li{font-size:.88rem;gap:9px}.audit{padding-inline:5px}.row{gap:6px}}
+@media(max-width:365px){.stock,.orders,.side section,.file{padding-inline:12px}.legend{gap:6px}.order small{display:block;margin:0}.file table{font-size:.72rem}.head .demo:before{display:none}.numbers div{padding-left:8px}.file th,.file td{padding-inline:2px}.whname{font-size:.85rem}.actions button{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap head"><div class="brand"><svg viewBox="0 0 38 30" aria-hidden="true"><path fill="#93b6ff" d="M0 2h8l8 17-4 9zM15 2h8l8 17-4 9z"/><path fill="white" d="M8 19 16 2h8L12 28zM23 19 31 2h7L27 28z"/></svg>SEMI PARTS<span>부품 수주 관리</span></div><div class="demo">자체 시연 · 가상 데이터</div></div></header>
+<main class="wrap">
+<div class="row intro"><div><h1>주문과 재고 배정</h1><p>재고 10개에 주문 두 건이 동시에 들어오면 어떻게 될까요?</p></div><button class="reset" id="reset"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 1.3 7"/></svg>초기화</button></div>
+<article class="sheet">
+<div class="main">
+<section class="stock" aria-labelledby="product">
+<div class="item">
+<svg class="chip" viewBox="0 0 88 88" aria-label="32핀 반도체 패키지 도식" role="img">
+<defs><g id="pins" stroke="#6d83a4" stroke-width="3.1"><path d="M23 11V24M29 11V24M35 11V24M41 11V24M47 11V24M53 11V24M59 11V24M65 11V24"/></g></defs>
+<use href="#pins"/><use href="#pins" transform="rotate(90 44 44)"/><use href="#pins" transform="rotate(180 44 44)"/><use href="#pins" transform="rotate(270 44 44)"/>
+<rect x="17" y="17" width="54" height="54" rx="4" fill="#13294f"/><path d="M20 67V21h47" stroke="#405d89" stroke-width="1.5" fill="none"/><circle cx="26" cy="26" r="2" fill="#97b9ff"/><g fill="#fff" font-size="9" font-weight="650"><text x="27" y="45">WX32</text><text x="27" y="56" fill="#abc4ed">A104</text></g></svg>
+<div><h2 id="product">WX32-A104</h2><p class="spec">전원 관리 IC · QFN-32 · 단가 4,800원</p></div>
+</div>
+<dl class="numbers"><div><dt>장부 재고</dt><dd><b id="onhand">10</b>개</dd></div><div><dt>결제 대기</dt><dd><b id="reserved">0</b>개</dd></div><div><dt>주문 가능</dt><dd><b id="available">10</b>개</dd></div></dl>
+<div class="row"><h2>창고별 수량</h2><div class="legend"><span class="unit"><i></i>가능</span><span class="unit"><i class="held"></i>확보</span><span class="unit"><i class="out"></i>차감</span></div></div>
+<div id="warehouses"></div>
+<p class="hint" id="rules"></p>
+</section>
+<section class="orders" aria-labelledby="title">
+<div class="row"><h2 id="title">거래처 주문</h2><span class="mode" id="mode"></span></div>
+<div class="order"><strong>거래처 가<small>SO-041</small></strong><b>7개</b><span class="status" id="one"></span></div>
+<div class="order"><strong>거래처 나<small>SO-042</small></strong><b>7개</b><span class="status" id="two"></span></div>
+<div id="feedback" role="status" aria-live="polite" aria-atomic="true"><b id="message"></b><p id="detail"></p></div>
+<div id="actions" class="actions"></div>
+</section>
+</div>
+<div class="side">
+<section><div class="tools"><h2>발주 요청</h2><strong id="po"></strong></div><p class="spec" id="reason"></p></section>
+<section><div class="tools"><h2>ERP 반영 예정액</h2><strong id="total" class="blue"></strong></div><p class="spec" id="ledger"></p></section>
+</div>
+<details class="file" id="file"><summary>ERP 파일 미리보기<svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
+<div class="tools"><p class="spec">주문 SO-041 · 금액은 원 단위입니다.</p><button id="export"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>CSV 다운로드</button></div>
+<table><thead><tr><th>전표</th><th>구분</th><th>수량</th><th>단가</th><th>금액</th></tr></thead><tbody id="lines"></tbody></table></details>
+</article>
+<section class="audit"><div class="row"><h2>처리 이력</h2><small>최근 순</small></div><ol id="events"></ol></section>
+<footer>SEMI PARTS 자체 제작 데모입니다. 품번, 거래처, 단가는 가상입니다. 실제 결제·발주·ERP 전송은 없으며 새로고침하면 초기화됩니다.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),money=n=>n.toLocaleString('ko-KR'),unitPrice=4800;
+function start(){return {step:'start',log:['모의 입고 · A창고 6개, B창고 4개. 주문 가능한 수량은 10개입니다.'],duplicates:0}}
+let state=start();
+const transitions={start:{pair:'hold'},hold:{approve:'paid',fail:'failed'},failed:{pair:'hold'},paid:{again:'paid',cancel:'cancelled'},cancelled:{again:'cancelled'}};
+const descriptions={
+pair:'주문 두 건 접수 · SO-041이 7개를 확보했습니다. SO-042는 수량이 부족합니다.',
+fail:'결제 실패 · A창고 6개와 B창고 1개의 확보를 해제했습니다.',
+approve:'결제 승인 · 7개 차감, 발주 요청 PR-001 생성, 매출 전표 1건 기록.',
+again:'승인 알림 재수신 · 이미 처리한 거래라 재고와 전표는 유지됩니다.',
+cancel:'출고 전 전액 취소 · 7개 복구, 발주 요청 보류, 환불 전표 1건 기록.'
+};
+function step(s,action){
+ if(action==='reset')return start();
+ let next=transitions[s.step][action];
+ if(!next)return s;
+ return {step:next,duplicates:s.duplicates+(action==='again'?1:0),log:[...s.log,descriptions[action]]};
+}
+function balances(s){
+ let held=s.step==='hold',paid=s.step==='paid',cancelled=s.step==='cancelled',rows=[];
+ if(paid||cancelled)rows.push(['SL-001','승인',7,unitPrice,7*unitPrice]);
+ if(cancelled)rows.push(['RF-001','취소',-7,unitPrice,-7*unitPrice]);
+ const hand=paid?3:10,reserved=held?7:0;
+ return {held,paid,cancelled,hand,reserved,qty:hand-reserved,rows,total:rows.reduce((v,line)=>v+line[4],0),active:paid?1:0};
+}
+function csv(rows){
+ return '\ufeff'+[['전표','주문번호','품번','구분','수량','단가(원)','금액(원)'],...rows.map(([doc,type,q,p,n])=>[doc,'SO-041','WX32-A104',type,q,p,n])].map(row=>row.join(',')).join('\r\n');
+}
+const shape='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1"/><path d="M8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3M19 8h3m-3 4h3m-3 4h3M9 9h6v6H9Z"/></svg>';
+function warehouse(name,place,n,taken,b){
+ const used=b.paid||b.held?taken:0;
+ const slots=Array.from({length:n},(_,i)=>'<span class="slot '+(i>=used?'free':b.held?'held':'out')+'">'+(i<used&&b.paid?'<svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>':shape)+'</span>').join('');
+ return '<div class="warehouse"><div class="whname"><b>'+name+'창고</b><small>'+place+'</small></div><div class="rail" aria-hidden="true">'+slots+'</div><strong aria-label="주문 가능 '+(n-used)+'개">'+(n-used)+' / '+n+'</strong></div>';
+}
+const prompts={
+start:['주문 전','두 거래처가 같은 품번을 주문합니다','두 주문을 동시에 접수해 보세요. 분할 출고를 허용하고 A창고에서 먼저 배정합니다.'],
+hold:['결제 대기','한 건만 7개를 확보했습니다','거래처 가에 A창고 6개와 B창고 1개를 배정했습니다. 거래처 나는 3개만 남아 주문을 완료할 수 없습니다.'],
+failed:['확보 해제','다시 10개를 주문할 수 있습니다','결제가 실패해 임시 배정을 해제했습니다. 주문을 다시 접수한 뒤 결제 승인을 눌러 보세요.'],
+paid:['결제 완료','결제한 7개만 차감했습니다','같은 승인이 다시 와도 수량이 그대로인지 확인해 보세요. 아래에서 발주 요청과 회계 전표를 볼 수 있습니다.'],
+cancelled:['취소 완료','10개 복구 · 결제 순액 0원','출고 전에 전액 취소했습니다. 발주 요청은 재검토로 바뀌고 ERP 파일에는 승인과 취소가 모두 남습니다.']
+};
+const labels={pair:'7개씩 동시 주문',approve:'결제 승인',fail:'결제 실패',again:'승인 알림 재전송',cancel:'주문 전액 취소',reset:'처음부터 다시 하기'};
+const choices={start:['pair'],hold:['approve','fail'],failed:['pair'],paid:['again','cancel'],cancelled:['reset','again']};
+function set(id,text){$(id).textContent=text}
+function draw(){
+ const b=balances(state),s=state.step,blocked=b.held||b.paid;
+ set('onhand',b.hand);set('reserved',b.reserved);set('available',b.qty);
+ $('warehouses').innerHTML=warehouse('A','A-02-01',6,6,b)+warehouse('B','B-04-03',4,1,b);
+ set('rules',b.held?'7개는 임시 확보 상태입니다. 장부 재고는 결제 후 차감합니다.':b.paid?'A창고 6개, B창고 1개를 차감했습니다.':'한 칸은 부품 1개입니다. 오른쪽 수치는 주문 가능 수량과 최초 입고 수량입니다.');
+ set('one',({start:'접수 전',hold:'7개 확보',failed:'결제 실패',paid:'승인 완료',cancelled:'취소 완료'})[s]);
+ set('two',s==='start'?'접수 전':blocked?'수량 부족':'재주문 가능');
+ $('one').dataset.state=b.paid?'ok':s==='failed'?'warn':'';$('two').dataset.state=blocked?'warn':'';
+ const [mode,msg,detail]=prompts[s];set('mode',mode);set('message',msg);set('detail',detail);
+ if(state.log.at(-1)===descriptions.again){
+  set('message','중복 승인 '+state.duplicates+'회 무시 · 변동 없음');
+  set('detail',b.cancelled?'이미 취소한 주문입니다. 재고 10개, 결제 순액 0원을 유지합니다.':'같은 승인 번호를 확인했습니다. 재고는 3개, 발주 요청은 1건, 매출 전표도 1건입니다.');
+ }
+ $('actions').innerHTML=choices[s].map((k,i)=>'<button class="'+(!i?'primary':k==='cancel'?'danger':'')+'" data-task="'+k+'">'+(s==='failed'?'다시 ': '')+labels[k]+(!i?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>':'')+'</button>').join('');
+ set('po',b.active?'1건 · 검토 대기':b.cancelled?'0건 · 재검토':'0건');
+ set('reason',b.paid?'PR-001 · 재고 3개가 안전재고 5개보다 적어 보충 요청을 만들었습니다. 공급사 전송은 없습니다.':b.cancelled?'PR-001 · 재고가 복구되어 기존 요청을 보류했습니다.':'결제 후 장부 재고가 5개 미만이면 발주 요청을 만듭니다.');
+ set('total',money(b.total)+'원');set('ledger',b.paid?'승인 1건 · 7개 × 4,800원':b.cancelled?'승인 33,600원과 취소 33,600원을 대조했습니다.':'결제가 승인되면 주문별 전표를 확인할 수 있습니다.');
+ $('lines').innerHTML=b.rows.length?b.rows.map(row=>'<tr>'+row.map(x=>'<td>'+(typeof x==='number'?money(x):x)+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="5">결제 승인 후 전표를 생성합니다.</td></tr>';
+ $('export').disabled=!b.rows.length;
+ $('events').innerHTML=state.log.map((txt,i)=>'<li><span>'+String(i+1).padStart(2,'0')+'</span>'+txt+'</li>').reverse().slice(0,8).join('');
+}
+function run(k){
+ state=step(state,k);if(k==='reset')$('file').open=false;
+ draw();
+ if(k!=='reset')$('actions').querySelector('button').focus({preventScroll:true});
+}
+$('actions').addEventListener('click',e=>{const button=e.target.closest('[data-task]');if(button&&e.detail<2)run(button.dataset.task)});
+$('reset').onclick=()=>run('reset');
+$('export').onclick=()=>{
+ const b=balances(state);if(!b.rows.length)return;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv(b.rows)],{type:'text/csv;charset=utf-8'}));
+ a.download='자체시연_SO-041_'+(b.cancelled?'취소포함':'승인')+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+draw();
+</script>
+</body>
+</html>
