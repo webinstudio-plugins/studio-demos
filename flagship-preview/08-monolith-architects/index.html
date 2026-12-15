@@ -1,77 +1,14 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>성수 아트 타워 | 모노리스 아키텍츠</title>
-  <meta name="description" content="모노리스 아키텍츠의 성수 아트 타워 설계안입니다. 건물의 층별 공간과 중정, 빛이 들어오는 방향을 살펴보세요.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 30'%3E%3Cpath d='M0 30V6L10 0V24L0 30M13 30V6L23 0V24L13 30M26 30V6L36 0V24L26 30'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/index-BjN_fFiF.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/three-core-Du8-8wkK.js">
-  <link rel="modulepreload" crossorigin href="./assets/webgl-CEttK-hI.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-WUAfG4p2.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MONOLITH Architects — 모노리스 아키텍츠</title>
+<meta name="theme-color" content="#304c66"><meta name="description" content="서울과 취리히의 건축 설계 스튜디오 모노리스. 한남 테라스의 단면부터 재료와 채광 연구, 설계 의뢰까지.">
+<link rel="icon" href="./mark.svg">
+<link rel="preload" href="./assets/fonts/roman.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="./assets/horizon.webp" as="image">
+<link rel="stylesheet" href="./hero.css">  <script type="module" crossorigin src="./assets/index-OGapx1m2.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DPAj6sWp.css">
 </head>
-<body>
-  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
-    <symbol id="mark" viewBox="0 0 36 30"><path stroke="none" fill="currentColor" d="M0 30V6L10 0V24L0 30M13 30V6L23 0V24L13 30M26 30V6L36 0V24L26 30"/></symbol>
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4H20V20"/></symbol>
-    <symbol id="down" viewBox="0 0 24 24"><path d="M12 2V22M4 14L12 22 20 14"/></symbol>
-    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1V5M12 19V23M1 12H5M19 12H23M4 4L7 7M17 17L20 20M4 20L7 17M17 7L20 4"/></symbol>
-    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 15A9 9 0 0 1 9 3.4 9 9 0 1 0 20.7 15Z"/></symbol>
-  </svg>
-  <main>
-    <section id="project" aria-label="성수 아트 타워 모형">
-      <div class="stage">
-        <canvas id="city" aria-hidden="true"></canvas>
-        <h1>MONOLITH</h1>
-        <canvas id="building" aria-label="성수 아트 타워의 외관과 층별 단면 모형"></canvas>
-        <div id="fallback" hidden></div>
-        <div class="grain"></div>
-        <svg id="drawing" aria-hidden="true"></svg>
-        <div id="pins"></div>
-        <header>
-          <a href="#project" class="logo" aria-label="모노리스 아키텍츠 첫 화면"><svg><use href="#mark"/></svg><span>MONOLITH<small>ARCHITECTS</small></span></a>
-          <nav><a href="#project">프로젝트</a><button id="plans">평면도</button><a href="#studio">스튜디오</a></nav>
-          <button class="contact">설계 문의 <svg><use href="#arrow"/></svg></button>
-          <button id="menu" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i></button>
-        </header>
-        <div id="rail" aria-label="층 선택"><span>FLOOR</span></div>
-        <div class="caption">
-          <div class="eyebrow"><i></i><span id="category">CULTURAL</span><b></b><span id="year">2027</span></div>
-          <h2>성수 아트 타워</h2>
-          <p>Seongsu Art Tower</p>
-          <button id="explore"><span><svg><use href="#down"/></svg></span><strong>공간 둘러보기</strong></button>
-        </div>
-        <button id="label"><i></i><span></span><svg><use href="#arrow"/></svg></button>
-        <div class="controls">
-          <button id="reset" aria-label="시점과 조명 초기화" title="시점과 조명 초기화"><svg viewBox="0 0 24 24"><path d="M3.5 10A8.5 8.5 0 1 1 6 18M3.5 4V10H9.5"/></svg></button>
-          <div class="time">
-            <button aria-label="낮"><svg><use href="#sun"/></svg></button>
-            <input type="range" min="0" max="100" value="0" aria-label="낮과 밤 조명">
-            <button aria-label="밤"><svg><use href="#moon"/></svg></button>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="studio">
-      <div class="eyebrow"><i></i>STUDIO</div>
-      <div class="intro">
-        <h2>모노리스 아키텍츠</h2>
-        <p>우리는 건물 안에서 사람이 걷는 길과 빛이 드는 길을 함께 그립니다.</p>
-        <p>성수 아트 타워는 전시실 사이에 작은 정원을 둔 문화시설 설계안입니다. 작품을 보고 다음 방으로 건너가는 동안, 창밖의 나뭇잎에 잠시 눈을 둘 수 있습니다.</p>
-        <button class="contact">설계 문의 <svg><use href="#arrow"/></svg></button>
-      </div>
-      <div class="plate"></div>
-    </section>
-  </main>
-  <footer><span>© MONOLITH ARCHITECTS</span><a href="#project">맨 위로 ↑</a></footer>
-  <dialog id="detail" aria-labelledby="title">
-    <form method="dialog"><button class="close" aria-label="닫기" autofocus>×</button></form>
-    <div id="content"></div>
-  </dialog>
-</body>
+<body style="margin:0"><div id="root"></div></body>
 </html>
