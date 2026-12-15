@@ -1,0 +1,92 @@
+(function(){let e=document.createElement(`link`).relList;if(e&&e.supports&&e.supports(`modulepreload`))return;for(let e of document.querySelectorAll(`link[rel="modulepreload"]`))n(e);new MutationObserver(e=>{for(let t of e)if(t.type===`childList`)for(let e of t.addedNodes)e.tagName===`LINK`&&e.rel===`modulepreload`&&n(e)}).observe(document,{childList:!0,subtree:!0});function t(e){let t={};return e.integrity&&(t.integrity=e.integrity),e.referrerPolicy&&(t.referrerPolicy=e.referrerPolicy),t.credentials=e.crossOrigin===`use-credentials`?`include`:e.crossOrigin===`anonymous`?`omit`:`same-origin`,t}function n(e){if(e.ep)return;e.ep=!0;let n=t(e);fetch(e.href,n)}})();var e=[`신규 유입`,`상담 중`,`제안 완료`,`협상 중`];function t(e){return()=>(e=Math.imul(e,1664525)+0x3c6ef35f>>>0,e/4294967296)}var n=t(2027),r=`루프 오르빗 레이어 플로우 노바 위브 아크 브릿지 리버 스톤 모노 코어 라이트 블룸 그린 파인`.split(` `),i=`랩스 시스템즈 테크 스튜디오 네트웍스 모빌리티 데이터 솔루션`.split(` `),a=Array.from({length:128},(e,t)=>{let a=t<42?0:t<79?1:t<108?2:3;return{id:`PG-`+(1201+t),name:r[t%16]+i[Math.floor(t/16)],stage:a,score:Math.floor(9+19*a+n()*34),amount:(10+Math.floor(n()*142))*1e5,month:1+Math.floor(n()*6)}});Object.assign(a[110],{name:`오르빗랩스`,score:94,amount:48e6,month:4}),Object.assign(a[1],{name:`오르빗웍스`}),Object.assign(a[80],{score:78,month:3}),Object.assign(a[47],{score:56,month:5});var o={deal:a[110],min:50},s=e=>a.filter(t=>t.stage===e),c=e=>`₩`+e.toLocaleString(`ko-KR`),l=(e,t=0)=>e.amount*Math.min(100,Math.max(0,e.score+t))/100,u=(e,t=0)=>e.reduce((e,n)=>e+l(n,t),0),d=e=>document.querySelector(e),f=(e=``)=>`<svg class="${e}" aria-hidden="true"><use href="#arrow"/></svg>`;function p(e){return`<svg class="emblem" viewBox="0 0 32 32" aria-hidden="true">${[`<ellipse cx="16" cy="16" rx="14" ry="7" transform="rotate(-42 16 16)"/><ellipse cx="16" cy="16" rx="14" ry="7" transform="rotate(42 16 16)"/>`,`<path d="m3 17 8-12 8 12-8 11zM15 17l8-12 7 12-7 11z"/>`,`<circle cx="11" cy="16" r="9"/><circle cx="21" cy="16" r="9"/>`][Number(e.id.slice(-2))%3==2?0:1+Number(e.id.slice(-1))%2]}</svg>`}var m=`#version 300 es
+precision highp float;
+layout(location=0) in vec4 wave;
+layout(location=1) in vec4 target;
+layout(location=2) in vec4 tint;
+uniform vec4 motion; // sort, split, fade, CSS-to-device ratio
+uniform vec4 centers;
+uniform vec4 widths;
+uniform vec2 pointer;
+uniform vec2 resolution;
+uniform float mobile;
+out vec4 color;
+out float flare;
+void main(){
+  int stage = int(target.x);
+  float depth = wave.z;
+  float zoom = 1.0 / (1.32 - 0.56*depth);
+  vec2 pos = wave.xy;
+  if(mobile > 0.) pos = vec2((pos.x-.7)*1.5+.50, .426 + pos.y*.46);
+  vec2 rank = vec2(.40+.56*target.y, .76-.46*target.z+target.w*.034);
+  if(mobile > 0.) rank = vec2(.07+.86*target.y,.794-.268*target.z+target.w*.014);
+  float radius = widths[stage];
+  vec2 col=vec2(centers[stage]+radius*(target.y-.5)*.82,
+      .79 - .31*target.z + target.w*.047);
+  if(mobile>0.) col.y = .523-.19*target.z+target.w*.02;
+  float t=motion.x;
+  vec2 end = mix(rank,col,motion.y);
+  pos = mix(pos,end,t);
+  pos.y += sin(t*3.14159)*(target.y-.5)*.28;
+  float dist=length((pos-pointer)*resolution);
+  float light=exp(-dist*dist/5000.);
+  gl_Position=vec4(pos*vec2(2.,-2.)+vec2(-1.,1.),.7-depth,1.);
+  float energy = wave.w*(1.+light*.85)*mix(1.,.62,mobile);
+  float strength = mix(energy,(mix(1.,.23,mobile)*(.13+.16*target.z)*(.75+.55*cos(target.z*145.)))*tint.w,t);
+  flare=tint.z;
+  float size = mix(tint.x*zoom,1.65+flare*4.,t);
+  gl_PointSize = max(1.,size*motion.w*(1.+light*.32));
+  vec3 hue = mix(vec3(.08,.50,.32),vec3(.78,.91,.34),tint.y);
+  hue=mix(hue,vec3(.99,1.,.79),.52*flare);
+  color=vec4(hue,strength*motion.z);
+}`,h=`#version 300 es
+precision highp float;
+in vec4 color;
+in float flare;
+out vec4 result;
+void main(){
+ float r=length(gl_PointCoord-.5)*2.;
+ float kernel=mix(1.-smoothstep(.46,1.,r),exp(-5.*r*r)*.44+1.-smoothstep(.14,.29,r),flare);
+ result=vec4(color.rgb*color.a*kernel,0.);
+}`,g=e=>Math.exp(-e*e);function _(){let e=t(909),n=[];for(let t=0;t<186;t++){let r=t/185;for(let t=0;t<620;t++){let i=.68+((t+.11*e())/620-.6)*1.34/(1.32-.56*r),s=g((i-.75-.255*(r-.28))/.157)*g((r-.34)/.47),c=g((i-.55+.21*(r-.58))/.132)*g((r-.62)/.33),l=g((i-1.11+.28*(r-.85))/.23)*g((r-.91)/.27),u=Math.sin(16*i+8*r+2*Math.sin(8*i-3*r)),d=.655+.253*r-.446*s-.195*c-.216*l+.044*u+.02*Math.cos(23*r+10*i),f=e()<.118,p=e()<.0035,m=e()-.5;(f||p)&&(d+=m*e()*.63);let h=.35+.65*g((r-.37)/.36),_=(.5+.5*Math.cos(33*r+4*i))**4,v=Math.max(0,Math.min(1,(i-.305)*4.4))*Math.min(1,Math.max(0,(.956-d)*8)),y=(.27+.73*e())*(f?.43:1)*(.5+.79*_+.4*s)*h,b=(p?.95:y)*v,x=Math.min(1,.13+.39*s+.48*_+.15*e()+.19*c),S=p?6+e()*13:f?e()*2.7:1.3+e()*1.25,C=a[Math.floor(e()*a.length)],w=e()*Math.PI*2,T=Math.sqrt(e());n.push(i,d,r,b,C.stage,.5+.5*T*Math.cos(w),C.score/100,T*Math.sin(w),S,x,+!!p,C.stage===o.deal.stage?1.6:.82)}}return new Float32Array(n)}function v(e){let t=e.getContext(`webgl2`,{alpha:!0,antialias:!1,depth:!1,premultipliedAlpha:!0}),n=_();if(!t){let t=e.getContext(`2d`);return{refresh(){n=_()},draw(e){let{w:r,h:i,dpr:a,mobile:o,sort:s,split:c}=e;if(t.setTransform(a,0,0,a,0,0),t.clearRect(0,0,r,i),e.opacity){t.globalCompositeOperation=`lighter`;for(let a=0;a<n.length;a+=24){let l=n[a+4],u=n[a+5],d=n[a+6],f=n[a+7],p=o?(n[a]-.7)*1.5+.5:n[a],m=o?.426+n[a+1]*.46:n[a+1],h=(o?.07+.86*u:.4+.56*u)*(1-c)+c*(e.centers[l]+e.widths[l]*(u-.5)*.82),g=(o?.794-.268*d+.014*f:.76-.46*d+.034*f)*(1-c)+c*(o?.523-.19*d+.02*f:.79-.31*d+.047*f),_=n[a+10]?3:1.48;t.fillStyle=n[a+9]>.62?`#deff72`:`#68c778`,t.globalAlpha=Math.min(1,(n[a+3]*(1-s)+.085*s)*e.opacity),t.fillRect(r*(p*(1-s)+h*s),i*(m*(1-s)+g*s),_,_)}}}}}let r=t.createProgram();for(let[e,n]of[[t.VERTEX_SHADER,m],[t.FRAGMENT_SHADER,h]]){let i=t.createShader(e);if(t.shaderSource(i,n),t.compileShader(i),!t.getShaderParameter(i,t.COMPILE_STATUS))throw Error(t.getShaderInfoLog(i));t.attachShader(r,i)}if(t.linkProgram(r),!t.getProgramParameter(r,t.LINK_STATUS))throw Error(t.getProgramInfoLog(r));t.useProgram(r),t.bindBuffer(t.ARRAY_BUFFER,t.createBuffer());let i=()=>t.bufferData(t.ARRAY_BUFFER,n,t.STATIC_DRAW);i();for(let e=0;e<3;e++)t.enableVertexAttribArray(e),t.vertexAttribPointer(e,4,t.FLOAT,!1,48,e*16);t.enable(t.BLEND),t.blendFunc(t.ONE,t.ONE);let a=e=>t.getUniformLocation(r,e),o=a(`motion`),s=a(`centers`),c=a(`widths`),l=a(`mobile`),u=a(`pointer`),d=a(`resolution`);return{refresh(){n=_(),i()},draw(r){t.viewport(0,0,e.width,e.height),t.clear(t.COLOR_BUFFER_BIT),r.opacity&&(t.uniform4f(o,r.sort,r.split,r.opacity,r.dpr),t.uniform4fv(s,r.centers),t.uniform4fv(c,r.widths),t.uniform1f(l,+r.mobile),t.uniform2fv(u,r.pointer),t.uniform2f(d,r.w,r.h),t.drawArrays(t.POINTS,0,n.length/12))}}}function y(t){let n=d(`dialog`),r=d(`#panel`),i=d(`#heading`);d(`#dismiss`).onclick=()=>n.close(),n.onclick=e=>{e.target===n&&e.clientX<n.getBoundingClientRect().left&&n.close()};function o(e,t){i.textContent=e,r.innerHTML=t,n.open||n.showModal(),r.scrollTop=0}function s(t=a,n=`전체 거래`){o(n,`
+      <input type="search" aria-label="거래 검색" placeholder="회사명 또는 거래 번호 검색">
+      <p class="note">예시 데이터 · <span id="count"></span></p>
+      <div id="items"></div>`);let s=d(`[type=search]`);function m(){let a=s.value.trim().toLowerCase(),o=t.filter(e=>(e.name+e.id).toLowerCase().includes(a));d(`#count`).textContent=o.length+`건`,d(`#items`).innerHTML=o.map(t=>`
+        <button class="item">${p(t)}<span>${t.name}<small>${e[t.stage]} · ${t.score}점</small></span>
+        <span>${c(l(t))}<small>예상 매출</small></span>${f()}</button>
+      `).join(``)||`<p>조건에 맞는 거래가 없습니다.</p>`,document.querySelectorAll(`.item`).forEach((e,t)=>{e.onclick=()=>{let a=r.scrollTop;u(o[t],()=>{i.textContent=n,r.replaceChildren(...h),r.scrollTop=a,e.focus()})}})}let h=Array.from(r.childNodes);s.oninput=m,m(),s.focus()}function u(r,i){o(`거래 상세`,`
+      ${i?`<button id="back">← 목록으로</button>`:``}
+      <div class="company">${p(r)}<strong>${r.name}</strong><small>${r.id}</small></div>
+      <form>
+        <label>영업 단계<select name="stage">${e.map((e,t)=>`<option value="${t}" ${t===r.stage?`selected`:``}>${e}</option>`).join(``)}</select></label>
+        <label>예상 계약월<select name="month">${[1,2,3,4,5,6].map(e=>`<option value="${e}" ${e===r.month?`selected`:``}>2027년 ${e}월</option>`).join(``)}</select></label>
+        <label>계약 금액 (원)<input name="amount" type="number" min="100" step="100" max="99999999900" required value="${r.amount}"></label>
+        <label>리드 점수 (0~100)<input name="score" type="number" min="0" max="100" required value="${r.score}"></label>
+        <div class="preview">예상 매출 <b></b></div>
+        <p class="note">계약 금액 × 리드 점수 ÷ 100<br>예시 데이터는 새로고침하면 초기화됩니다.</p>
+        <button class="primary">이 거래 선택하고 적용 ${f()}</button>
+      </form>`);let a=d(`form`),s=()=>Object.fromEntries(Array.from(new FormData(a),([e,t])=>[e,Number(t)])),u=()=>{d(`.preview b`).textContent=a.matches(`:valid`)?c(l({...r,...s()})):`입력값 확인`};i&&(d(`#back`).onclick=i),a.oninput=u,u(),a.onsubmit=e=>{e.preventDefault(),Object.assign(r,s()),n.close(),t(r)},a.querySelector(`select`).focus()}return d(`#demo`).onclick=()=>s(),{list:s,edit:u}}function b(){let e=d(`#chart canvas`),t=e.getContext(`2d`),n=d(`#months`),r=Array.from({length:6},(e,t)=>t+1),i=0,s=[],l=0,f=0,p=0;function m(){let e=i||o.deal.month;d(`#period`).textContent=`2027년 `+e+`월`,d(`#period-total`).textContent=c(s[1][e-1]);let r=l/6;Array.from(n.children).forEach((t,n)=>{t.setAttribute(`aria-pressed`,String(n+1===e))}),t.clearRect(0,0,l,f);let a=e=>r*(e+.5),u=e=>f-(f-20)*e/p,m=e=>{let t=new Path2D;return t.moveTo(0,u(e[0])),t.lineTo(a(0),u(e[0])),e.slice(1).forEach((n,r)=>{let i=(a(r)+a(r+1))/2;t.bezierCurveTo(i,u(e[r]),i,u(n),a(r+1),u(n))}),t.lineTo(l,u(e[5])),t},h=e=>{let t=m(e);return t.lineTo(l,f),t.lineTo(0,f),t.closePath(),t},g=h(s[1]),_=h(s[2]);_.addPath(h(s[0]));let v=t.createLinearGradient(0,0,0,f);v.addColorStop(0,`#83ac6566`),v.addColorStop(1,`#83ac6508`),t.fillStyle=v,t.fill(g),t.fillStyle=`#9dbd4e4a`,t.fill(_,`evenodd`),t.save(),t.beginPath(),t.rect(r*(e-1),0,r,f),t.clip(),t.fillStyle=`#c7de6430`,t.fillRect(0,0,l,f),t.fillStyle=`#b4d34496`,t.fill(g),t.restore(),t.lineWidth=2.6,t.strokeStyle=`#153b2e`,t.stroke(m(s[1])),s[1].forEach((e,n)=>{let r=n===o.deal.month-1,i=u(e);r&&(t.beginPath(),t.setLineDash([4,5]),t.lineWidth=1,t.moveTo(a(n),i),t.lineTo(a(n),f),t.stroke(),t.setLineDash([])),t.lineWidth=2.5,t.beginPath(),t.arc(a(n),i,r?7:4,0,Math.PI*2),t.fillStyle=r?`#c7de64`:`white`,t.fill(),t.stroke()})}function h(e){i=e,m()}return n.innerHTML=r.map(e=>`<button>${e}월</button>`).join(``),r.forEach(e=>n.children[e-1].addEventListener(`click`,()=>h(e))),e.onpointermove=e=>h(Math.min(6,Math.floor(6*e.offsetX/l)+1)),e.onpointerleave=e=>{e.pointerType===`mouse`&&h(0)},e.onclick=e=>h(Math.min(6,Math.floor(6*e.offsetX/l)+1)),()=>{l=e.clientWidth,f=e.clientHeight;let n=devicePixelRatio;e.width=Math.round(l*n),e.height=Math.round(f*n),t.setTransform(n,0,0,n,0,0),s=[-10,0,10].map(e=>r.map(t=>u(a.filter(e=>e.month===t),e))),p=Math.max(...s[2]),i=0,m()}}var x=d(`#stage`),S=d(`#cloud`),C=v(S),w,T=-1;S.addEventListener(`webglcontextlost`,e=>e.preventDefault()),S.addEventListener(`webglcontextrestored`,()=>{C=v(S),$()});var E=b(),D=y(X),O=d(`nav`),k=d(`#menu`),A=d(`#intro`),j=d(`#pipeline`),M=d(`#forecast`),N=d(`#selected`),P=d(`#metrics`),F=d(`#sim`),I=d(`#markers`),L=d(`#nodes`),R=a.map((e,t)=>{let n=document.createElement(`button`);n.onclick=()=>{if(e===o.deal)return D.edit(e);if(X(e),!V.matches){let e=n.getBoundingClientRect(),t=N.getBoundingClientRect(),r=e.x+e.width/2-t.x-t.width/2,i=e.y+e.height/2-t.y-t.height/2;N.animate([{transform:`translate(${r}px,${i}px) scale(.08)`,opacity:.3},{}],{duration:350,easing:`cubic-bezier(.2,.76,.26,1)`})}},L.append(n);let r=t*2.39996,i=Math.sqrt(t*37%128/128);return{btn:n,d:e,dx:i*Math.sin(r),dy:i*Math.cos(r)}}),z=document.querySelector(`#paths`),B=d(`#score`),V=matchMedia(`(prefers-reduced-motion: reduce)`),H=[-1,-1],U=0,W=0,G=!1,K=1,q=!1;function ee(e){let t=Math.max(0,Math.min(e,1));return t*t*(3-2*t)}var J=(e,t,n)=>e+(t-e)*n;function Y(e){O.classList.remove(`open`),k.setAttribute(`aria-expanded`,`false`),window.scrollTo({top:e*(d(`main`).offsetHeight-W),behavior:V.matches?`instant`:`smooth`})}document.querySelectorAll(`[data-go]`).forEach(e=>e.onclick=()=>Y(+e.dataset.go)),d(`.next`).onclick=()=>Y(x.classList.contains(`third`)?1:.72),k.onclick=()=>k.setAttribute(`aria-expanded`,String(O.classList.toggle(`open`))),window.addEventListener(`keydown`,e=>{e.key===`Escape`&&O.classList.contains(`open`)&&(k.click(),k.focus())}),x.addEventListener(`click`,e=>{!e.target.closest(`header`)&&O.classList.contains(`open`)&&k.click()});function te(){let t=o.deal,n=o.min=Number(B.value),r=a.filter(e=>e.score>=n);d(`output`).textContent=n+`점`,B.style.setProperty(`--pct`,n+`%`),d(`#included`).innerHTML=`<button>${t.name} · ${t.score}점 ${f(`up`)}</button>
+    <b>${t.score>=n?`예측에 포함`:`예측에서 제외`}</b>`,d(`#included button`).onclick=()=>D.edit(t);let i=[...e.map((e,t)=>r.filter(e=>e.stage===t)),r];d(`#results`).innerHTML=`<div><span>영업 단계</span><span>거래 수</span><span>예상 매출</span></div>`+i.map((t,n)=>`<button ${t.length?``:`disabled`}><span>${e[n]??`합계`}</span><span>${t.length}건</span>
+    <span>${c(u(t))} ${f(`up`)}</span></button>`).join(``),d(`#results`).querySelectorAll(`button`).forEach((t,r)=>{t.onclick=()=>D.list(i[r],(e[r]??`전체 거래`)+` · `+n+`점 이상`)})}B.oninput=te;function X(e){o.deal=e,C.refresh(),ne(),Q()}function ne(){T=-1;let t=o.deal;R.forEach(({btn:e,d:n})=>{e.setAttribute(`aria-label`,n.name+` · `+n.score+`점`),e.setAttribute(`aria-pressed`,String(t===n)),e.tabIndex=t===n?0:-1});let n=[a[80],a[47],a[110]].filter(e=>e!==t).slice(0,2);I.innerHTML=[t,...n].map((e,n)=>`
+    <button class="pin p${n}" aria-label="${e.name} ${e.score}점 ${n?`선택`:`상세 보기`}">
+    <span class="stem"></span><i></i>
+    ${n?`<span class="tag">${e.name} <b>${e.score}</b></span>`:`
+    <span class="mini">
+      <span class="mini-top">${p(e)}${e.name}${f(`up`)}</span>
+      <span class="mini-data">${c(t.amount)} <b>${t.score}점</b></span>
+    </span>`}
+    </button>`).join(``),I.querySelectorAll(`button`).forEach((e,r)=>e.onclick=()=>r?X(n[r-1]):D.edit(t)),d(`#columns`).innerHTML=e.map((e,n)=>`
+    <button aria-pressed="${t.stage===n}">${e}<strong>${s(n).length}<small>건</small></strong></button>
+  `).join(``),d(`#columns`).querySelectorAll(`button`).forEach((n,r)=>n.onclick=()=>{let n=s(r);t.stage===r||!n.length?D.list(n,e[r]):X(n.sort((e,t)=>t.score-e.score)[0])}),N.innerHTML=`
+    <button id="detail">
+      <span class="card-meta">${t.id}<span>${e[t.stage]}</span></span>
+      <span class="company">${p(t)}${t.name}${f(`up`)}</span>
+      <span class="line">리드 점수 <b>${t.score}점</b></span>
+      <span class="line">계약 금액 <b>${c(t.amount)}</b></span>
+      <span class="line">예상 계약월 <b>2027년 ${t.month}월</b></span>
+      <span class="line subtotal">예상 매출 <b>${c(l(t))}</b></span>
+    </button>
+    <button id="browse">다른 거래 선택 ${f()}</button>`,d(`#detail`).onclick=()=>D.edit(t),d(`#browse`).onclick=()=>D.list(),d(`#numbers`).innerHTML=`
+    <button>전체 리드<strong>${a.length}<small>건</small></strong></button>
+    <button>협상 중<strong>${s(3).length}<small>건</small></strong></button>
+    <button>예상 매출<strong>${c(u(a))}</strong></button>
+    <span>예시 데이터</span>`,d(`#numbers`).querySelectorAll(`button`).forEach((e,t)=>e.onclick=()=>t===1?D.list(s(3),`협상 중`):t===2?Y(.72):D.list()),te(),E()}function Z(e,t,n=0,r=0){e.style.opacity=String(t),e.style.visibility=t===0?`hidden`:`visible`,e.inert=t<.5,e.style.transform=`translate(`+r+`px,`+n+`px)`}z.innerHTML=Array.from({length:5},()=>`<path/>`).join(``);function re(){q=!1;let t=Math.max(0,Math.min(1,scrollY/(d(`main`).offsetHeight-W)));V.matches&&(t=t<.26?0:t<.55?.43:t<.78?.72:1);let n=48-24*ee((t-.05)/.48),r=d(`.grid i`);if(r.style.transform=`translate(${Math.floor(H[0]*U/n)*n}px,${Math.floor(H[1]*W/n)*n}px)`,T===t&&w){w.opacity&&C.draw(w);return}T=t;let i=(e,n)=>ee((t-e)/(n-e)),a=i(.072,.234),s=i(.246,.405),c=i(.172,.198),l=i(.55,.615),u=i(.784,.89),f=Number(l===1),p=Number(u<1),m=t<.26?0:t<.55?1:t<.78?2:3;Array.from(O.children).forEach((e,t)=>e.setAttribute(`aria-current`,t===m?`page`:`false`)),x.classList.toggle(`light`,l>.5),x.classList.toggle(`whiteHeader`,l>.9),P.classList.toggle(`whiteMetrics`,l>.1),x.style.setProperty(`--paper`,l*100+`%`),x.classList.toggle(`second`,t>.26),x.classList.toggle(`third`,t>.57),x.style.setProperty(`--grid`,n+`px`),Z(A,1-i(.173,.186),-a*W*.06,-i(.164,.19)*U*.32),A.style.scale=String(1+a*.085),Z(I,1-i(.145,.193)),d(`.next span`).textContent=t>.57?`시뮬레이터 열기`:`매출 예측 보기`,d(`#pipeline h2`).textContent=t<.294?`리드 점수별 분포`:`단계별 영업 현황`,Z(d(`#columns`),i(.295,.382)),Z(j,c*(1-f),-(1-c)*55-l*25),Z(M,Number(l>0)*p,0,-U*u),d(`#chart`).style.transform=`translateY(`+(1-i(.55,.582))*W*.2+`px)`,l>.5&&(j.inert=!0),l<.5&&(M.inert=!0);let h=i(.185,.232)*(1-i(.272,.317));N.classList.toggle(`rank`,t<.32),Z(N,(h+i(.33,.397))*p,0,-U*u),Z(P,p,0,-U*u),Z(F,Number(u>0),0,U*(1-u)),u>0&&u<1&&(F.inert=u<.5,u>=.5&&(M.inert=P.inert=N.inert=!0));let g=o.deal.stage,_=G?.9:.603,v=e.map((e,t)=>_*(t===g?.28:.24)),y=[],b=G?.05:.065,S=d(`#columns`);S.style.gridTemplateColumns=v.map(e=>e*100+`fr`).join(` `);for(let e=0;e<5;e++){let t=b*U,n=J(G?.05:.37+e*.046,b,s)*U,r=J(.945,b,s)*U,i=J(G?.6+e*.057:.57+e*.06,G?.294:.335,s)*W,a=J(G?.51+e*.057:.27+e*.078,G?.532:.835,s)*W,o=J(.59*U,t,s),c=J(.73*U,t,s);z.children[e].setAttribute(`d`,`M${n} ${i} C${o} ${i} ${c} ${a} ${r} ${a}`),e<4&&(y.push(b+v[e]/2),b+=v[e])}let E=i(.207,.25)*(1-f);Z(L,E),l>.5&&(L.inert=!0),E&&R.forEach(({btn:e,d:t,dx:n,dy:r},i)=>{let a=t.score/100,o=i*39%128/128,c=G?.07+.86*o:.4+.56*o,l=(G?.794-.268*a:.76-.46*a)+(G?.013:.025)*r,u=J(c,y[t.stage]+v[t.stage]*.39*n,s),d=J(l,G?.523-.19*a+.017*r:.79-.31*a+.041*r,s);e.style.left=u*100+`%`,e.style.top=d*100+`%`,e.style.setProperty(`--shift`,-u*100+`%`)}),z.style.opacity=String((1-f)*(.14+.52*a)),w={sort:a,split:s,opacity:1-f,centers:y,widths:v,mobile:G,pointer:H,w:U,h:W,dpr:K},C.draw(w)}function Q(){q||requestAnimationFrame(re),q=!0}function $(){T=-1,U=x.clientWidth,W=x.clientHeight,G=matchMedia(`(max-width: 760px)`).matches,K=devicePixelRatio,S.width=Math.round(U*K),S.height=Math.round(W*K),E(),Q()}x.onpointermove=e=>{e.pointerType!==`touch`&&(H[0]=e.clientX/U,H[1]=e.clientY/W,Q())},x.onpointerleave=()=>{H.fill(-1),Q()},window.addEventListener(`scroll`,Q,{passive:!0}),window.addEventListener(`resize`,$),window.addEventListener(`pageshow`,$),V.addEventListener(`change`,Q),ne(),$(),re();

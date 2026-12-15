@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 375">
+<defs>
+<pattern id="cell" width="12" height="16" patternUnits="userSpaceOnUse"><rect width="12" height="16" fill="#162857" stroke="#7b9ac3" stroke-width=".8"/></pattern>
+<linearGradient id="foil"><stop stop-color="#995814"/><stop offset=".5" stop-color="#ffdc89"/><stop offset="1" stop-color="#99571a"/></linearGradient>
+</defs>
+<g transform="translate(250 188) rotate(-31)">
+<path d="M-225 0h450" stroke="silver" stroke-width="10"/>
+<path fill="url(#cell)" stroke="silver" stroke-width="2" d="M-230-36h166v72h-166zm294 0h166v72H64z"/>
+<path d="M-40-55H42v89h-82z" fill="url(#foil)" stroke="silver" stroke-width="4"/>
+<path d="M-40-18h82v60h-82z" fill="#b7c3d3"/>
+<g stroke="#cbd5e2" fill="#0b162b"><circle cy="19" r="34"/><circle cy="19" r="27"/><circle cy="19" r="18" fill="#152c5e"/></g>
+</g></svg>

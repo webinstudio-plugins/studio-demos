@@ -1,0 +1,6 @@
+@font-face{font-family:Pretendard;src:url('./assets/pretendard.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Batang;src:url('./assets/gowun.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Cormorant;src:url('./assets/cormorant.ttf') format('truetype');font-display:swap}
+.tone-1::before,.tone-2::before{background-image:url('./assets/03-tea-box.png')}
+.sprig{background-image:url('./assets/03-leaf.png')}
+.wood::after{content:'';position:absolute;inset:0;background:url('./assets/grain.svg') repeat;mix-blend-mode:overlay;opacity:.45}
