@@ -1,123 +1,22 @@
 <!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f6f7f8">
-  <meta name="description" content="스트라토스 에이펙스의 풀카본 플레이트와 질소폼 구조를 살펴보고, 러닝화 색상과 사이즈를 선택하세요.">
-  <title>스트라토스 에이펙스 | STRATOS LAB</title>
-  <link rel="icon" href="./assets/mark.svg">
-  <link rel="preload" href="./assets/anton.ttf" as="font" crossorigin>
-  <link rel="preload" href="./assets/pretendard.woff2" as="font" crossorigin>
-  <script type="module" crossorigin src="./assets/index-Vac7oLvA.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/three-core-BXWGBgjq.js">
-  <link rel="modulepreload" crossorigin href="./assets/three-renderer-BbsEUm3a.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-CE2layga.css">
-</head>
-<body>
-<svg width="0" height="0" class="defs" aria-hidden="true">
-  <symbol id="mark" viewBox="0 0 62 34">
-    <path fill="currentColor" d="M61 1H24Q19 1 15 5L3 18h33l-5 5H10L0 33h34q5 0 9-4l13-14H23l5-5h24z"/>
-  </symbol>
-  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
-  <symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3zM8 9V6a4 4 0 0 1 8 0v3"/></symbol>
-  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.8 13C-2.4 6.4 5.8-.5 12 5.8 18.2-.5 26.4 6.4 20.2 13Z"/></symbol>
-  <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
-  <filter id="obsidian" color-interpolation-filters="sRGB">
-    <feColorMatrix values=".27 .1 -.2 0 -.045   0 .48 -.29 0 -.04   -.45 -.5 1.19 0 -.04   0 0 0 1 0"/>
-  </filter>
-</svg>
-<header>
-  <a href="#home" class="brand" aria-label="스트라토스 랩 홈"><svg><use href="#mark"/></svg>STRATOS LAB</a>
-  <nav aria-label="주 메뉴">
-    <a href="#home">러닝화</a><a href="#structure">테크놀로지</a><a href="#pace">페이스 계산기</a><button data-guide>사이즈 가이드</button>
-  </nav>
-  <div class="actions">
-    <button class="icon" id="like" aria-label="찜하기" aria-pressed="false"><svg><use href="#heart"/></svg></button>
-    <button class="icon" id="cart" aria-label="장바구니"><svg><use href="#bag"/></svg><span id="count">0</span></button>
-    <a href="#options" class="buy pill">구매하기<svg><use href="#arrow"/></svg></a>
-    <button class="icon menu" aria-label="메뉴 열기"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
-  </div>
-</header>
-<main>
-  <section id="home" aria-label="스트라토스 에이펙스">
-    <div class="stage">
-      <div class="ground"></div>
-      <div class="light"></div>
-      <div class="asphalt"></div>
-      <svg class="title" viewBox="0 0 6340 1800" preserveAspectRatio="none" aria-hidden="true">
-        <text x="0" y="1770" textLength="6340" lengthAdjust="spacingAndGlyphs">STRATOS</text>
-      </svg>
-      <div id="track" aria-hidden="true">
-        <svg viewBox="0 0 1000 600" preserveAspectRatio="none">
-          <path id="arc" d="M-110 218 Q200 555 630 330 T1170 250" fill="none" stroke="#b9f527" stroke-width="72"/>
-          <use href="#arc" y="-15" stroke="white"/><path d="M-110 218 Q200 555 630 330 T1170 250" fill="none" stroke="white" stroke-width="2"/>
-        </svg>
-      </div>
-      <div class="shadow"></div>
-      <div class="shoe" id="product" data-color="0">
-        <div class="part upper"><img src="./assets/18-upper.png" alt="화이트 메시 갑피" fetchpriority="high"><svg class="stamp" aria-hidden="true"><use href="#mark"/></svg></div>
-        <div class="part outsole"><img src="./assets/18-outsole.png" alt="고무 밑창"></div>
-        <div class="part plate"><img src="./assets/18-plate.png" alt="풀카본 플레이트"><div class="shine"></div></div>
-        <div class="part foam"><img src="./assets/18-foam.png" alt="질소폼 중창"></div>
-      </div>
-      <svg id="connector" aria-hidden="true"><path/><circle r="5"/></svg>
-      <div class="intro">
-        <div class="caption">
-          <div class="eyebrow"><i></i>ROAD RACING</div>
-          <h1>STRATOS APEX</h1>
-          <p>카본 플레이트 레이싱화 <span></span> <b>289,000원</b></p>
-        </div>
-        <a href="#structure" class="explore"><span><svg><use href="#arrow"/></svg></span>구조 살펴보기</a>
-        <div class="colors"></div>
-        <a href="#options" class="pill mobile-buy">구매하기 <svg><use href="#arrow"/></svg></a>
-      </div>
-      <div id="structure" inert>
-        <div id="part-tabs" role="group" aria-label="러닝화 구성"></div>
-        <div id="part-detail" aria-live="polite"></div>
-        <a href="#options" class="pill">사이즈 선택<svg><use href="#arrow"/></svg></a>
-      </div>
-      <section id="options" aria-label="구매 옵션" inert>
-        <div class="eyebrow"><i></i>ROAD RACING</div>
-        <div class="row"><h2>스트라토스 에이펙스</h2><b>289,000원</b></div>
-        <div class="colors"></div>
-        <div class="row"><b>사이즈 (mm)</b><button data-guide>사이즈 가이드</button></div>
-        <div id="sizes" role="group" aria-label="사이즈 선택"></div>
-        <p id="hint" role="status"></p>
-        <button id="add" class="pill">장바구니에 담기<svg><use href="#bag"/></svg></button>
-      </section>
-    </div>
-  </section>
-  <section id="pace">
-    <div>
-      <div class="eyebrow"><i></i>RUNNING TOOLS</div>
-      <h2>RACE PACE</h2>
-      <p>거리와 목표 기록으로 1km당 페이스를 계산해 보세요.</p>
-    </div>
-    <div class="calculator">
-      <h3>러닝 거리</h3>
-      <div id="distances" role="group" aria-label="러닝 거리">
-        <button value="5">5 km</button><button value="10" aria-pressed="true">10 km</button><button value="21.0975">하프</button><button value="42.195">풀코스</button>
-      </div>
-      <h3>목표 기록</h3>
-      <div class="time">
-        <label><input type="number" min="0" max="99" value="0" aria-label="시간">시간</label>
-        <label><input type="number" min="0" max="59" value="45" aria-label="분">분</label>
-        <label><input type="number" min="0" max="59" value="0" aria-label="초">초</label>
-      </div>
-      <div class="row result">평균 페이스 <output aria-live="polite"></output></div>
-    </div>
-  </section>
-</main>
-<footer>
-  <a class="brand" href="#home"><svg><use href="#mark"/></svg>STRATOS LAB</a>
-  <span>© STRATOS LAB</span>
-  <a href="#home" class="icon" aria-label="맨 위로"><svg><use href="#arrow"/></svg></a>
-</footer>
-<dialog aria-labelledby="panel-title">
-  <div class="row panel-header"><h2 id="panel-title"></h2><button class="icon" id="close" aria-label="닫기"><svg><use href="#x"/></svg></button></div>
-  <div id="panel"></div>
-</dialog>
-<div id="toast" role="status"></div>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>STRATOS LAB® — PRO-X 카본 레이싱화</title>
+    <meta
+      name="description"
+      content="스트라토스 랩의 PRO-X를 네 겹으로 분해해 보고, 다음 레이스의 목표 페이스를 계산하세요. 2027 러닝화 컬렉션과 서울·부산 런 클럽."
+    />
+    <link rel="icon" href="./mark.svg" />
+    <link rel="preload" as="image" href="./assets/motion/frames/f_000.webp" fetchpriority="high" />
+    <link rel="preload" as="font" href="./fonts/anton.woff2" type="font/woff2" crossorigin />
+    <link rel="preload" as="font" href="./fonts/pretendard.woff2" type="font/woff2" crossorigin />
+    <script type="module" crossorigin src="./assets/index-CMvuKxv7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-jdS248CP.css">
+  </head>
+  <body style="margin: 0">
+    <div id="root"></div>
+  </body>
 </html>
