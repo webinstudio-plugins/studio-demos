@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>웹인스튜디오 · 페이지 이동 중</title>
+<script>
+(function () {
+  var rawPath = location.pathname;
+  var decoded = rawPath;
+  try { decoded = decodeURIComponent(rawPath); } catch (e) {}
+  // Strip trailing parentheses, brackets, Korean particles, punctuation accidentally glued to URLs by auto-linkers
+  // e.g. /studio-demos/preview/semogo-franchise/)을 -> /studio-demos/preview/semogo-franchise/
+  var cleaned = decoded.replace(/[\)\]\}\.,;:!?'"\u3002\uFF09\u300D\u300F\u201D\u2019]+[\uAC00-\uD7A3a-zA-Z0-9\)\]\}\.,;:!?]*$/, '');
+  // Also handle trailing Korean particle directly attached after slash or slug (e.g. /semogo-franchise/을 or /showcase/에서)
+  cleaned = cleaned.replace(/\/[\uAC00-\uD7A3]+$/, '/');
+  cleaned = cleaned.replace(/[\)\]\}\.,;:!?]+$/, '');
+  if (cleaned && cleaned !== decoded) {
+    // Ensure trailing slash for directory paths without file extension
+    if (!/\.[a-zA-Z0-9]{2,5}$/.test(cleaned) && !cleaned.endsWith('/')) cleaned += '/';
+    var target = location.origin + cleaned + location.search + location.hash;
+    location.replace(target);
+    return;
+  }
+  // Fallback if path starts with /studio-demos/preview/ or /studio-demos/flagship/ with extra garbage after slug
+  var m = decoded.match(/^(\/studio-demos\/(?:preview|flagship|flagship-preview)\/[a-zA-Z0-9_-]+)/);
+  if (m && (m[1] + '/') !== decoded) {
+    location.replace(location.origin + m[1] + '/' + location.search + location.hash);
+    return;
+  }
+})();
+</script>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#060B1E;color:#fff;font:600 16px/1.6 'Pretendard',-apple-system,sans-serif;text-align:center;padding:24px}
+.box{max-width:440px;padding:34px 28px;border-radius:20px;background:#0c1738;border:1px solid rgba(255,255,255,.15)}
+h1{margin:0 0 10px;font-size:21px;letter-spacing:-.03em}
+p{margin:0 0 22px;color:#b8caed;font-size:14.5px;font-weight:500}
+a{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;background:#0054FE;color:#fff;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>웹인스튜디오 통합 쇼케이스로 안내합니다</h1>
+  <p>요청하신 주소가 변경되었거나 잘못된 문자가 포함되어 있습니다. 전체 126종 라이브 쇼케이스에서 바로 확인하세요.</p>
+  <a href="/studio-demos/showcase/">통합 쇼케이스 126종 열기 →</a>
+</div>
+</body>
+</html>
