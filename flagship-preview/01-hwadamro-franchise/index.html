@@ -1,127 +1,38 @@
 <!doctype html>
 <html lang="ko">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#100805" />
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#080709" />
+    <title>화담로 — HWADAMRO · 숯불 야키토리</title>
     <meta
       name="description"
-      content="숯불 야키토리와 한 잔, 화담로. 골목의 홍등을 따라 메뉴와 매장을 둘러보고 가맹 문의를 준비하세요."
+      content="화담로의 비장탄 야키토리와 열네 자리의 다찌, 매장과 가맹 절차를 소개합니다."
     />
-    <title>화담로 HWADAMRO · 숯불 야키토리</title>
-    <link rel="icon" href="./assets/mark.svg" />
-    <link rel="preload" href="./fonts/anton.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="./fonts/dokdo.woff2" as="font" type="font/woff2" crossorigin />
-    <script type="module" crossorigin src="./assets/index-CxbZ3bbj.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Dcr_Nfk-.css">
+    <link rel="icon" href="./seal.svg" />
+    <link rel="preload" as="image" href="./assets/motion/frames/f_000.webp" />
+    <link rel="preload" as="image" href="./assets/01-alley.webp" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="./fonts/Anton.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="./fonts/Ink.woff2"
+      crossorigin
+    />
+    <script type="module" crossorigin src="./assets/index-iw4RxnV9.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DgYMBbup.css">
   </head>
-  <body>
-    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-      <filter id="paper" color-interpolation-filters="sRGB">
-        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 -3.6 3 -0.4" />
-      </filter>
-      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" /></symbol>
-      <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></symbol>
-      <symbol id="skewers" viewBox="0 0 32 32">
-        <g transform="rotate(42 16 16)">
-          <path d="M11 -1v4m0 18v12m10-34v4m0 18v12" />
-          <rect x="7" y="3" width="8" height="5" rx="1" />
-          <rect x="7" y="10" width="8" height="5" rx="1" />
-          <rect x="7" y="17" width="8" height="5" rx="1" />
-          <circle cx="21" cy="6" r="3.5" />
-          <circle cx="21" cy="13" r="3.5" />
-          <circle cx="21" cy="20" r="3.5" />
-        </g>
-      </symbol>
-    </svg>
-    <main id="journey">
-      <div class="stage">
-        <div class="street" aria-hidden="true">
-          <img class="alley" src="./assets/01-alley.webp" fetchpriority="high" alt="" />
-          <div class="warmth"></div>
-          <div class="windows"></div>
-          <div class="shade"></div>
-        </div>
-        <div class="night"></div>
-        <header>
-          <button class="brand" aria-label="화담로 첫 화면" data-action="home">
-            <img src="./assets/mark.svg" alt="" />화담로
-          </button>
-          <nav aria-label="주요 메뉴">
-            <button data-action="story">브랜드 이야기</button>
-            <button data-action="menu">메뉴 소개</button>
-            <button data-action="stores">매장 찾기</button>
-          </nav>
-          <button class="franchise" data-action="inquiry">
-            가맹 문의 <svg class="up"><use href="#arrow" /></svg>
-          </button>
-          <button class="hamburger" aria-label="전체 메뉴" data-action="navigation">
-            <span></span><span></span>
-          </button>
-        </header>
-        <h1 aria-label="화담로 HWADAMRO">
-          <span class="word left" aria-hidden="true">
-            <svg viewBox="0 0 500 240" preserveAspectRatio="none">
-              <text x="-10" y="234" textLength="520" lengthAdjust="spacingAndGlyphs">HWA</text>
-            </svg>
-            <b>숯불 야키토리</b>
-          </span>
-          <span class="word right" aria-hidden="true">
-            <svg viewBox="0 0 500 240" preserveAspectRatio="none">
-              <text x="-6" y="234" textLength="511" lengthAdjust="spacingAndGlyphs">DAMRO</text>
-            </svg>
-            <b>YAKITORI IZAKAYA</b>
-          </span>
-        </h1>
-        <section class="dish" aria-label="대표 메뉴" inert>
-          <small>NEGIMA</small>
-          <h2>닭다리살 대파꼬치</h2>
-          <p>닭기름이 스며든 대파가<br />숯불 위에서 달게 익습니다.</p>
-        </section>
-        <div class="world" aria-hidden="true"></div>
-        <section class="locations" aria-label="매장 찾기" inert>
-          <small>LOCATIONS</small>
-          <h2>매장 찾기</h2>
-          <div class="cities"></div>
-          <div class="shop-list" aria-live="polite"></div>
-          <p class="notice">매장명과 영업시간은 예시입니다.</p>
-          <button class="text-link" data-action="inquiry">
-            가맹 문의하기 <svg class="up"><use href="#arrow" /></svg>
-          </button>
-        </section>
-        <div class="pendant" aria-hidden="true">
-          <div class="thread"></div>
-          <div class="halo"></div>
-          <img src="./assets/01-lantern.png" fetchpriority="high" alt="" />
-          <div class="ink"><span>화</span><span>담</span><span>로</span></div>
-          <i>炭<br />火</i>
-        </div>
-        <canvas id="embers" aria-hidden="true"></canvas>
-        <img id="yakitori" src="./assets/01-yakitori.png" alt="" aria-hidden="true" />
-        <div class="dock">
-          <button id="sound" aria-label="배경음" aria-pressed="false">
-            <span class="wave"><i></i><i></i><i></i><i></i><i></i></span> <span>SOUND OFF</span>
-          </button>
-          <button id="menu" data-action="menu">
-            <svg class="sticks"><use href="#skewers" /></svg> 메뉴 보기 <svg><use href="#arrow" /></svg>
-          </button>
-          <button id="step" aria-label="다음 장면">
-            <span>SCROLL</span>
-            <i><svg><use href="#arrow" /></svg></i>
-          </button>
-        </div>
-      </div>
-    </main>
-    <dialog aria-labelledby="panel-title">
-      <div class="panel">
-        <div class="bar">
-          <small id="panel-label"></small>
-          <button aria-label="닫기" data-action="close" autofocus>
-            <svg><use href="#cross" /></svg>
-          </button>
-        </div>
-        <div id="content"></div>
-      </div>
-    </dialog>
+  <body style="margin: 0; background: #080709">
+    <div id="root"></div>
   </body>
 </html>
