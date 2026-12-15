@@ -1,122 +1,16 @@
 <!doctype html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#0a0c10" />
-    <meta
-      name="description"
-      content="펄스그리드 CRM에서 리드 점수와 거래 단계를 살펴보고 월별 예상 매출을 직접 계산해 보세요."
-    />
-    <title>Pulsegrid CRM | 리드부터 매출 예측까지</title>
-    <link rel="icon" href="./assets/mark.svg" />
-    <link rel="preload" href="./assets/pretendard.woff2" as="font" type="font/woff2" crossorigin />
-    <script type="module" crossorigin src="./assets/index-oobX81yt.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Rm7Vpo3D.css">
-  </head>
-  <body>
-    <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
-      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
-      <symbol id="signal" viewBox="0 0 32 20"><path d="M0 10h7l3-6 5 13 5-15 4 8h8" /></symbol>
-      <symbol id="mark" viewBox="0 0 40 36">
-        <path
-          fill="currentColor"
-          stroke="none"
-          d="M0 28 8 8h7L7 28zm10 6L23 2h7L17 34zm13-6 8-20h7l-8 20z"
-        />
-      </symbol>
-      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></symbol>
-    </svg>
-    <main>
-      <section id="stage">
-        <div class="grid"><i></i></div>
-        <header>
-          <button class="brand" data-go="0" aria-label="Pulsegrid 처음으로">
-            <svg><use href="#mark" /></svg>Pulsegrid
-          </button>
-          <nav aria-label="서비스 둘러보기">
-            <button data-go="0">리드 탐색</button><button data-go=".43">파이프라인</button
-            ><button data-go=".72">매출 예측</button><button data-go="1">시뮬레이터</button>
-          </nav>
-          <button class="outline" id="demo">
-            데모 열기 <svg class="up"><use href="#arrow" /></svg>
-          </button>
-          <button id="menu" aria-label="메뉴" aria-expanded="false"><span></span><span></span></button>
-        </header>
-        <div id="intro" class="layer">
-          <p class="eyebrow">
-            <svg><use href="#signal" /></svg>B2B SALES CRM
-          </p>
-          <h1>흩어진 리드가<br />매출이 되기까지<span>.</span></h1>
-          <p class="sub">펄스그리드로 유망한 리드를 찾고,<br />거래 단계별로 예상 매출을 확인하세요.</p>
-          <button class="primary" data-go=".43">
-            파이프라인 보기 <svg class="down"><use href="#arrow" /></svg>
-          </button>
-        </div>
-        <div id="field">
-          <svg id="paths" class="surface" aria-hidden="true"></svg>
-          <canvas id="cloud" class="surface" aria-hidden="true"></canvas>
-          <div id="markers"></div>
-          <div id="nodes" aria-label="리드별 거래"></div>
-          <div id="pipeline" class="layer">
-            <p class="eyebrow">SALES PIPELINE</p>
-            <h2>단계별 영업 현황</h2>
-            <div id="columns"></div>
-          </div>
-        </div>
-        <div id="paper">
-          <div id="forecast" class="layer">
-            <p class="eyebrow">REVENUE FORECAST</p>
-            <h2>월별 예상 매출</h2>
-            <div id="chart">
-              <div class="chart-head"><span id="period"></span><b id="period-total"></b></div>
-              <canvas aria-label="2027년 상반기 월별 예상 매출 및 점수 변동 범위"></canvas>
-              <div id="months"></div>
-              <p>음영은 리드 점수가 10점씩 오르거나 내릴 때의 예상 범위입니다.</p>
-            </div>
-          </div>
-        </div>
-        <div id="selected" class="layer"></div>
-        <div id="metrics" class="layer">
-          <div id="numbers"></div>
-          <div id="key"><span>리드 점수</span><small>낮음</small><i></i><small>높음</small></div>
-          <button class="next outline" data-go=".72">
-            <span>매출 예측 보기</span> <svg class="down"><use href="#arrow" /></svg>
-          </button>
-        </div>
-        <section id="sim" class="layer">
-          <p class="eyebrow">SALES SIMULATOR</p>
-          <h2>예상 매출 계산기</h2>
-          <div class="work">
-            <div class="filter">
-              <label for="score">최소 리드 점수 <output for="score"></output></label>
-              <input id="score" type="range" min="0" max="100" value="50" />
-              <div class="ticks"><span>0점</span><span>100점</span></div>
-              <div id="included"></div>
-              <p>
-                기준 점수 이상인 거래만 계산합니다. 각 거래의 계약 금액에 리드 점수를 백분율로 곱해
-                더합니다.
-              </p>
-            </div>
-            <div id="results"></div>
-          </div>
-          <footer>
-            <span>Pulsegrid CRM &nbsp; / &nbsp; 2027년 상반기 예시 데이터</span
-            ><button data-go="0">
-              처음으로 <svg><use href="#arrow" /></svg>
-            </button>
-          </footer>
-        </section>
-      </section>
-    </main>
-    <dialog aria-labelledby="heading">
-      <div class="drawer-top">
-        <strong id="heading"></strong
-        ><button id="dismiss" aria-label="닫기">
-          <svg><use href="#close" /></svg>
-        </button>
-      </div>
-      <div id="panel"></div>
-    </dialog>
-  </body>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#090a0f" />
+<meta name="description" content="펄스그리드 CRM에서 영업 기회와 고객 반응을 살펴보고, 직접 계약 조건을 바꿔 분기 매출을 예측해 보세요." />
+<link rel="icon" href="./mark.svg"/>
+<link rel="preload" href="./fonts/manrope.ttf" as="font" type="font/ttf" crossorigin/>
+<link rel="preload" href="./fonts/kr.woff2" as="font" type="font/woff2" crossorigin/>
+<title>PULSEGRID® — Revenue Intelligence CRM</title>
+  <script type="module" crossorigin src="./assets/index-m9F_jBwb.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BRE_kUCb.css">
+</head>
+<body style="margin:0;background:#090a0f"><div id="root"></div></body>
 </html>
