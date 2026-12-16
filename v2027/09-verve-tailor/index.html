@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c0e14" />
+    <title>베르브 아틀리에 — VERVE BESPOKE</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%230c0e14'/%3E%3Cpath d='M4 5L20 36L36 5M12 5L21 24L30 5' stroke='%23c6a26b' fill='none'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-x1H4T_gJ.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/motion-CBUvMEh6.js">
+    <link rel="modulepreload" crossorigin href="./assets/core-Dbd0Rjni.js">
+    <link rel="modulepreload" crossorigin href="./assets/studio-DRypGx6y.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BCqu12cZ.css">
+  </head>
+  <body>
+    <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 32 16"><path d="M0 8h30L22 1m8 7-8 7" /></symbol>
+      <symbol id="ne" viewBox="0 0 18 18"><path d="M3 15 15 3M4 3h11v11" /></symbol>
+      <symbol id="mark" viewBox="0 0 55 52">
+        <path fill="currentColor" d="M0 4h19v1l-6 1 16 36L45 6l-6-1V4h16v1l-7 1-20 45h-1L6 6 0 5z" />
+        <path d="M16 1l13 30L42 1M23 1l6 14 6-14" stroke="currentColor" fill="none" />
+      </symbol>
+    </svg>
+    <header>
+      <button class="brand" data-go="0" aria-label="베르브 아틀리에 처음으로">
+        <svg><use href="#mark" /></svg><span>VERVE<small>BESPOKE</small></span>
+      </button>
+      <nav id="nav">
+        <button data-go="0">실루엣</button><button data-go="36">수트의 구조</button
+        ><button data-go="55">비스포크 디자인</button><button data-go="70">장인정신</button>
+      </nav>
+      <div class="utilities">
+        <button id="sound" aria-label="음악 켜기" aria-pressed="false">
+          <i></i><i></i><i></i><i></i><i></i>
+        </button>
+        <button class="book" data-book>
+          채촌 예약 <svg><use href="#ne" /></svg>
+        </button>
+        <button id="menu" aria-label="메뉴" aria-expanded="false" aria-controls="nav">
+          <i></i><i></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <div class="stage">
+        <div id="studio" role="img" aria-label="울 라펠과 실크 안감 입체 미리보기"></div>
+        <section id="hero">
+          <div class="portrait">
+            <img
+              src="./plates/landscape/silhouette.webp"
+              fetchpriority="high"
+              alt="미드나잇 네이비 더블 브레스티드 수트의 소매를 매만지는 신사"
+            />
+            <button class="spot peak" aria-label="피크 라펠 자세히 보기" aria-expanded="false">
+              <span>피크 라펠<em>Peak Lapel</em></span>
+            </button>
+            <button class="spot cuff" aria-label="프렌치 커프스 자세히 보기" aria-expanded="false">
+              <span>프렌치 커프스<em>French Cuffs</em></span>
+            </button>
+          </div>
+          <div class="intro">
+            <p class="kicker">The Complete Silhouette</p>
+            <h1>재단은 결국<br />빛이 떨어지는 선</h1>
+            <p class="sub">청담 비스포크 하우스 <b>·</b> 42시간 수작업 풀 캔버스 테일러링</p>
+            <button class="primary" data-go="55">
+              비스포크 시작하기<svg><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </section>
+        <section id="cloth" class="essay">
+          <div class="copy">
+            <p class="kicker">The Cloth</p>
+            <h2>결을 따라<br />흐르는 빛</h2>
+            <p class="body">실의 꼬임과 직조의 방향에 따라<br />같은 남색도 빛을 다르게 머금습니다.</p>
+            <button class="link" data-go="36">
+              수트의 구조 살펴보기 <svg><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </section>
+        <section id="anatomy" class="essay">
+          <div class="copy">
+            <p class="kicker">Full Canvas</p>
+            <h2>수트의 구조</h2>
+            <ol>
+              <li>이탈리아 Super 150s 트윌</li>
+              <li>비접착 말총 심지</li>
+              <li>천연 물소뿔 4버튼</li>
+              <li>42시간 핸드 스티치</li>
+            </ol>
+            <button class="link" data-go="55">
+              비스포크 시작하기 <svg><use href="#arrow" /></svg>
+            </button>
+          </div>
+          <div class="pins" aria-hidden="true"><i>01</i><i>02</i><i>03</i><i>04</i></div>
+        </section>
+        <section id="atelier">
+          <div class="panel">
+            <div class="panel-head">
+              <p class="kicker">Bespoke Design</p>
+              <h2>나만의 수트</h2>
+            </div>
+            <div id="options"></div>
+            <div class="mono">
+              <label for="initials">모노그램</label
+              ><input
+                id="initials"
+                autocomplete="off"
+                maxlength="7"
+                placeholder="이니셜 입력 (최대 4자)"
+                spellcheck="false"
+              /><span id="label"></span>
+            </div>
+            <div class="total">예상 견적 <strong class="quote" aria-live="polite"></strong></div>
+            <div class="actions">
+              <button class="outline" id="copy">비스포크 사양서 복사</button
+              ><button class="primary" data-go="96">
+                사양서 확인 <svg><use href="#arrow" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="viewport">
+            <div
+              class="inspect"
+              aria-label="좌우로 드래그하거나 방향키로 조명 조절"
+              role="slider"
+              tabindex="0"
+              aria-valuemin="-100"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            ></div>
+            <div class="tools">
+              <span
+                ><svg><use href="#arrow" /></svg>드래그하여 살펴보기</span
+              ><button id="zoom" aria-pressed="false">
+                <svg viewBox="0 0 20 20">
+                  <circle cx="8" cy="8" r="6" />
+                  <path d="m12.5 12.5 6 6M5 8h6M8 5v6" /></svg
+                >원단 확대
+              </button>
+            </div>
+          </div>
+        </section>
+        <section id="metrics">
+          <p class="kicker">The Craft</p>
+          <div class="numbers">
+            <div>150<em>s</em><small>이탈리아 울의 섬도</small></div>
+            <div>42 <em>H</em><small>한 벌을 위한 수작업 시간</small></div>
+          </div>
+        </section>
+        <section id="macro">
+          <img src="./plates/landscape/fabric.webp" alt="손으로 감친 단춧구멍과 네 개의 물소뿔 단추" />
+          <div>
+            <p class="kicker">Hand Finished</p>
+            <h2>마지막 한 땀까지</h2>
+          </div>
+        </section>
+        <section id="finale">
+          <img src="./plates/landscape/silhouette.webp" alt="" />
+          <div class="dossier">
+            <p class="kicker">Private Fitting</p>
+            <h2>비스포크 사양서</h2>
+            <dl></dl>
+            <div class="total">예상 견적 <strong class="quote"></strong></div>
+            <div class="actions">
+              <button class="outline" data-go="55">디자인 수정</button
+              ><button class="primary" data-book>
+                1:1 채촌 예약 <svg><use href="#ne" /></svg>
+              </button>
+            </div>
+          </div>
+          <footer>
+            베르브 아틀리에 <b>·</b> 서울 청담동 <span>© 2027 VERVE BESPOKE</span
+            ><button data-go="0">처음으로 ↑</button>
+          </footer>
+        </section>
+        <div id="seam"></div>
+      </div>
+    </main>
+    <aside id="track">
+      <div class="chapter">
+        <span id="number">01</span><span class="slash">/</span>05 <em id="chapter">Silhouette</em>
+      </div>
+      <button id="scroll">
+        Scroll to Explore <svg viewBox="0 0 14 25"><path d="M7 0v23l6-6m-6 6-6-6" /></svg>
+      </button>
+      <div class="ruler">
+        <div id="ticks"></div>
+        <div class="needle"></div>
+        <input
+          id="scrub"
+          type="range"
+          aria-label="스크롤 진행률"
+          min="0"
+          max="100"
+          step=".1"
+          value="0"
+        />
+      </div>
+    </aside>
+    <dialog id="booking" data-lenis-prevent aria-labelledby="booking-title">
+      <button id="close" aria-label="닫기">×</button>
+      <p class="kicker">Private Fitting</p>
+      <h2 id="booking-title">청담 아틀리에 1:1 채촌</h2>
+      <p class="notice">
+        예약 데모입니다. 실제 예약은 접수되지 않으며 사양서와 일정은 이 브라우저에만 저장됩니다.
+      </p>
+      <form>
+        <label
+          >마스터 테일러<select name="tailor">
+            <option>한지훈 마스터</option>
+            <option>윤서진 마스터</option>
+            <option>김도현 마스터</option>
+          </select></label
+        >
+        <label>방문 날짜<input required type="date" name="date" /></label>
+        <label
+          >방문 시간<select name="time">
+            <option>10:00</option>
+            <option>11:30</option>
+            <option>14:00</option>
+            <option>15:30</option>
+            <option>17:00</option>
+          </select></label
+        >
+        <p id="summary"></p>
+        <button class="primary">
+          예약 정보 저장 <svg><use href="#arrow" /></svg>
+        </button>
+      </form>
+      <div id="saved" hidden>
+        <pre></pre>
+        <button class="primary" id="download">사양서 다운로드 (.txt) ↓</button>
+        <div class="actions">
+          <button class="outline" id="edit">예약 수정</button
+          ><button class="outline" id="cancel">예약 취소</button>
+        </div>
+      </div>
+      <p role="status" id="message"></p>
+    </dialog>
+    <dialog id="detail" aria-labelledby="detail-title" data-lenis-prevent>
+      <button aria-label="닫기">×</button>
+      <div></div>
+      <h2 id="detail-title"></h2>
+      <p></p>
+    </dialog>
+  </body>
+</html>
