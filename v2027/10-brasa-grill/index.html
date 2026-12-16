@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#090808" />
+    <title>브라사 서울 — 235°C, 육즙이 잠기는 3초</title>
+    <link rel="icon" href="./brand.svg" />
+    <script type="module" crossorigin src="./assets/index-BkNvLBli.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/motion-CugxT8d-.js">
+    <link rel="modulepreload" crossorigin href="./assets/core-3yMoZia4.js">
+    <link rel="modulepreload" crossorigin href="./assets/studio-CbmfGT3R.js">
+    <link rel="stylesheet" crossorigin href="./assets/motion-D2oTg1Kg.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-irpmYjiB.css">
+  </head>
+  <body>
+    <header>
+      <button class="brand" data-go="0" aria-label="브라사 서울 처음으로">
+        <img src="./brand.svg" alt="" />BRASA <small>SEOUL</small>
+      </button>
+      <nav>
+        <button data-go="18">스매시의 구조</button><button data-go="39">시그니처 메뉴</button
+        ><button data-go="52">버거 만들기</button><button data-go="86">불의 공정</button>
+      </nav>
+      <div class="tools">
+        <button id="audio" aria-label="소리 켜기" aria-pressed="false">
+          <i></i><i></i><i></i><i></i><i></i></button
+        ><button class="reserve" data-go="96">픽업 · 예약 <span>↗</span></button>
+        <button id="hamb" aria-label="메뉴" aria-expanded="false"></button>
+      </div>
+    </header>
+    <main>
+      <div id="stage">
+        <div id="world"><canvas></canvas></div>
+        <section id="hero">
+          <div id="opening">
+            <picture
+              ><source media="(max-width: 959px)" srcset="./plates/portrait/hero.webp" />
+              <img
+                class="photo"
+                src="./plates/landscape/griddle.webp"
+                alt="달군 주철 위에서 납작하게 눌러 굽는 와규 패티"
+            /></picture>
+            <div class="frame"><i></i><i></i><i></i><i></i></div>
+            <div class="heroCopy">
+              <div class="eyebrow">DRY-AGED WAGYU &nbsp;/&nbsp; SMASH BURGER</div>
+              <h1>
+                <strong>235<span>°C</span><em>,</em></strong
+                >육즙이 잠기는 3초
+              </h1>
+              <p>한남 드라이에이징 와규 스매시 하우스</p>
+            </div>
+            <div class="thermo">
+              <div class="tiny"><i></i> GRIDDLE TEMP</div>
+              <div class="reading">
+                <svg viewBox="0 0 100 32">
+                  <path d="M0 29H100M0 16H100M0 3H100" stroke="#ffffff44" />
+                  <polyline
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    points="0,28 12,27 16,23 22,25 32,20 37,21 45,15 50,17 63,9 68,12 75,8 81,9 90,4 97,4"
+                  />
+                  <circle cx="97" cy="4" r="3" fill="currentColor" /></svg
+                ><b id="temp">132</b>°C
+              </div>
+            </div>
+            <div class="scrollHint"><i></i>스크롤하여 시작하기</div>
+          </div>
+          <div class="blade"></div>
+        </section>
+        <section id="anatomy">
+          <div class="copy">
+            <div class="eyebrow">02 &nbsp; / &nbsp; ANATOMY</div>
+            <h2>육즙을 가두는<br />여섯 겹</h2>
+            <div id="leaders"></div>
+          </div>
+          <div class="mount"></div>
+        </section>
+        <section id="sear">
+          <div class="copy">
+            <div class="eyebrow">03 &nbsp; / &nbsp; MAILLARD REACTION</div>
+            <h2>3.0초 압착<br />235°C 크러스트</h2>
+            <div class="meter"></div>
+          </div>
+          <div class="mount"></div>
+        </section>
+        <section id="menu">
+          <div class="eyebrow">04 &nbsp; / &nbsp; SIGNATURES</div>
+          <h2>세 가지 불의 조합</h2>
+          <div id="cards"></div>
+        </section>
+        <section id="builder">
+          <div class="builderRight">
+            <div class="mount"></div>
+            <div
+              id="orbit"
+              tabindex="0"
+              role="slider"
+              aria-label="버거 회전"
+              aria-valuemin="0"
+              aria-valuemax="359"
+              aria-valuenow="0"
+            ></div>
+            <div class="modes">
+              <div class="tiny">↔ &nbsp; 드래그하여 360° 회전</div>
+              <div class="pills">
+                <button>3D 조립</button><button>3D 레이어 분해</button><button>크러스트 확대</button>
+              </div>
+            </div>
+          </div>
+          <div class="buildPanel">
+            <div class="eyebrow">05 &nbsp; / &nbsp; BURGER BUILDER</div>
+            <div class="row">
+              <h2>나만의 브라사 구성하기</h2>
+              <button id="reset">↺ 초기화</button>
+            </div>
+            <h3>패티 <small>28일 숙성 와규</small></h3>
+            <div id="stacks"></div>
+            <h3>토핑 <small>숙성 체다 · 어니언 기본 제공</small></h3>
+            <div id="extras"></div>
+            <h3>사이드</h3>
+            <div id="sides"></div>
+            <div id="nutrition"></div>
+            <div class="row checkout">
+              <div><small id="discount"></small><b id="total" aria-live="polite"></b></div>
+              <button id="copy">주문 구성 복사</button
+              ><button class="cta book">픽업 · 테이블 예약 <span>↗</span></button>
+            </div>
+          </div>
+        </section>
+        <section id="plan">
+          <div class="copy">
+            <div class="eyebrow">06 &nbsp; / &nbsp; BLUEPRINT</div>
+            <h2>두 비율이 만드는<br />한 입</h2>
+            <div class="outline" id="measure"></div>
+            <div class="pills">
+              <button>직경 115 mm</button><button>높이 74 mm</button><button>지방비 22% / 숙성 28일</button>
+            </div>
+          </div>
+          <div class="mount">
+            <svg id="dim">
+              <path />
+              <text></text>
+            </svg>
+          </div>
+        </section>
+        <section id="wipe">
+          <div class="mount"></div>
+          <div class="fire">
+            <img class="photo" src="./plates/landscape/grill.webp" alt="비장탄 직화로 굽는 패티" />
+          </div>
+          <div class="blade"></div>
+          <div class="compare">
+            <div>
+              <div class="outline">48 G</div>
+              더블 패티 단백질
+            </div>
+            <div>
+              <div class="outline">3 S</div>
+              주철 위 압착 시간
+            </div>
+          </div>
+        </section>
+        <section id="process">
+          <div class="copy">
+            <div class="eyebrow">08 &nbsp; / &nbsp; FIRE PROCESS</div>
+            <h2>불의 3단계 공정</h2>
+            <div id="steps"></div>
+          </div>
+          <div class="mount">
+            <div class="gauge"><b>235°C</b></div>
+          </div>
+        </section>
+        <section id="finale">
+          <img class="photo" src="./plates/landscape/grill.webp" alt="" />
+          <div class="venue">
+            <div class="eyebrow">09 &nbsp; / &nbsp; BRASA SEOUL</div>
+            <h2>브라사 한남 본점</h2>
+            <p>서울 용산구 한남동 &nbsp; / &nbsp; 오픈 키친</p>
+            <p>매일 11:30 – 22:00 &nbsp; · &nbsp; 라스트 오더 21:00</p>
+          </div>
+          <div class="receipt">
+            <div class="row">
+              <h3>주문 내역</h3>
+              <button data-go="52">구성 변경 ↗</button>
+            </div>
+            <div id="bill"></div>
+            <button class="cta book">픽업 · 테이블 예약 <span>↗</span></button
+            ><button class="pass">저장한 예약증 보기 →</button
+            ><small>체험용 데모로 실제 주문이나 결제는 진행되지 않습니다.</small>
+          </div>
+          <footer>
+            <b>© 2027 BRASA SEOUL</b
+            ><span
+              >브라사 서울 &nbsp; | &nbsp; 한남 본점 &nbsp; | &nbsp; 예약 정보는 이 기기에만 저장됩니다.</span
+            ><button data-go="0">처음으로 ↑</button>
+          </footer>
+        </section>
+        <div class="hud">
+          <div class="chap tiny"><b>01</b> / 09 &nbsp; <span>THE SEAR</span></div>
+          <div class="track">
+            <div id="ticks"></div>
+            <div id="needle"></div>
+            <input type="range" min="0" max="100" step="0.1" aria-label="장면 진행률" />
+          </div>
+        </div>
+      </div>
+    </main>
+    <dialog data-lenis-prevent>
+      <button id="close" aria-label="닫기">×</button>
+      <div class="eyebrow">BRASA SEOUL &nbsp; / &nbsp; DEMO</div>
+      <h2>한남 본점 예약</h2>
+      <p>체험용 데모입니다. 실제 예약 없이 이 기기에만 저장됩니다.</p>
+      <form>
+        <div class="pills">
+          <button type="button">한남 본점 픽업</button><button type="button">카운터 테이블</button>
+        </div>
+        <div class="row">
+          <label>날짜<input type="date" name="day" required /></label
+          ><label>시간<select name="slot"></select></label><label>인원<select name="party"></select></label>
+        </div>
+        <pre></pre>
+        <button class="cta">예약증 저장 <span>→</span></button>
+      </form>
+      <div id="saved">
+        <pre></pre>
+        <div class="row"><button id="edit">예약 수정</button><button id="cancel">예약 취소</button></div>
+        <button id="download" class="cta">예약증 다운로드 (.txt) <span>↓</span></button>
+      </div>
+      <button class="pass">저장한 예약증 보기 →</button>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>
