@@ -50,15 +50,31 @@
   .b-cutaway { background:rgba(34,211,238,.14); color:#74eafb; border:1px solid rgba(34,211,238,.35); }
   .go { font-size:13px; font-weight:700; color:#fff; }
   .card.hidden { display:none; }
-  footer { max-width:1420px; margin:64px auto 0; padding-top:28px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; color:var(--muted); font-size:13.5px; }
+  footer { max-width:1420px; margin:64px auto 0; padding-top:28px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; color:var(--muted); font-size:13.5px; padding-bottom:56px; }
   footer a { color:#cbd6ec; text-decoration:none; }
+  .direct-dock { position:fixed; right:22px; bottom:22px; z-index:40; display:flex; align-items:center; gap:8px; padding:8px 10px 8px 14px; border-radius:999px; background:rgba(8,14,34,.90); backdrop-filter:blur(20px) saturate(150%); border:1px solid rgba(255,255,255,.16); box-shadow:0 18px 46px rgba(0,0,0,.55); color:#f4f6fa; font-size:13px; max-width:calc(100vw - 24px); }
+  .direct-dock[hidden] { display:none; }
+  .dock-tag { display:inline-flex; align-items:center; gap:7px; font-weight:700; color:#b8c8e8; padding-right:6px; border-right:1px solid rgba(255,255,255,.14); white-space:nowrap; }
+  .dock-dot { width:7px; height:7px; border-radius:50%; background:#00d07a; box-shadow:0 0 10px #00d07a; flex:none; }
+  .dock-btn { display:inline-flex; align-items:center; gap:6px; padding:8px 13px; border-radius:999px; font-weight:700; color:#eef3ff; text-decoration:none; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.10); white-space:nowrap; transition:all .18s; }
+  .dock-btn:hover { background:#fff; color:#060914; border-color:#fff; }
+  .dock-btn.primary { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .dock-btn.primary:hover { background:#2a72ff; border-color:#2a72ff; color:#fff; }
+  .dock-close { appearance:none; border:0; background:transparent; color:#9aa5bc; width:30px; height:30px; border-radius:50%; cursor:pointer; font-size:16px; line-height:1; display:inline-flex; align-items:center; justify-content:center; transition:all .18s; }
+  .dock-close:hover { background:rgba(255,255,255,.12); color:#fff; }
+  @media (max-width:680px) {
+    body { padding-bottom:112px; }
+    .direct-dock { left:12px; right:12px; bottom:12px; padding:7px 8px; justify-content:space-between; border-radius:16px; gap:6px; }
+    .dock-tag, .dock-email { display:none; }
+    .dock-btn { flex:1; justify-content:center; padding:9px 10px; font-size:12.5px; }
+  }
 </style>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="https://webinstudio.co.kr/">웹인스튜디오 · FLAGSHIP 20</a>
     <div class="navlinks">
-      <a href="../showcase/">전체 126종 쇼케이스 ↗</a>
+      <a href="../showcase/">전체 129종 쇼케이스 ↗</a>
       <a class="cta" href="https://webinstudio.co.kr/#contact" target="_blank" rel="noopener noreferrer">프로젝트 문의 ↗</a>
     </div>
   </header>
@@ -382,6 +398,13 @@
     <div>웹인스튜디오 · KOSA 공식 SW사업자 · 중소기업확인서 보유 · 사업자등록번호 145-65-00656</div>
     <div><a href="tel:01027891093">010-2789-1093</a> · <a href="mailto:webinstudio@naver.com">webinstudio@naver.com</a></div>
   </footer>
+  <aside id="directDock" class="direct-dock" aria-label="대표 직통 제작·협업 문의">
+    <span class="dock-tag"><i class="dock-dot" aria-hidden="true"></i>대표 직통</span>
+    <a class="dock-btn" href="tel:01027891093">010-2789-1093</a>
+    <a class="dock-btn dock-email" href="mailto:webinstudio@naver.com?subject=%5B%EC%9B%B9%EC%9D%B8%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%5D%202027%20%ED%94%8C%EB%9E%98%EA%B7%B8%EC%8B%AD%20%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%ED%98%91%EC%97%85%C2%B7%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98">협업·견적 메일</a>
+    <a class="dock-btn primary" href="https://webinstudio.co.kr/#contact" target="_blank" rel="noopener noreferrer">제작 문의 ↗</a>
+    <button type="button" class="dock-close" id="dockClose" aria-label="문의 바 닫기">×</button>
+  </aside>
   <script>
     const btns = document.querySelectorAll('.fbtn');
     const cards = document.querySelectorAll('.card');
@@ -391,6 +414,8 @@
       const f = b.dataset.f;
       cards.forEach(c => c.classList.toggle('hidden', f !== 'all' && c.dataset.group !== f));
     }));
+    const dockClose = document.getElementById('dockClose');
+    if (dockClose) dockClose.addEventListener('click', () => { document.getElementById('directDock').hidden = true; });
   </script>
 </body>
 </html>

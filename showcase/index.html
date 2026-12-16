@@ -191,9 +191,26 @@ dialog::backdrop{background:#020922aa;backdrop-filter:blur(12px)}
 .partner .mark{position:absolute;z-index:-1;right:-4vw;width:49vw;height:auto;transform:rotate(-17deg);color:#ffffff21}
 .partner h2{font-size:clamp(50px,5.7vw,124px)}
 .partner p{margin:28px 0 42px;color:#d0ddff;font-size:clamp(15px,1.2vw,23px)}
-footer{padding:42px var(--edge) 58px;border-top:1px solid var(--hair);font-size:14px;line-height:1.9;color:#bdc6e0}
+footer{padding:42px var(--edge) 96px;border-top:1px solid var(--hair);font-size:14px;line-height:1.9;color:#bdc6e0}
 footer .brand{margin-bottom:20px;color:white}
 footer a:hover{color:white}
+#directDock{position:fixed;right:22px;bottom:22px;z-index:16;display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;border-radius:999px;background:rgba(6,11,30,.90);backdrop-filter:blur(20px) saturate(150%);border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 46px rgba(2,10,38,.45);color:#f4f6fa;font-size:13px;max-width:calc(100vw - 24px);opacity:0;transform:translateY(18px);pointer-events:none;transition:opacity .28s ease,transform .28s ease}
+#directDock.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+#directDock.dismissed,html:has(dialog[open]) #directDock{opacity:0;transform:translateY(18px);pointer-events:none}
+.dock-tag{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:#b8c8e8;padding-right:8px;border-right:1px solid rgba(255,255,255,.16);white-space:nowrap}
+.dock-dot{width:7px;height:7px;border-radius:50%;background:#00d07a;box-shadow:0 0 10px #00d07a;flex:none}
+.dock-btn{display:inline-flex;align-items:center;gap:5px;padding:8px 13px;border-radius:999px;font-weight:700;color:#eef3ff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);white-space:nowrap;transition:all .18s}
+.dock-btn:hover{background:#fff;color:var(--dark);border-color:#fff}
+.dock-btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.dock-btn.primary:hover{background:#236dff;border-color:#236dff;color:#fff}
+.dock-close{width:30px;height:30px;border-radius:50%;color:#9aa5bc;font-size:16px;display:inline-flex;align-items:center;justify-content:center;transition:all .18s}
+.dock-close:hover{background:rgba(255,255,255,.14);color:#fff}
+@media(max-width:680px){
+#directDock{left:12px;right:12px;bottom:12px;padding:7px 8px;border-radius:16px;gap:6px;justify-content:space-between}
+.dock-tag,.dock-email,.dock-fs{display:none}
+.dock-btn{flex:1;justify-content:center;padding:9px 10px;font-size:12.5px}
+footer{padding-bottom:104px}
+}
 @media(min-width:1680px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:1024px) and (max-height:800px){
 #hero{padding-block:98px 80px}.metrics{margin-top:30px}.telemetry{bottom:20px}
@@ -311,7 +328,7 @@ footer{font-size:13px}
 <a class="btn magnet" href="#archive" data-all>전체 129종 바로 탐색 <svg><use href="#next"/></svg></a>
 </div>
 <div class="jump" aria-label="업종별 바로 탐색"></div>
-<div class="metrics"><div><strong>129</strong>전체 라이브</div><div><strong>70</strong>플래그십·브랜드 웹</div><div><strong>56</strong>웹앱·맞춤 시안</div></div>
+<div class="metrics"><div><strong>129</strong>전체 라이브</div><div><strong>70</strong>플래그십·브랜드 웹</div><div><strong>59</strong>웹앱·맞춤 시안</div></div>
 </div>
 <div class="telemetry flex"><time id="clock"></time><a class="flex" href="#reel">스크롤 <svg><use href="#next"/></svg></a><button class="circle" id="pause" aria-label="배경 정지"><svg><use href="#stop"/></svg></button></div>
 </section>
@@ -366,6 +383,14 @@ footer{font-size:13px}
 경상남도 김해시 구지로 26, 6층 602-D003호(내동)</div>
 <div><a href="tel:01027891093">010-2789-1093</a><br><a href="mailto:webinstudio@naver.com">webinstudio@naver.com</a></div></footer>
 </div>
+<aside id="directDock" aria-label="대표 직통 제작·협업 문의">
+<span class="dock-tag"><i class="dock-dot" aria-hidden="true"></i>대표 직통</span>
+<a class="dock-btn" href="tel:01027891093">010-2789-1093</a>
+<a class="dock-btn dock-email" href="mailto:webinstudio@naver.com?subject=%5B%EC%9B%B9%EC%9D%B8%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%5D%20%EC%87%BC%EC%BC%80%EC%9D%B4%EC%8A%A4%20%ED%98%91%EC%97%85%C2%B7%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98">협업·견적 메일</a>
+<a class="dock-btn dock-fs" href="../flagship/">플래그십 20선</a>
+<a class="dock-btn primary" href="https://webinstudio.co.kr/#contact" target="_blank" rel="noopener noreferrer">제작 문의 ↗</a>
+<button type="button" class="dock-close" id="dockClose" aria-label="문의 바 닫기">×</button>
+</aside>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
@@ -2247,9 +2272,12 @@ $('pause').onclick=()=>{
   $('pause').setAttribute('aria-label',paused?'배경 재생':'배경 정지');
 };
 // Scroll choreography
+const directDock=$('directDock'), dockClose=$('dockClose');
+if(dockClose)dockClose.onclick=()=>directDock?.classList.add('dismissed');
 function progress(){
   $('progress').style.transform='scaleX('+scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+')';
   preview.hidden=true;
+  if(directDock)directDock.classList.toggle('visible',scrollY>360);
   if(!motion)header.classList.toggle('light',archive.getBoundingClientRect().top<50&&archive.getBoundingClientRect().bottom>50);
 }
 window.addEventListener('scroll',progress,{passive:true});
@@ -2267,7 +2295,7 @@ if(motion){
     gsap.to('#depth',{yPercent:19,ease:'none',immediateRender:false,scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true,immediateRender:false}});
     gsap.to('.heroCopy',{y:52,ease:'none',immediateRender:false,scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:.5,immediateRender:false}});
     all('.metrics strong').forEach((el,i)=>{
-      const count=[126,70,56][i];
+      const count=[129,70,59][i];
       gsap.fromTo(el,{innerText:0},{innerText:count,snap:{innerText:1},duration:1.35,delay:i*.09,ease:'power3.out',immediateRender:false,scrollTrigger:{trigger:el,start:'top 99%',immediateRender:false}});
     });
     gsap.fromTo('.sectionHead',{y:42},{y:0,immediateRender:false,scrollTrigger:{trigger:reel,start:'top bottom',end:'top 20%',scrub:true,immediateRender:false}});
