@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; script-src 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; img-src 'self' https://webinstudio-plugins.github.io data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230054fe'/%3E%3Cpath d='M6 11v12q0 10 7 3l7-9 7 9q7 7 7-3V11' stroke='white' stroke-width='5' fill='none'/%3E%3C/svg%3E">
-<title>인터랙티브 웹앱 · 맞춤 시안 아카이브 54종</title>
+<title>인터랙티브 웹앱 · 맞춤 시안 아카이브 39종</title>
 <meta name="description" content="로그인 없이 직접 체험할 수 있는 인터랙티브 웹앱 체험실 26종 및 업종별 맞춤 시안 28종 통합 아카이브입니다.">
 <link rel="preload" href="../assets/type.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
@@ -282,7 +282,7 @@ footer{font-size:13px}
 <a class="brand" href="#hero"><svg class="mark"><use href="#w"/></svg>DEMO ARCHIVE</a>
 <div class="menu">
 <nav id="nav" aria-label="주 메뉴">
-<a href="#reel">대표작 쇼릴</a><a href="#archive" data-all>전체 54종</a><a href="#archive" data-k="2">웹앱 체험실 26종</a>
+<a href="#reel">대표작 쇼릴</a><a href="#archive" data-all>전체 39종</a><a href="#archive" data-k="2">웹앱 체험실 26종</a>
 
 </nav>
 <a class="btn primary" href="#archive" data-all>전체 아카이브 <svg><use href="#next"/></svg></a>
@@ -298,7 +298,7 @@ footer{font-size:13px}
 <p class="lead">브랜드 웹사이트부터 예약·정산 시스템까지<br>로그인 없이 실제 화면에서 기능을 확인하세요</p>
 <div class="actions">
 <a class="btn primary magnet" href="#reel"><svg><use href="#play"/></svg>대표작 쇼릴 보기</a>
-<a class="btn magnet" href="#archive" data-all>전체 54종 바로 탐색 <svg><use href="#next"/></svg></a>
+<a class="btn magnet" href="#archive" data-all>전체 39종 바로 탐색 <svg><use href="#next"/></svg></a>
 </div>
 <div class="jump" aria-label="업종별 바로 탐색"></div>
 <div class="metrics"><div><strong>54</strong>직접 체험 라이브</div><div><strong>26</strong>웹앱 체험실</div><div><strong>28</strong>맞춤 제안 시안</div></div>
@@ -324,7 +324,7 @@ footer{font-size:13px}
 <div id="filters" role="group" aria-label="카테고리"></div>
 </div>
 <div id="grid"></div>
-<div id="empty" hidden><p>조건에 맞는 포트폴리오가 없습니다.</p><button id="reset" class="btn blue">전체 54종 다시 보기</button></div>
+<div id="empty" hidden><p>조건에 맞는 포트폴리오가 없습니다.</p><button id="reset" class="btn blue">전체 39종 다시 보기</button></div>
 </section>
 </main>
 <div id="preview" hidden><img alt="" src="../assets/rally.webp"></div>
@@ -352,338 +352,249 @@ footer{font-size:13px}
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script>
 'use strict';
-const REEL_POOL = [
-  'RALLY','ONGYEOL','LOTFLOW','C24GOLF','C24ERP','C24CPN',
-  'IM01','IM02','IM03','IM04','IM05','IM06','IM07','IM08','IM09','IM10',
-  'IM11','IM12','IM13','IM14','IM15','IM16','IM17','IM18','IM19','IM20',
-  'IM21','IM22','IM26','IM27','IM28','IM31','IM32','IM33','IM34','IM36',
-  'IM38','IM42','IM46','IM47','IM48','IM50',
-  'V2_STAY','V2_FORGE','V2_FORM','V2_SUSHI','V2_EXHIBIT','V2_ARCH','V2_FIT','V2_SOLAR',
-  'PR_TABLEWARE','PR_ARCHIVESYNC','PR_SOULDERMA','PR_FLECHAZO','PR_NEXSOFT','PR_UNIENTECH',
-  'PR_MICELAB','PR_QUOTEWORKROOM','PR_KIU_IPMS','PR_FLOWGRID','PR_COURTON','PR_SIGNALLIVE',
-  'PR_SEMOGO','PR_SUNRA','PR_YEJJI','PR_YEONHYANG','PR_WEBIN_ED',
-  'PR_CANO_FINTECH','PR_HANGUL_TRACE','PR_PALIER_OFFICE','PR_PARTNERVAULT_VDR','PR_SEMI_B2B_ORDER'
-];
+const REEL_POOL = ["FS_01", "FS_02", "FS_03", "FS_04", "FS_05", "FS_06", "FS_07", "FS_08", "FS_09", "FS_10", "FS_11", "FS_12", "FS_13", "FS_14", "FS_15", "FS_16", "FS_17", "FS_18", "FS_19", "FS_20", "PR_ARCHIVESYNC", "PR_MEDIGUARD_PV", "PR_ONGYEOL_VET", "PR_ARTISAN", "PR_QUOTEWORKROOM", "PR_FLOWGRID", "PR_PDA_WMS", "PR_CONSTRUCT_LOG", "PR_COURTON", "PR_SIGNALLIVE", "PR_FLASHDEAL", "PR_VOLTRIDE", "PR_MONOPAPER", "PR_SEODAM", "PR_CANO_FINTECH", "PR_HANGUL_TRACE"];
 const REEL_POOL_SET = new Set(REEL_POOL);
 const CATS = ['전체','추천 12선','웹앱 체험실','맞춤 시안','기업·B2B','병·의원·뷰티','커머스·카페24','CRM·ERP·자동화','예약·라이프·교육','브랜드·문화·건축'];
 const ITEMS = [
   {
-    "id": "RALLY",
-    "k": 5,
-    "badge": "직접 체험 · 웹앱",
-    "title": "RALLY | 테니스 코트 예약 · 운영자 시간표",
-    "desc": "코트 선택부터 시간 변경, 라켓 대여료 자동 계산, 운영자 실시간 시간표 동기화까지 브라우저에서 바로 체험하는 예약 플랫폼입니다.",
-    "href": "../RALLY/index.html",
-    "img": "../assets/rally.webp",
-    "ext": false,
-    "kw": "RALLY | 테니스 코트 예약 · 운영자 시간표 코트 선택부터 시간 변경, 라켓 대여료 자동 계산, 운영자 실시간 시간표 동기화까지 브라우저에서 바로 체험하는 예약 플랫폼입니다. 직접 체험 · 웹앱 테니스 예약 플랫폼 운영자 시간표 웹앱"
-  },
-  {
-    "id": "ONGYEOL",
-    "k": 4,
-    "badge": "직접 체험 · CRM",
-    "title": "온결 ONGYEOL | 인테리어 상담·마감재 견적 CRM",
-    "desc": "인테리어 프로젝트 단계별 칸반 보드와 마감재 교체 시 실시간 예산·견적서 재계산을 체험하는 맞춤형 B2B CRM입니다.",
-    "href": "../CRM/index.html",
-    "img": "../assets/crm.webp",
-    "ext": false,
-    "kw": "온결 ONGYEOL | 인테리어 상담·마감재 견적 CRM 인테리어 프로젝트 단계별 칸반 보드와 마감재 교체 시 실시간 예산·견적서 재계산을 체험하는 맞춤형 B2B CRM입니다. 직접 체험 · CRM 인테리어 CRM 견적서 마감재 고객관리"
-  },
-  {
-    "id": "LOTFLOW",
-    "k": 4,
-    "badge": "직접 체험 · ERP",
-    "title": "LOT FLOW | 로스터리 원두 생산·재고·출고 ERP",
-    "desc": "부족 원두 생산 입고부터 로트별 재고 차감, 당일 출고액 자동 집계까지 원클릭으로 동작하는 생산·재고 ERP입니다.",
-    "href": "../ERP/index.html",
-    "img": "../assets/erp.webp",
-    "ext": false,
-    "kw": "LOT FLOW | 로스터리 원두 생산·재고·출고 ERP 부족 원두 생산 입고부터 로트별 재고 차감, 당일 출고액 자동 집계까지 원클릭으로 동작하는 생산·재고 ERP입니다. 직접 체험 · ERP 생산 재고 ERP 출고 로스터리 제조"
-  },
-  {
-    "id": "C24GOLF",
-    "k": 3,
-    "badge": "카페24 커스텀 · 여행",
-    "title": "GREENROUTE | 해외 명문 골프 투어 예약 · 3D 지형 · 관리자 백오피스",
-    "desc": "Aman Resorts 감도의 풀블리드 히어로·실시간 3D 코스 지형 HUD·프라이빗 맞춤 견적 계산기 및 카페24 연동 관리자 백오피스를 구현했습니다.",
-    "href": "../cafe24-golf-tour/index.html",
-    "img": "../assets/cafe24-golf.webp",
-    "ext": false,
-    "kw": "GREENROUTE | 해외 골프 투어 예약 · 견적 백오피스 태국·베트남·일본 국가별 골프 패키지 필터, 상세 일정표 모달, 1:1 예약 접수 및 비개발자용 관리자 백오피스를 구현했습니다. 카페24 커스텀 · 여행 카페24 골프여행사 예약 관리자 백오피스"
-  },
-  {
-    "id": "C24ERP",
-    "k": 3,
-    "badge": "카페24 커스텀 · ERP",
-    "title": "CREATOR FLOW | 카페24 인플루언서 매출 귀속·재구매 추적·자동 정산 ERP",
-    "desc": "실시간 채널별 매출 귀속 Sankey 플로우, 90일 재구매 추적, 부분취소·환불 차감 및 인플루언서 전용 정산 포털·PDF 명세서를 구현했습니다.",
-    "href": "../cafe24-influencer-erp/index.html",
-    "img": "../assets/cafe24-erp.webp",
-    "ext": false,
-    "kw": "CREATOR FLOW | 인플루언서 매출 귀속·자동 정산 ERP 카페24 주문 연동 기반 크리에이터 추천 귀속, 재구매 추적, 부분취소·환불 차감 및 인플루언서 전용 정산 포털 프로토타입입니다. 카페24 커스텀 · ERP 카페24 인플루언서 어트리뷰션 정산 ERP"
-  },
-  {
-    "id": "C24CPN",
-    "k": 3,
-    "badge": "카페24 커스텀 · 자동화",
-    "title": "MARGIN & SERIAL | 카페24 시리얼 알림톡 파이프라인 · 정상가 쿠폰 마진 가드",
-    "desc": "HMAC-SHA256 멱등성 락 기반 3D 웹훅 파이프라인·중복 공격 차단 시뮬레이터와 세일가 중복할인 손실을 막는 정상가 쿠폰 마진 가드 엔진입니다.",
-    "href": "../cafe24-serial-coupon/index.html",
-    "img": "../assets/cafe24-coupon.webp",
-    "ext": false,
-    "kw": "MARGIN & SERIAL | 상품권 알림톡 시리얼 · 정상가 쿠폰 엔진 결제 완료 즉시 CSPRNG 시리얼 발급·알림톡 발송(중복방지) 및 세일가 중복할인 마진 손실을 막는 정상가 기준 쿠폰 엔진입니다. 카페24 커스텀 · 자동화 카페24 알림톡 시리얼 정상가 쿠폰 마진"
-  },
-  {
-    "id": "V2_STAY",
-    "k": 5,
-    "badge": "웹앱 데모 · 문턱",
-    "title": "문턱 | 제주 독채 숙소 예약",
-    "desc": "객실과 숙박일을 고르고, 인원과 조식에 따라 달라지는 금액을 확인하세요.",
-    "full": "객실과 숙박일을 고르고, 인원과 조식에 따라 달라지는 금액을 확인하세요. (두 독채의 사진과 객실 정보를 비교하세요. → 입실일과 퇴실일을 고르고 인원을 정하세요. → 예약을 확정한 뒤 내 예약에서 일정을 바꿔 보세요.)",
-    "href": "../volume2/STAY/index.html",
-    "img": "../volume2/STAY/cover.webp",
-    "ext": false,
-    "kw": "STAY 문턱 제주 독채 숙소 예약 객실과 숙박일을 고르고, 인원과 조식에 따라 달라지는 금액을 확인하세요. 호텔 펜션 풀빌라 숙박 여행 제주도 체크인 달력 예약 변경"
-  },
-  {
-    "id": "V2_BLOOM",
-    "k": 3,
-    "badge": "웹앱 데모 · Miette",
-    "title": "Miette | 꽃 정기배송 구독",
-    "desc": "꽃다발과 배송 주기를 정한 뒤 다음 배송을 한 번 건너뛰어 보세요.",
-    "full": "꽃다발과 배송 주기를 정한 뒤 다음 배송을 한 번 건너뛰어 보세요. (꽃의 색감과 크기를 고르세요. → 배송 간격과 첫 배송일을 선택해 구독을 시작하세요. → 내 구독에서 배송 한 회를 건너뛰거나 다시 복원하세요.)",
-    "href": "../volume2/BLOOM/index.html",
-    "img": "../volume2/BLOOM/cover.webp",
-    "ext": false,
-    "kw": "BLOOM Miette 꽃 정기배송 구독 꽃다발과 배송 주기를 정한 뒤 다음 배송을 한 번 건너뛰어 보세요. 꽃집 플라워 꽃배달 쇼핑몰 정기구독 정기 배송 일시정지 꽃다발 미에트"
-  },
-  {
-    "id": "V2_PULSE",
-    "k": 4,
-    "badge": "웹앱 데모 · Pulse",
-    "title": "Pulse | 매장 매출 분석과 정산",
-    "desc": "매장별 매출을 비교하고 성수점의 정산 차이 12,000원을 대조하세요.",
-    "full": "매장별 매출을 비교하고 성수점의 정산 차이 12,000원을 대조하세요. (그래프에서 날짜를 골라 판매 채널별 비중을 확인하세요. → 정산 대조에서 성수점을 열고 누락된 쿠폰 보전액을 반영하세요. → 차이가 0원이 되면 마감을 확정하세요.)",
-    "href": "../volume2/PULSE/index.html",
-    "img": "../volume2/PULSE/cover.webp",
-    "ext": false,
-    "kw": "PULSE Pulse 매장 매출 분석과 정산 매장별 매출을 비교하고 성수점의 정산 차이 12,000원을 대조하세요. 펄스 BI 통계 데이터 대시보드 매출관리 매장관리 매장 분석 카페 프랜차이즈 장부 마감 CSV"
-  },
-  {
-    "id": "V2_ROUTE",
-    "k": 4,
-    "badge": "웹앱 데모 · Route",
-    "title": "Route | 배송 배차 관제",
-    "desc": "지도에서 한강 남부선을 고르고 48kg을 실을 차량을 배정하세요.",
-    "full": "지도에서 한강 남부선을 고르고 48kg을 실을 차량을 배정하세요. (한강 남부선에 적재 가능한 차량을 배정하세요. → 지도에서 정류장별 배송 물량을 확인하세요. → 세 곳의 배송을 마치고 운행 일지를 확인하세요.)",
-    "href": "../volume2/ROUTE/index.html",
-    "img": "../volume2/ROUTE/cover.webp",
-    "ext": false,
-    "kw": "ROUTE Route 배송 배차 관제 지도에서 한강 남부선을 고르고 48kg을 실을 차량을 배정하세요. 라우트 차량관리 운송 물류 화물 배송관리 경로 지도 배차 관제 운행 기사"
-  },
-  {
-    "id": "V2_PACE",
-    "k": 5,
-    "badge": "웹앱 데모 · Tempo",
-    "title": "Tempo | 러닝 코스와 활동 기록",
-    "desc": "목표 페이스를 정해 가상 코스를 달리고 구간별 기록을 비교하세요.",
-    "full": "목표 페이스를 정해 가상 코스를 달리고 구간별 기록을 비교하세요. (달리고 싶은 코스를 고르세요. → 목표 페이스를 조절하고 모의 러닝을 시작하세요. → 구간별 시간을 살펴보고 활동 기록을 저장하세요.)",
-    "href": "../volume2/PACE/index.html",
-    "img": "../volume2/PACE/cover.webp",
-    "ext": false,
-    "kw": "PACE Tempo 러닝 코스와 활동 기록 목표 페이스를 정해 가상 코스를 달리고 구간별 기록을 비교하세요. 템포 운동 러닝 달리기 지도 헬스 피트니스 스포츠 활동 기록 트래킹"
-  },
-  {
-    "id": "V2_PET",
-    "k": 3,
-    "badge": "웹앱 데모 · 뽀글살롱",
-    "title": "뽀글살롱 | 반려견 미용 예약",
-    "desc": "반려견에 맞는 미용을 예약하고 다음 방문에 참고할 기록을 남겨 보세요.",
-    "full": "반려견에 맞는 미용을 예약하고 다음 방문에 참고할 기록을 남겨 보세요. (반려견과 미용 서비스를 선택하세요. → 스파 추가 여부와 방문 시각을 정해 예약하세요. → 미용을 마쳤다고 가정하고 완료 기록을 저장하세요.)",
-    "href": "../volume2/PET/index.html",
-    "img": "../volume2/PET/cover.webp",
-    "ext": false,
-    "kw": "PET 뽀글살롱 반려견 미용 예약 반려견에 맞는 미용을 예약하고 다음 방문에 참고할 기록을 남겨 보세요. 펫 반려동물 강아지 애견 견종 미용실 동물 뷰티 살롱 예약 관리"
-  },
-  {
-    "id": "V2_OCR",
-    "k": 4,
-    "badge": "웹앱 데모 · Paperlay",
-    "title": "Paperlay | 영수증 검수와 경비 장부",
-    "desc": "영수증 원본과 추출값의 차이를 찾아 정확한 금액을 장부에 반영하세요.",
-    "full": "영수증 원본과 추출값의 차이를 찾아 정확한 금액을 장부에 반영하세요. (해온 로스터스의 예시 전표를 열어 보세요. → 품목 합계와 다른 금액을 16,500원으로 수정하세요. → 검수를 확정하고 장부 합계를 확인하세요.)",
-    "href": "../volume2/OCR/index.html",
-    "img": "../volume2/OCR/cover.webp",
-    "ext": false,
-    "kw": "OCR Paperlay 영수증 검수와 경비 장부 영수증 원본과 추출값의 차이를 찾아 정확한 금액을 장부에 반영하세요. 페이퍼레이 OCR 문서 자동화 회계 경비관리 경비정산 재무 지출 증빙 전표 검수 CSV"
-  },
-  {
-    "id": "V2_FORGE",
-    "k": 4,
-    "badge": "웹앱 데모 · Forge",
-    "title": "Forge | 생산 설비 관리",
-    "desc": "공장 도면에서 멈춘 포장 설비를 찾아 점검을 접수하고 생산을 재개하세요.",
-    "full": "공장 도면에서 멈춘 포장 설비를 찾아 점검을 접수하고 생산을 재개하세요. (포장 설비 03의 비가동 내역을 확인하세요. → 사유와 담당 반을 지정하고 점검을 진행하세요. → 점검 완료 후 생산을 재개하면 가동 대수가 4대로 바뀝니다.)",
-    "href": "../volume2/FORGE/index.html",
-    "img": "../volume2/FORGE/cover.webp",
-    "ext": false,
-    "kw": "FORGE Forge 생산 설비 관리 공장 도면에서 멈춘 포장 설비를 찾아 점검을 접수하고 생산을 재개하세요. 포지 공장 제조 스마트팩토리 MES 설비 모니터링 비가동 정비 생산관리 공정 관리"
-  },
-  {
-    "id": "V2_FORM",
-    "k": 3,
-    "badge": "웹앱 데모 · Verk",
-    "title": "Verk | 가구·조명 쇼핑몰",
-    "desc": "의자의 소재와 색상을 바꿔 보고 장바구니에서 배송 희망일을 정하세요.",
-    "full": "의자의 소재와 색상을 바꿔 보고 장바구니에서 배송 희망일을 정하세요. (제품 사진을 보며 옵션과 치수를 확인하세요. → 옵션을 선택하고 수량을 정해 장바구니에 담으세요. → 가상 배송지와 희망일을 선택해 주문을 확정하세요.)",
-    "href": "../volume2/FORM/index.html",
-    "img": "../volume2/FORM/cover.webp",
-    "ext": false,
-    "kw": "FORM Verk 가구·조명 쇼핑몰 의자의 소재와 색상을 바꿔 보고 장바구니에서 배송 희망일을 정하세요. 베르크 커머스 상품 상세 인테리어 소품 판매 장바구니 가격 가구 쇼핑몰 이커머스"
-  },
-  {
-    "id": "V2_HIRE",
-    "k": 4,
-    "badge": "웹앱 데모 · Folio",
-    "title": "Folio | 디자이너 채용 보드",
-    "desc": "지원자의 작업물을 검토하고 면접을 예약한 뒤 채용 단계를 바꿔 보세요.",
-    "full": "지원자의 작업물을 검토하고 면접을 예약한 뒤 채용 단계를 바꿔 보세요. (직무별 지원자를 찾아 포트폴리오를 확인하세요. → 검토 메모를 남기고 면접 일정을 정하세요. → 결과를 반영해 최종 합격이나 보관함으로 이동하세요.)",
-    "href": "../volume2/HIRE/index.html",
-    "img": "../volume2/HIRE/cover.webp",
-    "ext": false,
-    "kw": "HIRE Folio 디자이너 채용 보드 지원자의 작업물을 검토하고 면접을 예약한 뒤 채용 단계를 바꿔 보세요. 폴리오 HR 인사 채용관리 지원자 면접 일정 ATS 인재 채용 칸반 관리자"
-  },
-  {
-    "id": "V2_CLASS",
-    "k": 5,
-    "badge": "웹앱 데모 · Owl Club",
-    "title": "Owl Club | 학원 출결과 수강료 관리",
-    "desc": "반별 출석을 기록하고 수강료를 일부 수납해 남은 미수금을 확인하세요.",
-    "full": "반별 출석을 기록하고 수강료를 일부 수납해 남은 미수금을 확인하세요. (반을 선택하고 출석부에서 출결을 기록하세요. → 수납 관리에서 원생과 납부액을 선택하세요. → 미수금과 변경 기록이 어떻게 바뀌는지 확인하세요.)",
-    "href": "../volume2/CLASS/index.html",
-    "img": "../volume2/CLASS/cover.webp",
-    "ext": false,
-    "kw": "CLASS Owl Club 학원 출결과 수강료 관리 반별 출석을 기록하고 수강료를 일부 수납해 남은 미수금을 확인하세요. 영어학원 학생관리 학원관리 출석관리 교육 수강생 수납 미납 원생 등록 출결 부엉이 아울클럽"
-  },
-  {
-    "id": "V2_SUSHI",
-    "k": 5,
-    "badge": "웹앱 데모 · 유온",
-    "title": "유온 | 오마카세 좌석 예약",
-    "desc": "런치와 디너 코스를 비교하고 열 자리 중 원하는 자리를 직접 고르세요.",
-    "full": "런치와 디너 코스를 비교하고 열 자리 중 원하는 자리를 직접 고르세요. (코스와 방문 날짜를 고르세요. → 시간과 인원에 맞춰 카운터 좌석을 지정하세요. → 예약을 확정하고 내 예약에서 좌석을 바꿔 보세요.)",
-    "href": "../volume2/SUSHI/index.html",
-    "img": "../volume2/SUSHI/cover.webp",
-    "ext": false,
-    "kw": "SUSHI 유온 오마카세 좌석 예약 런치와 디너 코스를 비교하고 열 자리 중 원하는 자리를 직접 고르세요. 스시 식당 일식 외식 음식점 다이닝 레스토랑 예약관리 테이블 좌석 배치"
-  },
-  {
-    "id": "V2_EXHIBIT",
+    "id": "FS_01",
     "k": 6,
-    "badge": "웹앱 데모 · Frame",
-    "title": "Frame | 사진전 예매와 입장 처리",
-    "desc": "전시 작품을 살펴본 뒤 시간대별 관람권을 발권하고 입장을 처리하세요.",
-    "full": "전시 작품을 살펴본 뒤 시간대별 관람권을 발권하고 입장을 처리하세요. (사진전의 네 작품을 둘러보세요. → 관람일과 회차, 관람 인원을 정하고 티켓을 발권하세요. → 내 티켓에서 모의 입장을 처리하세요.)",
-    "href": "../volume2/EXHIBIT/index.html",
-    "img": "../volume2/EXHIBIT/cover.webp",
+    "badge": "2027 플래그십 · F&B 브랜드",
+    "title": "화담로 (HWADAMRO) | 프리미엄 다이닝·가맹 브랜드 인터랙티브 웹",
+    "desc": "전통 한식 다이닝 프랜차이즈 화담로의 브랜드 사이트입니다. 스크롤에 반응해 부드럽게 흔들리는 52프레임 실사 투명 알파 등불과 3D 공간 레이어, 시그니처 메뉴 탐색, 가맹점 투자·수익 시뮬레이터 및 창업 상담 접수를 한 흐름으로 구현했습니다.",
+    "full": "전통 한식 다이닝 브랜드 화담로(HWADAMRO)의 플래그십 웹사이트입니다. 배경을 완전히 제거한 52프레임 실사 투명 알파 모션 랜턴과 3D 공간 패럴랙스를 GSAP ScrollTrigger에 정밀 동기화하여, 스크롤 위치마다 빛과 그림자·타이포그래피가 자연스럽게 반응합니다. 브랜드 헤리티지, 원재료 산지 스토리, 시그니처 메뉴·페어링 아카이브, 전국 매장 탐색, 예비 점주용 평수별 개설 비용·예상 매출 시뮬레이터, 1:1 창업 상담 접수까지 11개 섹션 풀프로덕션으로 완성했으며 PC·모바일 전 해상도에서 60fps로 매끄럽게 동작합니다.",
+    "href": "../flagship/01-hwadamro-franchise/index.html",
+    "img": "./thumbs/fs_01.webp",
     "ext": false,
-    "kw": "EXHIBIT Frame 사진전 예매와 입장 처리 전시 작품을 살펴본 뒤 시간대별 관람권을 발권하고 입장을 처리하세요. 프레임 전시회 문화 예술 미술관 갤러리 모바일 티켓 발권 입장권 예매 예약"
+    "kw": "화담로 HWADAMRO 프랜차이즈 F&B 한식 다이닝 브랜드 홈페이지 가맹 창업 시뮬레이터 GSAP 3D 실사 모션 플래그십"
   },
   {
-    "id": "V2_WMS",
+    "id": "FS_02",
+    "k": 3,
+    "badge": "2027 플래그십 · 하이엔드 커머스",
+    "title": "메종 솔레르 (MAISON SOLAIRE) | 하이엔드 주얼리 360° 플래그십 커머스",
+    "desc": "하이 주얼리 하우스 메종 솔레르의 플래그십 자사몰입니다. 스크롤에 맞춰 360도 회전하는 52프레임 실사 루비 링과 크림슨 실크 3D 배경, 원석 캐럿·메탈 커스텀 시뮬레이션, 부티크 프라이빗 뷰잉 예약을 담았습니다.",
+    "full": "하이 주얼리 하우스 메종 솔레르(MAISON SOLAIRE)의 플래그십 커머스 웹사이트입니다. 52프레임 투명 알파 360° 루비 링 시퀀스가 스크롤에 맞춰 독립 오브젝트로 회전하며, 3D 크림슨 실크 웨이브와 세리프 에디토리얼 타이포그래피가 조화를 이룹니다. 하이 주얼리 컬렉션 룩북, 장인 세공 공정 아카이브, 스톤·금속 조합별 맞춤 주문 미리보기, 청담·파리 부티크 프라이빗 예약 및 장바구니 흐름까지 11개 섹션 풀스케일로 구현했습니다.",
+    "href": "../flagship/02-maison-solaire-jewelry/index.html",
+    "img": "./thumbs/fs_02.webp",
+    "ext": false,
+    "kw": "메종 솔레르 MAISON SOLAIRE 주얼리 명품 쇼핑몰 자사몰 D2C 커머스 360도 회전 GSAP Three.js 플래그십"
+  },
+  {
+    "id": "FS_03",
+    "k": 3,
+    "badge": "2027 플래그십 · 로컬 브랜드몰",
+    "title": "설록원 다실 (SEOROKWON) | 프리미엄 녹차 브랜드·다실 예약 커머스",
+    "desc": "제주·보성 햇차 브랜드 설록원 다실의 플래그십 커머스입니다. 스크롤에 맞춰 다관에 찻물이 따르는 52프레임 실사 알파 모션과 바람에 흔들리는 3D 노렌 포털, 티 소믈리에 추천·다실 티코스 예약을 구현했습니다.",
+    "full": "한국 스페셜티 티 하우스 설록원 다실(SEOROKWON)의 플래그십 브랜드 커머스입니다. 마젠타 크로마키로 정밀 분리한 52프레임 실사 녹차 추출 알파 모션이 스크롤 진행도에 따라 자연스럽게 흐르며, 3D 공간 노렌 포털을 통과하듯 다실 세계관으로 진입합니다. 찻잎 수확 시기·향미 노트 탐색, 우림 온도·시간 타이머, 다실 프라이빗 티코스 예약 및 선물 세트 장바구니까지 12개 섹션으로 정교하게 구성했습니다.",
+    "href": "../flagship/03-seorokwon-teahouse/index.html",
+    "img": "./thumbs/fs_03.webp",
+    "ext": false,
+    "kw": "설록원 다실 SEOROKWON 녹차 티하우스 로컬 브랜드 쇼핑몰 자사몰 예약 커머스 3D 포털 GSAP 플래그십"
+  },
+  {
+    "id": "FS_04",
     "k": 4,
-    "badge": "웹앱 데모 · Rackway",
-    "title": "Rackway | 창고 바코드 피킹",
-    "desc": "진열 위치를 찾고 상품 코드를 대조한 뒤 주문 수량에 맞는 상자를 고르세요.",
-    "full": "진열 위치를 찾고 상품 코드를 대조한 뒤 주문 수량에 맞는 상자를 고르세요. (W-118의 첫 위치 A-04를 확인하세요. → 바코드 스캔에서 샘플을 읽고 수량을 맞춰 피킹하세요. → 세 품목을 모두 모아 7개가 들어갈 상자로 포장하세요.)",
-    "href": "../volume2/WMS/index.html",
-    "img": "../volume2/WMS/cover.webp",
+    "badge": "2027 플래그십 · 엔터프라이즈 ERP",
+    "title": "볼텍스 원 (VORTEX ONE ERP) | 3D 스마트팩토리 트윈 통합 ERP 플랫폼",
+    "desc": "제조·유통 기업용 차세대 통합 ERP 볼텍스 원의 제품 사이트입니다. 스크롤에 따라 4개 층이 분리되는 PBR 3D 스마트팩토리 디지털 트윈과 실시간 생산·설비·재고 지표 대시보드, 도입 ROI 계산기를 React 19로 구현했습니다.",
+    "full": "제조·물류 엔터프라이즈 ERP 볼텍스 원(VORTEX ONE ERP)의 플래그십 프로덕트 사이트입니다. React 19와 Three.js PBR 엔진으로 4개 층 구조의 스마트팩토리 디지털 트윈을 실시간 렌더링하며, 스크롤에 맞춰 각 생산 라인·창고·관제 레이어가 절단면으로 펼쳐집니다. ERP 모듈별 아키텍처, MES·WMS 연동 워크플로우, 실시간 데이터 처리 시연, 기업 규모별 도입 비용 및 ROI 절감 시뮬레이터까지 11개 섹션으로 설계했습니다.",
+    "href": "../flagship/04-vortex-enterprise-erp/index.html",
+    "img": "./thumbs/fs_04.webp",
     "ext": false,
-    "kw": "WMS Rackway 창고 바코드 피킹 진열 위치를 찾고 상품 코드를 대조한 뒤 주문 수량에 맞는 상자를 고르세요. 랙웨이 WMS 재고관리 재고 시스템 바코드 스캔 창고관리 포장 물류 입고 출고 로케이션"
+    "kw": "볼텍스 원 VORTEX ONE ERP 스마트팩토리 디지털트윈 3D 제조 관리 B2B SaaS React Three.js 플래그십"
   },
   {
-    "id": "V2_ARCH",
+    "id": "FS_05",
+    "k": 4,
+    "badge": "2027 플래그십 · B2B 세일즈 CRM",
+    "title": "펄스그리드 (PULSEGRID CRM) | WebGL2 4만 파티클 리본 B2B 매출 CRM",
+    "desc": "엔터프라이즈 영업조직용 매출 파이프라인 CRM 펄스그리드의 플래그십 사이트입니다. 프레임워크 오버헤드 없이 Raw WebGL2 GLSL로 4만 개 골든 파티클 리본을 60fps 구동하며, 인터랙티브 영업 파이프라인·전환율 예측 도구를 제공합니다.",
+    "full": "B2B 세일즈 인텔리전스 플랫폼 펄스그리드(PULSEGRID CRM)의 플래그십 웹사이트입니다. 직접 작성한 Raw WebGL2 커스텀 GLSL 셰이더로 40,000개 파티클이 리드 유입·협상·계약 체결 흐름에 맞춰 입체 리본으로 변형됩니다. 영업 단계별 칸반·이탈 리스크 감지, AI 콜 요약 데모, 팀 인원·객단가 기반 분기 매출 예측 시뮬레이터와 데모 예약까지 11개 섹션 풀프로덕션으로 완성했습니다.",
+    "href": "../flagship/05-pulsegrid-b2b-crm/index.html",
+    "img": "./thumbs/fs_05.webp",
+    "ext": false,
+    "kw": "펄스그리드 PULSEGRID CRM B2B 세일즈 영업관리 매출 예측 SaaS WebGL2 GLSL 파티클 플래그십"
+  },
+  {
+    "id": "FS_06",
     "k": 6,
-    "badge": "웹앱 데모 · Mado",
-    "title": "Mado | 건축 작품과 설계 상담",
-    "desc": "참고할 건축 작품을 고르고 공간의 용도와 면적을 담은 설계 요청서를 만드세요.",
-    "full": "참고할 건축 작품을 고르고 공간의 용도와 면적을 담은 설계 요청서를 만드세요. (건축 사진을 넘겨 보며 참고 작품을 고르세요. → 작품 정보에서 상담 준비를 시작하세요. → 용도와 면적, 희망 착수 시점을 정해 요청서를 확인하세요.)",
-    "href": "../volume2/ARCH/index.html",
-    "img": "../volume2/ARCH/cover.webp",
+    "badge": "2027 플래그십 · 뮤직 페스티벌",
+    "title": "서울 사운드웨이브 2027 | 3D 음향 오브젝트·BPM 오디오 페스티벌 웹",
+    "desc": "2027 서울 사운드웨이브 뮤직·미디어아트 페스티벌 공식 사이트입니다. 52프레임 실사 회전 티타늄 어쿠스틱 혼과 인터랙티브 BPM Web Audio 사운드 반응, 스테이지별 타임테이블, NFC 손목밴드 티켓 예매까지 구현했습니다.",
+    "full": "서울 사운드웨이브 2027(SEOUL SOUNDWAVE 2027) 뮤직·미디어아트 페스티벌 플래그십 사이트입니다. 스크롤에 맞춰 입체 회전하는 52프레임 실사 티타늄 혼 오브젝트와 Web Audio API 기반 BPM 오디오 리액티브 비주얼을 결합했습니다. 일자별·스테이지별 헤드라이너 라인업 탐색, 나만의 타임테이블 저장, 베뉴 존 가이드, NFC 탭 패스 티켓 예매 시뮬레이션까지 11개 섹션으로 역동적으로 구성했습니다.",
+    "href": "../flagship/06-soundwave-festival-2027/index.html",
+    "img": "./thumbs/fs_06.webp",
     "ext": false,
-    "kw": "ARCH Mado 건축 작품과 설계 상담 참고할 건축 작품을 고르고 공간의 용도와 면적을 담은 설계 요청서를 만드세요. 마도 건축사무소 건축사 건축 설계 상담 포트폴리오 인테리어 공간 주거 건설 기업 홈페이지"
+    "kw": "서울 사운드웨이브 2027 SOUNDWAVE 페스티벌 축제 음악 공연 티켓 예매 Web Audio 3D GSAP 플래그십"
   },
   {
-    "id": "V2_PRICE",
-    "k": 3,
-    "badge": "웹앱 데모 · Pivot",
-    "title": "Pivot | 상품 판매가 추적",
-    "desc": "예시 판매처 세 곳의 배송비 포함 가격을 비교하고 목표가 도달 여부를 확인하세요.",
-    "full": "예시 판매처 세 곳의 배송비 포함 가격을 비교하고 목표가 도달 여부를 확인하세요. (헤드폰 상품을 선택하세요. → 목표 가격에 230000을 입력해 설정하세요. → 오늘 가격을 갱신하고 목표 도달 표시를 확인하세요.)",
-    "href": "../volume2/PRICE/index.html",
-    "img": "../volume2/PRICE/cover.webp",
+    "id": "FS_07",
+    "k": 1,
+    "badge": "2027 플래그십 · EV 모빌리티",
+    "title": "에어로바 모터스 (AEROVA GT-01) | 하이퍼 EV 360° 쇼룸·풍동 시뮬레이션 웹",
+    "desc": "차세대 전기 하이퍼세단 에어로바 GT-01의 글로벌 런칭 쇼룸입니다. 스크롤에 맞춰 360° 회전하는 52프레임 실사 EV 모델, 공기역학 풍동 유선 시뮬레이션, 외장 컬러·휠·트림 컨피규레이터 및 시승 예약을 완성했습니다.",
+    "full": "전기 하이퍼세단 에어로바 모터스(AEROVA GT-01)의 글로벌 런칭 플래그십 웹사이트입니다. 52프레임 360° 실사 알파 시퀀스를 스크롤과 정교하게 연동해 차체 실루엣과 라이트 시그니처를 360도 각도에서 감상할 수 있습니다. 0.19Cd 에어로다이내믹 풍동 유선 캔버스 시뮬레이션, 800V 배터리·듀얼모터 성능 비교, 외장 컬러·휠·인테리어 트림 실시간 컨피규레이터 및 VIP 시승 신청까지 11개 섹션으로 구축했습니다.",
+    "href": "../flagship/07-aerova-ev-mobility/index.html",
+    "img": "./thumbs/fs_07.webp",
     "ext": false,
-    "kw": "PRICE Pivot 상품 판매가 추적 예시 판매처 세 곳의 배송비 포함 가격을 비교하고 목표가 도달 여부를 확인하세요. 피벗 가격비교 최저가 상품 쇼핑몰 가격 추적 판매가 수집 가격 모니터링 자동화 CSV"
+    "kw": "에어로바 AEROVA GT-01 전기차 EV 모빌리티 자동차 기업홈페이지 쇼룸 컨피규레이터 360도 GSAP 플래그십"
   },
   {
-    "id": "V2_FIT",
+    "id": "FS_08",
+    "k": 6,
+    "badge": "2027 플래그십 · 건축 설계",
+    "title": "모노리스 아키텍츠 (MONOLITH) | 7층 PBR 3D 건축 절단면·채광 시뮬레이션 웹",
+    "desc": "하이엔드 건축 설계 사무소 모노리스 아키텍츠의 공식 사이트입니다. 스크롤로 7개 층이 분해되는 PBR 3D 한남 테라스 건축 모형과 시간대별 태양 고도·실시간 그림자 채광 슬라이더, 자재 아카이브 및 설계 의뢰를 담았습니다.",
+    "full": "건축 설계 스튜디오 모노리스 아키텍츠(MONOLITH ARCHITECTS)의 플래그십 웹사이트입니다. Three.js PBR 엔진으로 7개 층 구조의 한남 테라스 건축물을 실시간 3D 모델링하여, 스크롤 진행에 따라 지붕과 층별 슬래브가 절단면으로 분리됩니다. 시간 슬라이더를 움직이면 태양 고도와 실내외 그림자 각도가 실시간으로 변하는 채광 시뮬레이션을 제공하며, 준공 프로젝트 도면·물성 아카이브와 건축 설계 상담 접수까지 11개 섹션으로 설계했습니다.",
+    "href": "../flagship/08-monolith-architects/index.html",
+    "img": "./thumbs/fs_08.webp",
+    "ext": false,
+    "kw": "모노리스 아키텍츠 MONOLITH 건축 설계 인테리어 스튜디오 3D 절단면 채광 시뮬레이션 기업홈페이지 플래그십"
+  },
+  {
+    "id": "FS_09",
+    "k": 2,
+    "badge": "2027 플래그십 · 프리미엄 클리닉",
+    "title": "루미나 클리닉 청담 | 실사 알파 모션·피부 자가진단 프리미엄 병원 웹",
+    "desc": "청담 하이엔드 피부과 루미나 클리닉의 공식 웹사이트입니다. 52프레임 실사 앰버 세럼 오브젝트와 3D 쿼츠 광학 디스크, 피부 고민별 맞춤 시술 진단 시뮬레이터, 대표원장 약력·장비 소개 및 프라이빗 예약을 구현했습니다.",
+    "full": "청담 프리미엄 피부과 루미나 클리닉(LUMINA DERM CLINIC)의 플래그십 홈페이지입니다. 52프레임 실사 투명 알파 앰버 세럼 시퀀스와 반투명 3D 쿼츠 디스크가 스크롤에 따라 빛을 투과하며 의료 브랜드의 신뢰감과 우아함을 동시에 전달합니다. 시그니처 리프팅·색소·스킨부스터 프로토콜, 대표 의료진 및 보유 장비 라인업, 30초 피부 고민 자가진단과 원내 프라이빗 상담 예약까지 11개 섹션으로 완성했습니다.",
+    "href": "../flagship/09-lumina-derm-clinic/index.html",
+    "img": "./thumbs/fs_09.webp",
+    "ext": false,
+    "kw": "루미나 클리닉 청담 LUMINA DERM 피부과 병원 홈페이지 메디컬 자가진단 예약 GSAP 3D 플래그십"
+  },
+  {
+    "id": "FS_10",
+    "k": 1,
+    "badge": "2027 플래그십 · AI 로보틱스",
+    "title": "에테르 로보틱스 (AETHER DYNAMICS) | 7축 PBR 로봇암·GLSL X-Ray 스캔 기업 웹",
+    "desc": "산업용 정밀 AI 협동로봇 기업 에테르 로보틱스의 글로벌 공식 사이트입니다. 스크롤에 맞춰 7축 관절이 실시간 구동되는 PBR 3D 로봇암과 커스텀 GLSL 와이어프레임 X-Ray 내부 투시 스캔, 공정별 도입 시뮬레이션을 제공합니다.",
+    "full": "딥테크 AI 로보틱스 기업 에테르 로보틱스(AETHER DYNAMICS)의 플래그십 기업 사이트입니다. 7축 정밀 액추에이터를 갖춘 PBR 3D 로봇암이 스크롤에 연동해 관절 각도를 바꾸며, 커스텀 GLSL 셰이더가 표면을 가로지르는 순간 내부 토크 센서와 기어 구조를 와이어프레임 X-Ray로 투시합니다. 클린룸·반도체·물류 적용 사례, 가반하중·반복정밀도 인터랙티브 스펙 비교 및 PoC 기술 미팅 신청까지 11개 섹션으로 구현했습니다.",
+    "href": "../flagship/10-aether-robotics/index.html",
+    "img": "./thumbs/fs_10.webp",
+    "ext": false,
+    "kw": "에테르 로보틱스 AETHER DYNAMICS 로봇 AI 딥테크 기업홈페이지 B2B 3D GLSL X-Ray Three.js 플래그십"
+  },
+  {
+    "id": "FS_11",
+    "k": 2,
+    "badge": "2027 플래그십 · 뷰티·향수 D2C",
+    "title": "벨루어 아포테케리 (VELOUR LAB) | 360° 퍼퓸 모션·3D 실크 리본 뷰티 자사몰",
+    "desc": "보태니컬 니치 퍼퓸 브랜드 벨루어 아포테케리의 플래그십 자사몰입니다. 스크롤에 맞춰 입체 회전하는 52프레임 실사 앰버 퍼퓸 보틀, 공간을 유영하는 3D 실크 리본, 향조 피라미드 탐색 및 센트 파인더·장바구니를 구현했습니다.",
+    "full": "보태니컬 니치 향수 브랜드 벨루어 아포테케리(VELOUR APOTHECARY)의 플래그십 D2C 자사몰입니다. 52프레임 실사 투명 알파 앰버 퍼퓸 보틀이 스크롤에 연동해 360도 회전하고, 딥티크 감도의 3D 실크 리본이 화면 깊이를 가로지르며 향의 잔향을 시각화합니다. 보태니컬 원료 연구소 스토리, 탑·미들·베이스 노트 인터랙티브 피라미드, 취향별 센트 파인더 추천과 기프트 패키징 장바구니까지 12개 섹션 풀스케일로 완성했습니다.",
+    "href": "../flagship/11-velour-beauty-lab/index.html",
+    "img": "./thumbs/fs_11.webp",
+    "ext": false,
+    "kw": "벨루어 아포테케리 VELOUR 향수 퍼퓸 뷰티 화장품 자사몰 쇼핑몰 D2C 3D 리본 GSAP 플래그십"
+  },
+  {
+    "id": "FS_12",
+    "k": 4,
+    "badge": "2027 플래그십 · 핀테크·자산관리",
+    "title": "노바 웰스 (NOVA TREASURY) | 3D 옵시디언 볼트·법인 환헤지 핀테크 플랫폼",
+    "desc": "법인 자금·외환 통합 운용 핀테크 플랫폼 노바 웰스의 공식 사이트입니다. React 19와 PBR 3D 옵시디언·골드 볼트 인터랙션, 다통화 실시간 환헤지 손익 시뮬레이터, 자금 승인 보안 아키텍처를 한곳에 구현했습니다.",
+    "full": "법인 트레저리·글로벌 자금관리 플랫폼 노바 웰스(NOVA TREASURY)의 플래그십 웹사이트입니다. React 19 환경에서 골드·옵시디언 재질의 3D 보안 볼트가 스크롤에 맞춰 잠금 해제되며 자산 배분 레이어를 입체적으로 드러냅니다. USD·EUR·JPY 법인 외환 환헤지 손익 시뮬레이터, 다중 결재 보안 프로토콜, ERP 자동 회계 분개 연동 흐름 및 법인 온보딩 신청까지 11개 섹션으로 설계했습니다.",
+    "href": "../flagship/12-nova-wealth-fintech/index.html",
+    "img": "./thumbs/fs_12.webp",
+    "ext": false,
+    "kw": "노바 웰스 NOVA TREASURY 핀테크 금융 자산관리 법인 자금 환헤지 SaaS React Three.js 플래그십"
+  },
+  {
+    "id": "FS_13",
+    "k": 6,
+    "badge": "2027 플래그십 · 문화·전시",
+    "title": "특별전 《빛의 궤적 2027》 | WebGL2 프리즘 분광·포스터 생성 전시 웹",
+    "desc": "대형 미디어아트 특별전 《빛의 궤적 2027》 공식 전시 사이트입니다. Raw WebGL2 GLSL 크로마틱 프리즘 분광 셰이더와 전시 섹션별 오디오 도슨트, 관람객이 직접 빛의 파형을 조합해 고화질 PNG 포스터로 저장하는 합성기를 구현했습니다.",
+    "full": "2027 미디어아트 특별전 《빛의 궤적 2027》(TRACE OF LIGHT) 공식 인터랙티브 웹사이트입니다. Raw WebGL2로 구현한 크로마틱 프리즘 GLSL 셰이더가 마우스와 스크롤에 반응해 실시간 빛 분산 스펙트럼을 그려냅니다. 4개 전시관 큐레이션과 참여 작가 아카이브, 관람객이 직접 파장·색온도·문구를 조합해 고해상도 PNG 전시 포스터를 즉시 생성·다운로드하는 인터랙티브 스튜디오 및 회차별 티켓 예매까지 11개 섹션으로 완성했습니다.",
+    "href": "../flagship/13-orbit-exhibition-museum/index.html",
+    "img": "./thumbs/fs_13.webp",
+    "ext": false,
+    "kw": "빛의 궤적 2027 전시 미술관 갤러리 미디어아트 문화예술 WebGL2 GLSL 프리즘 포스터 생성 플래그십"
+  },
+  {
+    "id": "FS_14",
+    "k": 1,
+    "badge": "2027 플래그십 · 우주·위성테크",
+    "title": "오르빗엑스 에어로스페이스 (ORBITX) | WebGL2 지구 대기권·LEO 위성 관제 웹",
+    "desc": "저궤도 초소형 위성·SAR 지구관측 기업 오르빗엑스의 글로벌 공식 사이트입니다. Raw WebGL2 지구 대기권 레일리 산란 셰이더와 실시간 LEO 위성 궤도, 부산항 SAR 합성개구레이더 해상도 비교 시뮬레이터를 구현했습니다.",
+    "full": "우주항공·위성 데이터 기업 오르빗엑스 에어로스페이스(ORBITX AEROSPACE)의 플래그십 웹사이트입니다. Raw WebGL2 GLSL 셰이더로 궤도에서 바라본 지구 대기권 산란광과 태양광 터미네이터를 실시간 연산하며, 저궤도(LEO) 위성군의 궤적과 탑재체 스펙을 스크롤에 맞춰 입체적으로 전개합니다. 부산항·동북아 SAR 위성 영상 해상도 비교기, 발사 미션 타임라인, B2G·B2B 위성 데이터 API 도입 문의까지 10개 섹션으로 완성했습니다.",
+    "href": "../flagship/14-orbitx-aerospace/index.html",
+    "img": "./thumbs/fs_14.webp",
+    "ext": false,
+    "kw": "오르빗엑스 ORBITX 우주 항공 위성 LEO SAR 딥테크 기업홈페이지 WebGL2 GLSL 지구 셰이더 플래그십"
+  },
+  {
+    "id": "FS_15",
     "k": 5,
-    "badge": "웹앱 데모 · Sola",
-    "title": "Sola | 필라테스 수강권 관리",
-    "desc": "정원이 찬 수업에 대기를 신청하고 빈자리가 생기면 예약으로 전환하세요.",
-    "full": "정원이 찬 수업에 대기를 신청하고 빈자리가 생기면 예약으로 전환하세요. (시간표에서 정원이 찬 수업을 찾으세요. → 대기를 신청한 뒤 내 수업에서 빈자리 발생을 체험하세요. → 예약으로 전환하고 수강권 차감 내역을 확인하세요.)",
-    "href": "../volume2/FIT/index.html",
-    "img": "../volume2/FIT/cover.webp",
+    "badge": "2027 플래그십 · 럭셔리 리조트",
+    "title": "칸소 제주 프라이빗 빌라 | 3D 지붕 리프트 절단면·일몰 채광 리조트 웹",
+    "desc": "제주 하이엔드 프라이빗 풀빌라 칸소 제주의 공식 예약 사이트입니다. 스크롤에 맞춰 3D 현무암 빌라 지붕이 들어 올려지며 내부 온천·마당 구조가 드러나고, 18:30 노을~밤 조명 전환과 객실별 실시간 날짜 예약까지 구현했습니다.",
+    "full": "제주 럭셔리 프라이빗 풀빌라 칸소 제주(KANSO JEJU)의 플래그십 웹사이트입니다. 스크롤에 따라 PBR 3D 제주 현무암 빌라의 지붕이 공중으로 리프트되며 내부 인피니티 풀, 노천 히노키 온천, 중정 동선을 절단면으로 탐험할 수 있습니다. 18:30 제주 노을부터 밤 달빛까지 실시간으로 변하는 3D 라이팅 전환, 3개 프라이빗 온천 스파 뷰어, 계절 다이닝 코스와 날짜별 실시간 객실 예약까지 11개 섹션으로 완성했습니다.",
+    "href": "../flagship/15-kanso-jeju-resort/index.html",
+    "img": "./thumbs/fs_15.webp",
     "ext": false,
-    "kw": "FIT Sola 필라테스 수강권 관리 정원이 찬 수업에 대기를 신청하고 빈자리가 생기면 예약으로 전환하세요. 솔라 회원권 운동 헬스장 피트니스 PT 클래스 예약 수업 수강권 회원관리 대기 신청 출석"
+    "kw": "칸소 제주 KANSO JEJU 풀빌라 리조트 호텔 스테이 숙박 예약 3D 건축 절단면 GSAP 플래그십"
   },
   {
-    "id": "V2_INBOX",
+    "id": "FS_16",
+    "k": 6,
+    "badge": "2027 플래그십 · AAA 게임",
+    "title": "크로노스: 제로 (CHRONOS: ZERO) | 56F 도약 모션·0.01초 반사 미니게임 AAA 웹",
+    "desc": "SF 액션 RPG 《크로노스: 제로》의 글로벌 사전예약 런칭 사이트입니다. 스크롤에 따라 주인공이 실제로 도약·공중제비·착지하는 56프레임 투명 알파 모션, 요원별 스킬 도시에, 0.01초 반응속도 미니게임과 사전예약을 담았습니다.",
+    "full": "차세대 SF 액션 게임 《크로노스: 제로》(CHRONOS: ZERO)의 글로벌 티저·사전예약 플래그십 사이트입니다. 정지된 스티커가 아닌 56프레임 실사 액션 알파 모션으로 주인공 이안이 스크롤에 연동해 도약·회전·착지하며 시네마틱한 몰입감을 제공합니다. 세계관 타임라인, 4인 핵심 요원 도시에 및 무기 전환 뷰어, 브라우저에서 즉시 즐기는 0.01초 타임프리즈 반사신경 미니게임과 플랫폼별 사전예약까지 12개 섹션으로 구현했습니다.",
+    "href": "../flagship/16-chronos-zero-game/index.html",
+    "img": "./thumbs/fs_16.webp",
+    "ext": false,
+    "kw": "크로노스 제로 CHRONOS ZERO AAA 게임 사전예약 런칭 홈페이지 미니게임 56프레임 액션 모션 GSAP 플래그십"
+  },
+  {
+    "id": "FS_17",
     "k": 4,
-    "badge": "웹앱 데모 · Thread",
-    "title": "Thread | 고객 문의 통합 관리",
-    "desc": "메일과 채팅 문의를 한곳에서 보고 담당자를 배정해 답변 초안을 남기세요.",
-    "full": "메일과 채팅 문의를 한곳에서 보고 담당자를 배정해 답변 초안을 남기세요. (공방에 들어온 단체 체험 견적 문의를 여세요. → 문의 요약을 읽고 담당자와 분류를 정하세요. → 답변을 다듬고 기록한 뒤 완료함에서 확인하세요.)",
-    "href": "../volume2/INBOX/index.html",
-    "img": "../volume2/INBOX/cover.webp",
+    "badge": "2027 플래그십 · 글로벌 물류 SCM",
+    "title": "메리디안 로지스 (MERIDIAN SCM) | 3D 지구 항로·선박 컨테이너 베이 절단면 ERP",
+    "desc": "부산항 기반 글로벌 해상·항공 물류 SCM 플랫폼 메리디안 로지스의 공식 사이트입니다. React 19 기반 3D 글로벌 항로 지구본, 스크롤로 적재 구역이 열리는 3D 컨테이너 선박 절단면, 항로별 운임·리드타임 시뮬레이터를 구현했습니다.",
+    "full": "글로벌 해운·공급망 관리 플랫폼 메리디안 로지스(MERIDIAN SCM)의 플래그십 웹사이트입니다. React 19와 Three.js로 부산·로테르담·LA 주요 항만을 잇는 3D 실시간 항로 지구본과, 스크롤에 맞춰 선체 외벽이 열리며 냉동·위험물 컨테이너 베이 적재 상태를 보여주는 3D 선박 절단면 트윈을 구현했습니다. 선하증권(B/L) 실시간 화물 추적, TEU·FEU 해상운임 및 통관 ETA 견적 계산기까지 11개 섹션으로 설계했습니다.",
+    "href": "../flagship/17-meridian-global-scm/index.html",
+    "img": "./thumbs/fs_17.webp",
     "ext": false,
-    "kw": "INBOX Thread 고객 문의 통합 관리 메일과 채팅 문의를 한곳에서 보고 담당자를 배정해 답변 초안을 남기세요. 스레드 메일 채팅 단체 견적 고객지원 상담관리 CS CRM 문의함 답변 자동화 카카오톡"
+    "kw": "메리디안 로지스 MERIDIAN SCM 해운 물류 무역 부산항 컨테이너 ERP B2B 3D 지구본 React 플래그십"
   },
   {
-    "id": "V2_SOLAR",
-    "k": 4,
-    "badge": "웹앱 데모 · Solar",
-    "title": "Solar | 태양광 발전 모니터링",
-    "desc": "출력이 낮은 발전 구역을 점검하고 다음 시간의 측정값과 비교하세요.",
-    "full": "출력이 낮은 발전 구역을 점검하고 다음 시간의 측정값과 비교하세요. (발전소 도면에서 B구역을 고르세요. → 담당 반을 지정해 점검을 접수하고 결과를 등록하세요. → 다음 시각의 가상 데이터를 불러와 출력 변화를 확인하세요.)",
-    "href": "../volume2/SOLAR/index.html",
-    "img": "../volume2/SOLAR/cover.webp",
-    "ext": false,
-    "kw": "SOLAR Solar 태양광 발전 모니터링 출력이 낮은 발전 구역을 점검하고 다음 시간의 측정값과 비교하세요. 솔라 전력 에너지 인버터 신재생 발전소 발전량 태양광 관제 시설 대시보드 차트 점검"
-  },
-  {
-    "id": "V2_FIX",
+    "id": "FS_18",
     "k": 3,
-    "badge": "웹앱 데모 · Patchroom",
-    "title": "Patchroom | 쇼핑몰 오류 수정 전후",
-    "desc": "이미지와 모바일 버튼 오류를 하나씩 수정하고 원본과 비교해 보세요.",
-    "full": "이미지와 모바일 버튼 오류를 하나씩 수정하고 원본과 비교해 보세요. (예시 쇼핑몰에 접수된 오류 세 가지를 확인하세요. → 수정 항목을 적용하고 원본 화면과 비교하세요. → 검사를 다시 실행하고 재입고 알림 신청을 체험하세요.)",
-    "href": "../volume2/FIX/index.html",
-    "img": "../volume2/FIX/cover.webp",
+    "badge": "2027 플래그십 · 스포츠 D2C몰",
+    "title": "스트라토스 랩 (STRATOS LAB) | 360° 카본 러닝화 분해도·스토어 D2C 자사몰",
+    "desc": "카본 플레이트 러닝화 브랜드 스트라토스 랩의 플래그십 D2C 스토어입니다. 스크롤에 맞춰 360도 회전하는 52프레임 실사 카본 슈즈, 어퍼·미드솔·카본플레이트·아웃솔 4단 분해도, 러너 주법별 맞춤 모델 추천과 스토어를 구현했습니다.",
+    "full": "하이 퍼포먼스 러닝 브랜드 스트라토스 랩(STRATOS LAB)의 플래그십 D2C 커머스입니다. 52프레임 투명 알파 360° 카본 러닝화 시퀀스가 스크롤에 연동해 모든 각도의 디테일을 보여주며, 이어지는 엔지니어링 섹션에서는 4단 핵심 레이어가 입체 분해되어 에너지 리턴 구조를 설명합니다. 러너 페이스·착지 주법별 맞춤 모델 파인더, 컬러웨이·사이즈 선택과 즉시 장바구니 결제 흐름까지 11개 섹션으로 완성했습니다.",
+    "href": "../flagship/18-stratos-running-d2c/index.html",
+    "img": "./thumbs/fs_18.webp",
     "ext": false,
-    "kw": "FIX Patchroom 쇼핑몰 오류 수정 전후 이미지와 모바일 버튼 오류를 하나씩 수정하고 원본과 비교해 보세요. 패치룸 웹사이트 유지보수 오류수정 모바일 반응형 홈페이지 수정 개발 버그 점검 QA 쇼핑몰"
+    "kw": "스트라토스 랩 STRATOS 러닝화 카본 슈즈 스포츠 패션 쇼핑몰 자사몰 D2C 360도 분해도 GSAP 플래그십"
   },
   {
-    "id": "PR_TABLEWARE",
+    "id": "FS_19",
     "k": 3,
-    "badge": "맞춤 시안 · 가상 스타일링",
-    "title": "ATELIER TABLE | 프리미엄 테이블웨어 가상 스타일링 자사몰",
-    "desc": "식탁 위 식기·매트·커트러리를 드래그·조합하며 실시간으로 상차림을 연출하고 세트 구매까지 연결하는 인터랙티브 테이블웨어 스토어 시안입니다.",
-    "full": "고급 도자기·테이블웨어 브랜드를 위해 제작한 에디토리얼 커머스 시안입니다. 사용자가 직접 테이블 매트와 접시, 볼, 커트러리 조합을 가상 스타일링 캔버스에서 실시간 배치·비교하고, 구성 품목을 한 번에 장바구니 견적으로 담아볼 수 있습니다.",
-    "href": "../preview/kmong-227610-tableware/index.html",
-    "img": "./thumbs/pr_kmong-227610-tableware.webp",
+    "badge": "2027 플래그십 · 스페셜티 F&B몰",
+    "title": "브루아크 로스터리 (BREWARC) | 실사 원두 모션·추출 타이머 정기구독 커머스",
+    "desc": "스페셜티 커피 로스터리 브루아크의 정기구독 플래그십 자사몰입니다. 스크롤에 반응하는 52프레임 실사 구리 캐니스터·로스팅 원두 알파 모션, 실시간 핸드드립 추출 타이머와 취향별 원두 정기구독 빌더를 구현했습니다.",
+    "full": "스페셜티 커피 로스터리 브루아크(BREWARC ROASTERY)의 플래그십 정기구독 커머스입니다. 스크롤에 맞춰 구리 캐니스터와 볶은 원두가 공중에서 역동적으로 회전하는 52프레임 실사 알파 모션과 3D 로스터리 공간 포털로 브랜드 몰입도를 극대화했습니다. 싱글 오리진 테이스팅 휠, 원두 중량·물 비율을 자동 계산해 주는 실시간 핸드드립 추출 타이머, 배송주기·분쇄도 맞춤 정기구독 플랜 구성까지 11개 섹션으로 구축했습니다.",
+    "href": "../flagship/19-brewarc-roastery/index.html",
+    "img": "./thumbs/fs_19.webp",
     "ext": false,
-    "kw": "ATELIER TABLE 아틀리에 테이블 테이블웨어 도자기 그릇 가상 스타일링 큐레이션 자사몰 커머스 시안 제안"
+    "kw": "브루아크 로스터리 BREWARC 커피 원두 스페셜티 정기구독 쇼핑몰 자사몰 F&B 타이머 GSAP 플래그십"
+  },
+  {
+    "id": "FS_20",
+    "k": 5,
+    "badge": "2027 플래그십 · 예약·매장 OS",
+    "title": "넥서스 스페이스 OS (NEXUS OS) | 3층 3D 공간 절단면·실시간 좌석예약 SaaS",
+    "desc": "공유오피스·복합문화공간 운영 플랫폼 넥서스 스페이스 OS의 공식 사이트입니다. 3개 층 3D 공간 절단면과 주·야간 실시간 조명 전환, 층별 회의실·좌석 실시간 예약 및 매출·점유율 운영 콘솔을 통합 구현했습니다.",
+    "full": "공유오피스·스튜디오·복합공간 통합 운영 플랫폼 넥서스 스페이스 OS(NEXUS SPACE OS)의 플래그십 웹사이트입니다. 스크롤에 맞춰 3개 층 구조의 PBR 3D 스튜디오가 절단면으로 분리되며, 주간 자연광과 야간 무드 조명을 원클릭으로 전환할 수 있습니다. 3D 공간 연동 실시간 좌석·회의실 예약, 출입 QR 자동 발급, 공간 운영자용 시간대별 점유율·매출 분석 대시보드와 요금제 시뮬레이터까지 11개 섹션으로 완성했습니다.",
+    "href": "../flagship/20-nexus-space-os/index.html",
+    "img": "./thumbs/fs_20.webp",
+    "ext": false,
+    "kw": "넥서스 스페이스 NEXUS OS 공유오피스 공간 예약 좌석 매장관리 SaaS 3D 절단면 Three.js 플래그십"
   },
   {
     "id": "PR_ARCHIVESYNC",
@@ -698,100 +609,28 @@ const ITEMS = [
     "kw": "ARCHIVE SYNC 아카이브 싱크 아임웹 카페24 이전 마이그레이션 멀티몰 국영일 3개국 쇼핑몰 시안 제안"
   },
   {
-    "id": "PR_SOULDERMA",
-    "k": 2,
-    "badge": "맞춤 시안 · 뷰티 D2C",
-    "title": "소울더마 SOULDERMA | WebGL 액체 굴절 스킨케어 D2C 스토어",
-    "desc": "실시간 WebGL 수분 리플 셰이더와 30초 피부 타입 진단, 오전/오후 리추얼 전환 인터랙션을 결합한 럭셔리 스킨케어 자사몰 시안입니다.",
-    "full": "프리미엄 더마 스킨케어 브랜드를 위한 Awwwards급 인터랙티브 스토어 시안입니다. 트래버틴 스톤 위 세럼 보틀 주변으로 마우스에 반응하는 실시간 액체 굴절 파동(WebGL)과 텍스처 랩, 30초 맞춤 피부 진단 플로우를 구현했습니다.",
-    "href": "../preview/85f6995d5f9140b61b8c/index.html",
-    "img": "./thumbs/pr_85f6995d5f9140b61b8c.webp",
-    "ext": false,
-    "kw": "소울더마 SOULDERMA 스킨케어 화장품 뷰티 세럼 WebGL 액체 굴절 피부진단 자사몰 D2C 시안 제안"
-  },
-  {
-    "id": "PR_FLECHAZO",
-    "k": 3,
-    "badge": "맞춤 시안 · 패션 D2C",
-    "title": "FLECHAZO | 패션·뷰티 에디토리얼 플래그십 자사몰",
-    "desc": "시즌 룩북 스크롤 연출과 퀵뷰·사이즈 가이드·컬렉션 필터를 결합한 패션·뷰티 D2C 플래그십 스토어 시안입니다.",
-    "full": "고감도 패션·뷰티 브랜드의 온라인 플래그십 자사몰 리뉴얼 시안입니다. 에디토리얼 룩북 레이아웃과 GSAP 3.12 전환 모션, 상품 상세 퀵 프리뷰 및 모바일 최적화 구매 동선을 구현했습니다.",
-    "href": "../preview/flechazo-atelier/index.html",
-    "img": "./thumbs/pr_flechazo-atelier.webp",
-    "ext": false,
-    "kw": "FLECHAZO 플레차조 패션 의류 뷰티 룩북 에디토리얼 자사몰 쇼핑몰 D2C 시안 제안"
-  },
-  {
-    "id": "PR_ACELEX",
+    "id": "PR_MEDIGUARD_PV",
     "k": 2,
     "badge": "맞춤 시안 · 바이오·제약",
-    "title": "아셀렉스 ACELEX | ICH E2B(R3) 의약품 약물감시(PV) 전문기관",
-    "desc": "국제 표준 ICH E2B(R3) 약물감시·시판 후 조사(PMS) 프로세스와 규제 보고 파이프라인을 시각화한 제약·바이오 B2B 포털 시안입니다.",
-    "full": "의약품 약물감시(PV) 및 임상·규제 컨설팅 전문기관을 위한 기업 포털 시안입니다. 복잡한 ICH E2B(R3) 안전성 보고 워크플로우와 서비스 영역, 전문 상담 접수 시스템을 신뢰감 있는 메디컬 디자인 언어로 정리했습니다.",
-    "href": "../preview/acelex-pv/index.html",
-    "img": "./thumbs/pr_acelex-pv.webp",
+    "title": "메디가드 PV (MEDIGUARD PV) | ICH E2B(R3) 의약품 약물감시(PV) 전문기관",
+    "desc": "의약품 안전성 보고(ICSR)와 ICH E2B(R3) 글로벌 약물감시 규제 대응을 시각화한 제약·바이오 전문기관 B2B 사이트입니다.",
+    "full": "글로벌 의약품 약물감시(Pharmacovigilance) 전문 CRO 기관 메디가드 PV 콘셉트 B2B 웹사이트입니다. ICH E2B(R3) 안전성 보고 워크플로우, 규제 대응 타임라인 및 실사 상담 접수를 구현했습니다.",
+    "href": "../preview/demo-mediguard-pv/index.html",
+    "img": "./thumbs/pr_demo-mediguard-pv.webp",
     "ext": false,
-    "kw": "아셀렉스 ACELEX 의약품 제약 바이오 약물감시 PV PMS ICH E2B 임상 메디컬 B2B 시안 제안"
+    "kw": "메디가드 MEDIGUARD 제약 바이오 약물감시 PV CRO E2B R3 B2B 기업 홈페이지"
   },
   {
-    "id": "PR_NEULSARANG",
+    "id": "PR_ONGYEOL_VET",
     "k": 2,
     "badge": "맞춤 시안 · 동물병원",
-    "title": "늘사랑 동물병원 | 강아지 슬개골 탈구 수술·재활 전문 센터",
-    "desc": "슬개골 탈구 1~4기 단계별 자가체크, 수술·재활 프로토콜 안내, 전문 의료진 소개 및 빠른 진료 예약을 담은 동물병원 시안입니다.",
-    "full": "반려견 정형외과·슬개골 탈구 수술 전문 동물병원을 위한 브랜드 웹사이트 시안입니다. 보호자가 증상 단계를 직관적으로 이해하고 수술 후 재활 프로그램과 진료 예약을 바로 진행할 수 있도록 설계했습니다.",
-    "href": "../preview/neulsarang-vet/index.html",
-    "img": "./thumbs/pr_neulsarang-vet.webp",
+    "title": "온결 동물의료센터 (ONGYEOL VET) | 반려견 슬개골 탈구 수술·재활 전문 센터",
+    "desc": "슬개골 탈구 1~4기 단계별 진단 가이드, 재활 프로그램 안내 및 실시간 진료 예약 UX를 갖춘 프리미엄 동물병원 사이트입니다.",
+    "full": "반려견 정형외과·슬개골 탈구 수술 및 재활 특화 온결 동물의료센터 콘셉트 웹사이트입니다. 단계별 증상 체크, 의료진·장비 소개, 수술 후 재활 타임라인 및 온라인 진료 예약을 구현했습니다.",
+    "href": "../preview/demo-ongyeol-vet/index.html",
+    "img": "./thumbs/pr_demo-ongyeol-vet.webp",
     "ext": false,
-    "kw": "늘사랑 동물병원 강아지 반려견 슬개골 탈구 수술 재활 정형외과 병원 예약 시안 제안"
-  },
-  {
-    "id": "PR_NEXSOFT",
-    "k": 1,
-    "badge": "맞춤 시안 · B2B SW",
-    "title": "넥스소프트 엔지니어링 | 구조·지반 해석 SW 공식 라이선스 포털",
-    "desc": "토목·구조·지반 유한요소 해석 소프트웨어 라인업 비교, 라이선스 유형별 자동 견적, 기술자료·데모 신청을 통합한 B2B 포털 시안입니다.",
-    "full": "엔지니어링 해석 소프트웨어 공급사를 위한 공식 B2B 포털 시안입니다. 제품별 해석 모듈 비교와 시트 수·유지보수 조건에 따른 라이선스 견적 계산기, 교육 일정 및 기술 문의 프로세스를 구현했습니다.",
-    "href": "../preview/nexsoft-portal/index.html",
-    "img": "./thumbs/pr_nexsoft-portal.webp",
-    "ext": false,
-    "kw": "넥스소프트 NEXSOFT 엔지니어링 토목 구조 지반 해석 소프트웨어 라이선스 B2B 포털 시안 제안"
-  },
-  {
-    "id": "PR_THEORDER",
-    "k": 1,
-    "badge": "맞춤 시안 · B2B MRO",
-    "title": "더오더 THE ORDER | 관공서·기업 MRO 안전·청소용품 즉시 견적",
-    "desc": "관공서·빌딩관리단·기업 구매담당자가 안전·청소 MRO 품목을 수량별로 담아 세금계산서·견적서를 즉시 산출하는 B2B 발주 시안입니다.",
-    "full": "기업·관공서·건물관리단 대상 MRO 소모품 납품 전문몰 시안입니다. 대량 수량 구간별 단가 자동 계산, 나라장터·후불 정산 안내, 원클릭 견적서 발급 흐름을 한 화면에서 체험할 수 있습니다.",
-    "href": "../preview/theorder-mro/index.html",
-    "img": "./thumbs/pr_theorder-mro.webp",
-    "ext": false,
-    "kw": "더오더 THE ORDER 관공서 기업 MRO 안전용품 청소용품 B2B 납품 즉시견적 발주 시안 제안"
-  },
-  {
-    "id": "PR_MICELAB",
-    "k": 1,
-    "badge": "맞춤 시안 · MICE·B2B",
-    "title": "마이스랩투어 MICE LAB | 글로벌 420+ 해외박람회 검색·단체 견적",
-    "desc": "전 세계 420여 개 산업별 해외박람회를 국가·일정·산업군으로 즉시 검색하고 단체 참관·부스 견적을 산출하는 MICE 플랫폼 시안입니다.",
-    "full": "해외박람회 참관·전시 전문 여행사를 위한 MICE 검색 및 견적 플랫폼 시안입니다. 산업별·국가별 420+ 박람회 데이터베이스 실시간 필터링과 항공·호텔·통역 포함 단체 참관 견적 요청을 구현했습니다.",
-    "href": "../preview/micelab-expo/index.html",
-    "img": "./thumbs/pr_micelab-expo.webp",
-    "ext": false,
-    "kw": "마이스랩투어 MICE LAB 해외박람회 전시회 참관 단체견적 B2B 여행사 검색 플랫폼 시안 제안"
-  },
-  {
-    "id": "PR_FOODTECH",
-    "k": 1,
-    "badge": "맞춤 시안 · 협회·기관",
-    "title": "K-FoodTech 연합회 | (사)중소기업 푸드테크 연합회 공식 포털",
-    "desc": "중소 푸드테크 기업 회원사 디렉토리, 규제 혁신 정책 자료실, 글로벌 판로 지원사업 공고와 회원가입을 통합한 협회 포털 시안입니다.",
-    "full": "사단법인 중소기업 푸드테크 연합회의 공식 포털 구축 시안입니다. 협회 비전, 회원사 네트워크 검색, 정부 지원사업·행사 캘린더, 정책 제안 게시판을 기관 포털 규격에 맞춰 정갈하게 구현했습니다.",
-    "href": "../preview/foodtech-korea/index.html",
-    "img": "./thumbs/pr_foodtech-korea.webp",
-    "ext": false,
-    "kw": "푸드테크 연합회 K-FoodTech 협회 사단법인 기관 포털 회원사 지원사업 B2B 시안 제안"
+    "kw": "온결 동물의료센터 동물병원 슬개골 탈구 수술 재활 반려견 병원 홈페이지 예약"
   },
   {
     "id": "PR_ARTISAN",
@@ -816,18 +655,6 @@ const ITEMS = [
     "img": "./thumbs/pr_7131ce1ad524e6fcc775.webp",
     "ext": false,
     "kw": "견적 워크룸 복수 전문가 비교견적 월 통합청구 정산 기업교육 워크숍 B2B 플랫폼 시안 제안"
-  },
-  {
-    "id": "PR_KIU_IPMS",
-    "k": 4,
-    "badge": "맞춤 시안 · 공공·대학 ERP",
-    "title": "경일대 산학협력단 IPMS | 대학 지식재산·특허 통합관리시스템",
-    "desc": "발명신고서 접수부터 국내·해외 특허 출원·등록·연차료 관리, 기술이전 수익 배분까지 처리하는 대학 산학협력단 IPMS 업무 시스템입니다.",
-    "full": "대학 산학협력단 규격에 맞춰 설계한 지식재산 통합관리시스템(IPMS) 시안입니다. 대시보드 KPI, 특허 출원 파이프라인, 연차료 만료 알림, 기술이전 계약·로열티 배분 원장을 직관적인 행정 ERP UI로 구현했습니다.",
-    "href": "../preview/kiu-ipms/index.html",
-    "img": "./thumbs/pr_kiu-ipms.webp",
-    "ext": false,
-    "kw": "경일대학교 산학협력단 IPMS 지식재산 특허 통합관리시스템 대학 공공 ERP 행정 시안 제안"
   },
   {
     "id": "PR_FLOWGRID",
@@ -902,52 +729,40 @@ const ITEMS = [
     "kw": "동네번쩍 게릴라딜 타임세일 30분 할인 로컬 O2O 동네 상권 모바일 웹앱 예약 시안 제안"
   },
   {
-    "id": "PR_SEMOGO",
-    "k": 5,
-    "badge": "맞춤 시안 · 프랜차이즈",
-    "title": "세모고 SEMOGO | 족발·보쌈 프랜차이즈 가맹 수익 시뮬레이터",
-    "desc": "원팩 5분 조리 시스템 강점과 평수·배달 비중별 월 순수익 자동 시뮬레이터, 실시간 가맹 상담 접수를 결합한 프랜차이즈 랜딩 시안입니다.",
-    "full": "외식 프랜차이즈 본사의 가맹점 모집 전환율을 극대화하기 위한 랜딩페이지 시안입니다. 매장 평수·임대료·일 매출 슬라이더로 예상 순수익을 직접 계산해 보고 즉시 창업 문의를 남길 수 있습니다.",
-    "href": "../preview/semogo-franchise/index.html",
-    "img": "./thumbs/pr_semogo-franchise.webp",
-    "ext": false,
-    "kw": "세모고 SEMOGO 족발 보쌈 프랜차이즈 가맹 창업 수익 시뮬레이터 외식 랜딩페이지 시안 제안"
-  },
-  {
-    "id": "PR_SUNRA",
+    "id": "PR_VOLTRIDE",
     "k": 6,
     "badge": "맞춤 시안 · 모빌리티",
-    "title": "선라코리아 SUNRA | 전기오토바이 플래그십 쇼룸·주행 스펙 뷰어",
-    "desc": "전기이륜차 RS-7000 플래그십 쇼룸, 정부 보조금 적용 실구매가 계산기, 배터리·출력 스펙 비교 및 시승 예약을 담은 브랜드 시안입니다.",
-    "full": "글로벌 전기오토바이 브랜드 선라코리아의 공식 플래그십 쇼룸 시안입니다. 다크 스튜디오 감도의 제품 비주얼, 지자체별 전기차 보조금 자동 계산, 대리점 안내 및 시승 예약 플로우를 구현했습니다.",
-    "href": "../preview/sunra-korea/index.html",
-    "img": "./thumbs/pr_sunra-korea.webp",
+    "title": "볼트라이드 (VOLTRIDE EV) | 전기 모빌리티 플래그십 쇼룸·보조금 시뮬레이터",
+    "desc": "도심형 전기이륜차 스펙 비교, 지자체별 국고 보조금·월 할부 계산기 및 시승 예약까지 담은 EV 모빌리티 쇼룸입니다.",
+    "full": "도심형 전기 모빌리티 브랜드 볼트라이드(VOLTRIDE EV) 콘셉트 플래그십 쇼룸입니다. 다크 네온 비주얼, 주행거리·등판능력 스펙 뷰어, 지자체별 전기차 보조금 및 할부 계산기, 전국 대리점 시승 예약을 구현했습니다.",
+    "href": "../preview/demo-voltride-ev/index.html",
+    "img": "./thumbs/pr_demo-voltride-ev.webp",
     "ext": false,
-    "kw": "선라코리아 SUNRA 전기오토바이 전기이륜차 모빌리티 플래그십 쇼룸 보조금 브랜드 시안 제안"
+    "kw": "볼트라이드 VOLTRIDE 전기오토바이 전기이륜차 EV 모빌리티 보조금 계산기 쇼룸 홈페이지"
   },
   {
-    "id": "PR_YEJJI",
+    "id": "PR_MONOPAPER",
     "k": 6,
     "badge": "맞춤 시안 · 아트·굿즈",
-    "title": "yejjiSHOP | 일러스트 굿즈·진(Zine) 한/영 다국어 갤러리 스토어",
-    "desc": "일러스트레이터 오리지널 아트프린트·굿즈·독립출판 진(Zine)을 한/영(KR/EN) 실시간 전환과 갤러리 그리드로 선보이는 브랜드 스토어입니다.",
-    "full": "독립 아티스트·일러스트 브랜드를 위한 한/영 다국어 아트 굿즈 스토어 시안입니다. 작품 아카이브와 굿즈 커머스, KR/EN 언어 스위처, 글로벌 배송 안내를 감각적인 인디 매거진 톤으로 설계했습니다.",
-    "href": "../preview/yejjishop-studio/index.html",
-    "img": "./thumbs/pr_yejjishop-studio.webp",
+    "title": "모노페이퍼 스튜디오 (MONOPAPER) | 일러스트 굿즈·진(Zine) 한/영 갤러리 스토어",
+    "desc": "독립 일러스트레이터의 아트 프린트·문구·독립출판물(Zine)을 한·영 다국어로 소개하고 구매하는 아카이브형 크리에이터 스토어입니다.",
+    "full": "독립 크리에이터 브랜드 모노페이퍼 스튜디오(MONOPAPER) 콘셉트의 한/영 다국어 갤러리 커머스입니다. 에디토리얼 그리드 아카이브, KR/EN 실시간 언어 전환, 한정판 굿즈 옵션 선택 및 장바구니 흐름을 구현했습니다.",
+    "href": "../preview/demo-monopaper/index.html",
+    "img": "./thumbs/pr_demo-monopaper.webp",
     "ext": false,
-    "kw": "yejjiSHOP 예지샵 일러스트 굿즈 Zine 아트 갤러리 다국어 영문 한영 브랜드 스토어 시안 제안"
+    "kw": "모노페이퍼 MONOPAPER 일러스트 굿즈 독립출판 진 Zine 다국어 영문 갤러리 스토어 쇼핑몰"
   },
   {
-    "id": "PR_YEONHYANG",
+    "id": "PR_SEODAM",
     "k": 6,
     "badge": "맞춤 시안 · 브랜드 D2C",
-    "title": "연향 YEONHYANG | 한국의 향기를 담은 공간 프래그런스 브랜드",
-    "desc": "한국 고유 자연의 향 노트를 에디토리얼 스토리텔링과 향조 필터, 기프트 큐레이션으로 풀어낸 프리미엄 공간 향기 브랜드 시안입니다.",
-    "full": "한국적 미감을 현대적으로 재해석한 프래그런스·인센스 브랜드 공식 사이트 시안입니다. 탑·미들·베이스 노트 시각화, 공간별 향기 추천, 차분한 여백 중심의 에디토리얼 타이포그래피를 구현했습니다.",
-    "href": "../preview/yeonhyang-scent/index.html",
-    "img": "./thumbs/pr_yeonhyang-scent.webp",
+    "title": "서담향 (SEODAM SCENT) | 한국의 여백과 향을 담은 공간 프래그런스 자사몰",
+    "desc": "한국적 정취의 룸 스프레이·디퓨저·인센스 아틀리에 브랜드와 공간별 맞춤 향 추천 기능을 담은 D2C 자사몰입니다.",
+    "full": "한국적 미니멀 프래그런스 브랜드 서담향(SEODAM SCENT) 콘셉트 D2C 자사몰 쇼케이스입니다. 공간·계절별 향 추천 파인더, 원료 노트 아카이브, 선물 포장 옵션 및 장바구니 계산을 구현했습니다.",
+    "href": "../preview/demo-seodam-scent/index.html",
+    "img": "./thumbs/pr_demo-seodam-scent.webp",
     "ext": false,
-    "kw": "연향 YEONHYANG 향수 디퓨저 인센스 프래그런스 공간향기 한국 브랜드 D2C 시안 제안"
+    "kw": "서담향 SEODAM 향수 디퓨저 인센스 프래그런스 아틀리에 자사몰 D2C 쇼핑몰"
   },
   {
     "id": "PR_CANO_FINTECH",
