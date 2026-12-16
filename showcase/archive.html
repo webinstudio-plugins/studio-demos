@@ -359,7 +359,7 @@ footer{font-size:13px}
 </div></div></div>
 <div id="toast" role="status" hidden><span></span></div>
 </dialog>
-<div id="closing">
+<div id="closing" style="min-height:auto">
 <footer class="spread">
 <div><a class="brand" href="#hero"><svg class="mark"><use href="#w"/></svg>INTERACTIVE DEMO ARCHIVE</a>
 본 아카이브의 모든 화면은 로그인 없이 브라우저에서 직접 테스트할 수 있는 가상 데이터 기반 자체 제작 시연입니다.</div>
@@ -1355,7 +1355,7 @@ const ITEMS = [
   }
 ];
 const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)];
-const canonical=document.querySelector('link[rel=canonical]').href;
+const canonical=location.href;
 const baseOrigin=(location.protocol==='http:'||location.protocol==='https:')?location.href:canonical;
 const absolute=path=>new URL(path,baseOrigin).href;
 function rand(){
@@ -1706,7 +1706,7 @@ if(motion){
     gsap.to('#depth',{yPercent:19,ease:'none',immediateRender:false,scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true,immediateRender:false}});
     gsap.to('.heroCopy',{y:52,ease:'none',immediateRender:false,scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:.5,immediateRender:false}});
     all('.metrics strong').forEach((el,i)=>{
-      const count=[82,46,36][i];
+      const count=Number(el.textContent.trim())||0;
       gsap.fromTo(el,{innerText:0},{innerText:count,snap:{innerText:1},duration:1.35,delay:i*.09,ease:'power3.out',immediateRender:false,scrollTrigger:{trigger:el,start:'top 99%',immediateRender:false}});
     });
     gsap.fromTo('.sectionHead',{y:42},{y:0,immediateRender:false,scrollTrigger:{trigger:reel,start:'top bottom',end:'top 20%',scrub:true,immediateRender:false}});
@@ -1723,7 +1723,7 @@ if(motion){
   ScrollTrigger.create({trigger:grid,start:'top 94%',onEnter:rise,immediateRender:false});
   mm.add('(prefers-reduced-motion: no-preference)',()=>{
     gsap.fromTo('#archive h2',{y:34},{y:0,immediateRender:false,scrollTrigger:{trigger:archive,start:'top 85%',end:'top 22%',scrub:.5,immediateRender:false}});
-    gsap.fromTo('.closingCopy',{y:64,clipPath:'inset(0 0 30% 0)'},{y:0,clipPath:'inset(0 0 0% 0)',immediateRender:false,scrollTrigger:{trigger:'#closing',start:'top 95%',end:'top 35%',scrub:.55,immediateRender:false}});
+    if(document.querySelector('.closingCopy'))gsap.fromTo('.closingCopy',{y:64,clipPath:'inset(0 0 30% 0)'},{y:0,clipPath:'inset(0 0 0% 0)',immediateRender:false,scrollTrigger:{trigger:'#closing',start:'top 95%',end:'top 35%',scrub:.55,immediateRender:false}});
   });
   for(const btn of all('.magnet')){
     btn.onpointermove=e=>{
