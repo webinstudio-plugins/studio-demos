@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#060911">
+<title>2027 Zero-Blur 인터랙티브 컬렉션 10선 | 웹인스튜디오</title>
+<meta name="description" content="영상 프레임 압축 없는 2× Retina 실시간 PBR WebGL2 3D와 2K 스튜디오 실사, 1px 라이트블레이드 와이프를 단일 스크롤 클럭으로 구현한 웹인스튜디오 2027 Zero-Blur 컬렉션 10선입니다.">
+<link rel="canonical" href="https://webinstudio.co.kr/demos/v2027/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 Zero-Blur 인터랙티브 컬렉션 10선 | 웹인스튜디오">
+<meta property="og:description" content="실시간 WebGL2 3D 분해·비행·컨피규레이터·50/50 1px 스플릿 와이프를 10개 업종으로 완성한 웹인스튜디오 대표 컬렉션.">
+<meta property="og:url" content="https://webinstudio.co.kr/demos/v2027/">
+<meta property="og:image" content="https://webinstudio.co.kr/demos/v2027/thumbs/z01.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230054fe'/%3E%3Cpath d='M6 11v12q0 10 7 3l7-9 7 9q7 7 7-3V11' stroke='white' stroke-width='5' fill='none'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/type.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:WebinSans;src:url(../assets/type.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{
+  --bg:#060911;--panel:#0C111E;--panel-hi:#12192B;--ink:#F5F7FC;--muted:#9AA5BD;--dim:#66728C;
+  --blue:#0054FE;--blue-hi:#3B82F6;--line:rgba(255,255,255,.1);--line-hi:rgba(255,255,255,.22);
+  --edge:clamp(20px,5vw,72px);
+  color:var(--ink);background:var(--bg);
+  font:500 16px/1.55 WebinSans,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  letter-spacing:-.025em;word-break:keep-all;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul{margin:0}
+a,button{color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit;border:0;background:none;padding:0;cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:cover}
+:focus-visible{outline:2px solid #60A5FA;outline-offset:3px}
+
+/* Ambient grid */
+body{
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0,84,254,.24), transparent 65%),
+    linear-gradient(to right, rgba(255,255,255,.028) 1px, transparent 1px) 0 0 / 72px 72px,
+    linear-gradient(to bottom, rgba(255,255,255,.028) 1px, transparent 1px) 0 0 / 72px 72px,
+    var(--bg);
+  min-height:100vh;padding-bottom:104px;
+}
+
+header{
+  position:sticky;top:0;z-index:20;
+  backdrop-filter:blur(20px) saturate(150%);
+  background:rgba(6,9,17,.82);
+  border-bottom:1px solid var(--line);
+}
+.head-in{
+  max-width:1440px;margin:0 auto;padding:16px var(--edge);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:18px;letter-spacing:-.04em}
+.mark{width:30px;height:24px;fill:var(--blue);flex:none}
+.pill-series{
+  font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:#93C5FD;background:rgba(0,84,254,.16);border:1px solid rgba(59,130,246,.38);
+  padding:4px 10px;border-radius:999px;white-space:nowrap;
+}
+.nav-links{display:flex;align-items:center;gap:10px}
+.nav-btn{
+  display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px;border-radius:999px;
+  font-size:13.5px;font-weight:650;border:1px solid var(--line);background:rgba(255,255,255,.03);
+  transition:background .2s,border-color .2s,color .2s;white-space:nowrap;
+}
+.nav-btn:hover{background:rgba(255,255,255,.1);border-color:var(--line-hi)}
+.nav-btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.nav-btn.primary:hover{background:#1D4ED8;border-color:#1D4ED8}
+
+main{max-width:1440px;margin:0 auto;padding:clamp(42px,7vh,84px) var(--edge) 60px}
+
+.hero{
+  display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,56px);align-items:end;
+  padding-bottom:clamp(32px,5vh,54px);border-bottom:1px solid var(--line);
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:#93C5FD;margin-bottom:18px;
+}
+.eyebrow i{width:28px;height:1px;background:#3B82F6;display:inline-block}
+h1{
+  font-size:clamp(34px,4.4vw,64px);line-height:1.12;font-weight:820;letter-spacing:-.05em;
+}
+h1 em{font-style:normal;color:#60A5FA}
+.lead{
+  margin-top:18px;font-size:clamp(15px,1.15vw,18px);line-height:1.65;color:var(--muted);max-width:640px;
+}
+.specs{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+}
+.spec{
+  background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+}
+.spec strong{display:block;font-size:clamp(22px,2vw,30px);font-weight:800;letter-spacing:-.04em;color:#fff;line-height:1.1}
+.spec span{display:block;margin-top:6px;font-size:12.5px;color:var(--muted)}
+
+.toolbar{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;
+  padding:26px 0 28px;
+}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{
+  height:38px;padding:0 16px;border-radius:999px;font-size:13.5px;font-weight:650;
+  color:var(--muted);border:1px solid var(--line);background:rgba(255,255,255,.02);
+  transition:all .2s;
+}
+.filters button:hover{color:#fff;border-color:var(--line-hi)}
+.filters button[aria-pressed="true"]{background:#fff;color:#060911;border-color:#fff}
+.count-meta{font-size:13px;color:var(--muted)}
+.count-meta strong{color:#fff}
+
+.grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.2vw,28px);
+}
+.card{
+  display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:20px;overflow:hidden;transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s,box-shadow .28s;
+}
+.card:hover{
+  transform:translateY(-4px);border-color:rgba(96,165,250,.48);
+  box-shadow:0 24px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(96,165,250,.18);
+}
+.thumb-wrap{
+  position:relative;aspect-ratio:16/10;overflow:hidden;background:#090D18;border-bottom:1px solid var(--line);
+}
+.thumb-wrap img{transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.card:hover .thumb-wrap img{transform:scale(1.035)}
+.thumb-top{
+  position:absolute;inset:14px 14px auto;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none;
+}
+.idx{
+  font-size:12px;font-weight:800;letter-spacing:.08em;padding:5px 10px;border-radius:999px;
+  background:rgba(6,9,17,.8);border:1px solid rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(10px);
+}
+.cat-tag{
+  font-size:12px;font-weight:650;padding:5px 11px;border-radius:999px;
+  background:rgba(6,9,17,.78);border:1px solid rgba(255,255,255,.16);color:#DCE6FA;backdrop-filter:blur(10px);
+}
+.swatches{
+  position:absolute;right:14px;bottom:14px;display:flex;gap:5px;padding:5px 7px;border-radius:999px;
+  background:rgba(6,9,17,.74);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);
+}
+.swatches i{width:10px;height:10px;border-radius:50%;display:block;border:1px solid rgba(255,255,255,.3)}
+
+.body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1;gap:12px}
+.title-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.card h2{font-size:clamp(19px,1.5vw,23px);font-weight:780;letter-spacing:-.035em;line-height:1.25}
+.en{font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;white-space:nowrap}
+.copy{font-size:14px;line-height:1.6;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.chips span{
+  font-size:12px;font-weight:600;color:#CBD5E1;background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.09);padding:4px 9px;border-radius:8px;
+}
+.card-foot{
+  margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.07);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.ref-note{font-size:12px;color:var(--dim)}
+.open-cta{
+  display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;border-radius:10px;
+  background:rgba(0,84,254,.16);border:1px solid rgba(59,130,246,.42);color:#BFDBFE;
+  font-size:13.5px;font-weight:700;transition:all .2s;white-space:nowrap;
+}
+.card:hover .open-cta,.open-cta:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+
+footer{
+  max-width:1440px;margin:28px auto 0;padding:28px var(--edge) 0;
+  border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+  font-size:13px;color:var(--dim);
+}
+footer a{color:#93C5FD;font-weight:650}
+footer a:hover{text-decoration:underline}
+
+/* Direct Contact Dock */
+#directDock{
+  position:fixed;right:20px;bottom:20px;z-index:30;
+  display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;
+  background:rgba(10,16,30,.92);border:1px solid rgba(96,165,250,.38);
+  backdrop-filter:blur(18px);box-shadow:0 16px 40px rgba(0,0,0,.5);
+}
+#directDock a{
+  display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;
+  font-size:13px;font-weight:700;white-space:nowrap;transition:background .2s;
+}
+#directDock .dock-call{background:var(--blue);color:#fff}
+#directDock .dock-call:hover{background:#1D4ED8}
+#directDock .dock-mail{background:rgba(255,255,255,.08);color:#E2E8F0}
+#directDock .dock-mail:hover{background:rgba(255,255,255,.16)}
+#directDock .dock-all{color:#93C5FD;padding:0 10px}
+#directDock .dock-all:hover{color:#fff}
+
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .pill-series{display:none}
+}
+@media (max-width:600px){
+  .head-in{padding:12px 16px}
+  .nav-btn{height:36px;padding:0 12px;font-size:12.5px}
+  .body{padding:18px 18px 20px}
+  .title-row{flex-direction:column;gap:4px}
+  .card-foot{flex-direction:column;align-items:stretch}
+  .open-cta{justify-content:center}
+  #directDock{left:12px;right:12px;bottom:12px;border-radius:16px;justify-content:space-between;padding:7px 8px;gap:6px}
+  #directDock a{padding:0 11px;font-size:12px;flex:1;justify-content:center}
+  #directDock .dock-all{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <div style="display:flex;align-items:center;gap:12px">
+      <a class="brand" href="../showcase/" aria-label="웹인스튜디오 전체 쇼케이스로 이동">
+        <svg class="mark" viewBox="0 0 40 32" aria-hidden="true"><path d="M2 4v14q0 11 8 4l10-12 10 12q8 7 8-4V4h-5v13q0 4-3 1L20 6 10 18q-3 3-3-1V4z"/></svg>
+        <span>웹인스튜디오</span>
+      </a>
+      <span class="pill-series">2027 Zero-Blur Series</span>
+    </div>
+    <div class="nav-links">
+      <a class="nav-btn" href="../showcase/">전체 쇼케이스 ↗</a>
+      <a class="nav-btn primary" href="tel:010-2789-1093">제작 상담</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><i></i>ZERO-BLUR HYBRID ARCHITECTURE · 10 INDUSTRIES</div>
+      <h1>영상 압축 0%,<br>실시간 <em>WebGL2 3D</em> 스크롤 10선</h1>
+      <p class="lead">저화질 비디오 프레임 추출과 모션블러를 전면 배제하고, 2× Retina MSAA 실시간 PBR 3D·2K 스튜디오 실사·1px 라이트블레이드 와이프·단일 GSAP+Lenis 스크롤 클럭으로 설계한 웹인스튜디오 2027 대표 인터랙티브 컬렉션입니다.</p>
+    </div>
+    <div class="specs" aria-label="핵심 기술 지표">
+      <div class="spec"><strong>10종</strong><span>10개 업종 · 비겹침 아트 디렉션</span></div>
+      <div class="spec"><strong>2× DPR</strong><span>실시간 WebGL2 MSAA 렌더링</span></div>
+      <div class="spec"><strong>0% 블러</strong><span>비디오 프레임 압축 전면 배제</span></div>
+      <div class="spec"><strong>100% 실동작</strong><span>견적·좌석·박스·예약 시뮬레이터</span></div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="filters" role="group" aria-label="업종 필터">
+      <button type="button" data-cat="all" aria-pressed="true">전체 10선</button>
+      <button type="button" data-cat="d2c" aria-pressed="false">브랜드·D2C 커머스 (4)</button>
+      <button type="button" data-cat="spatial" aria-pressed="false">건축·아레나·모빌리티 (3)</button>
+      <button type="button" data-cat="b2b" aria-pressed="false">AI 인프라·물류 B2B (2)</button>
+      <button type="button" data-cat="fnb" aria-pressed="false">F&amp;B 가스트로노미 (1)</button>
+    </div>
+    <div class="count-meta">표시 중 <strong id="shownCount">10</strong> / 10개 라이브 사이트</div>
+  </div>
+
+  <section class="grid" id="grid" aria-label="2027 Zero-Blur 10선 목록"></section>
+</main>
+
+<footer>
+  <div><strong>웹인스튜디오</strong> · 사업자등록번호 145-65-00656 · 대표 이주한 · <a href="tel:010-2789-1093">010-2789-1093</a> · <a href="mailto:webinstudio@naver.com">webinstudio@naver.com</a></div>
+  <div><a href="../showcase/">웹인스튜디오 전체 포트폴리오 쇼케이스 보기 →</a></div>
+</footer>
+
+<aside id="directDock" aria-label="대표 직통 제작 문의">
+  <a class="dock-call" href="tel:010-2789-1093">📞 010-2789-1093</a>
+  <a class="dock-mail" href="mailto:webinstudio@naver.com">✉ 제작·견적 문의</a>
+  <a class="dock-all" href="../showcase/">전체 149종 ↗</a>
+</aside>
+
+<script>
+const SITES = [
+  {
+    num:'01', cat:'d2c', catLabel:'하이파이 오디오 · D2C',
+    name:'결침 T33', en:'GYEOLCHIM T33',
+    href:'./01-gyeolchim-t33/', thumb:'./thumbs/z01.webp',
+    colors:['#100E10','#FF824D','#E8DFD5'],
+    desc:'2× Retina 3D 턴테이블 3단 분해 치수선, 12종 마감·카트리지 실시간 컨피규레이터, 300mm/230mm 상단 설계도 및 성수 청음실 예약.',
+    chips:['3단 3D 분해','12조합 실시간 견적','2.00mm 바늘 하강'],
+    ref:'9비트 마스터 표준 · Web Audio 신스'
+  },
+  {
+    num:'02', cat:'spatial', catLabel:'아레나 · 티켓팅 플랫폼',
+    name:'카이로 아레나', en:'KAIRO ARENA',
+    href:'./02-kairo-arena/', thumb:'./thumbs/z02.webp',
+    colors:['#07110D','#10B981','#F59E0B'],
+    desc:'48,200석 실시간 3D 스타디움 다이브 카메라 워크, 구역별 실제 시야각 3D 전환, 실시간 좌석 선택 및 QR 티켓 패스 발급.',
+    chips:['48,200석 3D 구장','구역별 실측 시야','QR 티켓 패스'],
+    ref:'스포츠·공연 좌석 시야 예매'
+  },
+  {
+    num:'03', cat:'spatial', catLabel:'하이엔드 주거 · 건축 3D',
+    name:'솔라스 한남', en:'SOLACE HANNAM',
+    href:'./03-solace-penthouse/', thumb:'./thumbs/z03.webp',
+    colors:['#0E1117','#E5A96D','#284C72'],
+    desc:'6% 스크롤 즉시 3D 펜트하우스 지붕 슬래브·루버 분해 리프트, 4개 공간 3D 비행, 오전 09:00→노을→블루아워 태양광 연동 및 도면 PDF 브로셔.',
+    chips:['3D 지붕 리프트','실시간 태양광 연동','PDF 도면 브로셔'],
+    ref:'312㎡ 한강 펜트하우스 건축 마케트'
+  },
+  {
+    num:'04', cat:'spatial', catLabel:'하이퍼 EV · 모빌리티 쇼룸',
+    name:'아이기스 GT-9', en:'AEGIS MOTORS',
+    href:'./04-aegis-hypercar/', thumb:'./thumbs/z04.webp',
+    colors:['#06090F','#38BDF8','#94A3B8'],
+    desc:'62만 폴리곤 3D 하이퍼 EV 차체 360° 쇼룸, 145mm 액티브 리어 윙 전개, 외장·캘리퍼·트랙 카본 실시간 견적 및 50/50 브레이크 스플릿.',
+    chips:['628k 폴리곤 3D','145mm 액티브 윙','실시간 카본 옵션'],
+    ref:'다크 미러 하이퍼카 인터랙티브 쇼룸'
+  },
+  {
+    num:'05', cat:'d2c', catLabel:'퍼포먼스 풋웨어 · D2C',
+    name:'스트라이드X X-01', en:'STRIDEX LAB',
+    href:'./05-stridex-footwear/', thumb:'./thumbs/z05.webp',
+    colors:['#F5F5F5','#1D4ED8','#EA580C'],
+    desc:'완전체 5겹 3D 카본 러닝화 분해 치수선, 접지 압착·반발력 힘벡터 시뮬레이션, 38/8mm 로커 설계도, 힐탭 레이저 각인 및 마라톤 페이스 랩.',
+    chips:['완전체 5겹 3D','착지 반발 시뮬레이션','38/8mm 설계도'],
+    ref:'9비트 화이트 스튜디오 풀 밀도'
+  },
+  {
+    num:'06', cat:'d2c', catLabel:'보태니컬 음료 · D2C',
+    name:'노바 보태니컬', en:'NOVA BOTANICAL',
+    href:'./06-nova-drink/', thumb:'./thumbs/z06.webp',
+    colors:['#040B24','#38BDF8','#FACC15'],
+    desc:'14개 굴절 3D 얼음 큐브·120개 상승 탄산 버블, 풀탭·탄산코어 3D 분해, 5종 테이스팅 갤러리, 선택한 맛대로 채워지는 3D 12/24캔 트레이.',
+    chips:['3D 얼음·버블·분해','실시간 3D 12캔 트레이','Ø 58mm 리드 설계도'],
+    ref:'9비트 콜드 스튜디오 · 정기구독 빌더'
+  },
+  {
+    num:'07', cat:'b2b', catLabel:'AI 컴퓨트 인프라 · B2B',
+    name:'파이로 코어', en:'PYRO COMPUTE',
+    href:'./07-pyro-core/', thumb:'./thumbs/z07.webp',
+    colors:['#050102','#FF1E1E','#FAFAFA'],
+    desc:'96타워 액침 냉각 3D 서버 캐니언 비행, 회전 듀얼코어 크림슨 플라즈마 빔, 512노드 PFLOPS·전력 절감 견적 및 PoC 배정서 다운로드.',
+    chips:['96타워 3D 캐니언','회전 듀얼코어 빔','512노드 PFLOPS 견적'],
+    ref:'사이버 인더스트리얼 AI 인프라 B2B'
+  },
+  {
+    num:'08', cat:'b2b', catLabel:'글로벌 인터모달 물류 · B2B',
+    name:'키네틱스 로지스', en:'KINETIX FREIGHT',
+    href:'./08-kinetix-freight/', thumb:'./thumbs/z08.webp',
+    colors:['#F4F4F2','#0047AB','#DC2626'],
+    desc:'스위스 페이퍼 화이트 그리드 위 3D 자동화 갠트리 크레인 컨테이너 하역/적재, FCL/LCL 실시간 3D 냉동 리퍼 적재 계획 및 B/L 선적 예약.',
+    chips:['3D 갠트리 하역','FCL/LCL 3D 적재도','부산신항 50/50 분할'],
+    ref:'스위스 모더니스트 B2B 물류 플랫폼'
+  },
+  {
+    num:'09', cat:'d2c', catLabel:'하이엔드 비스포크 · 패션',
+    name:'베르브 아틀리에', en:'VERVE BESPOKE',
+    href:'./09-verve-tailor/', thumb:'./thumbs/z09.webp',
+    colors:['#0C0E14','#C6A26B','#6B1D2F'],
+    desc:'프로시저럴 WebGL2 Super 150s 울 트윌·AMF 핸드스티치·물소뿔 4버튼·실크 안감 3D 드레이프, 비접착 말총 심지 전개 및 실시간 모노그램 자수.',
+    chips:['3D 울·실크 드레이프','풀캔버스 심지 전개','실시간 모노그램'],
+    ref:'청담 키아로스쿠로 사토리얼 아틀리에'
+  },
+  {
+    num:'10', cat:'fnb', catLabel:'파이어 가스트로노미 · F&B',
+    name:'브라사 서울', en:'BRASA SEOUL',
+    href:'./10-brasa-grill/', thumb:'./thumbs/z10.webp',
+    colors:['#090808','#FF5E00','#FFB800'],
+    desc:'235°C 주철 그리들 3초 압착 텔레메트리, 6겹 3D 드라이에이징 와규 스매시버거 분해·조립 빌더, 115mm 설계도, 비장탄 50/50 엠버 분할 및 한남 예약.',
+    chips:['6겹 3D 와규 분해','실시간 패티·토핑 3D','235°C 비장탄 분할'],
+    ref:'9비트 SMASH 영감 파이어 다이닝'
+  }
+];
+
+const grid = document.getElementById('grid');
+const shownCount = document.getElementById('shownCount');
+
+function render(cat){
+  const list = cat === 'all' ? SITES : SITES.filter(s => s.cat === cat);
+  shownCount.textContent = list.length;
+  grid.innerHTML = list.map(s => `
+    <article class="card">
+      <a class="thumb-wrap" href="${s.href}" aria-label="${s.name} 라이브 체험 열기">
+        <img src="${s.thumb}" alt="${s.name} (${s.en}) 3D 프리뷰" loading="lazy" width="960" height="600">
+        <div class="thumb-top">
+          <span class="idx">#${s.num}</span>
+          <span class="cat-tag">${s.catLabel}</span>
+        </div>
+        <div class="swatches" aria-hidden="true">${s.colors.map(c => `<i style="background:${c}"></i>`).join('')}</div>
+      </a>
+      <div class="body">
+        <div class="title-row">
+          <h2>${s.name}</h2>
+          <span class="en">${s.en}</span>
+        </div>
+        <p class="copy">${s.desc}</p>
+        <div class="chips">${s.chips.map(c => `<span>${c}</span>`).join('')}</div>
+        <div class="card-foot">
+          <span class="ref-note">${s.ref}</span>
+          <a class="open-cta" href="${s.href}">라이브 체험하기 ↗</a>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+document.querySelectorAll('.filters button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    render(btn.dataset.cat);
+  });
+});
+
+render('all');
+</script>
+</body>
+</html>

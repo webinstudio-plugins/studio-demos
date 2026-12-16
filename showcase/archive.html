@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; script-src 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; img-src 'self' https://webinstudio-plugins.github.io data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230054fe'/%3E%3Cpath d='M6 11v12q0 10 7 3l7-9 7 9q7 7 7-3V11' stroke='white' stroke-width='5' fill='none'/%3E%3C/svg%3E">
-<title>인터랙티브 웹앱 · 맞춤 시안 아카이브 97종</title>
+<title>인터랙티브 웹앱 · 맞춤 시안 아카이브 98종</title>
 <meta name="description" content="로그인 없이 직접 체험할 수 있는 인터랙티브 웹앱 체험실 55종 및 업종별 맞춤 시안 42종 통합 아카이브입니다.">
 <link rel="preload" href="../assets/type.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
@@ -299,7 +299,7 @@ footer{font-size:13px}
 <a class="brand" href="#hero"><svg class="mark"><use href="#w"/></svg>DEMO ARCHIVE</a>
 <div class="menu">
 <nav id="nav" aria-label="주 메뉴">
-<a href="#reel">대표작 쇼릴</a><a href="#archive" data-k="1">플래그십 29선</a><a href="#archive" data-all>전체 97종</a><a href="#archive" data-k="3">웹앱 체험실 26종</a>
+<a href="#reel">대표작 쇼릴</a><a href="#archive" data-k="1">플래그십 30선</a><a href="#archive" data-all>전체 98종</a><a href="#archive" data-k="3">웹앱 체험실 26종</a>
 
 </nav>
 <a class="btn primary" href="#archive" data-all>전체 아카이브 <svg><use href="#next"/></svg></a>
@@ -315,10 +315,10 @@ footer{font-size:13px}
 <p class="lead">브랜드 웹사이트부터 예약·정산 시스템까지<br>로그인 없이 실제 화면에서 기능을 확인하세요</p>
 <div class="actions">
 <a class="btn primary magnet" href="#reel"><svg><use href="#play"/></svg>대표작 쇼릴 보기</a>
-<a class="btn magnet" href="#archive" data-all>전체 97종 바로 탐색 <svg><use href="#next"/></svg></a>
+<a class="btn magnet" href="#archive" data-all>전체 98종 바로 탐색 <svg><use href="#next"/></svg></a>
 </div>
 <div class="jump" aria-label="업종별 바로 탐색"></div>
-<div class="metrics"><div><strong>97</strong>직접 체험 라이브</div><div><strong>55</strong>웹앱·플래그십</div><div><strong>42</strong>맞춤 제안 시안</div></div>
+<div class="metrics"><div><strong>98</strong>직접 체험 라이브</div><div><strong>56</strong>웹앱·플래그십</div><div><strong>42</strong>맞춤 제안 시안</div></div>
 </div>
 </div>
 <div class="telemetry flex"><time id="clock"></time><a class="flex" href="#reel">스크롤 <svg><use href="#next"/></svg></a><button class="circle" id="pause" aria-label="배경 정지"><svg><use href="#stop"/></svg></button></div>
@@ -342,7 +342,7 @@ footer{font-size:13px}
 <div id="filters" role="group" aria-label="카테고리"></div>
 </div>
 <div id="grid"></div>
-<div id="empty" hidden><p>조건에 맞는 포트폴리오가 없습니다.</p><button id="reset" class="btn blue">전체 97종 다시 보기</button></div>
+<div id="empty" hidden><p>조건에 맞는 포트폴리오가 없습니다.</p><button id="reset" class="btn blue">전체 98종 다시 보기</button></div>
 </section>
 </main>
 <div id="preview" hidden><img alt="" src="../assets/rally.webp"></div>
@@ -371,9 +371,9 @@ footer{font-size:13px}
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script>
 'use strict';
-const REEL_POOL = ["FS_01", "FS_02", "FS_03", "FS_04", "FS_05", "FS_06", "FS_07", "FS_08", "FS_09", "FS_10", "FS_11", "FS_12", "FS_13", "FS_14", "FS_15", "FS_16", "FS_17", "FS_18", "FS_19", "FS_20", "RALLY", "ONGYEOL", "LOTFLOW", "C24GOLF", "C24ERP", "C24CPN", "IM01", "IM02", "IM03", "IM04", "IM05", "IM06", "IM07", "IM08", "IM09", "IM10", "IM11", "IM12", "IM13", "IM14", "IM15", "IM16", "IM17", "IM18", "IM19", "IM20", "IM21", "IM22", "IM26", "IM27", "IM28", "IM31", "IM32", "IM33", "IM34", "IM36", "IM38", "IM42", "IM46", "IM47", "IM48", "IM50", "V2_STAY", "V2_FORGE", "V2_FORM", "V2_SUSHI", "V2_EXHIBIT", "V2_ARCH", "V2_FIT", "V2_SOLAR", "PR_TABLEWARE", "PR_ARCHIVESYNC", "PR_SOULDERMA", "PR_FLECHAZO", "PR_NEXSOFT", "PR_UNIENTECH", "PR_MICELAB", "PR_QUOTEWORKROOM", "PR_KIU_IPMS", "PR_FLOWGRID", "PR_COURTON", "PR_SIGNALLIVE", "PR_SEMOGO", "PR_SUNRA", "PR_YEJJI", "PR_YEONHYANG", "PR_WEBIN_ED", "PR_CANO_FINTECH", "PR_HANGUL_TRACE", "PR_PALIER_OFFICE", "PR_PARTNERVAULT_VDR", "PR_SEMI_B2B_ORDER",'PR_UNIONWORK_ORG_PWA','PR_ARCHIVEVOICE_PROMO','PR_VEXELMED_IMAGING','PR_WORKSHIFT_HR_AI','PR_FARMROAD_LOCAL_MAL','PR_MORNINGBRIEF_DESK','PR_SOUNDCUBE_COIN',"FS_21","FS_22","FS_23","FS_24","FS_25","FS_26","FS_27","PR_MIRU_FNB","PR_SORAM_HANOK","PR_BOLDFIT_MALL","PR_VELVETSHADE","PR_JEONGYUL_LAW","FS_28","FS_29"];
+const REEL_POOL = ["FS_01", "FS_02", "FS_03", "FS_04", "FS_05", "FS_06", "FS_07", "FS_08", "FS_09", "FS_10", "FS_11", "FS_12", "FS_13", "FS_14", "FS_15", "FS_16", "FS_17", "FS_18", "FS_19", "FS_20", "RALLY", "ONGYEOL", "LOTFLOW", "C24GOLF", "C24ERP", "C24CPN", "IM01", "IM02", "IM03", "IM04", "IM05", "IM06", "IM07", "IM08", "IM09", "IM10", "IM11", "IM12", "IM13", "IM14", "IM15", "IM16", "IM17", "IM18", "IM19", "IM20", "IM21", "IM22", "IM26", "IM27", "IM28", "IM31", "IM32", "IM33", "IM34", "IM36", "IM38", "IM42", "IM46", "IM47", "IM48", "IM50", "V2_STAY", "V2_FORGE", "V2_FORM", "V2_SUSHI", "V2_EXHIBIT", "V2_ARCH", "V2_FIT", "V2_SOLAR", "PR_TABLEWARE", "PR_ARCHIVESYNC", "PR_SOULDERMA", "PR_FLECHAZO", "PR_NEXSOFT", "PR_UNIENTECH", "PR_MICELAB", "PR_QUOTEWORKROOM", "PR_KIU_IPMS", "PR_FLOWGRID", "PR_COURTON", "PR_SIGNALLIVE", "PR_SEMOGO", "PR_SUNRA", "PR_YEJJI", "PR_YEONHYANG", "PR_WEBIN_ED", "PR_CANO_FINTECH", "PR_HANGUL_TRACE", "PR_PALIER_OFFICE", "PR_PARTNERVAULT_VDR", "PR_SEMI_B2B_ORDER",'PR_UNIONWORK_ORG_PWA','PR_ARCHIVEVOICE_PROMO','PR_VEXELMED_IMAGING','PR_WORKSHIFT_HR_AI','PR_FARMROAD_LOCAL_MAL','PR_MORNINGBRIEF_DESK','PR_SOUNDCUBE_COIN',"FS_21","FS_22","FS_23","FS_24","FS_25","FS_26","FS_27","PR_MIRU_FNB","PR_SORAM_HANOK","PR_BOLDFIT_MALL","PR_VELVETSHADE","PR_JEONGYUL_LAW","FS_28","FS_29", "FS_30"];
 const REEL_POOL_SET = new Set(REEL_POOL);
-const CATS = ['전체','플래그십 29선','추천 12선','웹앱 체험실','맞춤 시안','기업·B2B','병·의원·뷰티','커머스·카페24','CRM·ERP·자동화','예약·라이프·교육','브랜드·문화·건축'];
+const CATS = ['전체','플래그십 30선','추천 12선','웹앱 체험실','맞춤 시안','기업·B2B','병·의원·뷰티','커머스·카페24','CRM·ERP·자동화','예약·라이프·교육','브랜드·문화·건축'];
 const ITEMS = [
   {
     "id": "FS_01",
@@ -644,7 +644,7 @@ const ITEMS = [
     "k": 6,
     "badge": "2027 제로블러 · 하이엔드 주거",
     "title": "솔라스 한남 (SOLACE HANNAM) | 3D 건축 마케트·채광 프리셋 펜트하우스",
-    "desc": "한강 조망 하이엔드 펜트하우스를 3D WebGL2 건축 마케트, 3종 시간대 채광 프리셋, 공간 마커·마감재 선택 및 프라이빗 뷰잉 예약으로 구현한 플래그십입니다.",
+    "desc": "6% 스크롤 즉시 3D 펜트하우스 지붕 슬래브 분해 리프트와 4개 공간 내부 비행, 오전·노을·블루아워 태양광 연동, 마감재 선택 및 도면 PDF 브로셔를 구현한 건축 플래그십입니다.",
     "full": "한남 하이엔드 주거 프로젝트 솔라스 한남(SOLACE HANNAM)의 제로블러 건축 플래그십입니다. 2× DPR MSAA WebGL2 건축 마케트와 3종 채광 프리셋, 공간별 인터랙티브 룸 마커, 내부 마감재 비교 및 인쇄용 브로슈어·프라이빗 투어 패스 발급 기능을 한 흐름으로 담았습니다.",
     "href": "../v2027/03-solace-penthouse/index.html",
     "img": "./thumbs/v2027_03.webp",
@@ -668,7 +668,7 @@ const ITEMS = [
     "k": 3,
     "badge": "2027 제로블러 · 풋웨어 D2C",
     "title": "스트라이드X X-01 (STRIDEX LAB) | 3D 카본 솔 분해·러닝화 컨피규레이터",
-    "desc": "실시간 WebGL2 카본 플레이트 아웃솔 분해 조립, 컬러·사이즈·탄성 스펙 커스텀 컨피규레이터 및 장바구니·영수증 발급까지 담은 퍼포먼스 풋웨어 자사몰입니다.",
+    "desc": "완전체 5겹 3D 카본 러닝화 분해 치수선, 착지 반발 힘벡터 시뮬레이션, 38/8mm 로커 설계도, 힐탭 레이저 각인 및 마라톤 페이스 랩까지 담은 9비트 풋웨어 자사몰입니다.",
     "full": "퍼포먼스 러닝화 브랜드 스트라이드X(STRIDEX LAB X-01)의 제로블러 D2C 플래그십 자사몰입니다. 절차적 3D WebGL2 카본 솔 어셈블리 분해 시퀀스, Volt·Cobalt·Black 컬러웨이 및 발 사이즈·플레이트 강성 선택, 1px 코발트 50/50 스플릿과 로컬 주문 패스·영수증 다운로드까지 실동작으로 구현했습니다.",
     "href": "../v2027/05-stridex-footwear/index.html",
     "img": "./thumbs/v2027_05.webp",
@@ -680,7 +680,7 @@ const ITEMS = [
     "k": 3,
     "badge": "2027 제로블러 · 음료 D2C",
     "title": "노바 에너제틱 (NOVA BOTANICAL) | 3D 메탈릭 캔·맞춤 팩 정기구독 자사몰",
-    "desc": "플레이버별로 조명과 반사가 반응하는 WebGL2 메탈릭 캔 3D 스테이지, 팩 빌더·정기구독 할인 계산기 및 국문 체크아웃 미리보기를 구현한 보태니컬 음료 D2C입니다.",
+    "desc": "14개 굴절 3D 얼음 큐브·120개 탄산 버블, 풀탭·탄산코어 3D 분해, 5종 테이스팅 매트릭스, 선택한 맛대로 실시간 적재되는 3D 12/24캔 트레이와 Ø 58mm 리드 설계도를 담은 9비트 음료 D2C입니다.",
     "full": "보태니컬 에너지 음료 브랜드 노바 에너제틱(NOVA BOTANICAL)의 제로블러 D2C 커머스 플래그십입니다. 맛 선택에 따라 실시간 스튜디오 라이팅이 바뀌는 WebGL2 메탈릭 캔 렌더링, 12팩·24팩 정기구독 자동 할인 빌더, 50/50 정밀 스플릿 와이프 및 국문 주문 미리보기를 매끄럽게 연결했습니다.",
     "href": "../v2027/06-nova-drink/index.html",
     "img": "./thumbs/v2027_06.webp",
@@ -722,6 +722,18 @@ const ITEMS = [
     "img": "./thumbs/v2027_09.webp",
     "ext": false,
     "kw": "베르브 아틀리에 VERVE BESPOKE 맞춤정장 테일러링 비스포크 수트 청담 하이엔드 패션 브랜드 WebGL2 3D 제로블러 플래그십"
+  },
+  {
+    "id": "FS_30",
+    "k": 6,
+    "badge": "2027 제로블러 · 파이어 가스트로노미",
+    "title": "브라사 서울 (BRASA SEOUL) | 235°C 6겹 3D 와규 스매시버거·실시간 빌더",
+    "desc": "235°C 주철 그리들 3초 압착 텔레메트리와 6겹 3D 드라이에이징 와규 스매시버거 분해, 실시간 패티·토핑 3D 빌더, 115mm 설계도 및 비장탄 50/50 엠버 분할을 구현한 파이어 다이닝 플래그십입니다.",
+    "full": "한남 드라이에이징 와규 스매시 하우스 브라사 서울(BRASA SEOUL)의 9비트 제로블러 플래그십입니다. 2× Retina WebGL2 6겹 3D 와규 스매시버거와 상승 엠버 스파크, 3.0초 마이야르 압착 연출, 싱글·더블·트리플 패티와 5종 토핑이 실시간 적층되는 3D 빌더, 115mm/74mm 설계도, 50/50 1px 엠버 분할 및 한남 본점 예약 패스 발급까지 완결했습니다.",
+    "href": "../v2027/10-brasa-grill/index.html",
+    "img": "./thumbs/v2027_10.webp",
+    "ext": false,
+    "kw": "브라사 서울 BRASA SEOUL 수제버거 스매시버거 와규 F&B 다이닝 레스토랑 외식 브랜드 예약 커스텀 빌더 WebGL2 3D 제로블러 플래그십"
   },
   {
     "id": "RALLY",
