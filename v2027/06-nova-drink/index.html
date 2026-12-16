@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#040B24" />
+    <title>노바 에너제틱 — NOVA BOTANICAL</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232c63ff' d='M0 32L6 0h8l8 17 3-17h7l-6 32h-8L10 15 7 32Z'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-BM9fGObB.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/motion-CugxT8d-.js">
+    <link rel="modulepreload" crossorigin href="./assets/core-Dgss70Ko.js">
+    <link rel="modulepreload" crossorigin href="./assets/studio-CsgW2aP4.js">
+    <link rel="stylesheet" crossorigin href="./assets/motion-D2oTg1Kg.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-BDY36YsQ.css">
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="nova" viewBox="0 0 455 102">
+          <path fill-rule="evenodd" fill="currentColor" transform="translate(20 1) skewX(-11)" />
+        </symbol>
+        <symbol id="box" viewBox="0 0 24 24">
+          <path d="m12 2 10 5.4v10L12 23 2 17.4v-10zM2 7.4 12 13l10-5.6M12 13v10M7 4.7l10 5.6v3.9" />
+        </symbol>
+        <clipPath id="silhouette" clipPathUnits="objectBoundingBox">
+          <path
+            d="M.04 .052C.04 -.015 .96 -.015 .96 .052L.96 .072Q1 .104 .994 .13L.989 .921Q.989 .947 .957 .955C.92 1.012 .08 1.012 .043 .955Q.01 .947 .01 .92L.006 .13Q0 .104 .04 .072Z"
+          />
+        </clipPath>
+      </defs>
+    </svg>
+    <header>
+      <button class="brand" data-go="0" aria-label="NOVA 처음으로">
+        <svg><use href="#nova" /></svg>
+      </button>
+      <nav>
+        <button data-go="0">제품 소개</button><button data-go="35">영양 정보</button
+        ><button data-go="55">박스 만들기</button><button data-go="80">보태니컬</button>
+      </nav>
+      <button class="bag" data-go="96">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M4 7.5h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4" /></svg
+        >내 박스 <b>0</b>
+      </button>
+      <button class="hamb" aria-label="메뉴" aria-expanded="false"><i></i><i></i></button>
+    </header>
+    <main>
+      <div id="stage">
+        <div id="studio"><canvas id="webgl"></canvas></div>
+        <div id="dust"></div>
+        <section id="hero">
+          <div id="photo">
+            <div id="cans"></div>
+            <div id="portrait"></div>
+          </div>
+          <div id="blade"></div>
+          <div class="intro">
+            <h1>
+              <svg role="img" aria-label="NOVA"><use href="#nova" /></svg><sup>®</sup
+              ><span>BOTANICAL</span>
+            </h1>
+            <h2>당류 0g, 차가운 빛의 각성</h2>
+            <p>천연 카페인 120mg · 제로 슈거 보태니컬 스파클링</p>
+            <button class="primary" data-go="55">
+              <svg class="icon"><use href="#box" /></svg>나만의 박스 만들기
+            </button>
+          </div>
+          <div class="formation">
+            <div class="mount" data-pose="16"></div>
+            <div class="eyebrow">NOVA BOTANICAL</div>
+            <h2 class="current"></h2>
+            <p class="note"></p>
+          </div>
+          <div class="hud" aria-label="맛 선택"></div>
+        </section>
+        <section id="nutrition">
+          <div class="mount" data-pose="35"></div>
+          <div class="facts">
+            <div class="eyebrow">NUTRITION &nbsp; / &nbsp; 330 mL</div>
+            <h2>ZERO<br />SUGAR</h2>
+            <div class="readouts"></div>
+            <p>천연 카페인 120 mg · 비타민 B 복합체</p>
+          </div>
+        </section>
+        <section id="builder">
+          <div class="panel">
+            <div class="eyebrow">MIX & MATCH</div>
+            <h2>나만의 박스 만들기</h2>
+            <div class="sizes">
+              <button data-size="12">12캔 박스 <strong>₩29,800</strong></button>
+              <button data-size="24">24캔 박스 <em>13% 할인</em><strong>₩52,000</strong></button>
+            </div>
+            <div class="fill">
+              <b id="counter"></b
+              ><button id="preset">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="m10 4 2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 2v6m-3-3h6" /></svg
+                >5종 버라이어티 자동 채우기
+              </button>
+            </div>
+            <div class="slots"></div>
+            <div class="rows"></div>
+            <label class="sub"
+              ><input type="checkbox" id="subscribe" /><i></i>정기구독 <b>15% 추가 할인</b></label
+            >
+            <div class="sum">
+              <span>박스 가격</span><strong class="price" aria-live="polite"></strong>
+            </div>
+            <button class="primary preview">박스 주문 미리보기</button>
+          </div>
+          <div class="product">
+            <div class="mount" data-pose="55"></div>
+            <div
+              class="spin"
+              role="slider"
+              tabindex="0"
+              aria-label="캔 회전"
+              aria-valuemin="0"
+              aria-valuemax="359"
+              aria-valuenow="0"
+            ></div>
+            <div class="flavorinfo">
+              <div class="drag">
+                <svg viewBox="0 0 34 16" class="icon">
+                  <path d="M12 3C-9 6 3 14 17 13S39 6 23 3M8 1l5 2-4 4" />
+                </svg>
+                DRAG TO SPIN
+              </div>
+              <h3 class="current"></h3>
+              <div class="pills"></div>
+            </div>
+          </div>
+        </section>
+        <section id="botanical">
+          <div class="metrics">
+            <strong>0 <small>g</small></strong
+            ><strong class="energy">15 <small>kcal</small></strong
+            ><strong class="caffeine">120 <small>mg</small></strong
+            ><span>ZERO SUGAR &nbsp; / &nbsp; 15 kcal</span>
+          </div>
+          <div class="mount" data-pose="76"></div>
+          <div class="splash">
+            <img src="./plates/landscape/botanical.webp" alt="얼음과 유자, 민트가 튀어 오르는 탄산수" />
+            <div class="story">
+              <div class="eyebrow">BOTANICAL SPARKLING</div>
+              <h2>유자의 향, 민트의 청량함</h2>
+              <p>얼음 위로 퍼지는 시트러스 향과 가벼운 탄산</p>
+            </div>
+          </div>
+          <div id="seam"></div>
+        </section>
+        <section id="final">
+          <div class="finish">
+            <div class="eyebrow">NOVA BOTANICAL</div>
+            <h2>YOUR<br />BOX</h2>
+          </div>
+          <div class="mount" data-pose="96"></div>
+          <div class="receipt">
+            <h2>내 박스</h2>
+            <div class="details"></div>
+            <button class="primary preview">박스 주문 미리보기</button
+            ><button class="edit" data-go="55">구성 수정하기</button>
+          </div>
+          <footer>
+            <b>© 2027 NOVA BOTANICAL</b><span>노바 에너제틱 · 주문 체험용 데모</span
+            ><button data-go="0">처음으로</button>
+          </footer>
+        </section>
+        <aside>
+          <div class="scroll"><i></i>SCROLL TO EXPLORE</div>
+          <div class="progress"><b>01</b><i></i>05</div>
+          <button id="sound" aria-pressed="false">
+            <svg viewBox="0 0 24 20" class="icon"><path d="M2 8v4m5-8v12m5-15v18m5-14v10m5-8v6" /></svg
+            ><span>SOUND OFF</span>
+          </button>
+        </aside>
+      </div>
+    </main>
+    <dialog aria-labelledby="modalTitle" data-lenis-prevent>
+      <form method="dialog"><button aria-label="닫기">×</button></form>
+      <div class="eyebrow">INTERACTIVE DEMO</div>
+      <h2 id="modalTitle">주문 미리보기</h2>
+      <div class="details"></div>
+      <p id="status"></p>
+      <p>체험용 데모로 실제 주문이나 결제가 진행되지 않습니다.</p>
+      <button id="download" class="primary">주문서 다운로드 (.txt)</button>
+      <div class="actions"><button data-go="55">구성 수정</button><button id="cancel">취소</button></div>
+    </dialog>
+  </body>
+</html>

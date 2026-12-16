@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050102">
+  <title>파이로 코어 — PYRO COMPUTE</title>
+  <link rel="icon" href="./mark.svg">
+  <script type="module" crossorigin src="./assets/index-B2xnsChf.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/motion-CBUvMEh6.js">
+  <link rel="modulepreload" crossorigin href="./assets/core-Dg2KWmK6.js">
+  <link rel="modulepreload" crossorigin href="./assets/renderer-Ccntz-7e.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-HWkInHHa.css">
+</head>
+<body>
+<svg class="symbols" aria-hidden="true"><defs>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="pulse" viewBox="0 0 24 24"><path d="M1 12h5l4-10 4 20 4-10h5"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
+</defs></svg>
+<header>
+  <button class="brand" data-go="0" aria-label="파이로 코어 홈"><img src="./mark.svg" alt="">PYRO COMPUTE</button>
+  <nav id="links">
+    <button data-go="0">인프라 소개</button><button data-go="36">이중 코어</button><button data-go="55">클러스터 구성</button><button data-go="70">성능 지표</button>
+  </nav>
+  <button class="cta red apply">PoC 배정 신청 <svg><use href="#arrow"/></svg></button>
+  <button id="menu" aria-expanded="false" aria-controls="links" aria-label="메뉴"></button>
+</header>
+<main>
+<div id="stage">
+  <div id="world"></div>
+  <section id="hero">
+    <div class="plate"><img fetchpriority="high" src="./plates/landscape/canyon.webp" alt=""></div>
+    <div class="intro">
+      <div class="eyebrow">AI COMPUTE INFRASTRUCTURE</div>
+      <h1>에너지를 연산으로<br>바꾸는 단 하나의 코어</h1>
+      <p>액침 냉각 기반 1.44 ExaFLOPS 전용 AI 클러스터</p>
+      <button class="cta white" data-go="55">클러스터 구성하기 <svg><use href="#arrow"/></svg></button>
+    </div>
+    <div class="blade"></div>
+  </section>
+  <section id="canyon">
+    <div class="slot"></div>
+    <div class="eyebrow">PYRO SERVER CANYON</div>
+    <div class="target" aria-hidden="true"></div>
+  </section>
+  <section id="dual">
+    <div class="title"><div class="eyebrow">DUAL CORE</div><h2>에너지 기반 이중 연산 아키텍처</h2></div>
+    <div class="slot"><div class="labels"><span>PYRO-X</span><span>FLUX-Q</span></div></div>
+    <div class="telemetry"><div><span>PUE</span> <b>1.04</b></div><div><b>0.38</b> ms 지연</div><div><b>99.995</b>% SLA</div></div>
+  </section>
+  <section id="config">
+    <div class="panel">
+      <div class="kicker">CLUSTER CONFIGURATOR<span class="configChapter">03 <em>/</em> 04</span></div>
+      <h2>클러스터 구성</h2>
+      <div id="options"></div>
+      <div id="estimate" aria-live="polite"></div>
+      <small>데모 예상값 · 동일 IT 부하, 타사 PUE 1.50 기준</small>
+      <button id="copySpec" class="cta white"><svg><use href="#copy"/></svg><span>클러스터 사양서 복사</span></button>
+    </div>
+    <div class="slot" id="simulation">
+      <div class="simTitle"><i></i> LIVE SIMULATION</div>
+      <div class="labels"><span>PYRO-X</span><span>FLUX-Q</span></div>
+      <div class="actions">
+        <button class="cta outline" id="test"><svg><use href="#pulse"/></svg><span>시뮬레이션 부하 테스트</span></button>
+        <button class="cta red" data-go="96">사양서 보기 <svg><use href="#arrow"/></svg></button>
+      </div>
+      <small class="drag">드래그하여 회전</small>
+    </div>
+  </section>
+  <section id="stats">
+    <div class="stat"><b>1.04</b><span>PUE</span><small>전력 사용 효율</small></div>
+    <div class="stat"><b>0.38</b><span>ms</span><small>클러스터 간 지연 시간</small></div>
+  </section>
+  <section id="silicon">
+    <div class="slot"></div>
+    <div class="plate"><img src="./plates/landscape/chip.webp" alt="액체 냉각 실리콘 칩과 구리 방열판"></div>
+    <div class="line"></div>
+    <div class="labels"><span>DUAL CORE</span><span>SILICON DIE</span></div>
+  </section>
+  <section id="final">
+    <div class="endTitle"><div class="kicker">CLUSTER DEPLOYMENT</div><h2>전용 클러스터<br>배정 신청</h2></div>
+    <div class="card">
+      <h3>클러스터 사양서 <button data-go="55">구성 변경 ↗</button></h3>
+      <div id="summary"></div>
+      <button class="cta red apply">전용 클러스터 PoC 배정 신청 <svg><use href="#arrow"/></svg></button>
+      <small>인터랙티브 데모 · 실제 리소스가 배정되지 않습니다</small>
+    </div>
+    <footer><button class="brand" data-go="0"><img src="./mark.svg" alt="">PYRO COMPUTE</button><span>© 2027 파이로 코어</span><button data-go="0">맨 위로 ↑</button></footer>
+  </section>
+  <div id="hud">
+    <div class="counter"><b>01</b><em>/</em>04<div id="track"></div></div>
+    <button id="scroll" data-go="16">SCROLL DOWN<span></span></button>
+    <div class="signal"><div id="wave"></div>SYSTEM ONLINE</div>
+    <div class="scale"></div>
+  </div>
+</div>
+</main>
+<dialog aria-labelledby="booking" data-lenis-prevent>
+  <button id="close" aria-label="닫기">×</button>
+  <div class="kicker">INTERACTIVE DEMO</div>
+  <h2 id="booking">전용 클러스터 PoC 배정 신청</h2>
+  <p>이 브라우저에서만 발급되는 데모 티켓입니다.<br>실제 신청이나 결제는 진행되지 않습니다.</p>
+  <form>
+    <strong id="selection"></strong>
+    <label>배정 리전<select id="region"><option>서울 가산</option><option>부산 에코델타</option><option>도쿄</option></select></label>
+    <label>시작 분기<select id="quarter"></select></label>
+    <button class="cta red">데모 티켓 발급 <svg><use href="#arrow"/></svg></button>
+  </form>
+  <div id="receipt" hidden><pre></pre><button class="cta white" id="download">사양서 다운로드 (.txt) ↓</button></div>
+</dialog>
+</body>
+</html>
