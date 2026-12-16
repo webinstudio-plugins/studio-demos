@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GT-9 — AEGIS MOTORS | 아이기스 모터스</title>
+    <meta name="theme-color" content="#06090F" />
+    <link rel="icon" href="./mark.svg" />
+    <script type="module" crossorigin src="./assets/index-P1hrYn5w.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/motion-CugxT8d-.js">
+    <link rel="modulepreload" crossorigin href="./assets/core-zeC60cDp.js">
+    <link rel="modulepreload" crossorigin href="./assets/studio-wcOA0Gl0.js">
+    <link rel="stylesheet" crossorigin href="./assets/motion-D2oTg1Kg.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-DwzduVnN.css">
+  </head>
+  <body>
+    <header>
+      <button class="logo" data-go="0" aria-label="아이기스 모터스 홈">
+        <img src="./mark.svg" alt="" /><span>AEGIS<small>MOTORS</small></span>
+      </button>
+      <nav>
+        <button data-go="0">모델 소개</button><button data-go="30">에어로 & 콕핏</button
+        ><button data-go="55">나만의 GT-9</button><button data-go="70">퍼포먼스</button
+        ><button data-go="96">구성 요약</button>
+      </nav>
+      <div class="actions">
+        <button class="book">
+          시승 예약 <svg viewBox="0 0 20 20"><path d="M3 17 17 3M4 3H17V16" /></svg></button
+        ><button id="menu" aria-label="메뉴" aria-expanded="false"><i></i><i></i></button>
+      </div>
+    </header>
+    <main>
+      <div class="stage">
+        <section id="hero">
+          <img
+            class="plate"
+            src="./plates/landscape/lineup.webp"
+            alt="미러 쇼룸의 GT-9 세 대"
+            fetchpriority="high"
+          />
+          <div class="heading">
+            <h1>
+              <svg viewBox="0 0 363 68" role="img" aria-label="GT-9">
+                <defs>
+                  <linearGradient id="chrome" x2="0" y2="1">
+                    <stop stop-color="#fff" />
+                    <stop offset=".47" stop-color="#edf5ff" />
+                    <stop offset=".56" stop-color="#b0bfce" />
+                    <stop offset="1" stop-color="#fff" />
+                  </linearGradient>
+                </defs>
+                <g fill="url(#chrome)" fill-rule="evenodd" transform="translate(23 2) skewX(-19)">
+                  <path
+                    d="M104 0H19Q0 0 0 18V49Q0 64 18 64H86Q103 64 103 48V26H49V38H82V45Q82 50 76 50H27Q21 50 21 44V21Q21 14 29 14H104Z"
+                  />
+                  <path d="M110 0H211V15H171V64H149V15H110Z M192 30H235V43H192Z" />
+                  <path
+                    d="M261 0H324Q340 0 340 16V46Q340 64 321 64H244V50H313Q319 50 319 44V40H259Q241 40 241 26V16Q241 0 261 0ZM268 13Q262 13 262 18V22Q262 27 268 27H319V18Q319 13 313 13Z"
+                  />
+                </g>
+              </svg>
+            </h1>
+            <h2>공기를 가르는 1.89초의 정적</h2>
+            <p>쿼드 모터 1,620 PS <span>·</span> 액티브 에어로 하이퍼 GT</p>
+          </div>
+          <div class="specs">
+            <div>1.89 <b>s</b><small>0–100 km/h</small></div>
+            <div>1,620 <b>PS</b><small>최고 출력</small></div>
+            <div>740 <b>km</b><small>주행 가능 거리</small></div>
+            <div>0.185 <b>Cd</b><small>공기저항계수</small></div>
+          </div>
+        </section>
+        <section id="orbit">
+          <div class="mount"></div>
+          <div class="caption">
+            <label>01 &nbsp; / &nbsp; ACTIVE AERO</label>
+            <h2>액티브 리어 윙</h2>
+            <p>전개 높이 <strong id="lift">+145 mm</strong> <span>·</span> 다운포스 제어</p>
+          </div>
+          <div class="meter"><strong id="velocity"></strong> km/h</div>
+        </section>
+        <section id="rear">
+          <img class="plate" src="./plates/landscape/rear.webp" alt="GT-9 후면" />
+          <div class="caption">
+            <label>02 &nbsp; / &nbsp; AERODYNAMICS</label>
+            <h2>액티브 카본 디퓨저</h2>
+            <p>공기저항계수 <strong>Cd 0.185</strong></p>
+          </div>
+          <div class="meter">
+            <strong id="rearSpeed">340</strong> km/h <span>·</span>
+            <strong id="downforce">680</strong> kgf
+          </div>
+        </section>
+        <section id="cockpit">
+          <img class="plate" src="./plates/landscape/cockpit.webp" alt="요크 스티어링 휠과 카본 실내" />
+          <div class="caption">
+            <label>02 &nbsp; / &nbsp; DRIVER INTERFACE</label>
+            <h2>포지드 카본 요크 콕핏</h2>
+            <p><strong>0.01초</strong> 토크 벡터링</p>
+          </div>
+          <div class="meter"><strong>340</strong> km/h <span>·</span> <strong>680</strong> kgf</div>
+        </section>
+        <section id="config">
+          <div class="mount">
+            <div class="viewHead">
+              <label>GT-9 &nbsp; / &nbsp; 360° VIEW</label><small>↔ &nbsp; 드래그하여 회전</small>
+            </div>
+            <div class="views">
+              <button data-angle="0">전면</button><button data-angle="90">측면</button
+              ><button data-angle="148">후면 에어로</button
+              ><button id="zoom">
+                브레이크 확대
+                <svg viewBox="0 0 20 20">
+                  <circle cx="8" cy="8" r="6" />
+                  <path d="m12 12 6 6M8 5v6M5 8h6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <article>
+            <div class="title">
+              <h2>나만의 GT-9</h2>
+              <button id="reset">↺ &nbsp;초기화</button>
+            </div>
+            <div id="options"></div>
+            <button id="aero"><i></i>트랙 카본 패키지 <small>+₩24,000,000</small></button>
+            <div>
+              <div class="title">
+                드라이브 모드 <small>0–100 km/h &nbsp; <b id="sprint"></b></small>
+              </div>
+              <div class="modes">
+                <button data-mode="gt">GT 투어링</button><button data-mode="track">트랙 1,620 PS</button>
+              </div>
+            </div>
+            <div id="quote"></div>
+            <div class="row">
+              <button id="copy">구성 링크 복사</button
+              ><button data-go="96" class="primary">구성 요약 &nbsp; →</button>
+            </div>
+          </article>
+        </section>
+        <section id="perf">
+          <div class="mount"></div>
+          <div class="metrics">
+            <div>1.89 <small>s</small></div>
+            <div>1,620 <small>PS</small></div>
+          </div>
+        </section>
+        <section id="brake">
+          <img class="plate" src="./plates/landscape/brake.webp" alt="크로스 드릴드 브레이크" />
+          <div class="caption">
+            <label>04 &nbsp; / &nbsp; CARBON CERAMIC</label>
+            <h2>카본 세라믹 브레이크</h2>
+            <p>CNC 단조 휠 <span>·</span> 크로스 드릴드 로터</p>
+          </div>
+        </section>
+        <section id="final">
+          <div class="mount"></div>
+          <article>
+            <label>05 &nbsp; / &nbsp; PRIVATE SHOWROOM</label>
+            <h2>나의 GT-9</h2>
+            <div id="summary"></div>
+            <button class="primary book">프라이빗 시승 · 배정 예약 &nbsp; ↗</button
+            ><button data-go="55">구성 수정</button>
+          </article>
+          <footer>
+            © 2027 AEGIS MOTORS <small>아이기스 모터스 &nbsp; · &nbsp; 인터랙티브 데모</small
+            ><button data-go="0">맨 위로 ↑</button>
+          </footer>
+        </section>
+        <i id="blade"></i>
+      </div>
+    </main>
+    <aside>
+      <button id="scroll" data-go="18">
+        <svg viewBox="0 0 20 27">
+          <rect x="3" y="1" width="14" height="24" rx="7" />
+          <path d="M10 6v5" /></svg
+        >SCROLL
+      </button>
+      <div class="ruler">
+        <b id="chapter">01</b>
+        <div id="ticks"></div>
+        05
+      </div>
+      <button id="sound" aria-pressed="false"><i></i>SOUND <span>OFF</span></button>
+    </aside>
+    <dialog id="macro" aria-label="브레이크 확대" data-lenis-prevent>
+      <button class="close" aria-label="닫기">×</button
+      ><img src="./plates/landscape/brake.webp" alt="아이스 시안 캘리퍼" />
+      <p>카본 세라믹 브레이크 &nbsp; / &nbsp; 아이스 시안 예시</p>
+    </dialog>
+    <dialog id="reservation" aria-label="시승 예약" data-lenis-prevent></dialog>
+  </body>
+</html>

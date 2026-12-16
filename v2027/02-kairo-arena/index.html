@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#07110D" />
+    <title>KAIRO ARENA — 카이로 아레나</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cpath fill='%2310b981' d='M8 1H18L10 31H0ZM29 1H40L23 16L33 31H21L12 16Z'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-B42khUpG.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/motion-BkY0UYPH.js">
+    <link rel="modulepreload" crossorigin href="./assets/core-Bn21aMeH.js">
+    <link rel="modulepreload" crossorigin href="./assets/studio-C4EsOzHh.js">
+    <link rel="stylesheet" crossorigin href="./assets/motion-Cqupij2l.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-BX6DnilH.css">
+  </head>
+  <body>
+    <header>
+      <button class="brand" data-go="0" aria-label="카이로 아레나 홈">
+        <svg viewBox="0 0 45 32"><path d="M8 1H18L10 31H0ZM31 1H44L24 16L36 31H23L12 16Z" /></svg>KAIRO
+        ARENA
+      </button>
+      <nav>
+        <button data-go="0">아레나</button><button data-go="28">시야 체험</button
+        ><button data-go="55">좌석 선택</button><button data-go="80">스카이박스</button>
+      </nav>
+      <div class="actions">
+        <button id="mine" aria-label="내 티켓">
+          <svg viewBox="0 0 24 24">
+            <path d="M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6zM15 6v2m0 3v2m0 3v2" /></svg
+          ><span>내 티켓</span></button
+        ><button class="primary" data-go="55">예매하기 <i class="arrow"></i></button>
+      </div>
+    </header>
+    <main>
+      <div id="stage">
+        <section id="opening">
+          <picture
+            ><source
+              media="(max-width:959px) and (orientation:portrait)"
+              srcset="plates/portrait/hero.webp" />
+            <img src="./plates/landscape/aerial.webp" alt="카이로 아레나 야경" fetchpriority="high"
+          /></picture>
+          <div class="headline">
+            <h1>좌석이 아니라 <em>시야를 고르다</em></h1>
+            <p>48,200석 전 구역 3D 실측 시야 예매</p>
+          </div>
+          <div id="pins"></div>
+          <button class="mobileStart" data-go="16">3D 아레나 둘러보기 ↓</button>
+        </section>
+        <div id="blade"></div>
+        <section id="tour">
+          <div id="viewport">
+            <canvas aria-label="카이로 아레나 3D 경기장"></canvas>
+            <div id="markers"></div>
+          </div>
+          <div id="aerial">
+            <b class="live">LIVE 3D</b>
+            <h2>카이로 아레나</h2>
+            <p>구역을 선택해 실제 시야를 확인하세요</p>
+          </div>
+          <div id="sight">
+            <div class="readout"></div>
+            <div id="stops"></div>
+          </div>
+        </section>
+        <section id="picker">
+          <div id="controls">
+            <div class="title">
+              <h2>좌석 선택</h2>
+              <span>최대 4매</span>
+            </div>
+            <div id="events" class="tabs"></div>
+            <div id="zones"></div>
+            <div class="title small">
+              <strong id="which"></strong>
+              <div class="legend"><span>예매 가능</span><span>선택</span><span>판매 완료</span></div>
+            </div>
+            <div class="seating">
+              <div class="pitch">PITCH</div>
+              <div id="grid"></div>
+            </div>
+            <div class="bill">
+              <div>
+                <div id="selection" aria-live="polite"></div>
+                <div id="math"></div>
+              </div>
+              <b id="total"></b>
+            </div>
+            <button class="primary wide preview">모바일 티켓 미리보기 <i class="arrow"></i></button>
+          </div>
+          <div id="modes">
+            <button data-mode="all">전체 조감 보기</button
+            ><button data-mode="seat">선택 좌석 시야</button>
+          </div>
+          <div id="cameraHud">
+            <div class="readout"></div>
+            <div id="pan">
+              <button aria-label="왼쪽 보기">‹</button>
+              <div>좌우 둘러보기 <span>±35°</span></div>
+              <button aria-label="오른쪽 보기">›</button>
+            </div>
+          </div>
+        </section>
+        <section id="specs">
+          <div>
+            피치까지 최단 거리<strong>6.4 <small>m</small></strong>
+          </div>
+          <div>총 관람 좌석<strong>48,200</strong></div>
+        </section>
+        <section id="suite">
+          <img src="./plates/landscape/skybox.webp" alt="스카이박스 내부" />
+          <div>
+            <b>V01</b>
+            <h2>스카이박스</h2>
+            <p>경기장을 한눈에 담는 프라이빗 라운지</p>
+            <button class="primary" id="vip">스카이박스 선택 <i class="arrow"></i></button>
+          </div>
+        </section>
+        <section id="final">
+          <div>
+            <h2>킥오프를 기다리며</h2>
+            <p id="summary"></p>
+            <strong id="grand"></strong>
+            <div class="actions">
+              <button data-go="55" id="edit">좌석 변경</button
+              ><button class="primary preview">모바일 티켓 미리보기 <i class="arrow"></i></button>
+            </div>
+          </div>
+          <footer>
+            © 2027 카이로 아레나 <span>체험용 예매 서비스 · 실제 결제 및 입장 불가</span
+            ><button data-go="0">맨 위로 ↑</button>
+          </footer>
+        </section>
+        <div id="scrub">
+          <button id="down" data-go="16">
+            <svg viewBox="0 0 20 30">
+              <rect x="1" y="1" width="18" height="28" rx="9" />
+              <path d="M10 7v6" /></svg
+            >SCROLL
+          </button>
+          <div id="track">
+            <div id="ticks"></div>
+            <div class="needle"></div>
+            <input type="range" min="0" max="100" step=".1" value="0" aria-label="아레나 탐색" />
+            <div id="labels"></div>
+          </div>
+          <div id="percent">00<small>%</small></div>
+        </div>
+      </div>
+    </main>
+    <dialog data-lenis-prevent>
+      <button aria-label="닫기" id="close">×</button>
+      <div id="pass"></div>
+    </dialog>
+  </body>
+</html>
