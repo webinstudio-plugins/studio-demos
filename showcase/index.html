@@ -396,7 +396,7 @@ footer{font-size:13px}
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script>
 'use strict';
-const REEL_POOL = ["FS_01", "FS_02", "FS_03", "FS_04", "FS_05", "FS_06", "FS_07", "FS_08", "FS_09", "FS_10", "FS_11", "FS_12", "FS_13", "FS_14", "FS_15", "FS_16", "FS_17", "FS_18", "FS_19", "FS_20", "RALLY", "C24GOLF", "C24ERP", "C24CPN", "IM01", "IM02", "IM03", "IM04", "IM05", "IM06", "IM07", "IM08", "IM09", "IM10", "IM11", "IM12", "IM13", "IM14", "IM15", "IM16", "IM17", "IM18", "IM19", "IM20", "IM21", "IM22", "IM26", "IM27", "IM28", "IM31", "IM32", "IM33", "IM34", "IM36", "IM38", "IM42", "IM46", "IM47", "IM48", "IM50", "V2_STAY", "V2_FORM", "V2_EXHIBIT", "V2_ARCH", "PR_TABLEWARE", "PR_ARCHIVESYNC", "PR_FLECHAZO", "PR_NEXSOFT", "PR_UNIENTECH", "PR_MICELAB", "PR_QUOTEWORKROOM", "PR_KIU_IPMS", "PR_FLOWGRID", "PR_COURTON", "PR_SIGNALLIVE", "PR_SEMOGO", "PR_SUNRA", "PR_YEJJI", "PR_YEONHYANG", "PR_WEBIN_ED", "PR_PARTNERVAULT_VDR", "PR_UNIONWORK_ORG_PWA", "PR_VEXELMED_IMAGING", "PR_WORKSHIFT_HR_AI", "PR_FARMROAD_LOCAL_MAL", "PR_MORNINGBRIEF_DESK", "PR_SOUNDCUBE_COIN", "FS_21", "FS_22", "FS_23", "FS_24", "FS_25", "FS_26", "FS_27", "PR_MIRU_FNB", "PR_SORAM_HANOK", "PR_BOLDFIT_MALL", "PR_VELVETSHADE", "PR_JEONGYUL_LAW", "FS_28", "FS_29", "FS_30", "V2_HIRE", "ONGYEOL", "LOTFLOW", "PR_SEMI_B2B_ORDER", "PR_SAESSAK_KINDER", "V2_WMS", "PR_LINENROUTE_OPS", "V2_PULSE", "V2_FORGE", "V2_ROUTE", "V2_OCR", "V2_INBOX", "V2_SOLAR", "V2_CLASS"];
+const REEL_POOL = ["FS_01", "FS_02", "FS_03", "FS_04", "FS_05", "FS_06", "FS_07", "FS_08", "FS_09", "FS_10", "FS_11", "FS_12", "FS_13", "FS_14", "FS_15", "FS_16", "FS_17", "FS_18", "FS_19", "FS_20", "RALLY", "C24GOLF", "C24ERP", "C24CPN", "IM01", "IM02", "IM03", "IM04", "IM05", "IM06", "IM07", "IM08", "IM09", "IM10", "IM11", "IM12", "IM13", "IM14", "IM15", "IM16", "IM17", "IM18", "IM19", "IM20", "IM21", "IM22", "IM26", "IM27", "IM28", "IM31", "IM32", "IM33", "IM34", "IM36", "IM38", "IM42", "IM46", "IM47", "IM48", "IM50", "V2_STAY", "V2_FORM", "V2_EXHIBIT", "V2_ARCH", "PR_TABLEWARE", "PR_ARCHIVESYNC", "PR_FLECHAZO", "PR_NEXSOFT", "PR_UNIENTECH", "PR_MICELAB", "PR_QUOTEWORKROOM", "PR_KIU_IPMS", "PR_FLOWGRID", "PR_COURTON", "PR_SIGNALLIVE", "PR_SEMOGO", "PR_SUNRA", "PR_YEJJI", "PR_YEONHYANG", "PR_WEBIN_ED", "PR_PARTNERVAULT_VDR", "PR_UNIONWORK_ORG_PWA", "PR_VEXELMED_IMAGING", "PR_WORKSHIFT_HR_AI", "PR_FARMROAD_LOCAL_MAL", "PR_MORNINGBRIEF_DESK", "PR_SOUNDCUBE_COIN", "FS_21", "FS_22", "FS_23", "FS_24", "FS_25", "FS_26", "FS_27", "PR_MIRU_FNB", "PR_SORAM_HANOK", "PR_BOLDFIT_MALL", "PR_VELVETSHADE", "PR_JEONGYUL_LAW", "FS_28", "FS_29", "FS_30", "V2_HIRE", "ONGYEOL", "LOTFLOW", "PR_SEMI_B2B_ORDER", "PR_SAESSAK_KINDER", "V2_WMS", "PR_LINENROUTE_OPS", "V2_PULSE", "V2_FORGE", "V2_ROUTE", "V2_OCR", "V2_INBOX", "V2_SOLAR", "V2_CLASS", "V2_PRICE"];
 const REEL_POOL_SET = new Set(REEL_POOL);
 const CATS = ['전체','플래그십 30선','추천 12선','웹앱 체험실','맞춤 시안','기업·B2B','병·의원·뷰티','커머스·카페24','CRM·ERP·자동화','예약·라이프·교육','브랜드·문화·건축'];
 const ITEMS = [
@@ -863,6 +863,18 @@ const ITEMS = [
     "img": "./thumbs/v2_forge_mes_v2.webp",
     "ext": false,
     "kw": "FORGE MES ERP 스마트팩토리 설비 OEE 안돈 텔레메트리 CMMS 예방보전 CNC 작업지시 생산실적 CSV JSON 대시보드"
+  },
+  {
+    "id": "V2_PRICE",
+    "k": 4,
+    "badge": "엔터프라이즈 ERP · 커머스 가격·마진",
+    "title": "PIVOT PRICING ERP | 멀티채널 최저가 추적·수요탄력성 마진 폭포수·일괄 가격반영 ERP",
+    "desc": "자사몰·쿠팡·네이버·29CM 배송비 포함 실구매가 실시간 추적, 규칙 기반 vs AI 탄력성 마진 폭포수 시뮬레이터, 최저가 이탈 경보·재고연동 가격제안·일괄 반영 및 단가표 인쇄·CSV/JSON까지 완비한 커머스 가격 인텔리전스 ERP입니다.",
+    "full": "이커머스 브랜드·유통사를 위한 PIVOT 멀티채널 최저가·마진 인텔리전스 ERP입니다. 시장 가격 지수·통합 순마진율·바이박스 점유율 실시간 KPI, 옵시디언 수요탄력성 마진 폭포수 및 7일 경쟁사 가격 변동 시뮬레이터, 10종 SKU 배송비 포함 경쟁가 비교 및 AI 권장가 일괄 반영, 단가·마진 리포트 인쇄 및 UTF-8 CSV/JSON 내보내기까지 브라우저에서 바로 체험할 수 있습니다.",
+    "href": "../volume2/PRICE/index.html",
+    "img": "./thumbs/v2_price_pivot_v2.webp",
+    "ext": false,
+    "kw": "PIVOT PRICING ERP 커머스 최저가 추적 경쟁사 가격 모니터링 마진 폭포수 탄력성 쿠팡 네이버 바이박스 CSV JSON"
   },
   {
     "id": "V2_CLASS",
@@ -1643,18 +1655,6 @@ const ITEMS = [
     "img": "../volume2/ARCH/cover.webp",
     "ext": false,
     "kw": "ARCH Mado 건축 작품과 설계 상담 참고할 건축 작품을 고르고 공간의 용도와 면적을 담은 설계 요청서를 만드세요. 마도 건축사무소 건축사 건축 설계 상담 포트폴리오 인테리어 공간 주거 건설 기업 홈페이지"
-  },
-  {
-    "id": "V2_PRICE",
-    "k": 3,
-    "badge": "웹앱 데모 · Pivot",
-    "title": "Pivot | 상품 판매가 추적",
-    "desc": "예시 판매처 세 곳의 배송비 포함 가격을 비교하고 목표가 도달 여부를 확인하세요.",
-    "full": "예시 판매처 세 곳의 배송비 포함 가격을 비교하고 목표가 도달 여부를 확인하세요. (헤드폰 상품을 선택하세요. → 목표 가격에 230000을 입력해 설정하세요. → 오늘 가격을 갱신하고 목표 도달 표시를 확인하세요.)",
-    "href": "../volume2/PRICE/index.html",
-    "img": "../volume2/PRICE/cover.webp",
-    "ext": false,
-    "kw": "PRICE Pivot 상품 판매가 추적 예시 판매처 세 곳의 배송비 포함 가격을 비교하고 목표가 도달 여부를 확인하세요. 피벗 가격비교 최저가 상품 쇼핑몰 가격 추적 판매가 수집 가격 모니터링 자동화 CSV"
   },
   {
     "id": "PR_TABLEWARE",
