@@ -6,16 +6,17 @@
   <title>웹인스튜디오 | 아임웹 홈페이지 제작 · 맞춤 코드 개발</title>
   <meta name="description" content="12년 풀스택 대표가 직접 만드는 브랜드 홈페이지와 쇼핑몰. 149종 라이브 사례와 30초 셀프 견적으로 제작 범위를 확인하세요.">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 32'%3E%3Cpath fill='%230038ff' d='M0 2H10L14 20L18 2H26L30 20L34 2H44L35 30H25L22 17L19 30H9Z'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-b7msgHZJ.js"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 32'%3E%3Cpath fill='%230038ff' d='M0 2H10L14 20L18 2H26L30 20L34 2H44L35 30H25L22 17L19 30H9Z'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-CwK3NXeX.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/motion-4pB49c6k.js">
-  <link rel="modulepreload" crossorigin href="./assets/three-core-shbuBYi5.js">
-  <link rel="modulepreload" crossorigin href="./assets/three-DXoG8HDN.js">
+  <link rel="modulepreload" crossorigin href="./assets/three-core-NCbA0rCN.js">
+  <link rel="modulepreload" crossorigin href="./assets/three-Bv-F85Yd.js">
   <link rel="stylesheet" crossorigin href="./assets/motion-D2oTg1Kg.css">
-  <link rel="stylesheet" crossorigin href="./assets/index-_L7aPzuv.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-1KdvJyj-.css">
 </head>
 <body>
-<header>
+<div id="ruler"></div>
+<header class="glass">
   <div class="bar">
     <a class="brand" href="#hero"><svg viewBox="0 0 44 32" aria-hidden="true"><path fill="currentColor" d="M0 2H10L14 20L18 2H26L30 20L34 2H44L35 30H25L22 17L19 30H9Z"/></svg>웹인스튜디오</a>
     <nav><a href="#compare-stage">템플릿 파괴</a><a href="#portfolio">149종 사례</a><a href="#code-lab">맞춤 위젯</a><a href="#tools-quote">셀프 견적</a><a class="mobile-phone" href="tel:01027891093">010-2789-1093</a></nav>
@@ -25,9 +26,9 @@
   </div>
 </header>
 <main>
-<section id="hero" class="paper">
+<section id="hero">
   <div class="intro">
-    <h1>아임웹인데, <span>아임웹 같지 않게.</span></h1>
+    <h1><span>아임웹인데,</span> <span>아임웹 같지 않게.</span></h1>
     <p>12년 풀스택 대표가 직접 설계하는 <br>브랜드 디자인 · 맞춤 코드 위젯 · 7~10일 빠른 오픈</p>
     <div class="actions">
       <a class="btn primary" href="#tools-quote">30초 셀프 견적 <i data-lucide="arrow-right"></i></a>
@@ -36,19 +37,20 @@
   </div>
   <div id="cinema">
     <canvas aria-label="마우스로 밀고 클릭하는 3D 물리 놀이터"></canvas>
-    <span id="live"><b></b><span>WebGL2</span><span id="count">23 Objects</span></span>
-    <button id="expand" aria-label="화면 확대"><i data-lucide="maximize"></i></button>
     <div class="controls">
       <div class="modes"><button aria-pressed="true"><i data-lucide="orbit"></i>자유 충돌</button><button><i data-lucide="grid-3x3"></i>그리드 정렬</button><button><i data-lucide="waves"></i>3D 파동</button></div>
-      <span class="hint"><i data-lucide="mouse-pointer-2"></i>마우스로 밀고 클릭해 보세요 · 실시간 WebGL2 물리 엔진</span>
       <button id="sound" aria-pressed="false"><i data-lucide="volume-x"></i>사운드 OFF</button>
+      <span id="live"><b></b>WebGL2 · <span id="count">— FPS</span></span>
+      <span class="hint">스크롤해서 통과하기 ↓</span>
     </div>
   </div>
 </section>
+<div id="daylight">
 <section id="compare-stage" class="paper block">
   <div class="wrap">
-    <h2>똑같은 템플릿 복사,<br>이제 그만하세요.</h2>
+    <h2>똑같은 템플릿 복사, <br>이제 그만하세요.</h2>
     <div id="industries" class="pills"></div>
+    <div id="explosion">
     <div id="theater">
       <div class="browser"><span></span><strong id="site"></strong><i data-lucide="monitor-smartphone"></i></div>
       <div class="split">
@@ -67,22 +69,56 @@
         <div class="laser" role="slider" aria-label="웹인스튜디오 화면 비율" aria-valuemin="0" aria-valuemax="100" tabindex="0"><i data-lucide="move-horizontal"></i></div>
       </div>
     </div>
+    <div id="device" class="lift">
+      <div class="screen"><img alt=""><b></b><span></span></div>
+      <strong>390px</strong>
+    </div>
+    <div id="performance" class="lift readout"><i data-lucide="code-xml"></i>LCP 0.8s · 0px Overflow · SEO 98점</div>
+    <div id="conversion" class="lift readout"><i data-lucide="boxes"></i>실시간 견적 · 공단 API · 5초 핏 파인더</div>
+    </div>
     <div id="presets" class="pills"></div>
   </div>
 </section>
+</div>
 <section id="proof-world" class="block">
   <div class="wrap">
     <h2>자신 있습니다.<br>숫자와 실물로 증명합니다.</h2>
     <div id="track"></div>
     <div class="certs"></div>
+    <div id="track-progress"><i></i></div>
   </div>
 </section>
-<section id="portfolio" class="night block">
-  <div class="wrap"><h2>말보다 직접 눌러보고<br>결정하세요.</h2>
-    <p>실제 제작한 149종 중 대표작 16선 · 카드를 클릭하면 실제 라이브 화면이 바로 열립니다.</p>
+<section id="portfolio" class="night">
+  <div id="gallery-stage">
+    <div class="deck-head">
+      <h2>라이브 포트폴리오</h2>
+      <div id="shader" class="modes">
+        <button aria-pressed="true"><i data-lucide="boxes"></i>렌더 뷰 (PBR)</button>
+        <button aria-pressed="false"><i data-lucide="grid-3x3"></i>와이어프레임 X-Ray</button>
+      </div>
+    </div>
+    <div id="orbit">
+      <canvas aria-label="드래그하거나 방향키로 작품 넘기기" tabindex="0"></canvas>
+      <img hidden alt="">
+    </div>
+    <div class="deck-info">
+      <div class="project" aria-live="polite">
+        <div><strong id="ordinal"></strong> <span id="category"></span></div>
+        <h3></h3><p></p><div id="stack"></div>
+      </div>
+      <div class="paging">
+        <div><button id="prev">Prev ←</button><button id="next">Next →</button></div>
+        <a id="visit" class="btn primary" target="_blank" rel="noopener noreferrer">라이브 사이트 바로 열기 ↗</a>
+      </div>
+    </div>
+    <div id="telemetry">
+      <span id="rate">— FPS</span><span>uVelocity <i><b></b></i></span>
+      <span>32×20 Mesh / <em id="textures">0</em> Textures</span><span id="density"></span>
+    </div>
   </div>
-  <div class="reel"></div>
-  <div class="wrap">
+  <div class="wrap block" id="archive">
+    <h2>대표작 16선</h2>
+    <p>카드를 클릭하면 실제 라이브 화면이 바로 열립니다.</p>
     <div class="pills" id="filter"></div>
     <div id="gallery"></div>
     <div class="actions hubs">
@@ -147,5 +183,5 @@
 </main>
 <aside></aside>
 <div id="toast" role="status"></div>
-<div id="print"></div>
+<div id="print"></div>
 </body></html>
