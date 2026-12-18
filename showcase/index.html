@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; script-src 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; img-src 'self' https://webinstudio-plugins.github.io data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230054fe'/%3E%3Cpath d='M6 11v12q0 10 7 3l7-9 7 9q7 7 7-3V11' stroke='white' stroke-width='5' fill='none'/%3E%3C/svg%3E">
@@ -2487,5 +2487,6 @@ window.addEventListener('load',refresh);
 window.addEventListener('resize',()=>{q.placeholder=innerWidth<681?'작품·업종 검색':'작품명, 업종, 기능 검색'});
 progress();
 </script>
+<script defer src="../assets/webin-convert.js" data-mode="showcase"></script>
 </body>
 </html>
