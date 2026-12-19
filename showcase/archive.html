@@ -299,7 +299,7 @@ footer{font-size:13px}
 <a class="brand" href="#hero"><svg class="mark"><use href="#w"/></svg>DEMO ARCHIVE</a>
 <div class="menu">
 <nav id="nav" aria-label="주 메뉴">
-<a href="#reel">대표작 쇼릴</a><a href="../v2027/">Zero-Blur 10선</a><a href="#archive" data-k="1">플래그십 30선</a><a href="#archive" data-all>전체 93종</a><a href="#archive" data-k="3">웹앱 체험실 22종</a>
+<a href="#reel">대표작 쇼릴</a><a href="../v2027/">Zero-Blur 10선</a><a href="#archive" data-k="1">플래그십 31선</a><a href="#archive" data-all>전체 93종</a><a href="#archive" data-k="3">웹앱 체험실 22종</a>
 
 </nav>
 <a class="btn primary" href="#archive" data-all>전체 아카이브 <svg><use href="#next"/></svg></a>
@@ -371,10 +371,22 @@ footer{font-size:13px}
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script>
 'use strict';
-const REEL_POOL = ["FS_01", "FS_02", "FS_03", "FS_04", "FS_05", "FS_06", "FS_07", "FS_08", "FS_09", "FS_10", "FS_11", "FS_12", "FS_13", "FS_14", "FS_15", "FS_16", "FS_17", "FS_18", "FS_19", "FS_20", "RALLY", "C24GOLF", "C24ERP", "C24CPN", "IM01", "IM02", "IM03", "IM04", "IM05", "IM06", "IM07", "IM08", "IM09", "IM10", "IM11", "IM12", "IM13", "IM14", "IM15", "IM16", "IM17", "IM18", "IM19", "IM20", "IM21", "IM22", "IM26", "IM27", "IM28", "IM31", "IM32", "IM33", "IM34", "IM36", "IM38", "IM42", "IM46", "IM47", "IM48", "IM50", "V2_STAY", "V2_FORM", "V2_EXHIBIT", "V2_ARCH", "PR_TABLEWARE", "PR_ARCHIVESYNC", "PR_FLECHAZO", "PR_NEXSOFT", "PR_UNIENTECH", "PR_MICELAB", "PR_QUOTEWORKROOM", "PR_KIU_IPMS", "PR_FLOWGRID", "PR_COURTON", "PR_SIGNALLIVE", "PR_SEMOGO", "PR_SUNRA", "PR_YEJJI", "PR_YEONHYANG", "PR_WEBIN_ED", "PR_PARTNERVAULT_VDR", "PR_UNIONWORK_ORG_PWA", "PR_VEXELMED_IMAGING", "PR_WORKSHIFT_HR_AI", "PR_FARMROAD_LOCAL_MAL", "PR_MORNINGBRIEF_DESK", "PR_SOUNDCUBE_COIN", "FS_21", "FS_22", "FS_23", "FS_24", "FS_25", "FS_26", "FS_27", "PR_MIRU_FNB", "PR_SORAM_HANOK", "PR_BOLDFIT_MALL", "PR_VELVETSHADE", "PR_JEONGYUL_LAW", "FS_28", "FS_29", "FS_30", "V2_HIRE", "ONGYEOL", "LOTFLOW", "PR_SEMI_B2B_ORDER", "PR_SAESSAK_KINDER", "V2_WMS", "PR_LINENROUTE_OPS", "V2_PULSE", "V2_FORGE", "V2_ROUTE", "V2_OCR", "V2_INBOX", "V2_SOLAR", "V2_CLASS", "V2_PRICE", "PR_PACEMATCH_FIT", "PR_SOLFEGGIO_MUSIC", "PR_FORMA_INTERIOR",'PR_CALLGUARD_GA_CRM','PR_SERIN_DENTAL_HOSPI'];
+const REEL_POOL = ["FS_31", "FS_01", "FS_02", "FS_03", "FS_04", "FS_05", "FS_06", "FS_07", "FS_08", "FS_09", "FS_10", "FS_11", "FS_12", "FS_13", "FS_14", "FS_15", "FS_16", "FS_17", "FS_18", "FS_19", "FS_20", "RALLY", "C24GOLF", "C24ERP", "C24CPN", "IM01", "IM02", "IM03", "IM04", "IM05", "IM06", "IM07", "IM08", "IM09", "IM10", "IM11", "IM12", "IM13", "IM14", "IM15", "IM16", "IM17", "IM18", "IM19", "IM20", "IM21", "IM22", "IM26", "IM27", "IM28", "IM31", "IM32", "IM33", "IM34", "IM36", "IM38", "IM42", "IM46", "IM47", "IM48", "IM50", "V2_STAY", "V2_FORM", "V2_EXHIBIT", "V2_ARCH", "PR_TABLEWARE", "PR_ARCHIVESYNC", "PR_FLECHAZO", "PR_NEXSOFT", "PR_UNIENTECH", "PR_MICELAB", "PR_QUOTEWORKROOM", "PR_KIU_IPMS", "PR_FLOWGRID", "PR_COURTON", "PR_SIGNALLIVE", "PR_SEMOGO", "PR_SUNRA", "PR_YEJJI", "PR_YEONHYANG", "PR_WEBIN_ED", "PR_PARTNERVAULT_VDR", "PR_UNIONWORK_ORG_PWA", "PR_VEXELMED_IMAGING", "PR_WORKSHIFT_HR_AI", "PR_FARMROAD_LOCAL_MAL", "PR_MORNINGBRIEF_DESK", "PR_SOUNDCUBE_COIN", "FS_21", "FS_22", "FS_23", "FS_24", "FS_25", "FS_26", "FS_27", "PR_MIRU_FNB", "PR_SORAM_HANOK", "PR_BOLDFIT_MALL", "PR_VELVETSHADE", "PR_JEONGYUL_LAW", "FS_28", "FS_29", "FS_30", "V2_HIRE", "ONGYEOL", "LOTFLOW", "PR_SEMI_B2B_ORDER", "PR_SAESSAK_KINDER", "V2_WMS", "PR_LINENROUTE_OPS", "V2_PULSE", "V2_FORGE", "V2_ROUTE", "V2_OCR", "V2_INBOX", "V2_SOLAR", "V2_CLASS", "V2_PRICE", "PR_PACEMATCH_FIT", "PR_SOLFEGGIO_MUSIC", "PR_FORMA_INTERIOR",'PR_CALLGUARD_GA_CRM','PR_SERIN_DENTAL_HOSPI'];
 const REEL_POOL_SET = new Set(REEL_POOL);
-const CATS = ['전체','플래그십 30선','추천 12선','웹앱 체험실','맞춤 시안','기업·B2B','병·의원·뷰티','커머스·카페24','CRM·ERP·자동화','예약·라이프·교육','브랜드·문화·건축'];
+const CATS = ['전체','플래그십 31선','추천 12선','웹앱 체험실','맞춤 시안','기업·B2B','병·의원·뷰티','커머스·카페24','CRM·ERP·자동화','예약·라이프·교육','브랜드·문화·건축'];
 const ITEMS = [
+  {
+    "id": "FS_31",
+    "k": 6,
+    "badge": "2027 제로블러 · 하이엔드 건축",
+    "title": "여울재 한남 (YEOULJAE HANNAM) | 15층 파사드 광선 스캐너 · 58세대 CAD · 2D↔3D 단면 플래그십",
+    "desc": "한남동 한강 조망 15층 프라이빗 레지던스의 구름 위 항공 오프닝, 15개 전 층 수평 광선 스캐너, 58세대 컬러존 CAD 평면 호버 격리, 2D 평면↔3D 돌하우스 입체 단면 토글·실별 마감 핀 및 A4 건축 사양서 인쇄까지 완결한 2027 건축 플래그십입니다.",
+    "full": "한남동 남향 한강 조망 프라이빗 레지던스 여울재 한남(YEOULJAE HANNAM)의 9챕터 제로블러 건축 플래그십입니다. 프로시저럴 캔버스 구름 오프닝과 READY TO RISE·WHY HANNAM 건축 상승 시퀀스를 지나, 15층 황혼 파사드 위에서 마우스에 반응하는 풀와이드 수평 광선 스캐너와 우측 고도 룰러, 클릭 시 열리는 58세대 층별 CAD 평면 호버 격리(L01~L15 실시간 전환), 4개 대표 평면의 픽셀 정합 2D CAD↔3D 입체 단면 토글과 실별 마감 핀, 루프톱 풀·인테리어 1px 라이트블레이드 와이프, 한남 벡터 지도, 프라이빗 투어 예약 및 A4 건축 사양서 출력까지 풀프로덕션으로 구현했습니다.",
+    "href": "../v2027/11-yeouljae-hannam/index.html",
+    "img": "./thumbs/v2027_11.webp",
+    "ext": false,
+    "kw": "여울재 한남 YEOULJAE HANNAM 하이엔드 레지던스 분양 건축 부동산 펜트하우스 15층 파사드 CAD 평면도 3D 입체 단면 돌하우스 인터랙티브 2027 제로블러 플래그십"
+  },
   {
     "id": "FS_21",
     "k": 6,
